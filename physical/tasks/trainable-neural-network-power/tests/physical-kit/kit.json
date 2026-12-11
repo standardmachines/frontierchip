@@ -1,0 +1,67 @@
+{
+  "clocks": [
+    "wb_clk_i"
+  ],
+  "defines": [],
+  "dream_design": "trainable-neural-network",
+  "dream_platform": "sky130hd",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VGND"
+  ],
+  "includes": [],
+  "layouts": [
+    "geometry/fixed.def"
+  ],
+  "lefs": [
+    "technology/sky130_fd_sc_hd.tlef",
+    "technology/sky130_fd_sc_hd_merged.lef"
+  ],
+  "libs": [
+    "technology/sky130_fd_sc_hd__tt_025C_1v80.lib"
+  ],
+  "macro_libs": [],
+  "mapped_netlist": "mapped/netlist.v",
+  "movable_macros": [],
+  "objective": "power",
+  "points": [
+    {
+      "clock_periods_ps": {},
+      "period_ps": 200000,
+      "sdc": "closure-clocks/200000000fs.sdc"
+    }
+  ],
+  "power_nets": [
+    "VPWR"
+  ],
+  "rcx_rules": "technology/rcx_patterns.rules",
+  "resets": {
+    "wb_rst_i": 1
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "top": "trainable_nn",
+  "workloads": [
+    {
+      "assets": [
+        "workload/probe.sv",
+        "workload/vectors.py",
+        "workload/wishbone.txt"
+      ],
+      "completion": {
+        "checks": 44
+      },
+      "cycles": 5000,
+      "driver": "command",
+      "expect": [
+        "PASS trainable_nn 44 checks"
+      ],
+      "program": "judge/judge_workload.py",
+      "runner": "python3",
+      "seed": 1,
+      "trace_format": "vcd",
+      "units": 1,
+      "vcd_scope": "probe/dut"
+    }
+  ]
+}

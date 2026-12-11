@@ -1,0 +1,11 @@
+{
+  "libraries": [
+    "technology/NangateOpenCellLibrary_typical.lib",
+    "technology/small_mem.lib"
+  ],
+  "netlists": [
+    "mapped/netlist.v"
+  ],
+  "sdc_env": {},
+  "top": "gpu_card"
+}

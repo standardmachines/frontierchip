@@ -1,0 +1,541 @@
+{
+  "asset": "https://github.com/Wren6991/RISCBoy-180/releases/download/v1.0-rc2/chip_top.gds",
+  "dbu_per_micrometre": 1000,
+  "head": {
+    "range": [
+      0,
+      159
+    ],
+    "sha256": "923d3e42f2ff41f8b78e3f5ff627906b1f1e1fb19d86fbd0f8cb241f9f55e2cf"
+  },
+  "label_layer": 81,
+  "labels": [
+    {
+      "center_dbu": [
+        58500,
+        3721500
+      ],
+      "name": "AUDIO"
+    },
+    {
+      "center_dbu": [
+        58500,
+        3299500
+      ],
+      "name": "CLK"
+    },
+    {
+      "center_dbu": [
+        58500,
+        4565500
+      ],
+      "name": "DCK"
+    },
+    {
+      "center_dbu": [
+        58500,
+        4354500
+      ],
+      "name": "DIO"
+    },
+    {
+      "center_dbu": [
+        1246000,
+        58500
+      ],
+      "name": "GPIO[0]"
+    },
+    {
+      "center_dbu": [
+        1426000,
+        58500
+      ],
+      "name": "GPIO[1]"
+    },
+    {
+      "center_dbu": [
+        1606000,
+        58500
+      ],
+      "name": "GPIO[2]"
+    },
+    {
+      "center_dbu": [
+        1786000,
+        58500
+      ],
+      "name": "GPIO[3]"
+    },
+    {
+      "center_dbu": [
+        58500,
+        3088500
+      ],
+      "name": "LCD_BL"
+    },
+    {
+      "center_dbu": [
+        58500,
+        2244500
+      ],
+      "name": "LCD_CLK"
+    },
+    {
+      "center_dbu": [
+        58500,
+        2033500
+      ],
+      "name": "LCD_DAT[0]"
+    },
+    {
+      "center_dbu": [
+        58500,
+        1822500
+      ],
+      "name": "LCD_DAT[1]"
+    },
+    {
+      "center_dbu": [
+        58500,
+        1611500
+      ],
+      "name": "LCD_DAT[2]"
+    },
+    {
+      "center_dbu": [
+        58500,
+        1400500
+      ],
+      "name": "LCD_DAT[3]"
+    },
+    {
+      "center_dbu": [
+        526000,
+        58500
+      ],
+      "name": "LCD_DAT[4]"
+    },
+    {
+      "center_dbu": [
+        706000,
+        58500
+      ],
+      "name": "LCD_DAT[5]"
+    },
+    {
+      "center_dbu": [
+        886000,
+        58500
+      ],
+      "name": "LCD_DAT[6]"
+    },
+    {
+      "center_dbu": [
+        1066000,
+        58500
+      ],
+      "name": "LCD_DAT[7]"
+    },
+    {
+      "center_dbu": [
+        58500,
+        2455500
+      ],
+      "name": "LCD_DC"
+    },
+    {
+      "center_dbu": [
+        58500,
+        3510500
+      ],
+      "name": "RSTn"
+    },
+    {
+      "center_dbu": [
+        1786000,
+        5063500
+      ],
+      "name": "SRAM_A[0]"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        978500
+      ],
+      "name": "SRAM_A[10]"
+    },
+    {
+      "center_dbu": [
+        3406000,
+        58500
+      ],
+      "name": "SRAM_A[11]"
+    },
+    {
+      "center_dbu": [
+        3226000,
+        58500
+      ],
+      "name": "SRAM_A[12]"
+    },
+    {
+      "center_dbu": [
+        3046000,
+        58500
+      ],
+      "name": "SRAM_A[13]"
+    },
+    {
+      "center_dbu": [
+        2866000,
+        58500
+      ],
+      "name": "SRAM_A[14]"
+    },
+    {
+      "center_dbu": [
+        1426000,
+        5063500
+      ],
+      "name": "SRAM_A[15]"
+    },
+    {
+      "center_dbu": [
+        1606000,
+        5063500
+      ],
+      "name": "SRAM_A[16]"
+    },
+    {
+      "center_dbu": [
+        2146000,
+        5063500
+      ],
+      "name": "SRAM_A[1]"
+    },
+    {
+      "center_dbu": [
+        2326000,
+        5063500
+      ],
+      "name": "SRAM_A[2]"
+    },
+    {
+      "center_dbu": [
+        2506000,
+        5063500
+      ],
+      "name": "SRAM_A[3]"
+    },
+    {
+      "center_dbu": [
+        2686000,
+        5063500
+      ],
+      "name": "SRAM_A[4]"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        2033500
+      ],
+      "name": "SRAM_A[5]"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        1822500
+      ],
+      "name": "SRAM_A[6]"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        1611500
+      ],
+      "name": "SRAM_A[7]"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        1400500
+      ],
+      "name": "SRAM_A[8]"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        1189500
+      ],
+      "name": "SRAM_A[9]"
+    },
+    {
+      "center_dbu": [
+        2866000,
+        5063500
+      ],
+      "name": "SRAM_CSn"
+    },
+    {
+      "center_dbu": [
+        3406000,
+        5063500
+      ],
+      "name": "SRAM_DQ[0]"
+    },
+    {
+      "center_dbu": [
+        2326000,
+        58500
+      ],
+      "name": "SRAM_DQ[10]"
+    },
+    {
+      "center_dbu": [
+        2146000,
+        58500
+      ],
+      "name": "SRAM_DQ[11]"
+    },
+    {
+      "center_dbu": [
+        526000,
+        5063500
+      ],
+      "name": "SRAM_DQ[12]"
+    },
+    {
+      "center_dbu": [
+        706000,
+        5063500
+      ],
+      "name": "SRAM_DQ[13]"
+    },
+    {
+      "center_dbu": [
+        886000,
+        5063500
+      ],
+      "name": "SRAM_DQ[14]"
+    },
+    {
+      "center_dbu": [
+        1066000,
+        5063500
+      ],
+      "name": "SRAM_DQ[15]"
+    },
+    {
+      "center_dbu": [
+        3226000,
+        5063500
+      ],
+      "name": "SRAM_DQ[1]"
+    },
+    {
+      "center_dbu": [
+        3046000,
+        5063500
+      ],
+      "name": "SRAM_DQ[2]"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        3721500
+      ],
+      "name": "SRAM_DQ[3]"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        3510500
+      ],
+      "name": "SRAM_DQ[4]"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        3299500
+      ],
+      "name": "SRAM_DQ[5]"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        3088500
+      ],
+      "name": "SRAM_DQ[6]"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        2877500
+      ],
+      "name": "SRAM_DQ[7]"
+    },
+    {
+      "center_dbu": [
+        2686000,
+        58500
+      ],
+      "name": "SRAM_DQ[8]"
+    },
+    {
+      "center_dbu": [
+        2506000,
+        58500
+      ],
+      "name": "SRAM_DQ[9]"
+    },
+    {
+      "center_dbu": [
+        1246000,
+        5063500
+      ],
+      "name": "SRAM_OEn"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        2666500
+      ],
+      "name": "SRAM_WEn"
+    },
+    {
+      "center_dbu": [
+        58500,
+        3932500
+      ],
+      "name": "VDD"
+    },
+    {
+      "center_dbu": [
+        58500,
+        2666500
+      ],
+      "name": "VDD"
+    },
+    {
+      "center_dbu": [
+        58500,
+        978500
+      ],
+      "name": "VDD"
+    },
+    {
+      "center_dbu": [
+        58500,
+        556500
+      ],
+      "name": "VDD"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        4565500
+      ],
+      "name": "VDD"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        4143500
+      ],
+      "name": "VDD"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        2244500
+      ],
+      "name": "VDD"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        556500
+      ],
+      "name": "VDD"
+    },
+    {
+      "center_dbu": [
+        58500,
+        4143500
+      ],
+      "name": "VSS"
+    },
+    {
+      "center_dbu": [
+        58500,
+        2877500
+      ],
+      "name": "VSS"
+    },
+    {
+      "center_dbu": [
+        58500,
+        1189500
+      ],
+      "name": "VSS"
+    },
+    {
+      "center_dbu": [
+        58500,
+        767500
+      ],
+      "name": "VSS"
+    },
+    {
+      "center_dbu": [
+        1966000,
+        5063500
+      ],
+      "name": "VSS"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        4354500
+      ],
+      "name": "VSS"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        3932500
+      ],
+      "name": "VSS"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        2455500
+      ],
+      "name": "VSS"
+    },
+    {
+      "center_dbu": [
+        3873500,
+        767500
+      ],
+      "name": "VSS"
+    },
+    {
+      "center_dbu": [
+        1966000,
+        58500
+      ],
+      "name": "VSS"
+    }
+  ],
+  "size": 122331624,
+  "tail": {
+    "range": [
+      122266088,
+      122331623
+    ],
+    "sha256": "123e20954fa80acf75044d3feb257e6b8465d122df10f8f3d83c5076edcde64d"
+  },
+  "texttype": 10
+}

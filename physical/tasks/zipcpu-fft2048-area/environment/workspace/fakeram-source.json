@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/AcKoucher/bsg_fakeram",
+  "commit": "f20c6d274bf3d58fe1c3978a19232233669df871",
+  "generator": "scripts/utils/generate_verilog.py",
+  "generator_git_blob": "819035ea9d257d6f5d59c74469bb51fba954e4ae",
+  "license_git_blob": "a179727372562d590ccd8593e6333f7b04c37462",
+  "arguments": {
+    "name": "fakeram45_2048x39",
+    "depth": 2048,
+    "width_in_bits": 39,
+    "rw_ports": 1
+  },
+  "generated_verilog_sha256": "aeba99a6b3d04d6caddf413685ecd1aa334a909c2c727331ceb5a55217fc4b77",
+  "functional_verilog_sha256": "feaf25cb6f205ddce67aae11508124187ececef7318cb8049f300a85f3df00d6",
+  "functional_projection": "Remove only the optional zero-delay specify/endspecify placeholder block; OpenSTA uses the characterized Liberty and extracted SPEF."
+}

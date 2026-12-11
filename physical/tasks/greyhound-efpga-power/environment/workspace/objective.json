@@ -1,0 +1,148 @@
+{
+  "design_id": "greyhound-efpga",
+  "inputs": {
+    "floorplan": [
+      "geometry/seed.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped/eFPGA.v"
+    ],
+    "reference_rtl": [
+      "reference/clk_buf.v",
+      "reference/fabric/fabric_ihp/macro/ihp-sg13g2/fabulous/eFPGA.v",
+      "reference/tiles/models_pack.v",
+      "reference/tiles/tiles/DSP/DSP.v",
+      "reference/tiles/tiles/DSP/DSP_bot/DSP_bot.v",
+      "reference/tiles/tiles/DSP/DSP_bot/DSP_bot_ConfigMem.v",
+      "reference/tiles/tiles/DSP/DSP_bot/DSP_bot_switch_matrix.v",
+      "reference/tiles/tiles/DSP/DSP_bot/MULADD.v",
+      "reference/tiles/tiles/DSP/DSP_top/DSP_top.v",
+      "reference/tiles/tiles/DSP/DSP_top/DSP_top_ConfigMem.v",
+      "reference/tiles/tiles/DSP/DSP_top/DSP_top_switch_matrix.v",
+      "reference/tiles/tiles/IHP_SRAM/IHP_SRAM.v",
+      "reference/tiles/tiles/IHP_SRAM/IHP_SRAM_bot/IHP_SRAM_1024x32.v",
+      "reference/tiles/tiles/IHP_SRAM/IHP_SRAM_bot/IHP_SRAM_bot.v",
+      "reference/tiles/tiles/IHP_SRAM/IHP_SRAM_bot/IHP_SRAM_bot_ConfigMem.v",
+      "reference/tiles/tiles/IHP_SRAM/IHP_SRAM_bot/IHP_SRAM_bot_switch_matrix.v",
+      "reference/tiles/tiles/IHP_SRAM/IHP_SRAM_top/IHP_SRAM_top.v",
+      "reference/tiles/tiles/IHP_SRAM/IHP_SRAM_top/IHP_SRAM_top_ConfigMem.v",
+      "reference/tiles/tiles/IHP_SRAM/IHP_SRAM_top/IHP_SRAM_top_switch_matrix.v",
+      "reference/tiles/tiles/LUT4AB/LUT4AB.v",
+      "reference/tiles/tiles/LUT4AB/LUT4AB_ConfigMem.v",
+      "reference/tiles/tiles/LUT4AB/LUT4AB_switch_matrix.v",
+      "reference/tiles/tiles/LUT4AB/LUT4c_frame_config_dffesr.v",
+      "reference/tiles/tiles/LUT4AB/MUX8LUT_frame_config_mux.v",
+      "reference/tiles/tiles/N_IO/Config_access.v",
+      "reference/tiles/tiles/N_IO/IO_1_bidirectional_frame_config_pass.v",
+      "reference/tiles/tiles/N_IO/N_IO.v",
+      "reference/tiles/tiles/N_IO/N_IO_ConfigMem.v",
+      "reference/tiles/tiles/N_IO/N_IO_switch_matrix.v",
+      "reference/tiles/tiles/N_term_DSP/N_term_DSP.v",
+      "reference/tiles/tiles/N_term_DSP/N_term_DSP_ConfigMem.v",
+      "reference/tiles/tiles/N_term_DSP/N_term_DSP_switch_matrix.v",
+      "reference/tiles/tiles/N_term_IHP_SRAM/N_term_IHP_SRAM.v",
+      "reference/tiles/tiles/N_term_IHP_SRAM/N_term_IHP_SRAM_ConfigMem.v",
+      "reference/tiles/tiles/N_term_IHP_SRAM/N_term_IHP_SRAM_switch_matrix.v",
+      "reference/tiles/tiles/N_term_single/N_term_single.v",
+      "reference/tiles/tiles/N_term_single/N_term_single_ConfigMem.v",
+      "reference/tiles/tiles/N_term_single/N_term_single_switch_matrix.v",
+      "reference/tiles/tiles/N_term_single2/N_term_single2.v",
+      "reference/tiles/tiles/N_term_single2/N_term_single2_ConfigMem.v",
+      "reference/tiles/tiles/N_term_single2/N_term_single2_switch_matrix.v",
+      "reference/tiles/tiles/RegFile/RegFile.v",
+      "reference/tiles/tiles/RegFile/RegFile_32x4.v",
+      "reference/tiles/tiles/RegFile/RegFile_ConfigMem.v",
+      "reference/tiles/tiles/RegFile/RegFile_switch_matrix.v",
+      "reference/tiles/tiles/S_CPU_IF/CPU_IF.v",
+      "reference/tiles/tiles/S_CPU_IF/S_CPU_IF.v",
+      "reference/tiles/tiles/S_CPU_IF/S_CPU_IF_ConfigMem.v",
+      "reference/tiles/tiles/S_CPU_IF/S_CPU_IF_switch_matrix.v",
+      "reference/tiles/tiles/S_CPU_IRQ/CPU_IRQ.v",
+      "reference/tiles/tiles/S_CPU_IRQ/S_CPU_IRQ.v",
+      "reference/tiles/tiles/S_CPU_IRQ/S_CPU_IRQ_ConfigMem.v",
+      "reference/tiles/tiles/S_CPU_IRQ/S_CPU_IRQ_switch_matrix.v",
+      "reference/tiles/tiles/S_WARMBOOT/S_WARMBOOT.v",
+      "reference/tiles/tiles/S_WARMBOOT/S_WARMBOOT_ConfigMem.v",
+      "reference/tiles/tiles/S_WARMBOOT/S_WARMBOOT_switch_matrix.v",
+      "reference/tiles/tiles/S_WARMBOOT/WARMBOOT.v",
+      "reference/tiles/tiles/S_term_DSP/S_term_DSP.v",
+      "reference/tiles/tiles/S_term_DSP/S_term_DSP_ConfigMem.v",
+      "reference/tiles/tiles/S_term_DSP/S_term_DSP_switch_matrix.v",
+      "reference/tiles/tiles/S_term_IHP_SRAM/S_term_IHP_SRAM.v",
+      "reference/tiles/tiles/S_term_IHP_SRAM/S_term_IHP_SRAM_ConfigMem.v",
+      "reference/tiles/tiles/S_term_IHP_SRAM/S_term_IHP_SRAM_switch_matrix.v",
+      "reference/tiles/tiles/S_term_single/S_term_single.v",
+      "reference/tiles/tiles/S_term_single/S_term_single_ConfigMem.v",
+      "reference/tiles/tiles/S_term_single/S_term_single_switch_matrix.v",
+      "reference/tiles/tiles/S_term_single2/S_term_single2.v",
+      "reference/tiles/tiles/S_term_single2/S_term_single2_ConfigMem.v",
+      "reference/tiles/tiles/S_term_single2/S_term_single2_switch_matrix.v",
+      "reference/tiles/tiles/W_IO/W_IO.v",
+      "reference/tiles/tiles/W_IO/W_IO_ConfigMem.v",
+      "reference/tiles/tiles/W_IO/W_IO_switch_matrix.v"
+    ],
+    "route_constraints": [
+      "closure-clocks/20000000fs.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "seed_origin": [
+      "collection-seed/provenance.json"
+    ],
+    "source_proof": [
+      "source/identity-buffers.json",
+      "source/sources.json",
+      "reference/tiles/tiles/W_IO/Config_access.v",
+      "reference/tiles/tiles/W_IO/IO_1_bidirectional_frame_config_pass.v",
+      "rights/fabric-LICENSE",
+      "rights/greyhound-LICENSE",
+      "rights/pdk-LICENSE",
+      "rights/tiles-LICENSE",
+      "source-port/public-check.json"
+    ],
+    "technology": [
+      "technology/IHP_rcx_patterns.rules",
+      "technology/sg13g2_stdcell.lef",
+      "technology/sg13g2_stdcell.v",
+      "technology/sg13g2_stdcell_typ_1p20V_25C.lib",
+      "technology/sg13g2_tech.lef"
+    ],
+    "timing_constraints": [
+      "closure-clocks/20000000fs.sdc"
+    ],
+    "workload": [
+      "workload/RM_IHPSG13_1P_1024x16_c2_bm_bist.v",
+      "workload/RM_IHPSG13_1P_core_behavioral_bm_bist.v",
+      "workload/access_peripheral_sram.c",
+      "workload/access_peripheral_sram.hex",
+      "workload/application/Makefile",
+      "workload/application/peripheral_sram.sv",
+      "workload/check.py",
+      "workload/drive.svh",
+      "workload/fabric_config.sv",
+      "workload/fabric_wrapper.sv",
+      "workload/tb_icarus.sv",
+      "workload/words.hex",
+      "PUBLIC-CHECK.md",
+      "public-check.json",
+      "workload/COLLECTION-CHECK.md",
+      "workload/collection_check.py",
+      "workload/rv32.py"
+    ]
+  },
+  "objective": "power",
+  "operating_point": {
+    "target_period_fs": 20000000
+  },
+  "platform": "ihp-sg13g2",
+  "primary_clock": "UserCLK",
+  "schema_version": 2,
+  "top": "eFPGA"
+}

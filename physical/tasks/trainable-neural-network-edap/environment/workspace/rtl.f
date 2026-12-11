@@ -1,0 +1,9 @@
+rtl/defines.v
+rtl/config.v
+rtl/macros.v
+rtl/math.v
+rtl/actfn.v
+rtl/neuron.v
+rtl/network.v
+rtl/interface.v
+rtl/trainable_nn.v

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "workload/check.py"
+  ],
+  "entrypoint": "workload/check.py",
+  "instructions": "workload/check.txt",
+  "expected_lines": [
+    "Basilisk checked 4608 DMA bytes, 2304 memory words, 6 guards, 864 CPU loads and 24 external HyperRAM halfwords",
+    "Basilisk rejected external DQ corruption",
+    "Basilisk rejected DMA address corruption"
+  ]
+}

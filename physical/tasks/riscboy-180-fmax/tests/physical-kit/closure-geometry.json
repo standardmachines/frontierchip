@@ -1,0 +1,538 @@
+{
+  "clock_origin": {
+    "instance": "i_chip_core.clkroot_sys_u.magic_clkroot_anchor_u",
+    "master": "gf180mcu_fd_sc_mcu9t5v0__clkbuf_16",
+    "net": "i_chip_core.apu_u.aout_fifo_u.gray_counter_r.clk",
+    "period_variable": "CLK_SYS_PERIOD",
+    "pin": "Z",
+    "source_sdc": "console/librelane/chip_top.sdc"
+  },
+  "die_dbu": [
+    0,
+    0,
+    3932000,
+    5122000
+  ],
+  "geometry_def": "geometry/fixed.def",
+  "grid": "manufacturing_and_placement_site",
+  "hard_macros": "movable_and_reorientable_immutable_masters",
+  "io_ring": {
+    "boundary": "geometry/fixed-boundary.json",
+    "corner_slots": {
+      "NORTH_EAST": "IO_CORNER_NORTH_EAST_INST",
+      "NORTH_WEST": "IO_CORNER_NORTH_WEST_INST",
+      "SOUTH_EAST": "IO_CORNER_SOUTH_EAST_INST",
+      "SOUTH_WEST": "IO_CORNER_SOUTH_WEST_INST"
+    },
+    "fixed_blocks": [
+      "chip_id",
+      "i_chip_core.apu_u.ram_u.sram.g_dg512.g_depth[0].g_width[0].ram_u",
+      "i_chip_core.apu_u.ram_u.sram.g_dg512.g_depth[0].g_width[1].ram_u",
+      "i_chip_core.apu_u.ram_u.sram.g_dg512.g_depth[0].g_width[2].ram_u",
+      "i_chip_core.apu_u.ram_u.sram.g_dg512.g_depth[0].g_width[3].ram_u",
+      "i_chip_core.apu_u.ram_u.sram.g_dg512.g_depth[1].g_width[0].ram_u",
+      "i_chip_core.apu_u.ram_u.sram.g_dg512.g_depth[1].g_width[1].ram_u",
+      "i_chip_core.apu_u.ram_u.sram.g_dg512.g_depth[1].g_width[2].ram_u",
+      "i_chip_core.apu_u.ram_u.sram.g_dg512.g_depth[1].g_width[3].ram_u",
+      "i_chip_core.iram_u.sram.g_dg512.g_depth[0].g_width[0].ram_u",
+      "i_chip_core.iram_u.sram.g_dg512.g_depth[0].g_width[1].ram_u",
+      "i_chip_core.iram_u.sram.g_dg512.g_depth[0].g_width[2].ram_u",
+      "i_chip_core.iram_u.sram.g_dg512.g_depth[0].g_width[3].ram_u",
+      "i_chip_core.iram_u.sram.g_dg512.g_depth[1].g_width[0].ram_u",
+      "i_chip_core.iram_u.sram.g_dg512.g_depth[1].g_width[1].ram_u",
+      "i_chip_core.iram_u.sram.g_dg512.g_depth[1].g_width[2].ram_u",
+      "i_chip_core.iram_u.sram.g_dg512.g_depth[1].g_width[3].ram_u",
+      "i_chip_core.iram_u.sram.g_dg512.g_depth[2].g_width[0].ram_u",
+      "i_chip_core.iram_u.sram.g_dg512.g_depth[2].g_width[1].ram_u",
+      "i_chip_core.iram_u.sram.g_dg512.g_depth[2].g_width[2].ram_u",
+      "i_chip_core.iram_u.sram.g_dg512.g_depth[2].g_width[3].ram_u",
+      "i_chip_core.iram_u.sram.g_dg512.g_depth[3].g_width[0].ram_u",
+      "i_chip_core.iram_u.sram.g_dg512.g_depth[3].g_width[1].ram_u",
+      "i_chip_core.iram_u.sram.g_dg512.g_depth[3].g_width[2].ram_u",
+      "i_chip_core.iram_u.sram.g_dg512.g_depth[3].g_width[3].ram_u",
+      "i_chip_core.ppu_u.blender.palette_mapper.pram_u.g_d256.g_width[0].ram_u",
+      "i_chip_core.ppu_u.blender.palette_mapper.pram_u.g_d256.g_width[1].ram_u",
+      "i_chip_core.ppu_u.scanbuf0_u.g_d512.g_width[0].ram_u",
+      "i_chip_core.ppu_u.scanbuf0_u.g_d512.g_width[1].ram_u",
+      "i_chip_core.ppu_u.scanbuf1_u.g_d512.g_width[0].ram_u",
+      "i_chip_core.ppu_u.scanbuf1_u.g_d512.g_width[1].ram_u",
+      "name_plate",
+      "wafer_space_logo"
+    ],
+    "pad_order": {
+      "EAST": [
+        "dvdd_pads[0].pad",
+        "dvss_pads[1].pad",
+        "pad_SRAM_A[10].u",
+        "pad_SRAM_A[9].u",
+        "pad_SRAM_A[8].u",
+        "pad_SRAM_A[7].u",
+        "pad_SRAM_A[6].u",
+        "pad_SRAM_A[5].u",
+        "dvdd_pads[1].pad",
+        "dvss_pads[2].pad",
+        "pad_SRAM_WEn",
+        "pad_SRAM_DQ[7].u",
+        "pad_SRAM_DQ[6].u",
+        "pad_SRAM_DQ[5].u",
+        "pad_SRAM_DQ[4].u",
+        "pad_SRAM_DQ[3].u",
+        "dvss_pads[3].pad",
+        "dvdd_pads[2].pad",
+        "dvss_pads[4].pad",
+        "dvdd_pads[3].pad"
+      ],
+      "NORTH": [
+        "pad_SRAM_DQ[12].u",
+        "pad_SRAM_DQ[13].u",
+        "pad_SRAM_DQ[14].u",
+        "pad_SRAM_DQ[15].u",
+        "pad_SRAM_OEn",
+        "pad_SRAM_A[15].u",
+        "pad_SRAM_A[16].u",
+        "pad_SRAM_A[0].u",
+        "dvss_pads[5].pad",
+        "pad_SRAM_A[1].u",
+        "pad_SRAM_A[2].u",
+        "pad_SRAM_A[3].u",
+        "pad_SRAM_A[4].u",
+        "pad_SRAM_CSn",
+        "pad_SRAM_DQ[2].u",
+        "pad_SRAM_DQ[1].u",
+        "pad_SRAM_DQ[0].u"
+      ],
+      "SOUTH": [
+        "pad_LCD_DAT[4].u",
+        "pad_LCD_DAT[5].u",
+        "pad_LCD_DAT[6].u",
+        "pad_LCD_DAT[7].u",
+        "pad_GPIO[0].u",
+        "pad_GPIO[1].u",
+        "pad_GPIO[2].u",
+        "pad_GPIO[3].u",
+        "dvss_pads[0].pad",
+        "pad_SRAM_DQ[11].u",
+        "pad_SRAM_DQ[10].u",
+        "pad_SRAM_DQ[9].u",
+        "pad_SRAM_DQ[8].u",
+        "pad_SRAM_A[14].u",
+        "pad_SRAM_A[13].u",
+        "pad_SRAM_A[12].u",
+        "pad_SRAM_A[11].u"
+      ],
+      "WEST": [
+        "dvdd_pads[7].pad",
+        "dvss_pads[9].pad",
+        "dvdd_pads[6].pad",
+        "dvss_pads[8].pad",
+        "pad_LCD_DAT[3].u",
+        "pad_LCD_DAT[2].u",
+        "pad_LCD_DAT[1].u",
+        "pad_LCD_DAT[0].u",
+        "pad_LCD_CLK",
+        "pad_LCD_DC",
+        "dvdd_pads[5].pad",
+        "dvss_pads[7].pad",
+        "pad_LCD_BL",
+        "pad_CLK",
+        "pad_RSTn",
+        "pad_AUDIO",
+        "dvdd_pads[4].pad",
+        "dvss_pads[6].pad",
+        "pad_DIO",
+        "pad_DCK"
+      ]
+    },
+    "pad_terminals": {
+      "dvdd_pads[0].pad": {
+        "pin": "DVDD",
+        "terminal": "VDD",
+        "use": "POWER"
+      },
+      "dvdd_pads[1].pad": {
+        "pin": "DVDD",
+        "terminal": "VDD",
+        "use": "POWER"
+      },
+      "dvdd_pads[2].pad": {
+        "pin": "DVDD",
+        "terminal": "VDD",
+        "use": "POWER"
+      },
+      "dvdd_pads[3].pad": {
+        "pin": "DVDD",
+        "terminal": "VDD",
+        "use": "POWER"
+      },
+      "dvdd_pads[4].pad": {
+        "pin": "DVDD",
+        "terminal": "VDD",
+        "use": "POWER"
+      },
+      "dvdd_pads[5].pad": {
+        "pin": "DVDD",
+        "terminal": "VDD",
+        "use": "POWER"
+      },
+      "dvdd_pads[6].pad": {
+        "pin": "DVDD",
+        "terminal": "VDD",
+        "use": "POWER"
+      },
+      "dvdd_pads[7].pad": {
+        "pin": "DVDD",
+        "terminal": "VDD",
+        "use": "POWER"
+      },
+      "dvss_pads[0].pad": {
+        "pin": "DVSS",
+        "terminal": "VSS",
+        "use": "GROUND"
+      },
+      "dvss_pads[1].pad": {
+        "pin": "DVSS",
+        "terminal": "VSS",
+        "use": "GROUND"
+      },
+      "dvss_pads[2].pad": {
+        "pin": "DVSS",
+        "terminal": "VSS",
+        "use": "GROUND"
+      },
+      "dvss_pads[3].pad": {
+        "pin": "DVSS",
+        "terminal": "VSS",
+        "use": "GROUND"
+      },
+      "dvss_pads[4].pad": {
+        "pin": "DVSS",
+        "terminal": "VSS",
+        "use": "GROUND"
+      },
+      "dvss_pads[5].pad": {
+        "pin": "DVSS",
+        "terminal": "VSS",
+        "use": "GROUND"
+      },
+      "dvss_pads[6].pad": {
+        "pin": "DVSS",
+        "terminal": "VSS",
+        "use": "GROUND"
+      },
+      "dvss_pads[7].pad": {
+        "pin": "DVSS",
+        "terminal": "VSS",
+        "use": "GROUND"
+      },
+      "dvss_pads[8].pad": {
+        "pin": "DVSS",
+        "terminal": "VSS",
+        "use": "GROUND"
+      },
+      "dvss_pads[9].pad": {
+        "pin": "DVSS",
+        "terminal": "VSS",
+        "use": "GROUND"
+      },
+      "pad_AUDIO": {
+        "pin": "PAD",
+        "terminal": "AUDIO",
+        "use": "SIGNAL"
+      },
+      "pad_CLK": {
+        "pin": "PAD",
+        "terminal": "CLK",
+        "use": "SIGNAL"
+      },
+      "pad_DCK": {
+        "pin": "PAD",
+        "terminal": "DCK",
+        "use": "SIGNAL"
+      },
+      "pad_DIO": {
+        "pin": "PAD",
+        "terminal": "DIO",
+        "use": "SIGNAL"
+      },
+      "pad_GPIO[0].u": {
+        "pin": "PAD",
+        "terminal": "GPIO[0]",
+        "use": "SIGNAL"
+      },
+      "pad_GPIO[1].u": {
+        "pin": "PAD",
+        "terminal": "GPIO[1]",
+        "use": "SIGNAL"
+      },
+      "pad_GPIO[2].u": {
+        "pin": "PAD",
+        "terminal": "GPIO[2]",
+        "use": "SIGNAL"
+      },
+      "pad_GPIO[3].u": {
+        "pin": "PAD",
+        "terminal": "GPIO[3]",
+        "use": "SIGNAL"
+      },
+      "pad_LCD_BL": {
+        "pin": "PAD",
+        "terminal": "LCD_BL",
+        "use": "SIGNAL"
+      },
+      "pad_LCD_CLK": {
+        "pin": "PAD",
+        "terminal": "LCD_CLK",
+        "use": "SIGNAL"
+      },
+      "pad_LCD_DAT[0].u": {
+        "pin": "PAD",
+        "terminal": "LCD_DAT[0]",
+        "use": "SIGNAL"
+      },
+      "pad_LCD_DAT[1].u": {
+        "pin": "PAD",
+        "terminal": "LCD_DAT[1]",
+        "use": "SIGNAL"
+      },
+      "pad_LCD_DAT[2].u": {
+        "pin": "PAD",
+        "terminal": "LCD_DAT[2]",
+        "use": "SIGNAL"
+      },
+      "pad_LCD_DAT[3].u": {
+        "pin": "PAD",
+        "terminal": "LCD_DAT[3]",
+        "use": "SIGNAL"
+      },
+      "pad_LCD_DAT[4].u": {
+        "pin": "PAD",
+        "terminal": "LCD_DAT[4]",
+        "use": "SIGNAL"
+      },
+      "pad_LCD_DAT[5].u": {
+        "pin": "PAD",
+        "terminal": "LCD_DAT[5]",
+        "use": "SIGNAL"
+      },
+      "pad_LCD_DAT[6].u": {
+        "pin": "PAD",
+        "terminal": "LCD_DAT[6]",
+        "use": "SIGNAL"
+      },
+      "pad_LCD_DAT[7].u": {
+        "pin": "PAD",
+        "terminal": "LCD_DAT[7]",
+        "use": "SIGNAL"
+      },
+      "pad_LCD_DC": {
+        "pin": "PAD",
+        "terminal": "LCD_DC",
+        "use": "SIGNAL"
+      },
+      "pad_RSTn": {
+        "pin": "PAD",
+        "terminal": "RSTn",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[0].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[0]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[10].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[10]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[11].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[11]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[12].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[12]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[13].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[13]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[14].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[14]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[15].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[15]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[16].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[16]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[1].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[1]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[2].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[2]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[3].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[3]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[4].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[4]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[5].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[5]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[6].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[6]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[7].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[7]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[8].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[8]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_A[9].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_A[9]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_CSn": {
+        "pin": "PAD",
+        "terminal": "SRAM_CSn",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_DQ[0].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_DQ[0]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_DQ[10].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_DQ[10]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_DQ[11].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_DQ[11]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_DQ[12].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_DQ[12]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_DQ[13].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_DQ[13]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_DQ[14].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_DQ[14]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_DQ[15].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_DQ[15]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_DQ[1].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_DQ[1]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_DQ[2].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_DQ[2]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_DQ[3].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_DQ[3]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_DQ[4].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_DQ[4]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_DQ[5].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_DQ[5]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_DQ[6].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_DQ[6]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_DQ[7].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_DQ[7]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_DQ[8].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_DQ[8]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_DQ[9].u": {
+        "pin": "PAD",
+        "terminal": "SRAM_DQ[9]",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_OEn": {
+        "pin": "PAD",
+        "terminal": "SRAM_OEn",
+        "use": "SIGNAL"
+      },
+      "pad_SRAM_WEn": {
+        "pin": "PAD",
+        "terminal": "SRAM_WEn",
+        "use": "SIGNAL"
+      }
+    }
+  },
+  "io_ring_placement": "exact_poses",
+  "keepouts": "tunable",
+  "outline": "exact",
+  "pdn_policy": {
+    "dc_connectivity": "check_power_grid",
+    "followpins": "continuous_m1_on_occupied_rows",
+    "ir_drop_signoff": "analyze_power_grid",
+    "macro_pg_connection": "upper_metal_grid",
+    "max_ir_drop_vdd_pct": 5,
+    "min_upper_metal_strap_layers": 2,
+    "strap_orientation": "orthogonal_pdk_pdn_layers",
+    "zero_drc": true
+  },
+  "pins": "exact",
+  "rows_and_power_grid": "tunable_legal_rows_and_pdn",
+  "seed": "geometry/fixed.def",
+  "source_port_id": "sha256:6e37eea79035ec1b9d9f42d88b744b7d84db69024a9c3e8e4453a36aaff3feda",
+  "units_per_micron": 1000,
+  "work_unit": "one checked output pixel"
+}

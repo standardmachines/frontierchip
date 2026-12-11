@@ -1,0 +1,96 @@
+{
+  "clocks": [
+    "clk_i"
+  ],
+  "defines": [],
+  "dream_design": "cva6-core",
+  "dream_platform": "asap7",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "floorplans/standard.odb"
+  ],
+  "lefs": [
+    "technology/lef/asap7_tech_1x_201209.lef",
+    "technology/lef/asap7sc7p5t_28_R_1x_220121a.lef",
+    "technology/lef/asap7sc7p5t_28_L_1x_220121a.lef",
+    "technology/lef/asap7sc7p5t_28_SL_1x_220121a.lef",
+    "technology/lef/fakeram7_64x256.lef",
+    "technology/lef/fakeram7_128x64.lef",
+    "technology/lef/fakeram7_64x28.lef",
+    "technology/lef/fakeram7_64x25.lef"
+  ],
+  "libs": [
+    "technology/lib/NLDM/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib.gz",
+    "technology/lib/NLDM/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib.gz",
+    "technology/lib/NLDM/asap7sc7p5t_OA_RVT_FF_nldm_211120.lib.gz",
+    "technology/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz",
+    "technology/lib/NLDM/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib",
+    "technology/lib/NLDM/asap7sc7p5t_AO_LVT_FF_nldm_211120.lib.gz",
+    "technology/lib/NLDM/asap7sc7p5t_INVBUF_LVT_FF_nldm_220122.lib.gz",
+    "technology/lib/NLDM/asap7sc7p5t_OA_LVT_FF_nldm_211120.lib.gz",
+    "technology/lib/NLDM/asap7sc7p5t_SIMPLE_LVT_FF_nldm_211120.lib.gz",
+    "technology/lib/NLDM/asap7sc7p5t_SEQ_LVT_FF_nldm_220123.lib",
+    "technology/lib/NLDM/asap7sc7p5t_AO_SLVT_FF_nldm_211120.lib.gz",
+    "technology/lib/NLDM/asap7sc7p5t_INVBUF_SLVT_FF_nldm_220122.lib.gz",
+    "technology/lib/NLDM/asap7sc7p5t_OA_SLVT_FF_nldm_211120.lib.gz",
+    "technology/lib/NLDM/asap7sc7p5t_SIMPLE_SLVT_FF_nldm_211120.lib.gz",
+    "technology/lib/NLDM/asap7sc7p5t_SEQ_SLVT_FF_nldm_220123.lib"
+  ],
+  "macro_libs": [
+    "technology/lib/NLDM/fakeram7_64x256.lib",
+    "technology/lib/NLDM/fakeram7_128x64.lib",
+    "technology/lib/NLDM/fakeram7_64x28.lib",
+    "technology/lib/NLDM/fakeram7_64x25.lib"
+  ],
+  "mapped_netlist": "design/mapped.v",
+  "movable_macros": [],
+  "objective": "power",
+  "points": [
+    {
+      "clock_periods_ps": {},
+      "period_ps": 924,
+      "sdc": "constraints/924ps.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "technology/rcx_patterns.rules",
+  "resets": {
+    "rst_ni": 0
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "simulation_models": [
+    "technology/verilog/fakeram7.sv"
+  ],
+  "top": "cva6",
+  "workloads": [
+    {
+      "assets": [
+        "technology/verilog/fakeram7.sv",
+        "workload/asap7_async.sv",
+        "workload/boot.bin",
+        "workload/system.sv"
+      ],
+      "completion": {
+        "programs": 1
+      },
+      "cycles": 30000,
+      "driver": "command",
+      "expect": [
+        "CVA6_BOOT_PASS"
+      ],
+      "program": "judge/judge_workload.py",
+      "runner": "python3",
+      "seed": 1,
+      "trace_format": "vcd",
+      "units": 1,
+      "vcd_scope": "bc05_system/dut"
+    }
+  ]
+}

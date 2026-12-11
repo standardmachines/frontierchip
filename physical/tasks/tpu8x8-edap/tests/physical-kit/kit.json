@@ -1,0 +1,67 @@
+{
+  "clocks": [
+    "clk"
+  ],
+  "defines": [],
+  "dream_design": "tpu8x8",
+  "dream_platform": "ihp-sg13g2",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "seed.odb"
+  ],
+  "lefs": [
+    "tech.lef",
+    "cells.lef",
+    "RM_IHPSG13_1P_256x64_c2_bm_bist.lef",
+    "RM_IHPSG13_1P_64x64_c2_bm_bist.lef"
+  ],
+  "libs": [
+    "cells.lib"
+  ],
+  "macro_libs": [
+    "RM_IHPSG13_1P_256x64_c2_bm_bist.lib",
+    "RM_IHPSG13_1P_64x64_c2_bm_bist.lib"
+  ],
+  "mapped_netlist": "mapped.v",
+  "movable_macros": [],
+  "objective": "edap",
+  "points": [
+    {
+      "clock_periods_ps": {},
+      "period_ps": 40000,
+      "sdc": "constraints.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "rcx_patterns.rules",
+  "resets": {
+    "srstn": 0
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "simulation_models": [
+    "simulation_cells.v"
+  ],
+  "top": "tpu_top",
+  "workloads": [
+    {
+      "completion": {
+        "result_banks": 3,
+        "unit": "matrix_element"
+      },
+      "cycles": 1000,
+      "driver": "verilog",
+      "expect": [],
+      "program": "workload/tb.sv",
+      "seed": 17,
+      "simulator": "iverilog",
+      "units": 384
+    }
+  ]
+}

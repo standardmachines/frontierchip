@@ -1,0 +1,1 @@
+Run `python3 workload/replay.py` from the workspace root with Icarus Verilog and VVP. The public kernel checks 16 vector sums, divergent gathers, reductions, and lane identities against an independent memory image.

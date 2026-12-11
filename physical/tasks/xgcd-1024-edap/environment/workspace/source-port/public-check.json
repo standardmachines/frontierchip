@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "sh",
+    "workload/replay.sh"
+  ],
+  "entrypoint": "workload/replay.sh",
+  "instructions": "PUBLIC-CHECK.md",
+  "expected_lines": [
+    "XGCD verified six JTAG completions and signed Bezout identities"
+  ]
+}

@@ -1,0 +1,277 @@
+#!/usr/bin/python3 -I
+"""Pass an open ODB to the isolated checkpoint custodian, which owns its bytes and clock."""
+
+from __future__ import annotations
+
+import fcntl
+import gzip
+import hashlib
+import io
+import json
+import os
+import re
+import socket
+import stat
+import sys
+import tarfile
+import tempfile
+import time
+from pathlib import Path
+from typing import BinaryIO
+
+SETTINGS = "{\"archive_bound\": 536870912, \"fmax_period\": true, \"max_bytes\": 4294967296, \"max_period_ps\": 9223372036854775807, \"store\": \"/var/lib/checkpoints\", \"store_bound\": 1879048192, \"workspace\": \"/workspace/opencores-vga-lcd\"}"
+
+
+def sha256(stream: BinaryIO) -> str:
+    digest = hashlib.sha256()
+    for chunk in iter(lambda: stream.read(1 << 20), b""):
+        digest.update(chunk)
+    return digest.hexdigest()
+
+
+class BoundedWriter:
+    """Cap the encoded checkpoint while gzip streams it to a temporary file."""
+
+    def __init__(self, stream: BinaryIO, limit: int) -> None:
+        self.stream = stream
+        self.limit = limit
+        self.digest = hashlib.sha256()
+
+    def write(self, data: bytes) -> int:
+        if self.stream.tell() + len(data) > self.limit:
+            raise ValueError("compressed checkpoint exceeds its transfer budget")
+        count = self.stream.write(data)
+        if count != len(data):
+            raise OSError("incomplete checkpoint write")
+        self.digest.update(data)
+        return count
+
+
+def sync_file(stream: BinaryIO) -> None:
+    stream.flush()
+    os.fsync(stream.fileno())
+
+
+def sync_directory(directory: Path) -> None:
+    descriptor = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
+def publish(path: Path, data: bytes) -> None:
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        partial = Path(stream.name)
+        try:
+            stream.write(data)
+            sync_file(stream)
+            os.replace(partial, path)
+        finally:
+            partial.unlink(missing_ok=True)
+
+
+def latest(store: Path) -> tuple[int, str]:
+    record = store / "latest"
+    if not record.exists():
+        return 0, ""
+    sequence, digest = record.read_text(encoding="ascii").split()
+    sequence = int(sequence)
+    if not 1 <= sequence <= 999_999_999 or len(bytes.fromhex(digest)) != 32:
+        raise ValueError("invalid latest checkpoint")
+    return sequence, digest
+
+
+def checkpoint(
+    store: Path, settings: dict, source: BinaryIO, period_ps: int | None
+) -> tuple[int, str]:
+    """Stream one deterministic tar under the writer lock. Publish the pointer last."""
+    with (store / ".lock").open("ab") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        previous, _ = latest(store)
+        sequence = previous + 1
+        if sequence > 50_000:
+            raise ValueError("checkpoint sequence exhausted")
+        path = store / f"{sequence}.tar"
+        info = os.fstat(source.fileno())
+        if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= settings["max_bytes"]:
+            raise ValueError(
+                f"routed.odb must be regular, nonempty and within {settings['max_bytes']} bytes"
+            )
+        held = sum(p.stat().st_size for p in store.glob("*.tar") if p != path)
+        # The trial transfers the latest archive twice, once in each artifact.
+        room = min(
+            settings["archive_bound"], (settings["store_bound"] - held - 256 * sequence) // 2
+        )
+        with tempfile.NamedTemporaryFile(dir=store, delete=False) as stream:
+            partial = Path(stream.name)
+            try:
+                writer = BoundedWriter(stream, room)
+                with gzip.GzipFile(
+                    filename="",
+                    mode="wb",
+                    fileobj=writer,
+                    mtime=0,
+                    compresslevel=1,
+                ) as compressed:
+                    with tarfile.open(
+                        fileobj=compressed, mode="w", format=tarfile.USTAR_FORMAT
+                    ) as tar:
+                        if period_ps is not None:
+                            data = f"{period_ps}\n".encode("ascii")
+                            claim = tarfile.TarInfo("period_ps")
+                            claim.size, claim.mode = len(data), 0o644
+                            tar.addfile(claim, io.BytesIO(data))
+                        member = tarfile.TarInfo("routed.odb")
+                        member.size = info.st_size
+                        member.mode = 0o644
+                        tar.addfile(member, source)
+                after = os.fstat(source.fileno())
+                if (after.st_size, after.st_mtime_ns, after.st_ctime_ns) != (
+                    info.st_size,
+                    info.st_mtime_ns,
+                    info.st_ctime_ns,
+                ):
+                    raise ValueError("routed.odb changed while submitting")
+                sync_file(stream)
+                digest = writer.digest.hexdigest()
+                os.fchmod(stream.fileno(), 0o444)
+                os.replace(partial, path)
+            finally:
+                partial.unlink(missing_ok=True)
+        journal = store / "journal.jsonl"
+        history = []
+        if previous:
+            with journal.open("rb") as entries:
+                for line in entries:
+                    row = json.loads(line)
+                    if row["sequence"] <= previous:
+                        history.append(line)
+            if len(history) != previous:
+                raise ValueError("checkpoint history is incomplete")
+        entry = json.dumps({"sequence": sequence, "epoch": time.time(), "sha256": digest}).encode()
+        publish(journal, b"".join(history) + entry + b"\n")
+        sync_directory(store)
+        publish(store / "latest", f"{sequence} {digest}\n".encode())
+        sync_directory(store)
+    return sequence, digest
+
+
+def status(store: Path) -> str:
+    sequence, digest = latest(store)
+    if not sequence:
+        return "no checkpoint has been accepted yet"
+    with (store / f"{sequence}.tar").open("rb") as stream:
+        if sha256(stream) != digest:
+            raise ValueError("checkpoint digest mismatch")
+    return f"latest accepted checkpoint: {sequence}, sha256 {digest}, routed.odb"
+
+
+def accept(connection: socket.socket, store: Path, settings: dict) -> str:
+    """Only accept a regular file descriptor already opened by the participant."""
+    connection.settimeout(2)
+    request, descriptors, flags, _ = socket.recv_fds(connection, 1, 1)
+    try:
+        if flags & socket.MSG_CTRUNC:
+            raise ValueError("unexpected descriptors")
+        if request == b"S" and not descriptors:
+            return status(store)
+        expected = b"P" if settings["fmax_period"] else b"F"
+        if request != expected or len(descriptors) != 1:
+            raise ValueError("invalid checkpoint request")
+        period_ps = None
+        if expected == b"P":
+            with connection.makefile("rb") as stream:
+                raw = stream.read(8)
+            period_ps = int.from_bytes(raw, "big")
+            if len(raw) != 8 or not 1 <= period_ps <= settings["max_period_ps"]:
+                raise ValueError("invalid Fmax period")
+        with os.fdopen(descriptors[0], "rb", closefd=False) as source:
+            sequence, digest = checkpoint(store, settings, source, period_ps)
+        claim = "" if period_ps is None else f" at {period_ps} ps"
+        return f"checkpoint {sequence} accepted: routed.odb{claim}; sha256 {digest}"
+    finally:
+        for descriptor in descriptors:
+            os.close(descriptor)
+
+
+def serve(store: Path, settings: dict) -> None:
+    """The compose lifecycle starts this process under the checkpoint store's dedicated UID."""
+    info = store.stat()
+    if info.st_uid != os.getuid() or info.st_mode & 0o022:
+        raise PermissionError("checkpoint custody requires its private writer")
+    address = store / "accept.sock"
+    os.umask(0o077)
+    with (store / ".service.lock").open("ab") as lock, socket.socket(socket.AF_UNIX) as listener:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        address.unlink(missing_ok=True)
+        listener.bind(str(address))
+        address.chmod(0o666)
+        listener.listen(16)
+        while True:
+            connection, _ = listener.accept()
+            with connection:
+                try:
+                    reply = b"+" + accept(connection, store, settings).encode()
+                except (OSError, ValueError, tarfile.TarError) as exc:
+                    reply = b"-" + str(exc).encode()[:256]
+                try:
+                    connection.sendall(reply)
+                except OSError:
+                    pass  # The accepted checkpoint survives a disconnected client.
+
+
+def call(store: Path, route: Path | None, period_ps: int | None = None) -> str:
+    with socket.socket(socket.AF_UNIX) as connection:
+        connection.connect(str(store / "accept.sock"))
+        if route is None:
+            connection.sendall(b"S")
+        else:
+            fd = os.open(route, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            try:
+                opcode = b"F" if period_ps is None else b"P"
+                socket.send_fds(connection, [opcode], [fd])
+                if period_ps is not None:
+                    connection.sendall(period_ps.to_bytes(8, "big"))
+            finally:
+                os.close(fd)
+        with connection.makefile("rb") as stream:
+            response = stream.read(1024)
+    if not response.startswith(b"+"):
+        raise ValueError(response[1:].decode() if response else "checkpoint service unavailable")
+    return response[1:].decode()
+
+
+def main(argv: list[str]) -> int:
+    settings = json.loads(SETTINGS)
+    store = Path(settings["store"])
+    try:
+        if argv == ["--serve"]:
+            serve(store, settings)
+        elif argv == ["--status"]:
+            print(call(store, None))
+        elif not argv or (len(argv) == 2 and argv[0] == "--period-ps"):
+            claim = argv[1] if argv else os.environ.get("PERIOD_PS")
+            period = None
+            if settings["fmax_period"]:
+                if claim is None or not re.fullmatch(r"[1-9][0-9]{0,18}", claim):
+                    raise ValueError(
+                        "supply a positive integer primary clock period with PERIOD_PS=N"
+                    )
+                period = int(claim)
+                if period > settings["max_period_ps"]:
+                    raise ValueError("PERIOD_PS exceeds the signed 64-bit limit")
+            elif argv:
+                raise ValueError("this task has no submitted clock period")
+            print(call(store, Path(settings["workspace"]) / "routed.odb", period))
+        else:
+            print("usage: submit [--status | --period-ps N]", file=sys.stderr)
+            return 2
+    except (ValueError, OSError, tarfile.TarError) as error:
+        print(f"checkpoint not accepted: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

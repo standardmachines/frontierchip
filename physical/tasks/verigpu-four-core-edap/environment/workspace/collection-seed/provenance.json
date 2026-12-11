@@ -1,0 +1,39 @@
+{
+  "fixed_instances": 12,
+  "floorplan": "geometry/fixed.def",
+  "inputs": {
+    "geometry/fixed.def": "sha256:96e66e143f9fd06959369de74e6f3b7d47bf56d03c635a1eed5762cdf29ac051",
+    "mapped/netlist.v": "sha256:c2f594b50935d82ce8f7a913fffc6677af6ea899f4ccd943913f37604e9661b7",
+    "technology/NangateOpenCellLibrary.macro.mod.lef": "sha256:a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+    "technology/NangateOpenCellLibrary.tech.lef": "sha256:834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+    "technology/NangateOpenCellLibrary_typical.lib": "sha256:8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "technology/small_mem.lef": "sha256:17b705cf8a07099378fb25a1f0229d942c6337949a37215c2fd23391ad1a50b7",
+    "technology/small_mem.lib": "sha256:7f43156c70553bead184e0484422f0ef37a1d6467f5b16947f6e1a6d07e1cce1"
+  },
+  "mapped_instances": 73425,
+  "mapped_netlist": [
+    "mapped/netlist.v"
+  ],
+  "openroad_binary_sha256": "sha256:433f46e3553ebdf6c34c329f2cfb1516dfb08fa931856b6b08bb9d4853fd4718",
+  "openroad_version": "26Q3-2676-g943a4d2c92",
+  "platform": "nangate45",
+  "readback": {
+    "instances": 73425,
+    "nets": 86495,
+    "pins": 134,
+    "rows": 590
+  },
+  "routing_layers": [
+    "metal2",
+    "metal4",
+    "metal10"
+  ],
+  "schema_version": 1,
+  "scripts": {
+    "import.tcl": "sha256:3551d074a0c2eb9e55b91361f03f6c36a75719e4402c09e25bb159e6fcc5d903",
+    "readback.tcl": "sha256:c560b11395f1808f5b3f6cd44ab7693cd2ba9ab19293cd5b3656ea1547a3744b",
+    "verify.tcl": "sha256:90aa7a19269f0bd49fc9b708ad847743ed6e2eab8c0d1021001f12a742434d5b"
+  },
+  "seed_sha256": "sha256:7abc7a62137f1597384a07795963e798888f107b30bc05c4b2f2917b5855ccb9",
+  "top": "gpu_card"
+}

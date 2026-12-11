@@ -1,0 +1,16 @@
+read_verilog -D FUNCTIONAL -lib RM_IHPSG13_1P_256x64_c2_bm_bist.v RM_IHPSG13_1P_64x64_c2_bm_bist.v
+read_verilog addr_sel.v quantize.v systolic.v systolic_controll.v tpu_core.v tpu_top.v write_out.v
+hierarchy -check -top tpu_top
+# The six write-only result banks are observable physical SRAMs.
+setattr -set keep 1 t:RM_IHPSG13_1P_*
+synth -flatten -noabc -top tpu_top
+dfflibmap -liberty cells.lib
+abc -liberty cells.lib
+read_liberty -lib cells.lib
+hilomap -singleton -hicell sg13g2_tiehi L_HI -locell sg13g2_tielo L_LO
+insbuf -buf sg13g2_buf_1 A X
+clean -purge
+check -assert -mapped
+stat -liberty cells.lib
+write_verilog -noattr -noexpr -nohex -nodec mapped.v
+write_json mapped.json

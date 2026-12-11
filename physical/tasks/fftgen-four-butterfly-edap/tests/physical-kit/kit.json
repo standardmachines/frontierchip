@@ -1,0 +1,58 @@
+{
+  "clocks": [
+    "clk"
+  ],
+  "defines": [],
+  "dream_design": "fftgen-four-butterfly",
+  "dream_platform": "nangate45",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "fixed.def"
+  ],
+  "lefs": [
+    "tech.lef",
+    "cells.lef"
+  ],
+  "libs": [
+    "cells.lib"
+  ],
+  "macro_libs": [],
+  "mapped_netlist": "mapped.v",
+  "movable_macros": [],
+  "objective": "edap",
+  "points": [
+    {
+      "clock_periods_ps": {},
+      "period_ps": 10000,
+      "sdc": "closure-clocks/nominal.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "rcx_patterns.rules",
+  "resets": {
+    "reset_i": 1
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "top": "top_fft",
+  "workloads": [
+    {
+      "completion": {
+        "unit": "complex_bin"
+      },
+      "cycles": 8000,
+      "driver": "verilog",
+      "expect": [],
+      "program": "workload/tb.sv",
+      "seed": 3,
+      "simulator": "iverilog",
+      "units": 1024
+    }
+  ]
+}

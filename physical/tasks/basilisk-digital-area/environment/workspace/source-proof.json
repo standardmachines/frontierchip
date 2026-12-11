@@ -1,0 +1,29 @@
+{
+  "design_id": "basilisk-digital",
+  "geometry_status": "The fixed parent DEF retains the 26 original ring transforms and 119 digital pin rectangles, adds two supply ports, 1,454 placement row fragments and a functional two-rail distribution grid. A static DEF/LEF readback checked all hard-macro supply ports. Native import, detailed physical checks and routed qualification remain pending.",
+  "hard_macros": 26,
+  "hard_master_counts": {
+    "RM_IHPSG13_1P_2048x64_c2_bm_bist": 4,
+    "RM_IHPSG13_1P_256x48_c2_bm_bist": 12,
+    "RM_IHPSG13_1P_512x64_c2_bm_bist": 8,
+    "delay_line_D4_O1_6P000": 2
+  },
+  "lineage": "The original two-way iguana_soc is wrapped at its padless digital boundary. MF09 exposes the same mapped circuit with movable hard macros. Here all 24 SRAMs and both delay cells are fixed for standard-cell closure.",
+  "mapped_sha256": "d01faba8d98dcb46c02e02056c65fa289be1f8127b29dcc5a7d6e5b9a775b671",
+  "nominal_clock_period_fs": 11000000,
+  "reference_rtl": "The ordered source files and split ROM reproduce the original project configuration. The workload replaces the original delay gate netlist with its supplied timed behavioral view.",
+  "source": {
+    "bench": "tasks/eval/frontierchip/routed/mf09/workload/workload.c",
+    "bench_commit": "b246c48b71b1ffe2a3811d8a7353608e9d35e94f",
+    "bench_git_blob": "c8ab7d6b7cfb8c29d583ace4a5d4cad7e5e1c5f4",
+    "bench_repo": "https://github.com/standardmachines/data",
+    "commit": "560f00f1c14a7f2f22861df6bb4816eacf7f2e7e",
+    "license_notice": "LICENSE",
+    "license_notice_git_blob": "18e4f67692a9203423564bcd81b8c6c85140e747",
+    "repo": "https://github.com/pulp-platform/cheshire-ihp130-o",
+    "rtl": "hw/iguana_soc.sv",
+    "rtl_git_blob": "5af730691204bcdff803c1ffa7e6f617d20ad8e1"
+  },
+  "standard_cells": 674215,
+  "top": "basilisk_digital_core"
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "name": "tpu8x8",
+    "repository": "Kishor5115/TPU8x8",
+    "commit": "092961822cee70e32684541ceafe0b5c233857b2",
+    "files": [
+      {
+        "path": "rtl/addr_sel.v",
+        "output": "addr_sel.v",
+        "git_blob": "eead9e87edf8441df7d6b557d2b4bd435f6da884"
+      },
+      {
+        "path": "ihp13/pdk/LICENSE",
+        "output": "licenses/pdk.txt",
+        "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+      },
+      {
+        "path": "NOTICE",
+        "output": "licenses/tpu-notice.txt",
+        "git_blob": "bbcb42355b78d6f77598d9a83c64fb3e1ca80c85"
+      },
+      {
+        "path": "LICENSE",
+        "output": "licenses/tpu.txt",
+        "git_blob": "9100fb102d69d849ea89c6b27ed5880e0a162791"
+      },
+      {
+        "path": "rtl/quantize.v",
+        "output": "quantize.v",
+        "git_blob": "106f00e7b402c2223562140a0edc825578838c52"
+      },
+      {
+        "path": "ihp13/pdk/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_core_behavioral_bm_bist.v",
+        "output": "sram_behavior.v",
+        "git_blob": "070e25507f27674c66f0d248d6ebac57bbcc11f6"
+      },
+      {
+        "path": "rtl/systolic.v",
+        "output": "systolic.v",
+        "git_blob": "26ad21e7d792e4d64f84afffc5f19c8da89cc29a"
+      },
+      {
+        "path": "rtl/systolic_controll.v",
+        "output": "systolic_controll.v",
+        "git_blob": "32fa4347cb6444e69ddd03945676f29db2e5eaa3"
+      },
+      {
+        "path": "rtl/tpu_core.v",
+        "output": "tpu_core.v",
+        "git_blob": "ce2ddf74f3c08cc0d0e5c046059c9b8d7ab87069"
+      },
+      {
+        "path": "rtl/tpu_top.v",
+        "output": "tpu_top.v",
+        "git_blob": "db92c495778ba5fbac066a2ac80ea62cc0c38eab"
+      },
+      {
+        "path": "rtl/write_out.v",
+        "output": "write_out.v",
+        "git_blob": "b9df94e07098fa751e7daa1161efc6929cf191b6"
+      }
+    ]
+  },
+  {
+    "name": "orfs",
+    "repository": "The-OpenROAD-Project/OpenROAD-flow-scripts",
+    "commit": "bc334a4aa4093a61080a56f4eb50087bd185dd23",
+    "files": [
+      {
+        "path": "flow/platforms/ihp-sg13g2/gds/RM_IHPSG13_1P_256x64_c2_bm_bist.gds",
+        "output": "RM_IHPSG13_1P_256x64_c2_bm_bist.gds",
+        "git_blob": "25d743fa42315b72674b95452cf7ad7697f3a91f"
+      },
+      {
+        "path": "flow/platforms/ihp-sg13g2/lef/RM_IHPSG13_1P_256x64_c2_bm_bist.lef",
+        "output": "RM_IHPSG13_1P_256x64_c2_bm_bist.lef",
+        "git_blob": "700be466cdf906b07ccb0e67a9da6ad7e5ebf6e6"
+      },
+      {
+        "path": "flow/platforms/ihp-sg13g2/verilog/RM_IHPSG13_1P_256x64_c2_bm_bist.v",
+        "output": "RM_IHPSG13_1P_256x64_c2_bm_bist.v",
+        "git_blob": "c962b0cfa59926144a7d1303cffd6d46cdcb67ce"
+      },
+      {
+        "path": "flow/platforms/ihp-sg13g2/gds/RM_IHPSG13_1P_64x64_c2_bm_bist.gds",
+        "output": "RM_IHPSG13_1P_64x64_c2_bm_bist.gds",
+        "git_blob": "9023a7da7b5ca362cf57c91674491f0c5220d471"
+      },
+      {
+        "path": "flow/platforms/ihp-sg13g2/lef/RM_IHPSG13_1P_64x64_c2_bm_bist.lef",
+        "output": "RM_IHPSG13_1P_64x64_c2_bm_bist.lef",
+        "git_blob": "2b1301b39becbebfa2c187de0d898d4a59c0dd24"
+      },
+      {
+        "path": "flow/platforms/ihp-sg13g2/verilog/RM_IHPSG13_1P_64x64_c2_bm_bist.v",
+        "output": "RM_IHPSG13_1P_64x64_c2_bm_bist.v",
+        "git_blob": "7d5e75e2d84a60cd04d2946c2f3d095c291e1a8a"
+      },
+      {
+        "path": "flow/platforms/ihp-sg13g2/gds/sg13g2_stdcell.gds",
+        "output": "cells.gds",
+        "git_blob": "39bbae40a3ac9b82a373d346c575c3fd9425cea9"
+      },
+      {
+        "path": "flow/platforms/ihp-sg13g2/lef/sg13g2_stdcell.lef",
+        "output": "cells.lef",
+        "git_blob": "4dd096a420edb5c52575e46f63bb1d2354feae49"
+      },
+      {
+        "path": "flow/platforms/ihp-sg13g2/lib/sg13g2_stdcell_typ_1p20V_25C.lib",
+        "output": "cells.lib",
+        "git_blob": "9654b7cb685cf7d376b9842089ea2903540448e8"
+      },
+      {
+        "path": "flow/platforms/ihp-sg13g2/verilog/sg13g2_stdcell.v",
+        "output": "cells.v",
+        "git_blob": "c4efa342f0d1f6a523c6a03bac258ef6e3729556"
+      },
+      {
+        "path": "flow/platforms/ihp-sg13g2/make_tracks.tcl",
+        "output": "make_tracks.tcl",
+        "git_blob": "538de65622fc5b2cf1efcb38af705cbe35a6f3c2"
+      },
+      {
+        "path": "flow/platforms/ihp-sg13g2/IHP_rcx_patterns.rules",
+        "output": "rcx_patterns.rules",
+        "git_blob": "d8755aaab70934f62a9e043f51c12c4f7b48170f"
+      },
+      {
+        "path": "flow/platforms/ihp-sg13g2/lef/sg13g2_tech.lef",
+        "output": "tech.lef",
+        "git_blob": "81557b539e8628994fa254b89b74676a1c717469"
+      },
+      {
+        "path": "LICENSE_BUILD_RUN_SCRIPTS",
+        "output": "licenses/orfs.txt",
+        "git_blob": "3e788361459a5bd5d91f740333ff30cc6c7cda09"
+      }
+    ]
+  },
+  {
+    "name": "ihp",
+    "repository": "IHP-GmbH/IHP-Open-PDK",
+    "commit": "d490cfb2e3258f71f362167e74e1fcfc55381ab4",
+    "files": [
+      {
+        "path": "ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x64_c2_bm_bist_typ_1p20V_25C.lib",
+        "output": "RM_IHPSG13_1P_256x64_c2_bm_bist.lib",
+        "git_blob": "256fdb5904ee44f18a81e768c328958f84259f3a"
+      },
+      {
+        "path": "ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_64x64_c2_bm_bist_typ_1p20V_25C.lib",
+        "output": "RM_IHPSG13_1P_64x64_c2_bm_bist.lib",
+        "git_blob": "c03e55faf34111318722060efb2c39ecf6c40fc2"
+      }
+    ]
+  }
+]

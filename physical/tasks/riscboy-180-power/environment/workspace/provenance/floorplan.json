@@ -1,0 +1,17 @@
+{
+  "corner_count": 4,
+  "edge_clearance_before_corner_dbu": {
+    "EAST": 138000,
+    "NORTH": 107500,
+    "SOUTH": 107500,
+    "WEST": 138000
+  },
+  "fixed_components": 111,
+  "fixed_macro_count": 33,
+  "pad_count": 74,
+  "power_terminals": 2,
+  "power_windows": 18,
+  "routing_track_grids": 10,
+  "row_segments": 3694,
+  "signal_terminals": 56
+}

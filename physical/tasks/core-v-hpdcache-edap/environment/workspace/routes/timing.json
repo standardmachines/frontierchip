@@ -1,0 +1,11 @@
+{
+  "libraries": [
+    "cells.lib",
+    "fakeram45_64x64.lib"
+  ],
+  "netlists": [
+    "mapped.v"
+  ],
+  "sdc_env": {},
+  "top": "hpdcache_wrapper"
+}

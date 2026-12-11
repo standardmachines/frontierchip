@@ -1,0 +1,13 @@
+{
+  "libraries": [
+    "dataset/data/vga_lcd/lib/NangateOpenCellLibrary_typical.lib",
+    "dataset/data/vga_lcd/lib/memory_block_128x8.lib",
+    "dataset/data/vga_lcd/lib/memory_block_64x24.lib",
+    "dataset/data/vga_lcd/lib/memory_block_64x8.lib"
+  ],
+  "netlists": [
+    "dataset/data/vga_lcd/vga_lcd.v"
+  ],
+  "sdc_env": {},
+  "top": "vga_enh_top"
+}

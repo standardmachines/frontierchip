@@ -1,0 +1,2 @@
+read_liberty -ignore_miss_func -ignore_miss_dir -ignore_miss_data_latch cells.lib
+write_verilog -noattr cells.v

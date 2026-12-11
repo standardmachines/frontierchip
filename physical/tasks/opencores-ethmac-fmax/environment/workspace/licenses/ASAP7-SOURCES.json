@@ -1,0 +1,95 @@
+{
+  "asap7_tech_1x_201209.lef": {
+    "sha256": "7694bf4f8ef2f9745e4579f454788a0cf048e8605320f32d1d83ec540ed4ca41",
+    "source": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/asap7/lef/asap7_tech_1x_201209.lef",
+    "source_blob": "933ab3dd54127470e30b75f5472a9397a73c244b"
+  },
+  "asap7sc7p5t_28_R_1x_220121a.lef": {
+    "sha256": "4eb73f825720d95eba4da455c7b2e7a28e444e88e9d8595d13492cf5eecfc0d1",
+    "source": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/asap7/lef/asap7sc7p5t_28_R_1x_220121a.lef",
+    "source_blob": "cc35768717ebf246c68cdb14b53b2bb474235148"
+  },
+  "behavior/asap7sc7p5t_AO_RVT_TT_201020.v": {
+    "sha256": "7d60ca80e150189367085daffcca59e2eb768ac4739c50ad04c318d8a3bb9d48",
+    "source": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/asap7/verilog/stdcell/asap7sc7p5t_AO_RVT_TT_201020.v",
+    "source_blob": "d8429a22e19a6138c8e215637977436bb657c5dd"
+  },
+  "behavior/asap7sc7p5t_INVBUF_RVT_TT_201020.v": {
+    "sha256": "8804a647af1e2161c13fffcaef9ec50786494534872ec50adaae593967a3b459",
+    "source": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/asap7/verilog/stdcell/asap7sc7p5t_INVBUF_RVT_TT_201020.v",
+    "source_blob": "5646abb64863ab2e4957eb21d7d68a0e1fc12259"
+  },
+  "behavior/asap7sc7p5t_OA_RVT_TT_201020.v": {
+    "sha256": "d98d028cdc47061912c4dffe12af420b65d3ce3f89f728c5a03d9819967b77b4",
+    "source": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/asap7/verilog/stdcell/asap7sc7p5t_OA_RVT_TT_201020.v",
+    "source_blob": "58aad2c86b829d24a79b89373e8d611871118d27"
+  },
+  "behavior/asap7sc7p5t_SEQ_RVT_TT_220101.v": {
+    "sha256": "6e63ff4b5587097a76bf395c6f2383035368d5c8d95dbf551ba324d3a9537fde",
+    "source": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/asap7/verilog/stdcell/asap7sc7p5t_SEQ_RVT_TT_220101.v",
+    "source_blob": "02ad1cce52794ac237f328e84310ec3a8cab69cd"
+  },
+  "behavior/asap7sc7p5t_SIMPLE_RVT_TT_201020.v": {
+    "sha256": "849946d9b648ef58f39a97027de5e7f24051f6ef4fded598dec861e3257ea4b6",
+    "source": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/asap7/verilog/stdcell/asap7sc7p5t_SIMPLE_RVT_TT_201020.v",
+    "source_blob": "8151074580cd61477fc50fb4c113af492218ae5e"
+  },
+  "lib/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib": {
+    "sha256": "e6a397c74d65b9e4f30128663e588bcf1192f680c3e86d01da34a328041d85b3",
+    "source": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib.gz",
+    "source_blob": "85c5e4a47f8717615a036caee59b241222cb1be3",
+    "source_sha256": "9e3848d247f9bbc8d405ee55617af98797b6d5be9a1af02988ec5d59ca9dad99",
+    "transform": "gzip-decompress"
+  },
+  "lib/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib": {
+    "sha256": "806848fed619856aa96f4965a2e6cc3d5a3b9bb39494bbdad5abd0cc6219ea26",
+    "source": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib.gz",
+    "source_blob": "00347f7c61b9536d0ef47ccb3d71caad3999a035",
+    "source_sha256": "e0c65688e6067ee485b0693651298636ae9ef5a0512154bcd4b7c4914d1a0ac6",
+    "transform": "gzip-decompress"
+  },
+  "lib/asap7sc7p5t_OA_RVT_FF_nldm_211120.lib": {
+    "sha256": "13b59dfb321f154bc36f1b95b3942907176b01a0a951cac34a9dcd9c30a91a60",
+    "source": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_OA_RVT_FF_nldm_211120.lib.gz",
+    "source_blob": "ca1e37bf75dafc59690af58913851103ce06c9e3",
+    "source_sha256": "cc9651e9235bcd29bba0737b7ba7a8afddde7462df3ff48d3870c22d05c86fb3",
+    "transform": "gzip-decompress"
+  },
+  "lib/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib": {
+    "sha256": "d9b6e75c8720cdd450cff15178528502cc8df34c5ab6b0ffb53fc99d664b5302",
+    "source": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib",
+    "source_blob": "f335d59f8bb6320410ab165e3847f0f85955f69f"
+  },
+  "lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407.lib": {
+    "sha256": "8b8959a1e5a0ab6cd5cc001d23abcda45fac637fa8f160831beca81abf0a80bb",
+    "source": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407.lib.gz",
+    "source_blob": "4b08976940fa551761c5b895b01eb78f4bf1547e",
+    "source_sha256": "0c93d44fcc6a30182d71031997771ea3fc0d09235201e9252f71daf48a1c7a38",
+    "transform": "gzip-decompress"
+  },
+  "licenses/ASAP7-LICENSE": {
+    "sha256": "df0c04b7633a00c037310e9b7ee66d77edeb9c5be23879a3bad449f5bec140f6",
+    "source": "https://github.com/The-OpenROAD-Project/asap7/blob/d24f8b857ff74cf5b21ab18a7e1b11a3954c449b/LICENSE",
+    "source_blob": "d6b4da793b39bcfca9c8645a4714a1b6d0829abf"
+  },
+  "licenses/ASAP7-ORFS-README": {
+    "sha256": "2d4ccc26693e0109bc7038f6765c3c3b4363ad52904ad31c712bde7a7eb3212c",
+    "source": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/asap7/README.md",
+    "source_blob": "aec38f1394d1a210c0c36316b9fdd8474f04ac97"
+  },
+  "licenses/OpenROAD-LICENSE": {
+    "sha256": "28cfc93cb2b552192bc316259d2c2a1aa5a980018cda1c5cd9b1143c9151aebb",
+    "source": "https://github.com/The-OpenROAD-Project/OpenROAD/blob/80c6be93c28244f9f72840852a667daef764a4ff/LICENSE",
+    "source_blob": "6a5783c728349acbc7d558457294e69f691aa3fe"
+  },
+  "licenses/OpenROAD-flow-scripts-LICENSE": {
+    "sha256": "fae0db7a4c00c3125f037e5818e8cd0c8aa5c67fff2e8c558312068e9f2d1592",
+    "source": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/LICENSE_BUILD_RUN_SCRIPTS",
+    "source_blob": "3e788361459a5bd5d91f740333ff30cc6c7cda09"
+  },
+  "rcx_patterns.rules": {
+    "sha256": "32a117e5e866d3de1406e8f18d65b6f1857781f156638941a4769e25ef5252cc",
+    "source": "https://github.com/The-OpenROAD-Project/OpenROAD/blob/80c6be93c28244f9f72840852a667daef764a4ff/test/asap7/rcx_patterns.rules",
+    "source_blob": "92d5883a0db666d1b1597b2974c39b11afaf7959"
+  }
+}

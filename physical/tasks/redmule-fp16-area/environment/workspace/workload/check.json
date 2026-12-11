@@ -1,0 +1,14 @@
+{
+  "source_roles": ["simulation_models", "mapped_netlist"],
+  "testbench": "workload/tiles/tb.sv",
+  "defines": [],
+  "period_ps": 10001,
+  "expected": {
+    "status": "pass",
+    "unit": "tile",
+    "units": 5,
+    "accepted_cycles": 92,
+    "stalled_cycles": 10
+  },
+  "success_line": "RedMulE checked 5 FP16 tiles against Berkeley SoftFloat."
+}

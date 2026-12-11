@@ -1,0 +1,66 @@
+{
+  "clocks": [
+    "clk_i"
+  ],
+  "defines": [],
+  "dream_design": "pulp-axi-crossbar",
+  "dream_platform": "nangate45",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "seed.odb"
+  ],
+  "lefs": [
+    "tech.lef",
+    "cells.lef"
+  ],
+  "libs": [
+    "cells.lib"
+  ],
+  "macro_libs": [],
+  "mapped_netlist": "mapped.v",
+  "movable_macros": [],
+  "objective": "power",
+  "points": [
+    {
+      "clock_periods_ps": {},
+      "period_ps": 10000,
+      "sdc": "constraints.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "rcx_patterns.rules",
+  "resets": {
+    "rst_ni": 0
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "simulation_models": [
+    "cells.v"
+  ],
+  "top": "axi_bc12",
+  "workloads": [
+    {
+      "completion": {
+        "error_transactions": 12,
+        "mapped_reads": 96,
+        "mapped_writes": 48,
+        "read_beats": 192,
+        "unit": "verified_transaction",
+        "write_beats": 96
+      },
+      "cycles": 4000,
+      "driver": "verilog",
+      "expect": [],
+      "program": "workload/tb.sv",
+      "seed": 21,
+      "simulator": "verilator",
+      "units": 144
+    }
+  ]
+}

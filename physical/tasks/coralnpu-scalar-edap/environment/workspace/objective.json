@@ -1,0 +1,82 @@
+{
+  "design_id": "coralnpu-scalar",
+  "inputs": {
+    "floorplan": [
+      "floorplans/initial.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "memory_implementation": [
+      "memories/implementation/2048/map.ys",
+      "memories/implementation/2048/mapped.v",
+      "memories/implementation/512/map.ys",
+      "memories/implementation/512/mapped.v",
+      "memories/implementation/ABSTRACTION.txt",
+      "memories/implementation/byte-timing.lib",
+      "memories/implementation/byte.lef",
+      "memories/implementation/make_tracks.tcl"
+    ],
+    "reference_rtl": [
+      "program/source/CoreMiniAxi.sv",
+      "program/source/lzc.sv"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "seed_origin": [
+      "collection-seed/provenance.json"
+    ],
+    "technology": [
+      "memories/Sram_2048x128.lef",
+      "memories/Sram_2048x128.lib",
+      "memories/Sram_512x128.lef",
+      "memories/Sram_512x128.lib",
+      "pdn.tcl",
+      "technology/AO.lib",
+      "technology/INVBUF.lib",
+      "technology/OA.lib",
+      "technology/SEQ.lib",
+      "technology/SIMPLE.lib",
+      "technology/cells.lef",
+      "technology/rcx_patterns.rules",
+      "technology/setRC.tcl",
+      "technology/tech.lef"
+    ],
+    "timing_constraints": [
+      "constraints.sdc"
+    ],
+    "workload": [
+      "program/README.md",
+      "program/generator/inputs.json",
+      "program/generator/rebuild.py",
+      "program/kernels.S",
+      "program/kernels.bin",
+      "program/replay.py",
+      "program/replay.sv",
+      "program/source/CoreMiniAxi.sv",
+      "program/source/FPnew-licensing.txt",
+      "program/source/LICENSE.Apache-2.0",
+      "program/source/LICENSE.FPnew-Apache-2.0",
+      "program/source/LICENSE.FPnew-SHL-0.51",
+      "program/source/LICENSE.SHL-0.51",
+      "program/source/NOTICE.txt",
+      "program/source/lzc.sv",
+      "program/workload.py"
+    ]
+  },
+  "objective": "edap",
+  "operating_point": {
+    "nominal_period_fs": 2000000
+  },
+  "platform": "asap7",
+  "primary_clock": "io_aclk",
+  "schema_version": 2,
+  "top": "CoreMiniAxi"
+}

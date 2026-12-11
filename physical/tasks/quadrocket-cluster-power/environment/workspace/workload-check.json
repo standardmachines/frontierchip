@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "public-check/check.py"
+  ],
+  "entrypoint": "public-check/check.py",
+  "instructions": "public-check/README.txt",
+  "expected_lines": [
+    "QuadRocket completed 128 coherent handoffs and verified 6 words through serial TileLink.",
+    "QuadRocket read JTAG IDCODE 00000001 and DTMCS 00005071."
+  ]
+}

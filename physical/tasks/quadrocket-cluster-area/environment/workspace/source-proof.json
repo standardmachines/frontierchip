@@ -1,0 +1,29 @@
+{
+  "design_id": "quadrocket-cluster",
+  "geometry_status": "The source-built 3120 × 3120 µm DEF fixes 261 SRAMs, 363 interface signals and two supply terminals, cuts placement rows around all SRAM halos and routes both supply nets. Independent DEF and LEF readback checked row capacity and macro rail contacts. Native DEF import and routed qualification remain pending.",
+  "hard_macros": 261,
+  "lineage": "The full four-hart ChipTop includes the shared inclusive cache and chip interfaces. MF19 maps the same logic for a macro-placement task. Here the SRAMs are fixed and the participant closes the entire standard-cell implementation.",
+  "mapped_sha256": "f8a8296d215d341633aa74a3eb06fee8e73e855436da822b9de1775be880bac0",
+  "nominal_clock_period_fs": 2000000,
+  "reference_rtl": "The compiler emitted 417 ChipTop DUT modules. The file list selects the Nangate SRAM bindings and the unmodified emitted functional hierarchy.",
+  "source": {
+    "bench": "tasks/eval/frontierchip/routed/mf19/public/workload/coherence.S",
+    "bench_commit": "b246c48b71b1ffe2a3811d8a7353608e9d35e94f",
+    "bench_git_blob": "e517b79bfd73e31bbeb5664ffb02f2d95f94c70f",
+    "bench_repo": "https://github.com/standardmachines/data",
+    "commit": "157dd69e49b9866be2bf8db390ee78bc38cd4438",
+    "license_notice": "LICENSE",
+    "license_notice_git_blob": "251d54f64481ee8dafed7c356f513227d15c4d5c",
+    "repo": "https://github.com/ucb-bar/chipyard",
+    "rtl": "generators/chipyard/src/main/scala/config/RocketConfigs.scala",
+    "rtl_git_blob": "b0cea36c66eab808d5abc67c1590832cca1d579d"
+  },
+  "sram_master_counts": {
+    "fakeram45_1024x32": 149,
+    "fakeram45_512x64": 64,
+    "fakeram45_64x28": 24,
+    "fakeram45_64x32": 24
+  },
+  "standard_cells": 638207,
+  "top": "ChipTop"
+}

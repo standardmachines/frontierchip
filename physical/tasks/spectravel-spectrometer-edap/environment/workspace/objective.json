@@ -1,0 +1,80 @@
+{
+  "design_id": "spectravel-spectrometer",
+  "inputs": {
+    "floorplan": [
+      "geometry/initial.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped/netlist.v"
+    ],
+    "reference_rtl": [
+      "rtl/SpectrometerTest.v",
+      "rtl/defines.v",
+      "rtl/plusarg_reader.v",
+      "rtl/skidbuffer.v",
+      "workload/user_proj_example_sim.v",
+      "rtl/user_project_wrapper.v",
+      "rtl/wbm2axisp.v"
+    ],
+    "route_constraints": [
+      "closure-clocks/nominal.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "seed_origin": [
+      "collection-seed/provenance.json"
+    ],
+    "source_proof": [
+      "sources.json",
+      "connectivity.json",
+      "neutralization.json",
+      "geometry/template.def",
+      "licenses/CARAVEL-LICENSE",
+      "licenses/ORFS-LICENSE",
+      "licenses/SKY130-LICENSE",
+      "licenses/SPECTROMETER-LICENSE",
+      "rtl/user_proj_example.v",
+      "source-port/public-check.json"
+    ],
+    "technology": [
+      "technology/functional.v",
+      "technology/rcx_patterns.rules",
+      "technology/sky130_fd_sc_hd.tlef",
+      "technology/sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "technology/sky130_fd_sc_hd_merged.lef"
+    ],
+    "timing_constraints": [
+      "closure-clocks/nominal.sdc"
+    ],
+    "workload": [
+      "workload/GoldenData.txt",
+      "workload/configuration.svh",
+      "workload/input.txt",
+      "workload/pin_fft_mag_acc_pout.c",
+      "workload/pin_fft_mag_acc_pout_tb.v",
+      "workload/replay.py",
+      "workload/replay_tb.sv",
+      "workload/spectrometerDefs.h",
+      "PUBLIC-CHECK.md",
+      "public-check.json",
+      "workload/SPECTRUM-BURST.md",
+      "workload/check_burst.py",
+      "workload/spectrum_burst.sv"
+    ]
+  },
+  "objective": "edap",
+  "operating_point": {
+    "nominal_period_fs": 50000000
+  },
+  "platform": "sky130hd",
+  "primary_clock": "wb_clk_i",
+  "schema_version": 2,
+  "top": "user_project_wrapper"
+}

@@ -1,0 +1,11 @@
+read_rtlil router.il
+hierarchy -check -top floo_mesh_router
+synth -flatten -top floo_mesh_router -noabc
+dfflibmap -liberty cells.lib
+abc -liberty cells.lib
+clean -purge
+read_liberty -lib cells.lib
+check -assert -mapped
+stat -liberty cells.lib
+write_json router.json
+write_verilog -noattr -noexpr -nohex -nodec router.v

@@ -1,0 +1,281 @@
+{
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "03b30261b0870a9e167799ef35bda10adf4c8137977a25c19b6b4964b9036aec",
+      "size": 69063597
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/floorplans/initial.def",
+      "sha256": "c8f1ae1c8b1a3d69a7467e27603d593dc245a2f8408a4c486dd7b11e608d4a73",
+      "size": 30373013
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped.v",
+      "sha256": "e368dfd25367ba61db7c13eeec40ad6b00540e791bac18a3c6bc90b5b5a4313e",
+      "size": 21842475
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/Sram_2048x128.lef",
+      "sha256": "b5e1f8d50ef6dfa27d17370f684b45b9f33cd22558382619ca0157b9943a9882",
+      "size": 55563
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/Sram_2048x128.lib",
+      "sha256": "7833915f57a9e4256ece493e90ff74cd5fd04a681237cc791eb6000f0266c071",
+      "size": 230984
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/Sram_512x128.lef",
+      "sha256": "90a142f23d6ff7203712b5c0c93fa90ad2bf3184e543aca4deffe035f7554e00",
+      "size": 45746
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/Sram_512x128.lib",
+      "sha256": "99e9319dd17b3d4b496d29efdb20d3dc761e0aecd8ffe931af579be349f2287f",
+      "size": 230309
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/implementation/2048/map.ys",
+      "sha256": "d635183848aa4e1d0195d55939d37c275033bf2ac1eb8fd806e1057723004e83",
+      "size": 640
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/implementation/2048/mapped.v",
+      "sha256": "e4309da5eb755ecead650f32b8e0fccd46e7c4fb6042132725bcfbc5f903e85d",
+      "size": 145995
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/implementation/512/map.ys",
+      "sha256": "781c9bea208664cfb07a39a0dcd07b4ac7efc8ae1f3f236d644d18cf3f9b06a4",
+      "size": 638
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/implementation/512/mapped.v",
+      "sha256": "7bd598f90b4b636005f8c9587b2de4a40c401fa9c942c881f40d91551b8f9282",
+      "size": 39170
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/implementation/ABSTRACTION.txt",
+      "sha256": "88ad2d482455a412f9b0366b3af0732cc0c7e4201858dac6860c8565a300e135",
+      "size": 595
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/implementation/byte-timing.lib",
+      "sha256": "348fdfe058278fb1a51b7d834e4d6d56192ba531893628b29dce37345c05a370",
+      "size": 22152
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/implementation/byte.lef",
+      "sha256": "21b8d5d8069c639b250df0063ec1041a4bd94d1ea24a89642a56338134cc4eb5",
+      "size": 5997
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/implementation/make_tracks.tcl",
+      "sha256": "4693c8fc81cf9095ed7fba61e778ec81c16c3cadc747f9ce388acf38f8331632",
+      "size": 1235
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/program/kernels.bin",
+      "sha256": "6a1be3741040dc04bd3acb8fc9ef3793cfdc3c5b3e34fb310bd261094eb0ebf1",
+      "size": 132
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/program/source/CoreMiniAxi.sv",
+      "sha256": "c742a388feaa9b60e812bb0c6a28fd743b8cbbdf23a2e2285608dd23601225af",
+      "size": 1316647
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/AO.lib",
+      "sha256": "b1ece108c0a2acd8d01c05cee6daee2834425037b1d9aad625d6f1dd640f1940",
+      "size": 22136706
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/INVBUF.lib",
+      "sha256": "a4ceb32e418e1aac8667e28fbd8e9e46baf520180be4db075598a4d7c681a56e",
+      "size": 309886
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/OA.lib",
+      "sha256": "6529c6c72465cd133dfbfb03952327ab2774bb6aa4be866d78fd7bc6c58c9f6f",
+      "size": 19915253
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/SEQ.lib",
+      "sha256": "57a0b403485b99ebd676942af4673ac086b86c7c75fbdc3e5c0038501dd22ba3",
+      "size": 1512690
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/SIMPLE.lib",
+      "sha256": "fa92e6ab1481810602811b1eea54bc016a341f11fb5188d7512c026599adf038",
+      "size": 2306883
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/cells.lef",
+      "sha256": "4eb73f825720d95eba4da455c7b2e7a28e444e88e9d8595d13492cf5eecfc0d1",
+      "size": 391403
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/rcx_patterns.rules",
+      "sha256": "32a117e5e866d3de1406e8f18d65b6f1857781f156638941a4769e25ef5252cc",
+      "size": 117122
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/tech.lef",
+      "sha256": "7694bf4f8ef2f9745e4579f454788a0cf048e8605320f32d1d83ec540ed4ca41",
+      "size": 20141
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/verilog/asap7sc7p5t_AO_RVT_TT_201020.v",
+      "sha256": "7d60ca80e150189367085daffcca59e2eb768ac4739c50ad04c318d8a3bb9d48",
+      "size": 202868
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/verilog/asap7sc7p5t_OA_RVT_TT_201020.v",
+      "sha256": "d98d028cdc47061912c4dffe12af420b65d3ce3f89f728c5a03d9819967b77b4",
+      "size": 197600
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/verilog/asap7sc7p5t_SEQ_RVT_TT_220101.v",
+      "sha256": "6e63ff4b5587097a76bf395c6f2383035368d5c8d95dbf551ba324d3a9537fde",
+      "size": 81234
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/collection-seed/seed.odb",
+      "sha256": "03b30261b0870a9e167799ef35bda10adf4c8137977a25c19b6b4964b9036aec",
+      "size": 69063597
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/floorplans/initial.def",
+      "sha256": "c8f1ae1c8b1a3d69a7467e27603d593dc245a2f8408a4c486dd7b11e608d4a73",
+      "size": 30373013
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/mapped.v",
+      "sha256": "e368dfd25367ba61db7c13eeec40ad6b00540e791bac18a3c6bc90b5b5a4313e",
+      "size": 21842475
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/memories/Sram_2048x128.lef",
+      "sha256": "b5e1f8d50ef6dfa27d17370f684b45b9f33cd22558382619ca0157b9943a9882",
+      "size": 55563
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/memories/Sram_2048x128.lib",
+      "sha256": "7833915f57a9e4256ece493e90ff74cd5fd04a681237cc791eb6000f0266c071",
+      "size": 230984
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/memories/Sram_512x128.lef",
+      "sha256": "90a142f23d6ff7203712b5c0c93fa90ad2bf3184e543aca4deffe035f7554e00",
+      "size": 45746
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/memories/Sram_512x128.lib",
+      "sha256": "99e9319dd17b3d4b496d29efdb20d3dc761e0aecd8ffe931af579be349f2287f",
+      "size": 230309
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/AO.lib",
+      "sha256": "b1ece108c0a2acd8d01c05cee6daee2834425037b1d9aad625d6f1dd640f1940",
+      "size": 22136706
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/INVBUF.lib",
+      "sha256": "a4ceb32e418e1aac8667e28fbd8e9e46baf520180be4db075598a4d7c681a56e",
+      "size": 309886
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/OA.lib",
+      "sha256": "6529c6c72465cd133dfbfb03952327ab2774bb6aa4be866d78fd7bc6c58c9f6f",
+      "size": 19915253
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/SEQ.lib",
+      "sha256": "57a0b403485b99ebd676942af4673ac086b86c7c75fbdc3e5c0038501dd22ba3",
+      "size": 1512690
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/SIMPLE.lib",
+      "sha256": "fa92e6ab1481810602811b1eea54bc016a341f11fb5188d7512c026599adf038",
+      "size": 2306883
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/cells.lef",
+      "sha256": "4eb73f825720d95eba4da455c7b2e7a28e444e88e9d8595d13492cf5eecfc0d1",
+      "size": 391403
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/rcx_patterns.rules",
+      "sha256": "32a117e5e866d3de1406e8f18d65b6f1857781f156638941a4769e25ef5252cc",
+      "size": 117122
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/tech.lef",
+      "sha256": "7694bf4f8ef2f9745e4579f454788a0cf048e8605320f32d1d83ec540ed4ca41",
+      "size": 20141
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/verilog/asap7sc7p5t_AO_RVT_TT_201020.v",
+      "sha256": "7d60ca80e150189367085daffcca59e2eb768ac4739c50ad04c318d8a3bb9d48",
+      "size": 202868
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/verilog/asap7sc7p5t_OA_RVT_TT_201020.v",
+      "sha256": "d98d028cdc47061912c4dffe12af420b65d3ce3f89f728c5a03d9819967b77b4",
+      "size": 197600
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/verilog/asap7sc7p5t_SEQ_RVT_TT_220101.v",
+      "sha256": "6e63ff4b5587097a76bf395c6f2383035368d5c8d95dbf551ba324d3a9537fde",
+      "size": 81234
+    }
+  ],
+  "schema_version": 1
+}

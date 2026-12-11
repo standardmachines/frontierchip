@@ -1,0 +1,72 @@
+{
+  "clocks": [
+    "clk",
+    "io_in[29]"
+  ],
+  "defines": [],
+  "dream_design": "xgcd-1024",
+  "dream_platform": "sky130hd",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VGND"
+  ],
+  "includes": [],
+  "layouts": [
+    "geometry/initial.def"
+  ],
+  "lefs": [
+    "technology/sky130_fd_sc_hd.tlef",
+    "technology/sky130_fd_sc_hd_merged.lef"
+  ],
+  "libs": [
+    "technology/sky130_fd_sc_hd__tt_025C_1v80.lib"
+  ],
+  "macro_libs": [],
+  "mapped_netlist": "mapped/netlist.v",
+  "movable_macros": [],
+  "objective": "edap",
+  "points": [
+    {
+      "clock_periods_ps": {
+        "io_in[29]": 1000000
+      },
+      "period_ps": 100000,
+      "sdc": "closure-clocks/nominal.sdc"
+    }
+  ],
+  "power_nets": [
+    "VPWR"
+  ],
+  "rcx_rules": "technology/rcx_patterns.rules",
+  "resets": {
+    "rst_n": 0
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "top": "GcdWrapper",
+  "workloads": [
+    {
+      "asset_dirs": [
+        "sim/sky130"
+      ],
+      "assets": [
+        "workload/collection_inputs.hex",
+        "workload/workload.py"
+      ],
+      "completion": {
+        "completions": 6
+      },
+      "cycles": 100000,
+      "driver": "command",
+      "expect": [
+        "XGCD verified six JTAG completions and signed Bezout identities"
+      ],
+      "program": "judge/judge_workload.py",
+      "runner": "python3",
+      "seed": 1,
+      "trace_format": "vcd",
+      "units": 6,
+      "vcd_scope": "xgcd_workload/dut"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "design_id": "verigpu-four-core",
+  "inputs": {
+    "floorplan": [
+      "geometry/fixed.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped/netlist.v"
+    ],
+    "reference_rtl": [
+      "files.txt",
+      "rtl/assert_ignore.sv",
+      "rtl/const.sv",
+      "rtl/core.sv",
+      "rtl/float/float_add_pipeline.sv",
+      "rtl/float/float_mul_pipeline.sv",
+      "rtl/float/float_params.sv",
+      "rtl/generated/dadda_24bit48.sv",
+      "rtl/generated/dadda_32bit32.sv",
+      "rtl/generated/mul_pipeline_cycle_24bit_2bpc.sv",
+      "rtl/generated/mul_pipeline_cycle_32bit_2bpc.sv",
+      "rtl/gpu_card.sv",
+      "rtl/gpu_controller.sv",
+      "rtl/gpu_die.sv",
+      "rtl/int/chunked_add_task.sv",
+      "rtl/int/chunked_sub_task.sv",
+      "rtl/int/int_div_regfile.sv",
+      "rtl/int/mul_pipeline_32bit.sv",
+      "rtl/op_const.sv",
+      "rtl/small_mem_cell.sv",
+      "technology/small_mem.sv"
+    ],
+    "route_constraints": [
+      "closure-clocks/3000000fs.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "seed_origin": [
+      "collection-seed/provenance.json"
+    ],
+    "source_proof": [
+      "source.json",
+      "geometry/geometry-source.json",
+      "geometry/footprint.def",
+      "licenses/Nangate-LICENSE",
+      "licenses/Nangate-NOTICE",
+      "licenses/Nangate-ORFS-README",
+      "licenses/Nangate-SOURCES.txt",
+      "licenses/OpenROAD-flow-scripts-LICENSE",
+      "rights/LICENSE-CHIPBENCH",
+      "rights/LICENSE-NANGATE45",
+      "rights/LICENSE-VERIGPU",
+      "yosys_netlist.py",
+      "rights/ChiPBench-D-README.md"
+    ],
+    "technology": [
+      "technology/NangateOpenCellLibrary.macro.mod.lef",
+      "technology/NangateOpenCellLibrary.tech.lef",
+      "technology/NangateOpenCellLibrary_typical.lib",
+      "technology/fastroute.tcl",
+      "technology/grid_strategy-M1-M4-M7.tcl",
+      "technology/make_tracks.tcl",
+      "technology/rcx_patterns.rules",
+      "technology/setRC.tcl",
+      "technology/small_mem.lef",
+      "technology/small_mem.lib",
+      "technology/small_mem.sv",
+      "technology/tapcell.tcl"
+    ],
+    "timing_constraints": [
+      "closure-clocks/3000000fs.sdc"
+    ],
+    "workload": [
+      "PUBLIC-CHECK.md",
+      "public-check.json",
+      "workload/check.py",
+      "workload/kernel.S",
+      "workload/kernel.hex",
+      "workload/probe.sv"
+    ]
+  },
+  "objective": "power",
+  "operating_point": {
+    "target_period_fs": 3000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clk",
+  "schema_version": 2,
+  "top": "gpu_card"
+}

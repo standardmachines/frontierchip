@@ -1,0 +1,140 @@
+{
+  "clocks": [
+    "dla_core_clk",
+    "dla_csb_clk"
+  ],
+  "defines": [],
+  "dream_design": "nvdla-small",
+  "dream_platform": "nangate45",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "collection-seed/seed.odb"
+  ],
+  "lefs": [
+    "tech.lef",
+    "cells.lef",
+    "memories/RAMDP_128X11_GL_M2_E2.lef",
+    "memories/RAMDP_128X6_GL_M2_E2.lef",
+    "memories/RAMDP_16X14_GL_M1_E2.lef",
+    "memories/RAMDP_16X16_GL_M1_E2.lef",
+    "memories/RAMDP_16X256_GL_M1_E2.lef",
+    "memories/RAMDP_16X272_GL_M1_E2.lef",
+    "memories/RAMDP_16X64_GL_M1_E2.lef",
+    "memories/RAMDP_16X66_GL_M1_E2.lef",
+    "memories/RAMDP_256X4_GL_M2_E2.lef",
+    "memories/RAMDP_256X8_GL_M2_E2.lef",
+    "memories/RAMDP_60X22_GL_M1_E2.lef",
+    "memories/RAMDP_80X9_GL_M2_E2.lef",
+    "memories/RAMDP_8X66_GL_M1_E2.lef",
+    "memories/RAMPDP_128X18_GL_M2_D2.lef",
+    "memories/RAMPDP_256X64_GL_M2_D2.lef",
+    "memories/RAMPDP_80X17_GL_M2_D2.lef"
+  ],
+  "libs": [
+    "cells.lib"
+  ],
+  "macro_libs": [
+    "memories/RAMDP_128X11_GL_M2_E2.lib",
+    "memories/RAMDP_128X6_GL_M2_E2.lib",
+    "memories/RAMDP_16X14_GL_M1_E2.lib",
+    "memories/RAMDP_16X16_GL_M1_E2.lib",
+    "memories/RAMDP_16X256_GL_M1_E2.lib",
+    "memories/RAMDP_16X272_GL_M1_E2.lib",
+    "memories/RAMDP_16X64_GL_M1_E2.lib",
+    "memories/RAMDP_16X66_GL_M1_E2.lib",
+    "memories/RAMDP_256X4_GL_M2_E2.lib",
+    "memories/RAMDP_256X8_GL_M2_E2.lib",
+    "memories/RAMDP_60X22_GL_M1_E2.lib",
+    "memories/RAMDP_80X9_GL_M2_E2.lib",
+    "memories/RAMDP_8X66_GL_M1_E2.lib",
+    "memories/RAMPDP_128X18_GL_M2_D2.lib",
+    "memories/RAMPDP_256X64_GL_M2_D2.lib",
+    "memories/RAMPDP_80X17_GL_M2_D2.lib"
+  ],
+  "mapped_netlist": "mapped.v",
+  "movable_macros": [],
+  "objective": "edap",
+  "points": [
+    {
+      "clock_periods_ps": {
+        "dla_csb_clk": 3700
+      },
+      "period_ps": 5000,
+      "sdc": "constraints.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "rcx_patterns.rules",
+  "resets": {
+    "direct_reset_": 0,
+    "dla_reset_rstn": 0
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "simulation_models": [
+    "rtl/outdir/nv_small/vmod/rams/model/RAMDP_128X11_GL_M2_E2.v",
+    "rtl/outdir/nv_small/vmod/rams/model/RAMDP_128X6_GL_M2_E2.v",
+    "rtl/outdir/nv_small/vmod/rams/model/RAMDP_16X14_GL_M1_E2.v",
+    "rtl/outdir/nv_small/vmod/rams/model/RAMDP_16X16_GL_M1_E2.v",
+    "rtl/outdir/nv_small/vmod/rams/model/RAMDP_16X256_GL_M1_E2.v",
+    "rtl/outdir/nv_small/vmod/rams/model/RAMDP_16X272_GL_M1_E2.v",
+    "rtl/outdir/nv_small/vmod/rams/model/RAMDP_16X64_GL_M1_E2.v",
+    "rtl/outdir/nv_small/vmod/rams/model/RAMDP_16X66_GL_M1_E2.v",
+    "rtl/outdir/nv_small/vmod/rams/model/RAMDP_256X4_GL_M2_E2.v",
+    "rtl/outdir/nv_small/vmod/rams/model/RAMDP_256X8_GL_M2_E2.v",
+    "rtl/outdir/nv_small/vmod/rams/model/RAMDP_60X22_GL_M1_E2.v",
+    "rtl/outdir/nv_small/vmod/rams/model/RAMDP_80X9_GL_M2_E2.v",
+    "rtl/outdir/nv_small/vmod/rams/model/RAMDP_8X66_GL_M1_E2.v",
+    "rtl/outdir/nv_small/vmod/rams/model/RAMPDP_128X18_GL_M2_D2.v",
+    "rtl/outdir/nv_small/vmod/rams/model/RAMPDP_256X64_GL_M2_D2.v",
+    "rtl/outdir/nv_small/vmod/rams/model/RAMPDP_80X17_GL_M2_D2.v"
+  ],
+  "top": "NV_nvdla",
+  "workloads": [
+    {
+      "asset_dirs": [
+        "rtl/outdir/nv_small/vmod/rams/model"
+      ],
+      "assets": [
+        "rtl/outdir/nv_small/spec/defs/project.h",
+        "rtl/spec/manual/NVDLA_CACC.rdl",
+        "rtl/spec/manual/NVDLA_CDMA.rdl",
+        "rtl/spec/manual/NVDLA_CMAC_A.rdl",
+        "rtl/spec/manual/NVDLA_CMAC_B.rdl",
+        "rtl/spec/manual/NVDLA_CSC.rdl",
+        "rtl/spec/manual/NVDLA_GLB.rdl",
+        "rtl/spec/manual/NVDLA_PDP.rdl",
+        "rtl/spec/manual/NVDLA_PDP_RDMA.rdl",
+        "rtl/spec/manual/NVDLA_SDP.rdl",
+        "rtl/verif/tests/trace_tests/nv_small/dc_1x1x8_1x1x8x1_int8_0/dc_1x1x8_1x1x8x1_int8_0.cfg",
+        "rtl/verif/tests/trace_tests/nv_small/pdp_28x28x8_2x2_max_int8_0/pdp_28x28x8_2x2_max_int8_0.cfg",
+        "workload/convolution.py",
+        "workload/host.cpp",
+        "workload/pooling.py",
+        "workload/public_inputs.py"
+      ],
+      "completion": {
+        "workloads": 3
+      },
+      "cycles": 600000,
+      "driver": "command",
+      "expect": [
+        "NVDLA_CONVOLUTION_PASS",
+        "NVDLA_SCALE_PASS",
+        "NVDLA_POOLING_PASS"
+      ],
+      "program": "judge/judge_workload.py",
+      "runner": "python3",
+      "seed": 1,
+      "trace_format": "vcd",
+      "units": 3,
+      "vcd_scope": "TOP/NV_nvdla"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "clocks": [
+    "clk"
+  ],
+  "defines": [],
+  "dream_design": "vortex-simt",
+  "dream_platform": "nangate45",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "seed.odb"
+  ],
+  "lefs": [
+    "tech.lef",
+    "cells.lef",
+    "fakeram45_1024x32.lef",
+    "fakeram45_128x64.lef",
+    "fakeram45_256x32.lef"
+  ],
+  "libs": [
+    "cells.lib"
+  ],
+  "macro_libs": [
+    "fakeram45_1024x32.lib",
+    "fakeram45_128x64.lib",
+    "fakeram45_256x32.lib"
+  ],
+  "mapped_netlist": "mapped.v",
+  "movable_macros": [],
+  "objective": "power",
+  "points": [
+    {
+      "clock_periods_ps": {},
+      "period_ps": 1250,
+      "sdc": "constraints.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "rcx_patterns.rules",
+  "resets": {
+    "reset": 1
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "simulation_models": [
+    "cells.v",
+    "workload/fakeram45_models.sv"
+  ],
+  "top": "Vortex",
+  "workloads": [
+    {
+      "completion": {
+        "gathers": 16,
+        "identities": 16,
+        "reductions": 16,
+        "sums": 16
+      },
+      "cycles": 20000,
+      "driver": "verilog",
+      "expect": [],
+      "program": "vortex_tb.sv",
+      "seed": 0,
+      "simulator": "verilator",
+      "units": 16
+    }
+  ]
+}

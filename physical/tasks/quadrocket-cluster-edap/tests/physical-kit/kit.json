@@ -1,0 +1,77 @@
+{
+  "clocks": [
+    "clock_uncore",
+    "jtag_TCK",
+    "serial_tl_0_clock_in"
+  ],
+  "defines": [],
+  "dream_design": "quadrocket-cluster",
+  "dream_platform": "nangate45",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "geometry/fixed.def"
+  ],
+  "lefs": [
+    "technology/tech.lef",
+    "sram/fakeram45_1024x32.lef",
+    "sram/fakeram45_512x64.lef",
+    "sram/fakeram45_64x28.lef",
+    "sram/fakeram45_64x32.lef",
+    "technology/cells.lef"
+  ],
+  "libs": [
+    "cells.lib"
+  ],
+  "macro_libs": [
+    "sram/fakeram45_1024x32.lib",
+    "sram/fakeram45_512x64.lib",
+    "sram/fakeram45_64x28.lib",
+    "sram/fakeram45_64x32.lib"
+  ],
+  "mapped_netlist": "mapped.v",
+  "movable_macros": [],
+  "objective": "edap",
+  "points": [
+    {
+      "clock_periods_ps": {
+        "jtag_TCK": 80000,
+        "serial_tl_0_clock_in": 10000
+      },
+      "period_ps": 2000,
+      "sdc": "closure-clocks/nominal.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "technology/rcx_patterns.rules",
+  "resets": {
+    "reset_io": 1
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "simulation_models": [
+    "public-check/cells.v",
+    "public-check/sram.sv"
+  ],
+  "top": "ChipTop",
+  "workloads": [
+    {
+      "completion": {
+        "checked_words": 6,
+        "unit": "coherent_handoff"
+      },
+      "cycles": 100000,
+      "driver": "verilog",
+      "expect": [],
+      "program": "public-check/board.sv",
+      "seed": 1,
+      "simulator": "verilator",
+      "units": 128
+    }
+  ]
+}

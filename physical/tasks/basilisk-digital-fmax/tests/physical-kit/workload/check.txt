@@ -1,0 +1,5 @@
+From the public project root, run the checked CPU, DMA and two-device HyperRAM workload with Verilator 5.050, Make and a C++ compiler.
+
+python3 workload/check.py
+
+The nominal run verifies the memory, packet, DMA and external bus responses. Two negative runs must reject a corrupted DQ return and a displaced DMA write.

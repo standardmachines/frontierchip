@@ -1,0 +1,65 @@
+{
+  "design_id": "opencores-jpeg-encoder",
+  "inputs": {
+    "def_exports": [
+      "seed-def-export.json"
+    ],
+    "example_routes": [
+      "example-routes/openroad.sh",
+      "route.sh"
+    ],
+    "floorplan": [
+      "floorplan/initial-80.odb"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "reference_rtl": [
+      "rtl/dct.v",
+      "rtl/dct_mac.v",
+      "rtl/dctu.v",
+      "rtl/dctub.v",
+      "rtl/div_su.v",
+      "rtl/div_uu.v",
+      "rtl/fdct.v",
+      "rtl/jpeg_encoder.v",
+      "rtl/jpeg_qnr.v",
+      "rtl/jpeg_rle.v",
+      "rtl/jpeg_rle1.v",
+      "rtl/jpeg_rzs.v",
+      "rtl/zigzag.v",
+      "rtl/include/dct_cos_table.v"
+    ],
+    "route_constraints": [
+      "constraints/1000ps.sdc"
+    ],
+    "technology": [
+      "tech.lef",
+      "cells.lef",
+      "cells.lib",
+      "rcx_patterns.rules",
+      "setRC.tcl",
+      "cells.v"
+    ],
+    "timing_constraints": [
+      "constraints/1000ps.sdc"
+    ],
+    "workload": [
+      "workload/sample.bin",
+      "workload/replay.py",
+      "workload/FORMAT.txt",
+      "workload/testbench.sv"
+    ]
+  },
+  "objective": "area",
+  "operating_point": {
+    "target_period_fs": 1000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clk",
+  "schema_version": 2,
+  "top": "jpeg_encoder"
+}

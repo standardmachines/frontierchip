@@ -1,0 +1,127 @@
+{
+  "LICENSE": {
+    "url": "https://foss-eda-tools.googlesource.com/third_party/shuttle/sky130/mpw-007/slot-014/+/00b266850924945eb6554c4c2f7601c5d1fb73c4/LICENSE?format=TEXT",
+    "git_blob": "a45ecfb51d2ad43cb749aaa5ff99b2c113c110ee",
+    "sha256": "ce298b2d272baa50ba69258208791a758073b9c3143c616b700177f742182342"
+  },
+  "verilog/gl/trainable_nn.nl.v": {
+    "url": "https://foss-eda-tools.googlesource.com/third_party/shuttle/sky130/mpw-007/slot-014/+/00b266850924945eb6554c4c2f7601c5d1fb73c4/verilog/gl/trainable_nn.nl.v?format=TEXT",
+    "git_blob": "becf01be2a2c7fd9be74a4c7a2a646cb64ef8dd2",
+    "sha256": "3f23e74378273d12272eb2e33a3bbdde755a01dd69e391f65033f1150135c698"
+  },
+  "def/trainable_nn.def.gz": {
+    "url": "https://foss-eda-tools.googlesource.com/third_party/shuttle/sky130/mpw-007/slot-014/+/00b266850924945eb6554c4c2f7601c5d1fb73c4/def/trainable_nn.def.gz?format=TEXT",
+    "git_blob": "e0baf905b68fc918771b3e06de2526f0bdbb7147",
+    "sha256": "ac7d28ae7c11c6008c08db119ba7ef5ed88f0102daecd58a5bc8a08e5f086e87"
+  },
+  "openlane/trainable_nn/config.json": {
+    "url": "https://foss-eda-tools.googlesource.com/third_party/shuttle/sky130/mpw-007/slot-014/+/00b266850924945eb6554c4c2f7601c5d1fb73c4/openlane/trainable_nn/config.json?format=TEXT",
+    "git_blob": "38cf537aebdd307e1993bf5bde2c5d98b11cb5a6",
+    "sha256": "fd2d361e56baf3a77dcc144adc7f412b22ea9248a1cd3283c151e36d53f2903c"
+  },
+  "sdc/trainable_nn.sdc": {
+    "url": "https://foss-eda-tools.googlesource.com/third_party/shuttle/sky130/mpw-007/slot-014/+/00b266850924945eb6554c4c2f7601c5d1fb73c4/sdc/trainable_nn.sdc?format=TEXT",
+    "git_blob": "c92cd556e5982c82bbe377400f21e376cfe07f7f",
+    "sha256": "f97eac27082de58900057a37adcb58f2d4bc955f12fc2299b5824375af9c00f0"
+  },
+  "verilog/rtl/defines.v": {
+    "url": "https://foss-eda-tools.googlesource.com/third_party/shuttle/sky130/mpw-007/slot-014/+/00b266850924945eb6554c4c2f7601c5d1fb73c4/verilog/rtl/defines.v?format=TEXT",
+    "git_blob": "44a29a02e510eda6a9b95a4b9255eef403b5f05a",
+    "sha256": "d4396effd5abd7fd2fa5cf6a9e9c2f0e737feed6d654046365cc8ca4ceb2d02d"
+  },
+  "verilog/rtl/config.v": {
+    "url": "https://foss-eda-tools.googlesource.com/third_party/shuttle/sky130/mpw-007/slot-014/+/00b266850924945eb6554c4c2f7601c5d1fb73c4/verilog/rtl/config.v?format=TEXT",
+    "git_blob": "9b2fda266767f87774ea88ed08ff50e0d7288e16",
+    "sha256": "c3ac691bb20d78e2ebcb700be152d482f05dc36cfdce3d69a43ba17af901cadf"
+  },
+  "verilog/rtl/macros.v": {
+    "url": "https://foss-eda-tools.googlesource.com/third_party/shuttle/sky130/mpw-007/slot-014/+/00b266850924945eb6554c4c2f7601c5d1fb73c4/verilog/rtl/macros.v?format=TEXT",
+    "git_blob": "26d31323a27e9772b0d0570ec8f2b75b2779b66b",
+    "sha256": "de96d8fefda2a0c723f8a55269273328c6949a16e494da77d90cb012c81cdbe1"
+  },
+  "verilog/rtl/math.v": {
+    "url": "https://foss-eda-tools.googlesource.com/third_party/shuttle/sky130/mpw-007/slot-014/+/00b266850924945eb6554c4c2f7601c5d1fb73c4/verilog/rtl/math.v?format=TEXT",
+    "git_blob": "a34db073f9e8ad5c2aad19be75094169024f924d",
+    "sha256": "0cbd5996bc0ab7e53d3019bdd7551b062b844c307adbc72d81811cc5dcf51b3f"
+  },
+  "verilog/rtl/actfn.v": {
+    "url": "https://foss-eda-tools.googlesource.com/third_party/shuttle/sky130/mpw-007/slot-014/+/00b266850924945eb6554c4c2f7601c5d1fb73c4/verilog/rtl/actfn.v?format=TEXT",
+    "git_blob": "f7e5214d59f70166845699a8a86afacd6ca11dc1",
+    "sha256": "f9486c3ca7b4ad4f04dc27e818d2e32bfc3259c716c6f909b6752d4bd88dd1be"
+  },
+  "verilog/rtl/neuron.v": {
+    "url": "https://foss-eda-tools.googlesource.com/third_party/shuttle/sky130/mpw-007/slot-014/+/00b266850924945eb6554c4c2f7601c5d1fb73c4/verilog/rtl/neuron.v?format=TEXT",
+    "git_blob": "b84feb25a67c976cb2dc3c96008ee69df5930ce1",
+    "sha256": "118e0188aca481269683a41f0fe265327ccb8d3f978a03231491ec95b5f6767c"
+  },
+  "verilog/rtl/network.v": {
+    "url": "https://foss-eda-tools.googlesource.com/third_party/shuttle/sky130/mpw-007/slot-014/+/00b266850924945eb6554c4c2f7601c5d1fb73c4/verilog/rtl/network.v?format=TEXT",
+    "git_blob": "6fec60cd38c6a0ae1d6b557ad98b4f170824c7ad",
+    "sha256": "d3194433a7c64afb48b5d8387754f0d7935ebd8aadfc14d247eef2e1338772f3"
+  },
+  "verilog/rtl/interface.v": {
+    "url": "https://foss-eda-tools.googlesource.com/third_party/shuttle/sky130/mpw-007/slot-014/+/00b266850924945eb6554c4c2f7601c5d1fb73c4/verilog/rtl/interface.v?format=TEXT",
+    "git_blob": "4b4abab764a5c1d8041595a21bd4c34740927c43",
+    "sha256": "e951f21d680761bc180f626768be7c4590a9fe7db64ad6ccf30a87fdf02c9e82"
+  },
+  "verilog/rtl/trainable_nn.v": {
+    "url": "https://foss-eda-tools.googlesource.com/third_party/shuttle/sky130/mpw-007/slot-014/+/00b266850924945eb6554c4c2f7601c5d1fb73c4/verilog/rtl/trainable_nn.v?format=TEXT",
+    "git_blob": "367a04e3a6ecbce8dc40236e77544154ac131d8a",
+    "sha256": "44045e4c388c76367e5dfd82a8861e86180f9afdf9d90351965003fff3c27875"
+  },
+  "platform/ORFS-LICENSE": {
+    "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/bc334a4aa4093a61080a56f4eb50087bd185dd23/LICENSE_BUILD_RUN_SCRIPTS",
+    "git_blob": "3e788361459a5bd5d91f740333ff30cc6c7cda09",
+    "sha256": "fae0db7a4c00c3125f037e5818e8cd0c8aa5c67fff2e8c558312068e9f2d1592"
+  },
+  "platform/PDK-LICENSE": {
+    "url": "https://raw.githubusercontent.com/google/skywater-pdk/f70d8ca46961ff92719d8870a18a076370b85f6c/LICENSE",
+    "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "platform/lib/sky130_fd_sc_hd__tt_025C_1v80.lib": {
+    "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
+    "git_blob": "5773657fe730d984ac06726d0addfdad80395b9b",
+    "sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9"
+  },
+  "platform/lef/sky130_fd_sc_hd.tlef": {
+    "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef",
+    "git_blob": "4e232ac725752c5dbadc407fab334c2344f2647a",
+    "sha256": "8e99b4e8b016db0713029ebcae6b2cc2aedd9c2c49682e2f23521dd0b1a2085e"
+  },
+  "platform/lef/sky130_fd_sc_hd_merged.lef": {
+    "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef",
+    "git_blob": "3392420376d0dcab61b6eb7d5ae4519af8b3a98f",
+    "sha256": "44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5"
+  },
+  "platform/setRC.tcl": {
+    "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/sky130hd/setRC.tcl",
+    "git_blob": "669ce0b35183bb1edfa422b2e302568e82ef27cf",
+    "sha256": "6aeade350bf498177ea61506db8849a064a71848b05c18ad6a6e1fc5d62c962a"
+  },
+  "platform/tapcell.tcl": {
+    "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/sky130hd/tapcell.tcl",
+    "git_blob": "1eb8880d89a8dd462c88eb732b113a6a8482f2b2",
+    "sha256": "7f25277b66bcbc7d7cb9f0984d4df759f3f8d7cf59badbb07ce742a265507fcf"
+  },
+  "platform/pdn.tcl": {
+    "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/sky130hd/pdn.tcl",
+    "git_blob": "748c17ddda20dafaffa6734d2ee8c1379c0d3e9b",
+    "sha256": "d2244586d860af05157a2555a49602a5dfff178f636a797a7c892e8d395b74a8"
+  },
+  "platform/fastroute.tcl": {
+    "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/sky130hd/fastroute.tcl",
+    "git_blob": "76f9321967a81b4eba6cd5665baf05bd0101c0f1",
+    "sha256": "a84110f70e0ff1540f4cfed6730d56b3011c6c06a6c897a4bd600522bb175dd3"
+  },
+  "platform/make_tracks.tcl": {
+    "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/sky130hd/make_tracks.tcl",
+    "git_blob": "39a0ffbab03a6f498fcbedbc6b909eacffa70b0f",
+    "sha256": "b4b280f0d5f3d52007e2531d2abd74d7f4aa600ceb9fffdf3041c781fe82ad8c"
+  },
+  "platform/rcx_patterns.rules": {
+    "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/sky130hs/rcx_patterns.rules",
+    "git_blob": "af5cfffd6f7d0699510bfba58f352d8feb71fadf",
+    "sha256": "d5bd9b1077ceac9929416abca272a6d52e51cd9a575453a31d129817bb286476"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "available_sites": 11637489,
+  "design": "basilisk_digital_core",
+  "macro_count": 26,
+  "matched_pins": 121,
+  "pg_connectivity": {
+    "VDD": {
+      "checked_rails": 738,
+      "checked_rows": 1454,
+      "hard_lef_ports_attached": 2796,
+      "hard_pins": 50,
+      "top_horizontal_stripes": 39,
+      "top_vertical_stripes": 45,
+      "upper_mesh_intersections": 1755
+    },
+    "VSS": {
+      "checked_rails": 739,
+      "checked_rows": 1454,
+      "hard_lef_ports_attached": 1452,
+      "hard_pins": 26,
+      "top_horizontal_stripes": 39,
+      "top_vertical_stripes": 45,
+      "upper_mesh_intersections": 1755
+    }
+  },
+  "rows": 1454,
+  "sha256": "88cb607c25d65742228d7216d5a3ad83738569a82158c445d95bdf73ce126788",
+  "type": "static DEF/LEF topology readback",
+  "unmeasured": [
+    "OpenDB import",
+    "PSM",
+    "foundry DRC",
+    "detailed route",
+    "timing",
+    "EM/IR",
+    "package/score"
+  ]
+}

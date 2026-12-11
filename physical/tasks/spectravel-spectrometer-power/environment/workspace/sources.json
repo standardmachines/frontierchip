@@ -1,0 +1,86 @@
+{
+  "geometry/template.def": {
+    "sha256": "21977396b1a33e3d9b2a479d074db86fb06490c5a0bc8f7a52561362f2aafdbd",
+    "url": "https://raw.githubusercontent.com/milovanovic/caravel_spectrometer/1fe4a899ec797068163f1e7be3630b1fea45a9fa/def/user_project_wrapper_empty.def"
+  },
+  "licenses/CARAVEL-LICENSE": {
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "url": "https://raw.githubusercontent.com/milovanovic/caravel_spectrometer/1fe4a899ec797068163f1e7be3630b1fea45a9fa/LICENSE"
+  },
+  "licenses/ORFS-LICENSE": {
+    "sha256": "fae0db7a4c00c3125f037e5818e8cd0c8aa5c67fff2e8c558312068e9f2d1592",
+    "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/bc334a4aa4093a61080a56f4eb50087bd185dd23/LICENSE_BUILD_RUN_SCRIPTS"
+  },
+  "licenses/SKY130-LICENSE": {
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "url": "https://raw.githubusercontent.com/google/skywater-pdk-libs-sky130_fd_sc_hd/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1/LICENSE"
+  },
+  "licenses/SPECTROMETER-LICENSE": {
+    "sha256": "46d594a08fedf917adc1f92743129c5aaf5bdf34a0e96a13f402ab1bfe17f22e",
+    "url": "https://raw.githubusercontent.com/milovanovic/spectrometer/b9bfc194e00bdb7174b5689b7add1131114a2d22/LICENSE"
+  },
+  "rtl/SpectrometerTest.v": {
+    "sha256": "67ee2465ff28df995c58e316342287442a27893168130c06385af5624fd74c8f",
+    "url": "https://raw.githubusercontent.com/milovanovic/spectrometer/b9bfc194e00bdb7174b5689b7add1131114a2d22/rtl/SpectrometerTest/SpectrometerTest.v"
+  },
+  "rtl/defines.v": {
+    "sha256": "2ba25d50685b14e60b7b55b35d4ef0a5a2caefcd2af52730893d8cd124f9ee10",
+    "url": "https://raw.githubusercontent.com/milovanovic/caravel_spectrometer/1fe4a899ec797068163f1e7be3630b1fea45a9fa/verilog/rtl/defines.v"
+  },
+  "rtl/plusarg_reader.v": {
+    "sha256": "64dd8fa7f3e1ba573c86af3349ac0847eb88d65020ed91f318e62057d9183780",
+    "url": "https://raw.githubusercontent.com/milovanovic/spectrometer/b9bfc194e00bdb7174b5689b7add1131114a2d22/rtl/SpectrometerTest/plusarg_reader.v"
+  },
+  "rtl/skidbuffer.v": {
+    "sha256": "b2c9bbd27e41a29ae0fa981a758af3104aeec47ba695da4c3d74a40adf39a2c7",
+    "url": "https://raw.githubusercontent.com/milovanovic/wb2axip/e80d7a6b5cab0a4073fd8c9037737231748bdaee/rtl/skidbuffer.v"
+  },
+  "rtl/user_proj_example.v": {
+    "sha256": "5e204f2ed17f1e4b2e517786683d162981b7be0ab0e0ae2058d48c6110e106f3",
+    "url": "https://raw.githubusercontent.com/milovanovic/caravel_spectrometer/1fe4a899ec797068163f1e7be3630b1fea45a9fa/cargo/top/rtl/SpectrometerTest/user_proj_example.v"
+  },
+  "rtl/user_project_wrapper.v": {
+    "sha256": "72159e76e0cb567817540eb9d46670f5f21dc31d0946d0b577480a9eb5844b5c",
+    "url": "https://raw.githubusercontent.com/milovanovic/caravel_spectrometer/1fe4a899ec797068163f1e7be3630b1fea45a9fa/verilog/rtl/user_project_wrapper.v"
+  },
+  "rtl/wbm2axisp.v": {
+    "sha256": "6aff713cb676665293e40841f1485956c13f2922c478ada10f5f987561ed4a6f",
+    "url": "https://raw.githubusercontent.com/milovanovic/wb2axip/e80d7a6b5cab0a4073fd8c9037737231748bdaee/rtl/wbm2axisp.v"
+  },
+  "technology/rcx_patterns.rules": {
+    "sha256": "d5bd9b1077ceac9929416abca272a6d52e51cd9a575453a31d129817bb286476",
+    "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/sky130hs/rcx_patterns.rules"
+  },
+  "technology/sky130_fd_sc_hd.tlef": {
+    "sha256": "8e99b4e8b016db0713029ebcae6b2cc2aedd9c2c49682e2f23521dd0b1a2085e",
+    "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef"
+  },
+  "technology/sky130_fd_sc_hd__tt_025C_1v80.lib": {
+    "sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+    "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"
+  },
+  "technology/sky130_fd_sc_hd_merged.lef": {
+    "sha256": "44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5",
+    "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef"
+  },
+  "workload/GoldenData.txt": {
+    "sha256": "ed8e6f5edf1bb84c29c13452b2b1823ef0ba7cd9ce0344bf95ba8f6c64480bd1",
+    "url": "https://raw.githubusercontent.com/milovanovic/spectrometer/b9bfc194e00bdb7174b5689b7add1131114a2d22/test_run_dir/SpectrometerTest/pin_fft_mag_acc_pout/GoldenData.txt"
+  },
+  "workload/input.txt": {
+    "sha256": "d4e51e16b5a7eb95cfbf18a202e7ccaf86eb1b2795ba15665851f1082bf7addf",
+    "url": "https://raw.githubusercontent.com/milovanovic/spectrometer/b9bfc194e00bdb7174b5689b7add1131114a2d22/test_run_dir/SpectrometerTest/pin_fft_mag_acc_pout/input.txt"
+  },
+  "workload/pin_fft_mag_acc_pout.c": {
+    "sha256": "ea7296b6f9a9c201814b9a84d1e3f37e356f4c76f32674c5bfb457c4ca610643",
+    "url": "https://raw.githubusercontent.com/milovanovic/caravel_spectrometer/1fe4a899ec797068163f1e7be3630b1fea45a9fa/cargo/top/dv/SpectrometerTest/spectrometer/pin_fft_mag_acc_pout/pin_fft_mag_acc_pout.c"
+  },
+  "workload/pin_fft_mag_acc_pout_tb.v": {
+    "sha256": "834b33931591ae2610da93eb0a40515cbdad07b42d9b357a6ba9fb1c1df86e7a",
+    "url": "https://raw.githubusercontent.com/milovanovic/caravel_spectrometer/1fe4a899ec797068163f1e7be3630b1fea45a9fa/cargo/top/dv/SpectrometerTest/spectrometer/pin_fft_mag_acc_pout/pin_fft_mag_acc_pout_tb.v"
+  },
+  "workload/spectrometerDefs.h": {
+    "sha256": "e9dfd7c2d6b7cadc0dcfd5a9bffc0b326fb6e3895d594bc063e3d39392109073",
+    "url": "https://raw.githubusercontent.com/milovanovic/caravel_spectrometer/1fe4a899ec797068163f1e7be3630b1fea45a9fa/cargo/top/dv/SpectrometerTest/spectrometerDefs.h"
+  }
+}

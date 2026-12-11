@@ -1,0 +1,17 @@
+{
+  "source_roles": [
+    "reference_rtl"
+  ],
+  "testbench": "workload/datagrams/tb.sv",
+  "defines": [],
+  "period_ps": 10001,
+  "expected": {
+    "status": "pass",
+    "units": 1030,
+    "unit": "udp_payload_byte",
+    "tx_datagrams": 12,
+    "rx_datagrams": 12,
+    "arp_requests": 1
+  },
+  "success_line": "bc17 PASS: 1030 UDP payload bytes, twelve transmit and twelve receive datagrams, one ARP request."
+}

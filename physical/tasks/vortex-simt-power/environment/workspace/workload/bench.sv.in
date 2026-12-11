@@ -1,0 +1,135 @@
+`timescale 1ps/1ps
+// Exercise both tagged memory ports and all DCR launch pins on the submitted physical netlist.
+module tb;
+    localparam MEMORY=131072, OUTPUT_BASE='he000;
+    reg clk=0, reset=1, start=0, dcr_req_valid=0, dcr_req_rw=0;
+    reg [11:0] dcr_req_addr=0;
+    reg [31:0] dcr_req_data=0;
+    wire busy, dcr_rsp_valid, cp_mem_req_ready, cp_mem_rsp_valid;
+    wire [31:0] dcr_rsp_data;
+    wire [511:0] cp_mem_rsp_data;
+    wire [7:0] cp_mem_rsp_tag;
+    wire req_valid[2],req_rw[2],rsp_ready[2];
+    reg req_ready[2],rsp_valid[2];
+    wire [63:0] req_byteen[2];
+    wire [25:0] req_addr[2];
+    wire [511:0] req_data[2];
+    reg [511:0] rsp_data[2];
+    wire [9:0] req_tag[2];
+    reg [9:0] rsp_tag[2];
+`ifdef FC_SOURCE_RTL
+    Vortex dut(
+        .mem_req_valid(req_valid),.mem_req_rw(req_rw),.mem_req_byteen(req_byteen),
+        .mem_req_addr(req_addr),.mem_req_data(req_data),.mem_req_tag(req_tag),
+        .mem_req_ready(req_ready),.mem_rsp_valid(rsp_valid),.mem_rsp_data(rsp_data),
+        .mem_rsp_tag(rsp_tag),.mem_rsp_ready(rsp_ready),
+`else
+    // Slang packs unpacked [0:1] arrays in descending element order: lane 0 uses the high bits.
+    Vortex dut(
+        .mem_req_valid({req_valid[0],req_valid[1]}),.mem_req_rw({req_rw[0],req_rw[1]}),
+        .mem_req_byteen({req_byteen[0],req_byteen[1]}),.mem_req_addr({req_addr[0],req_addr[1]}),
+        .mem_req_data({req_data[0],req_data[1]}),.mem_req_tag({req_tag[0],req_tag[1]}),
+        .mem_req_ready({req_ready[0],req_ready[1]}),.mem_rsp_valid({rsp_valid[0],rsp_valid[1]}),
+        .mem_rsp_data({rsp_data[0],rsp_data[1]}),.mem_rsp_tag({rsp_tag[0],rsp_tag[1]}),
+        .mem_rsp_ready({rsp_ready[0],rsp_ready[1]}),
+`endif
+        .clk(clk),.reset(reset),.start(start),.busy(busy),
+        .dcr_req_valid(dcr_req_valid),.dcr_req_rw(dcr_req_rw),.dcr_req_addr(dcr_req_addr),
+        .dcr_req_data(dcr_req_data),.dcr_rsp_valid(dcr_rsp_valid),.dcr_rsp_data(dcr_rsp_data),
+        .cp_mem_req_valid(1'b0),.cp_mem_req_rw(1'b0),.cp_mem_req_noalloc(1'b0),
+        .cp_mem_req_addr(26'b0),.cp_mem_req_data(512'b0),.cp_mem_req_byteen(64'b0),.cp_mem_req_tag(8'b0),
+        .cp_mem_req_ready(cp_mem_req_ready),.cp_mem_rsp_valid(cp_mem_rsp_valid),
+        .cp_mem_rsp_data(cp_mem_rsp_data),.cp_mem_rsp_tag(cp_mem_rsp_tag),.cp_mem_rsp_ready(1'b1)
+    );
+    reg [7:0] memory[0:MEMORY-1], answer[0:MEMORY-1];
+    reg [511:0] line[0:1][0:127];
+    reg [9:0] tags[0:1][0:127];
+    integer due[0:1][0:127],head[0:1],tail[0:1];
+    integer period_ps,max_cycles,cycle=0,reads=0,writes=0,active=0,idle=0,seed,fd;
+    time started;
+
+    task fail(input string reason);
+        integer f;
+        begin
+            f=$fopen("completion.json","w");
+            $fdisplay(f,"{\"status\":\"fail\",\"reason\":\"%0s\"}",reason);
+            $fclose(f); $fatal(1,"%s",reason);
+        end
+    endtask
+
+    initial begin
+        if (!$value$plusargs("period_ps=%d",period_ps)) period_ps=5000;
+        if (!$value$plusargs("max_cycles=%d",max_cycles)) max_cycles=20000;
+        if (!$value$plusargs("seed=%d",seed)) seed=0;
+        forever begin #(period_ps/2) clk=1; #(period_ps-period_ps/2) clk=0; end
+    end
+
+    task tick;
+        integer p,b,off,m;
+        begin
+            for (p=0;p<2;p=p+1) begin
+                req_ready[p]=(cycle+p+(seed%7))%7!=3;
+                off=head[p]%128;
+                rsp_valid[p]=(head[p]!=tail[p]) && (due[p][off]<=cycle);
+                rsp_tag[p]=rsp_valid[p] ? tags[p][off] : 0;
+                rsp_data[p]=rsp_valid[p] ? line[p][off] : 0;
+            end
+            @(posedge clk);
+            for (p=0;p<2;p=p+1) begin
+                if (rsp_valid[p] && rsp_ready[p]) head[p]=head[p]+1;
+                if (!reset && req_ready[p] && req_valid[p]) begin
+                    m=req_addr[p]*64;
+                    if ($isunknown(req_addr[p]) || m<0 || m+64>MEMORY) fail("invalid external address");
+                    if (req_rw[p]) begin
+                        writes=writes+1;
+                        if ($isunknown(req_byteen[p])) fail("unknown write-enable mask");
+                        for (b=0;b<64;b=b+1)
+                            if (req_byteen[p][b]) memory[m+b]=req_data[p][b*8+:8];
+                    end else begin
+                        if (tail[p]-head[p]>=128) fail("memory queue overflow");
+                        off=tail[p]%128; reads=reads+1;
+                        for (b=0;b<64;b=b+1) line[p][off][b*8+:8]=memory[m+b];
+                        tags[p][off]=req_tag[p]; due[p][off]=cycle+3+(reads%5);
+                        tail[p]=tail[p]+1;
+                    end
+                end
+            end
+            @(negedge clk); cycle=cycle+1;
+        end
+    endtask
+    task dcr(input integer addr, input integer v);
+        begin
+            dcr_req_valid=1; dcr_req_rw=1; dcr_req_addr=addr; dcr_req_data=v; tick();
+            dcr_req_valid=0; tick();
+        end
+    endtask
+    initial begin
+        for (integer i=0;i<MEMORY;i=i+1) memory[i]=8'ha5;
+@MEMORY@
+        for (integer i=0;i<MEMORY;i=i+1) answer[i]=memory[i];
+@EXPECTED@
+        head[0]=0; head[1]=0; tail[0]=0; tail[1]=0;
+        repeat(32) tick(); reset=0; repeat(32) tick();
+        dcr('h10,'h10000); dcr('h11,0); dcr('h12,'h10000); dcr('h13,0);
+        dcr('h14,0); dcr('h15,0); dcr('h16,16); dcr('h17,1); dcr('h18,1);
+        dcr('h19,1); dcr('h1a,1); dcr('h1b,1); dcr('h1c,64); dcr('h1d,16);
+        dcr('h1e,4); dcr('h1f,0); dcr('h20,0); dcr('h21,1); dcr('h22,1); dcr('h23,1);
+        repeat(16) tick(); started=$time;
+        if (!$test$plusargs("no_trace")) begin $dumpfile("activity.vcd"); $dumpvars(0,tb.dut); end
+        start=1; tick(); start=0;
+        while (cycle<max_cycles && idle<32) begin
+            tick();
+            if (busy===1'b1) active=1;
+            if (active && busy===1'b0 && head[0]==tail[0] && head[1]==tail[1]) idle=idle+1;
+            else idle=0;
+        end
+        if (!active || idle!=32 || !reads || !writes) fail("GPU did not complete and drain");
+        for (integer i=0;i<MEMORY;i=i+1)
+            if (memory[i]!==answer[i]) fail("GPU output differs from CPU reference");
+        fd=$fopen("completion.json","w");
+        $fdisplay(fd,"{\"status\":\"pass\",\"units\":16,\"sums\":16,\"gathers\":16,\"reductions\":16,\"identities\":16,\"duration_ps\":%0d}",$time-started);
+        $fclose(fd);
+        $display("16 vector sums, gathers, shared-memory reductions and lane identities.");
+        $finish;
+    end
+endmodule

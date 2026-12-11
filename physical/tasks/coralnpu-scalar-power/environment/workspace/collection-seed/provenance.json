@@ -1,0 +1,48 @@
+{
+  "def_sha256": "c8f1ae1c8b1a3d69a7467e27603d593dc245a2f8408a4c486dd7b11e608d4a73",
+  "floorplan": "floorplans/initial.def",
+  "geometry_scripts": {
+    "floorplan_core.tcl": "sha256:031b6756cd864b5008594f681c5aa2fe81b08a09a4a3b4a43d9248013b793b3e",
+    "leaf.tcl": "sha256:251ac6501ea5555f451b912dc4d62232f9bfa5e6e84ae0107a77b03a725577a5",
+    "outline.tcl": "sha256:1ed1ba76d4c5d028769b924921d0c4016dfa0b98d1aec749ba55ad47ae43ef7d",
+    "parent.tcl": "sha256:f1d4bf01d454487be2d5d323b52ffe5c37d3866edea4846d9c30e6ec5ca8854b",
+    "verify_db.tcl": "sha256:e5ed0c99d651f78a67781a646ac5885ba05a887e08747c738bbf5620a7909505",
+    "verify_seed.py": "sha256:a7283f1794f0ea067c99d7ed3c90c173badf9bd028148180d1e8bf1030bb417c"
+  },
+  "geometry_source": "Linked mapped CoreMiniAxi and the two real bank arrays, initialized the floorplan, assigned macro and boundary locations, inserted tapcells, and generated both supply rails.",
+  "inputs": {
+    "floorplans/initial.def": "sha256:c8f1ae1c8b1a3d69a7467e27603d593dc245a2f8408a4c486dd7b11e608d4a73",
+    "mapped.v": "sha256:e368dfd25367ba61db7c13eeec40ad6b00540e791bac18a3c6bc90b5b5a4313e",
+    "memories/Sram_2048x128.lef": "sha256:b5e1f8d50ef6dfa27d17370f684b45b9f33cd22558382619ca0157b9943a9882",
+    "memories/Sram_2048x128.lib": "sha256:7833915f57a9e4256ece493e90ff74cd5fd04a681237cc791eb6000f0266c071",
+    "memories/Sram_512x128.lef": "sha256:90a142f23d6ff7203712b5c0c93fa90ad2bf3184e543aca4deffe035f7554e00",
+    "memories/Sram_512x128.lib": "sha256:99e9319dd17b3d4b496d29efdb20d3dc761e0aecd8ffe931af579be349f2287f",
+    "pdn.tcl": "sha256:c03198716397af99dae44f73df9e55f6e910eec9814e0fe2a1d1cde6cf24aca5",
+    "technology/AO.lib": "sha256:b1ece108c0a2acd8d01c05cee6daee2834425037b1d9aad625d6f1dd640f1940",
+    "technology/INVBUF.lib": "sha256:a4ceb32e418e1aac8667e28fbd8e9e46baf520180be4db075598a4d7c681a56e",
+    "technology/OA.lib": "sha256:6529c6c72465cd133dfbfb03952327ab2774bb6aa4be866d78fd7bc6c58c9f6f",
+    "technology/SEQ.lib": "sha256:57a0b403485b99ebd676942af4673ac086b86c7c75fbdc3e5c0038501dd22ba3",
+    "technology/SIMPLE.lib": "sha256:fa92e6ab1481810602811b1eea54bc016a341f11fb5188d7512c026599adf038",
+    "technology/cells.lef": "sha256:4eb73f825720d95eba4da455c7b2e7a28e444e88e9d8595d13492cf5eecfc0d1",
+    "technology/tech.lef": "sha256:7694bf4f8ef2f9745e4579f454788a0cf048e8605320f32d1d83ec540ed4ca41"
+  },
+  "mapped_netlist": [
+    "mapped.v"
+  ],
+  "openroad_binary_sha256": "sha256:433f46e3553ebdf6c34c329f2cfb1516dfb08fa931856b6b08bb9d4853fd4718",
+  "openroad_version": "26Q3-2676-g943a4d2c92",
+  "platform": "asap7",
+  "readback": {
+    "COMPONENTS": 124303,
+    "NETS": 108312,
+    "PINS": 2017,
+    "SPECIALNETS": 2,
+    "fixed_macros": 2,
+    "mapped_standard_cells": 107617,
+    "rows": 7787,
+    "signal_pins": 2015
+  },
+  "schema_version": 1,
+  "seed_sha256": "sha256:03b30261b0870a9e167799ef35bda10adf4c8137977a25c19b6b4964b9036aec",
+  "top": "CoreMiniAxi"
+}

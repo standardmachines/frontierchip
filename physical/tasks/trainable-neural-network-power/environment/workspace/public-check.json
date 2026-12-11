@@ -1,0 +1,11 @@
+{
+  "entrypoint": "workload/replay.py",
+  "instructions": "workload/WISHBONE.md",
+  "argv": [
+    "python3",
+    "workload/replay.py"
+  ],
+  "expected_lines": [
+    "Trainable neural network Wishbone inference and weight updates verified"
+  ]
+}

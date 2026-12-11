@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "repository": "https://huggingface.co/datasets/MIRA-Lab/ChiPBench-D",
+    "revision": "7dbe2a0a6af5b72017c323cf74b30dbcb7814baf",
+    "path": "data/VeriGPU/def/macro_placed.def",
+    "lfs_sha256": "c96e09e6f5dd8cafb8c88aaa2acdaf479dcc8b6efdfcf1de91339405202eda7c"
+  },
+  "released_footprint_sha256": "65f37dd81155b36c6cf782fff8f249d81c8613af24a4c39277aace7893e8ac03",
+  "macro_assignment": "The fixed block assigns repaired bank indices 0 through 11 to the released small_mem sites in ascending order of the numerical placement instance ID. These are new bank-to-site assignments. Each site keeps its original coordinates and orientation.",
+  "released_site_to_repaired_bank": {
+    "inst_58676": "gpu_die_.storage[0].macro_bank.ram",
+    "inst_58677": "gpu_die_.storage[1].macro_bank.ram",
+    "inst_58678": "gpu_die_.storage[2].macro_bank.ram",
+    "inst_61847": "gpu_die_.storage[3].macro_bank.ram",
+    "inst_61848": "gpu_die_.storage[4].macro_bank.ram",
+    "inst_61849": "gpu_die_.storage[5].macro_bank.ram",
+    "inst_61850": "gpu_die_.storage[6].macro_bank.ram",
+    "inst_61851": "gpu_die_.storage[7].macro_bank.ram",
+    "inst_61852": "gpu_die_.storage[8].macro_bank.ram",
+    "inst_61853": "gpu_die_.storage[9].macro_bank.ram",
+    "inst_61854": "gpu_die_.storage[10].macro_bank.ram",
+    "inst_61855": "gpu_die_.storage[11].macro_bank.ram"
+  },
+  "pin_policy": "Retain every published signal-pin rectangle, layer and location; declare each location FIXED.",
+  "fixed_def_sha256": "96e66e143f9fd06959369de74e6f3b7d47bf56d03c635a1eed5762cdf29ac051"
+}

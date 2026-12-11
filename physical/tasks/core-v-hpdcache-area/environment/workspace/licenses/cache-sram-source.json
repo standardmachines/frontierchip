@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/AcKoucher/bsg_fakeram",
+  "commit": "f20c6d274bf3d58fe1c3978a19232233669df871",
+  "generator": "scripts/utils/generate_verilog.py",
+  "generator_git_blob": "819035ea9d257d6f5d59c74469bb51fba954e4ae",
+  "license_git_blob": "a179727372562d590ccd8593e6333f7b04c37462",
+  "arguments": {
+    "name": "fakeram45_64x64",
+    "depth": 64,
+    "width_in_bits": 64,
+    "rw_ports": 1
+  },
+  "generated_verilog_sha256": "0d2b1e5d37fd5d3caf6cef71a41230ac789ce1de796ca1f9b7648a41b4a90154",
+  "functional_verilog_sha256": "6418275a39627eef5f1f2d9cc4b21d1a1a842a31d0a010f4bad905efcc22dd62",
+  "functional_projection": "Remove only the optional zero-delay specify/endspecify placeholder block; OpenSTA uses the characterized Liberty and extracted SPEF.",
+  "orfs_configuration": {
+    "repository": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts",
+    "commit": "bc334a4aa4093a61080a56f4eb50087bd185dd23",
+    "path": "flow/platforms/nangate45/fakeram.cfg",
+    "git_blob": "bd1c0c53b88010638eb61053fd9f6e4861cc109e"
+  }
+}

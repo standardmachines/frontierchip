@@ -1,0 +1,45 @@
+{
+  "fixed_instances": 6,
+  "floorplan": "geometry/fixed.def",
+  "inputs": {
+    "geometry/fixed.def": "sha256:789f4b0505f2e82496f57f66f40c5d2a9afcc482670ca04f1db289b66128841c",
+    "mapped/microwatt.v": "sha256:187dfba15121a90274bc18c20ddee4b16485ad737502557ff5efbb2ee60fb52c",
+    "technology/Microwatt_FP_DFFRFile.lef": "sha256:ec88b78151ef6fe422bdd1bef61ed83cc90a5c6b8146840d97ba6b67cf3f436a",
+    "technology/Microwatt_FP_DFFRFile.lib": "sha256:60da7c26af24d482669f3e46ee45ff99e89b8bf69c76158b921491b87cd98ffb",
+    "technology/RAM32_1RW1R.lef": "sha256:0a4a6bdf2aa8c6078c4bf832ba3154d7c8dc8b54545814d406c96a4ce546c8ab",
+    "technology/RAM32_1RW1R.lib": "sha256:0ebd10d5f4e70c4ce79ffeb95a2ad1d47b0ee39a73dd2037e43e32386a44dfe4",
+    "technology/RAM512.lef": "sha256:cc77c987ab1ca5dfab43544cb57201d4af69b15afc927b76d1b5035d8e1cc26a",
+    "technology/RAM512.lib": "sha256:e38f47d24eff49ae1074e62e11ebf584b99d24f8bbf3a4793bb4dfd55193a33b",
+    "technology/cells.lef": "sha256:44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5",
+    "technology/cells.lib": "sha256:ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+    "technology/multiply_add_64x64.lef": "sha256:14c57afabdd88e2c8b3656bc97bc99987d2de56f40b81d1eceebf7519d9dbdfc",
+    "technology/multiply_add_64x64.lib": "sha256:efb85e798a9193e5b2f68dc17a3e485fb7ab6b51886c19a93ae385857ab5796e",
+    "technology/tech.lef": "sha256:8e99b4e8b016db0713029ebcae6b2cc2aedd9c2c49682e2f23521dd0b1a2085e"
+  },
+  "mapped_instances": 53182,
+  "mapped_netlist": [
+    "mapped/microwatt.v"
+  ],
+  "openroad_binary_sha256": "sha256:433f46e3553ebdf6c34c329f2cfb1516dfb08fa931856b6b08bb9d4853fd4718",
+  "openroad_version": "26Q3-2676-g943a4d2c92",
+  "platform": "sky130hd",
+  "readback": {
+    "instances": 53182,
+    "nets": 54078,
+    "pins": 141,
+    "rows": 1657
+  },
+  "routing_layers": [
+    "met1",
+    "met3",
+    "met5"
+  ],
+  "schema_version": 1,
+  "scripts": {
+    "import.tcl": "sha256:91ae01a0b13aefe066e688b088bce13a4afa49cdc3712a8c39746f9241f0b65c",
+    "readback.tcl": "sha256:c560b11395f1808f5b3f6cd44ab7693cd2ba9ab19293cd5b3656ea1547a3744b",
+    "verify.tcl": "sha256:70479d2ea30ffa496f857b9d542a395efb8f7f00775f73cc7a7dcccb05723aee"
+  },
+  "seed_sha256": "sha256:446cdd3d0eb8166759620ae28ac827dbbf5d5896f92fdd8015efaf12820f7536",
+  "top": "microwatt"
+}

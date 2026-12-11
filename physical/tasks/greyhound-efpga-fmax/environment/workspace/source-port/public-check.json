@@ -1,0 +1,6 @@
+{
+  "entrypoint": "workload/check.py",
+  "instructions": "PUBLIC-CHECK.md",
+  "argv": ["python3", "workload/check.py"],
+  "expected_lines": ["Greyhound passed 224 firmware writes and 224 reads across seven banks. UART Ok!"]
+}

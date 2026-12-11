@@ -1,0 +1,10 @@
+{
+  "libraries": [
+    "technology/sg13g2_stdcell_typ_1p20V_25C.lib"
+  ],
+  "netlists": [
+    "mapped/eFPGA.v"
+  ],
+  "sdc_env": {},
+  "top": "eFPGA"
+}

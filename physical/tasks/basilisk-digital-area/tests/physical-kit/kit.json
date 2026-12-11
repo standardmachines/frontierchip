@@ -1,0 +1,104 @@
+{
+  "burst_clocks": "burst_clocks.json",
+  "clocks": [
+    "clk_i",
+    "hyper_rwds_i",
+    "jtag_tck_i",
+    "rtc_i",
+    "slink_rcv_clk_i",
+    "usb_clk_i"
+  ],
+  "defines": [],
+  "dream_design": "basilisk-digital",
+  "dream_platform": "ihp-sg13g2",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [
+    "workload"
+  ],
+  "layouts": [
+    "geometry/fixed.def"
+  ],
+  "lefs": [
+    "technology/tech.lef",
+    "technology/RM_IHPSG13_1P_2048x64_c2_bm_bist.lef",
+    "technology/RM_IHPSG13_1P_256x48_c2_bm_bist.lef",
+    "technology/RM_IHPSG13_1P_512x64_c2_bm_bist.lef",
+    "technology/cells.lef",
+    "technology/delay.lef"
+  ],
+  "libs": [
+    "technology/cells.lib",
+    "technology/delay.lib"
+  ],
+  "macro_libs": [
+    "technology/RM_IHPSG13_1P_2048x64_c2_bm_bist.lib",
+    "technology/RM_IHPSG13_1P_256x48_c2_bm_bist.lib",
+    "technology/RM_IHPSG13_1P_512x64_c2_bm_bist.lib"
+  ],
+  "mapped_netlist": "mapped.v",
+  "movable_macros": [],
+  "objective": "area",
+  "points": [
+    {
+      "clock_periods_ps": {
+        "hyper_rwds_i": 11000,
+        "jtag_tck_i": 40000,
+        "rtc_i": 50000,
+        "slink_rcv_clk_i": 44000,
+        "usb_clk_i": 20000
+      },
+      "period_ps": 11000,
+      "sdc": "closure-clocks/11000000fs.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "technology/IHP_rcx_patterns.rules",
+  "resets": {
+    "rst_ni": 0
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "simulation_models": [
+    "source/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v",
+    "source/pdk/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_core_behavioral_bm_bist.v",
+    "source/pdk/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_2048x64_c2_bm_bist.v",
+    "source/pdk/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_256x48_c2_bm_bist.v",
+    "source/pdk/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_512x64_c2_bm_bist.v",
+    "source/iguana/target/ihp13/src/mc_delay/delay_line_D4_O1_6P000.behav.sv"
+  ],
+  "top": "basilisk_digital_core",
+  "workloads": [
+    {
+      "assets": [
+        "workload/rom-words.hex",
+        "workload/program_words.svh"
+      ],
+      "burst_word_counts": {
+        "11000": {
+          "hyperram_read_halfwords": 24
+        }
+      },
+      "completion": {
+        "cache_loads": 864,
+        "checked_guards": 6,
+        "checked_memory_words": 2304,
+        "transfers": 3
+      },
+      "cycles": 1600000,
+      "driver": "verilog",
+      "expect": [],
+      "program": "workload/board.sv",
+      "seed": 17,
+      "simulator": "verilator",
+      "sources": [
+        "workload/hyperram_x8_board.sv"
+      ],
+      "units": 4608
+    }
+  ]
+}

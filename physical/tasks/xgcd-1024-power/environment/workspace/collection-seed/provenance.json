@@ -1,0 +1,37 @@
+{
+  "fixed_instances": 0,
+  "floorplan": "geometry/initial.def",
+  "inputs": {
+    "geometry/initial.def": "sha256:874bfc30053beef5c1c797fcbcc0266746b4a91d960e59751189112ad71c12f3",
+    "mapped/netlist.v": "sha256:c86aaad3518db2c3838763110fe06b6e0315879d86b4e7c61fa75c3afc06a20f",
+    "technology/sky130_fd_sc_hd.tlef": "sha256:8e99b4e8b016db0713029ebcae6b2cc2aedd9c2c49682e2f23521dd0b1a2085e",
+    "technology/sky130_fd_sc_hd__tt_025C_1v80.lib": "sha256:ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+    "technology/sky130_fd_sc_hd_merged.lef": "sha256:44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5"
+  },
+  "mapped_instances": 568355,
+  "mapped_netlist": [
+    "mapped/netlist.v"
+  ],
+  "openroad_binary_sha256": "sha256:433f46e3553ebdf6c34c329f2cfb1516dfb08fa931856b6b08bb9d4853fd4718",
+  "openroad_version": "26Q3-2676-g943a4d2c92",
+  "platform": "sky130hd",
+  "readback": {
+    "instances": 568355,
+    "nets": 639016,
+    "pins": 116,
+    "rows": 1150
+  },
+  "routing_layers": [
+    "met1",
+    "met3",
+    "met5"
+  ],
+  "schema_version": 1,
+  "scripts": {
+    "import.tcl": "sha256:06559e54c91002ee3eea620f16aa7e6956a8c06f2ba04c7a7cc1aadd8df5308e",
+    "readback.tcl": "sha256:c560b11395f1808f5b3f6cd44ab7693cd2ba9ab19293cd5b3656ea1547a3744b",
+    "verify.tcl": "sha256:db308c28ac5436822fcbbfd5de5b54607a3f6eaa23a0793ba0065574ae1bf70a"
+  },
+  "seed_sha256": "sha256:812db1cf0cf7408cc276f3abce2f8027f9ea1a46f23356935655d304a6a56262",
+  "top": "GcdWrapper"
+}

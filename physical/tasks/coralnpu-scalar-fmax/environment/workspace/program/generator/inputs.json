@@ -1,0 +1,1184 @@
+{
+  "archives": {
+    "common_cells": {
+      "sha256": "4d27dfb483e856556812bac7760308ea1b576adc4bd172d08f7421cea488e5ab",
+      "type": "zip",
+      "url": "https://codeload.github.com/pulp-platform/common_cells/zip/6aeee85d0a34fedc06c14f04fd6363c9f7b4eeea"
+    },
+    "cvfpu": {
+      "sha256": "fe9278105886ed23ee889c58b2c28f89732e06a0d12f7fa4a8ce60dd680290f6",
+      "type": "zip",
+      "url": "https://codeload.github.com/openhwgroup/cvfpu/zip/refs/tags/v0.8.1"
+    },
+    "diplomacy": {
+      "sha256": "3f536b2eba360eb71a542d2a201eabe3a45cfa86302f14d1d565def0ed43ee20",
+      "type": "zip",
+      "url": "https://codeload.github.com/chipsalliance/diplomacy/zip/6590276fa4dac315ae7c7c01371b954c5687a473"
+    },
+    "firtool": {
+      "sha256": "f93a831e6b5696df2e3327626df3cc183e223bf0c9c0fddf9ae9e51f502d0492",
+      "type": "jar",
+      "url": "https://repo.maven.apache.org/maven2/org/chipsalliance/llvm-firtool/1.114.0/llvm-firtool-1.114.0.jar"
+    },
+    "google": {
+      "sha256": "bbf11ae0b838e40208eb34d97a8e8fcfdd8b853e68440b07dc0e5a6982a563d2",
+      "type": "tgz",
+      "url": "https://codeload.github.com/google-coral/coralnpu/tar.gz/f33009468522a4d6f9845884a8c4c694e25c2997"
+    },
+    "lzc": {
+      "sha256": "e7fa6f18ede3319eb46fcd249415bbad929f5a168ef2461ee0ca9789986b4612",
+      "type": "raw",
+      "url": "https://raw.githubusercontent.com/pulp-platform/common_cells/9b7c7dfdec57bf589ea67e2d7958c98a4d532996/src/lzc.sv"
+    },
+    "rocket": {
+      "sha256": "e77bb13328e919ca43ba83a1c110b5314900841125b9ff22813a4b9fe73672a2",
+      "type": "zip",
+      "url": "https://codeload.github.com/chipsalliance/rocket-chip/zip/f517abbf41abb65cea37421d3559f9739efd00a9"
+    }
+  },
+  "cvfpu_patches": [
+    "google/third_party/cvfpu/0001-Fix-max_num_lanes-issue-in-DC.patch",
+    "google/third_party/cvfpu/0002-Remove-SVH-includes.patch",
+    "google/third_party/cvfpu/0003-Fill-in-unreachable-state-in-fpnew_divsqrt_th_32-fsm.patch"
+  ],
+  "google": "f33009468522a4d6f9845884a8c4c694e25c2997",
+  "google_root_tree": "fec6a8e97b10c671ae29a7823f10efadc4902750",
+  "inputs": {
+    "common_cells/LICENSE": [
+      "common_cells",
+      "LICENSE",
+      "18e4f67692a9203423564bcd81b8c6c85140e747"
+    ],
+    "common_cells/include/common_cells/registers.svh": [
+      "common_cells",
+      "include/common_cells/registers.svh",
+      "c1975edcb3c59dc907ba10d93e9754dcc1ff83e4"
+    ],
+    "common_cells/src/cf_math_pkg.sv": [
+      "common_cells",
+      "src/cf_math_pkg.sv",
+      "9f35a44e98039233fb868d31a7e2265f30e70f2c"
+    ],
+    "common_cells/src/lzc.sv": [
+      "lzc",
+      "src/lzc.sv",
+      "ba4a34032241eaddc2065bf3cefab5405805e06b"
+    ],
+    "common_cells/src/rr_arb_tree.sv": [
+      "common_cells",
+      "src/rr_arb_tree.sv",
+      "3b1d0ca26965aeea984c17b58800026da4c0bb56"
+    ],
+    "cvfpu/LICENSE.apache": [
+      "cvfpu",
+      "LICENSE.apache",
+      "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    ],
+    "cvfpu/LICENSE.solderpad": [
+      "cvfpu",
+      "LICENSE.solderpad",
+      "5ca76ba6b9baa026af71ce88cb11215c8575bb8c"
+    ],
+    "cvfpu/README.license.md": [
+      "cvfpu",
+      "README.license.md",
+      "ebbb64d330262ff7d67f8b45abb37d966c71ae50"
+    ],
+    "cvfpu/src/fpnew_cast_multi.sv": [
+      "cvfpu",
+      "src/fpnew_cast_multi.sv",
+      "7abe33043e887813af16b33c6fd4ef0d351260d9"
+    ],
+    "cvfpu/src/fpnew_classifier.sv": [
+      "cvfpu",
+      "src/fpnew_classifier.sv",
+      "a322946d7388b55fa9d05bd68722158abf8132d9"
+    ],
+    "cvfpu/src/fpnew_divsqrt_multi.sv": [
+      "cvfpu",
+      "src/fpnew_divsqrt_multi.sv",
+      "56a2f5d623fc5bcdea2dd7d140c920fbf547980e"
+    ],
+    "cvfpu/src/fpnew_divsqrt_th_32.sv": [
+      "cvfpu",
+      "src/fpnew_divsqrt_th_32.sv",
+      "8ddb80e9ea8972241950e5f5f75e07f88047e220"
+    ],
+    "cvfpu/src/fpnew_fma.sv": [
+      "cvfpu",
+      "src/fpnew_fma.sv",
+      "6fdd89056c418abdbc40c600a659978095f5b894"
+    ],
+    "cvfpu/src/fpnew_fma_multi.sv": [
+      "cvfpu",
+      "src/fpnew_fma_multi.sv",
+      "471d966f06657c559c8b0955ad5d3b6ac61a4458"
+    ],
+    "cvfpu/src/fpnew_noncomp.sv": [
+      "cvfpu",
+      "src/fpnew_noncomp.sv",
+      "4dabfaae1655f0df8f9aa0745639130293dfc49b"
+    ],
+    "cvfpu/src/fpnew_opgroup_block.sv": [
+      "cvfpu",
+      "src/fpnew_opgroup_block.sv",
+      "d8611d9c16d02205087e52da2d8fb84bec50e047"
+    ],
+    "cvfpu/src/fpnew_opgroup_fmt_slice.sv": [
+      "cvfpu",
+      "src/fpnew_opgroup_fmt_slice.sv",
+      "9aeb469bd08320ca4bb78d02c3f33f58a72ef52b"
+    ],
+    "cvfpu/src/fpnew_opgroup_multifmt_slice.sv": [
+      "cvfpu",
+      "src/fpnew_opgroup_multifmt_slice.sv",
+      "cdc3e34d94cb038fdca1fd3bc44fa106bb055a69"
+    ],
+    "cvfpu/src/fpnew_pkg.sv": [
+      "cvfpu",
+      "src/fpnew_pkg.sv",
+      "7addc3e9b21b3dad6f171034547d1c28ac96b946"
+    ],
+    "cvfpu/src/fpnew_rounding.sv": [
+      "cvfpu",
+      "src/fpnew_rounding.sv",
+      "4e677209423f8b8751e5c655fae6a4ed46690b42"
+    ],
+    "cvfpu/src/fpnew_top.sv": [
+      "cvfpu",
+      "src/fpnew_top.sv",
+      "a6ff89a678c2cd6b3960cb6292f440ea354e48f9"
+    ],
+    "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/clk/rtl/gated_clk_cell.v": [
+      "cvfpu",
+      "vendor/opene906/E906_RTL_FACTORY/gen_rtl/clk/rtl/gated_clk_cell.v",
+      "c0e20e79e1014aaeb63c73db85ad14608a4c2913"
+    ],
+    "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_ctrl.v": [
+      "cvfpu",
+      "vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_ctrl.v",
+      "ce08eda94ab003cd7f8dcb42ce493372990b4ff5"
+    ],
+    "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_ff1.v": [
+      "cvfpu",
+      "vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_ff1.v",
+      "b8f2dc56e44a42c99db022dbee00b3f69f4a11c1"
+    ],
+    "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_pack_single.v": [
+      "cvfpu",
+      "vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_pack_single.v",
+      "d22e85ba9403dae1520e96bb8077668bd8db0118"
+    ],
+    "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_prepare.v": [
+      "cvfpu",
+      "vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_prepare.v",
+      "f7bc5d2ae026c6be5b01bb4ab325c458577920f5"
+    ],
+    "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_round_single.v": [
+      "cvfpu",
+      "vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_round_single.v",
+      "7d6acbb4b39ce2c66a6a50ea6a06e517bc98a7fc"
+    ],
+    "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_special.v": [
+      "cvfpu",
+      "vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_special.v",
+      "38aebd9df765f21ad400662ec06f51efd25b0d0c"
+    ],
+    "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_srt_single.v": [
+      "cvfpu",
+      "vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_srt_single.v",
+      "8d947f8f990846d91639b28866a7c624c7dd872e"
+    ],
+    "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_top.v": [
+      "cvfpu",
+      "vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_top.v",
+      "00ba00a50891f8d38205e3a7eeff84d03d794807"
+    ],
+    "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fpu/rtl/pa_fpu_dp.v": [
+      "cvfpu",
+      "vendor/opene906/E906_RTL_FACTORY/gen_rtl/fpu/rtl/pa_fpu_dp.v",
+      "f774511bec00c38115f168701368c95502ed61d9"
+    ],
+    "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fpu/rtl/pa_fpu_frbus.v": [
+      "cvfpu",
+      "vendor/opene906/E906_RTL_FACTORY/gen_rtl/fpu/rtl/pa_fpu_frbus.v",
+      "ad586cf728cde009e5e9b320b12890f8aab85b79"
+    ],
+    "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fpu/rtl/pa_fpu_src_type.v": [
+      "cvfpu",
+      "vendor/opene906/E906_RTL_FACTORY/gen_rtl/fpu/rtl/pa_fpu_src_type.v",
+      "6df3a584a870e510757da6339b4d991ffac1e4a1"
+    ],
+    "cvfpu/vendor/opene906/LICENSE": [
+      "cvfpu",
+      "vendor/opene906/LICENSE",
+      "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    ],
+    "diplomacy/diplomacy/src/diplomacy/nodes/HeterogeneousBag.scala": [
+      "diplomacy",
+      "diplomacy/src/diplomacy/nodes/HeterogeneousBag.scala",
+      "1a0bb89e88e0e3ac1e4afd5e79f276be70ae3be2"
+    ],
+    "google/.bazelversion": [
+      "google",
+      ".bazelversion",
+      "024b066c0bb7a9d14bef70694e6c6b54917ed3d5"
+    ],
+    "google/LICENSE": [
+      "google",
+      "LICENSE",
+      "7a4a3ea2424c09fbe48d455aed1eaa94d9124835"
+    ],
+    "google/WORKSPACE": [
+      "google",
+      "WORKSPACE",
+      "9fdce030052a3c094081d9135435f22702443293"
+    ],
+    "google/hdl/chisel/src/bus/Axi.scala": [
+      "google",
+      "hdl/chisel/src/bus/Axi.scala",
+      "f7d4f6c078f3f6262282e825fd8feff70a74ea93"
+    ],
+    "google/hdl/chisel/src/bus/Axi2TLUL.scala": [
+      "google",
+      "hdl/chisel/src/bus/Axi2TLUL.scala",
+      "de8adabb40eca30bf9889e693d85ec11c2d5a9ad"
+    ],
+    "google/hdl/chisel/src/bus/BUILD": [
+      "google",
+      "hdl/chisel/src/bus/BUILD",
+      "d823cbc4cc7db950ec8a929dcba4ce0769cdba00"
+    ],
+    "google/hdl/chisel/src/bus/CoralNPUMemIO.scala": [
+      "google",
+      "hdl/chisel/src/bus/CoralNPUMemIO.scala",
+      "9148417f315a7d0f6f94192f4ee811b506efee6d"
+    ],
+    "google/hdl/chisel/src/bus/CoralNPUToTlul.scala": [
+      "google",
+      "hdl/chisel/src/bus/CoralNPUToTlul.scala",
+      "44c35c61db8127a1995576ae78cb6105b0482c2b"
+    ],
+    "google/hdl/chisel/src/bus/SecdedEncoderTestbench.scala": [
+      "google",
+      "hdl/chisel/src/bus/SecdedEncoderTestbench.scala",
+      "814e8d4f1a01129a915ea358e8d5240e272d4dab"
+    ],
+    "google/hdl/chisel/src/bus/Spi2TLUL.scala": [
+      "google",
+      "hdl/chisel/src/bus/Spi2TLUL.scala",
+      "d3a1a487c73e8547615c08973bdf85c753cfb451"
+    ],
+    "google/hdl/chisel/src/bus/TLUL2Axi.scala": [
+      "google",
+      "hdl/chisel/src/bus/TLUL2Axi.scala",
+      "4c41f5e04ae0f9bf51780d174fb0f06535fbf538"
+    ],
+    "google/hdl/chisel/src/bus/TileLinkUL.scala": [
+      "google",
+      "hdl/chisel/src/bus/TileLinkUL.scala",
+      "45b2a51e6e945bbe0d62381ddf6547c4a546f851"
+    ],
+    "google/hdl/chisel/src/bus/TlulFifoAsync.scala": [
+      "google",
+      "hdl/chisel/src/bus/TlulFifoAsync.scala",
+      "bf584e369cf6eeaa812cee3ee3139b177dfba942"
+    ],
+    "google/hdl/chisel/src/bus/TlulFifoSync.scala": [
+      "google",
+      "hdl/chisel/src/bus/TlulFifoSync.scala",
+      "cec54f722b3153b361d0160051ec2a0acc9feac6"
+    ],
+    "google/hdl/chisel/src/bus/TlulIntegrity.scala": [
+      "google",
+      "hdl/chisel/src/bus/TlulIntegrity.scala",
+      "ec9a2545822abe75aad6d62e210757727ecacdf8"
+    ],
+    "google/hdl/chisel/src/bus/TlulIntegrityTestbench.scala": [
+      "google",
+      "hdl/chisel/src/bus/TlulIntegrityTestbench.scala",
+      "9f01c36aa9c954b172be00f7fc98a555b837a80f"
+    ],
+    "google/hdl/chisel/src/bus/TlulSocket1N.scala": [
+      "google",
+      "hdl/chisel/src/bus/TlulSocket1N.scala",
+      "21ac0008555cb308292deceefd5413ba3b77eaec"
+    ],
+    "google/hdl/chisel/src/bus/TlulSocketM1.scala": [
+      "google",
+      "hdl/chisel/src/bus/TlulSocketM1.scala",
+      "ebc94be38ceedf392aea9b115452da15c3f8438c"
+    ],
+    "google/hdl/chisel/src/bus/TlulWidthBridge.scala": [
+      "google",
+      "hdl/chisel/src/bus/TlulWidthBridge.scala",
+      "4feecee355a499274432ab7308150cf123e664bf"
+    ],
+    "google/hdl/chisel/src/common/Aligner.scala": [
+      "google",
+      "hdl/chisel/src/common/Aligner.scala",
+      "936ce637e1cb5ee367b916ba73eb0afd29297563"
+    ],
+    "google/hdl/chisel/src/common/BUILD": [
+      "google",
+      "hdl/chisel/src/common/BUILD",
+      "05998bf642f22c4de8e4a854f67d5d46b3c2bfde"
+    ],
+    "google/hdl/chisel/src/common/CircularBufferMulti.scala": [
+      "google",
+      "hdl/chisel/src/common/CircularBufferMulti.scala",
+      "81ef6254684ee03ef9709c838c1797464ea199f2"
+    ],
+    "google/hdl/chisel/src/common/CoralNPUArbiter.scala": [
+      "google",
+      "hdl/chisel/src/common/CoralNPUArbiter.scala",
+      "db601ec05633f42ac5461fbfba7d9da3ab559fa4"
+    ],
+    "google/hdl/chisel/src/common/Fifo.scala": [
+      "google",
+      "hdl/chisel/src/common/Fifo.scala",
+      "abced7990628dabb9b83fdf1910a900d164a6410"
+    ],
+    "google/hdl/chisel/src/common/FifoIxO.scala": [
+      "google",
+      "hdl/chisel/src/common/FifoIxO.scala",
+      "cdcf4bbbc4964e681fa01213ed3122315214976b"
+    ],
+    "google/hdl/chisel/src/common/FifoX.scala": [
+      "google",
+      "hdl/chisel/src/common/FifoX.scala",
+      "279d68ce32908c68c705f27c10546aed5baf4ce6"
+    ],
+    "google/hdl/chisel/src/common/FifoXe.scala": [
+      "google",
+      "hdl/chisel/src/common/FifoXe.scala",
+      "77e15bcbd977353d0e34cb687f3dd9cb1ca8a068"
+    ],
+    "google/hdl/chisel/src/common/Fma.scala": [
+      "google",
+      "hdl/chisel/src/common/Fma.scala",
+      "7f1a2059398f2bf0d1a0d2d0f7105a58de53b931"
+    ],
+    "google/hdl/chisel/src/common/Fp.scala": [
+      "google",
+      "hdl/chisel/src/common/Fp.scala",
+      "419c8e26ebebd1f85771f1ae63557da17bb0e675"
+    ],
+    "google/hdl/chisel/src/common/IDiv.scala": [
+      "google",
+      "hdl/chisel/src/common/IDiv.scala",
+      "e78f712ac1fdcb0bc6215c6158f54fddce954250"
+    ],
+    "google/hdl/chisel/src/common/InstructionBuffer.scala": [
+      "google",
+      "hdl/chisel/src/common/InstructionBuffer.scala",
+      "bc8f0ecf7f9cbb5e5ba5d95ce15f5c20d6064bc2"
+    ],
+    "google/hdl/chisel/src/common/Library.scala": [
+      "google",
+      "hdl/chisel/src/common/Library.scala",
+      "b54accd8cafd755daf4a903e62181b3558413aa6"
+    ],
+    "google/hdl/chisel/src/common/MathUtil.scala": [
+      "google",
+      "hdl/chisel/src/common/MathUtil.scala",
+      "ff40ca54a7dcd430e89ce280cb8675396de0267f"
+    ],
+    "google/hdl/chisel/src/common/ScatterGather.scala": [
+      "google",
+      "hdl/chisel/src/common/ScatterGather.scala",
+      "4fcd73c1fb55d50c0eb440dd0deb99808c5d33c3"
+    ],
+    "google/hdl/chisel/src/common/Slice.scala": [
+      "google",
+      "hdl/chisel/src/common/Slice.scala",
+      "a53b4bc5667ff6706389d01b3548e66607190919"
+    ],
+    "google/hdl/chisel/src/coralnpu/AxiSlave.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/AxiSlave.scala",
+      "4a0cb71c76ed16c28aa9e7807432a1cbce2cab7f"
+    ],
+    "google/hdl/chisel/src/coralnpu/BUILD": [
+      "google",
+      "hdl/chisel/src/coralnpu/BUILD",
+      "98a2c5f180706f463e3ca93deb6eeb39ac82689a"
+    ],
+    "google/hdl/chisel/src/coralnpu/ClockGate.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/ClockGate.scala",
+      "8a85a21e1dd38e13fab3624da159067af3ae54e5"
+    ],
+    "google/hdl/chisel/src/coralnpu/Core.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/Core.scala",
+      "0c04b07eff29fbd5e7256efdd06747eb949d7f39"
+    ],
+    "google/hdl/chisel/src/coralnpu/CoreAxi.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/CoreAxi.scala",
+      "3e50da724737a4f7538d247a0e45b0084f04e718"
+    ],
+    "google/hdl/chisel/src/coralnpu/CoreAxiCSR.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/CoreAxiCSR.scala",
+      "fd9a061c572c3431e41d8ed2c5ee9c9bcab52241"
+    ],
+    "google/hdl/chisel/src/coralnpu/CoreTlul.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/CoreTlul.scala",
+      "bc666d2e2a8fe0b344e2229dc1af1f84ff73a96e"
+    ],
+    "google/hdl/chisel/src/coralnpu/DBus2Axi.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/DBus2Axi.scala",
+      "b9b3b24094f47e07891b4aab8bff65c41467e17e"
+    ],
+    "google/hdl/chisel/src/coralnpu/DBusMux.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/DBusMux.scala",
+      "c96d6a5140e2cacfc53b525b74d40d522d26c48c"
+    ],
+    "google/hdl/chisel/src/coralnpu/Fabric.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/Fabric.scala",
+      "4d2d984131333a4a0679ceb6c82297bc380c8ef4"
+    ],
+    "google/hdl/chisel/src/coralnpu/IBus2Axi.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/IBus2Axi.scala",
+      "2c72bf55adbd0c48d313f24be2d8e73928af0373"
+    ],
+    "google/hdl/chisel/src/coralnpu/Interfaces.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/Interfaces.scala",
+      "ddd1c232cc7b92f1f0b5fac2035fb0a7747773ca"
+    ],
+    "google/hdl/chisel/src/coralnpu/L1DCache.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/L1DCache.scala",
+      "3deaa666f93ee698fd467a4ae13d9b9d965bff18"
+    ],
+    "google/hdl/chisel/src/coralnpu/L1ICache.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/L1ICache.scala",
+      "081daa34ad180617e19c01759d144d6afb713a90"
+    ],
+    "google/hdl/chisel/src/coralnpu/Library.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/Library.scala",
+      "de3f03f77d52f60436e4b9b8565b4d4b85506916"
+    ],
+    "google/hdl/chisel/src/coralnpu/Parameters.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/Parameters.scala",
+      "1369b0734b3169be76b0f35d65c8ed103f1325af"
+    ],
+    "google/hdl/chisel/src/coralnpu/RetirementBuffer.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/RetirementBuffer.scala",
+      "64ddee97f25e570d60fbca6b69abc729d8a88f97"
+    ],
+    "google/hdl/chisel/src/coralnpu/RstSync.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/RstSync.scala",
+      "05aacdf2bee7e0d21942760f8e4ce5375adacd0d"
+    ],
+    "google/hdl/chisel/src/coralnpu/RvviTrace.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/RvviTrace.scala",
+      "c5e4e04d7b0def7a28c177d36353b93707edda46"
+    ],
+    "google/hdl/chisel/src/coralnpu/SRAM.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/SRAM.scala",
+      "495f9124c0eb1803256ed6655ca025b776a0f400"
+    ],
+    "google/hdl/chisel/src/coralnpu/SramNx128.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/SramNx128.scala",
+      "a779b8e82b174c053780ed61070a66a9853498ad"
+    ],
+    "google/hdl/chisel/src/coralnpu/Sram_12ffcp_128x128.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/Sram_12ffcp_128x128.scala",
+      "1f7ee849dcb9f2e2edb0ff7719edc545d2e6aa56"
+    ],
+    "google/hdl/chisel/src/coralnpu/Sram_2048x128.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/Sram_2048x128.scala",
+      "9a28c0893dc5c6415f3d8a94283415b4af894b98"
+    ],
+    "google/hdl/chisel/src/coralnpu/Sram_512x128.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/Sram_512x128.scala",
+      "74e3df30157c616028f09f491743cc26a9ea5c8f"
+    ],
+    "google/hdl/chisel/src/coralnpu/TCM.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/TCM.scala",
+      "b8de7939ce5355a63bcfa81c5db02cc362fc6534"
+    ],
+    "google/hdl/chisel/src/coralnpu/float/FloatCore.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/float/FloatCore.scala",
+      "4977dccef9b83fead42a6693b512ada5f8cf0a55"
+    ],
+    "google/hdl/chisel/src/coralnpu/float/FloatCoreInterface.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/float/FloatCoreInterface.scala",
+      "3a21d37152e3400c5ab01adba36b1b1ae6e0694c"
+    ],
+    "google/hdl/chisel/src/coralnpu/rvv/RvvAlu.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/rvv/RvvAlu.scala",
+      "b856577430b066940c5f1866cff2315fd92673e5"
+    ],
+    "google/hdl/chisel/src/coralnpu/rvv/RvvCore.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/rvv/RvvCore.scala",
+      "96920282bbe5fd4b85d86e9a43b599fcac35d593"
+    ],
+    "google/hdl/chisel/src/coralnpu/rvv/RvvDecode.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/rvv/RvvDecode.scala",
+      "4b537f6b06a2fbf11faf9275760a1decde4fcd9a"
+    ],
+    "google/hdl/chisel/src/coralnpu/rvv/RvvInterface.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/rvv/RvvInterface.scala",
+      "8d9be2abb8f173e395023adae00faa1ac10a5eef"
+    ],
+    "google/hdl/chisel/src/coralnpu/scalar/Alu.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/scalar/Alu.scala",
+      "1f1ac3aee31b1b7ab94219edb3e85d61f13daaf1"
+    ],
+    "google/hdl/chisel/src/coralnpu/scalar/Bru.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/scalar/Bru.scala",
+      "cb1f05d4c2573f7039d70f92f14dc6a447e61c85"
+    ],
+    "google/hdl/chisel/src/coralnpu/scalar/Csr.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/scalar/Csr.scala",
+      "c3e3982b166d60108c1d6f8f3d3a59b7515d08b5"
+    ],
+    "google/hdl/chisel/src/coralnpu/scalar/Debug.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/scalar/Debug.scala",
+      "38ec3b4dc369302b73836fe591bb22cc9d2134b9"
+    ],
+    "google/hdl/chisel/src/coralnpu/scalar/Decode.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/scalar/Decode.scala",
+      "ccdaa076fb1dbd9ee661b025f20fde2441853d76"
+    ],
+    "google/hdl/chisel/src/coralnpu/scalar/Dvu.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/scalar/Dvu.scala",
+      "03e6b561907a73e01e0a42e950979ffee12f4cac"
+    ],
+    "google/hdl/chisel/src/coralnpu/scalar/FRegfile.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/scalar/FRegfile.scala",
+      "ae7317746b52bb82eaa0a433192cfceea72e94f1"
+    ],
+    "google/hdl/chisel/src/coralnpu/scalar/FaultManager.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/scalar/FaultManager.scala",
+      "3621c967e0be15a81a69922c8e4bdb5a0f492de9"
+    ],
+    "google/hdl/chisel/src/coralnpu/scalar/Fetch.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/scalar/Fetch.scala",
+      "be77f3eaf7b9553d0d30c6adb75fc4de46d68cd9"
+    ],
+    "google/hdl/chisel/src/coralnpu/scalar/Fpu.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/scalar/Fpu.scala",
+      "1027eab735be813ca33d74b4871bcd1ab6d04c0c"
+    ],
+    "google/hdl/chisel/src/coralnpu/scalar/Lsu.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/scalar/Lsu.scala",
+      "d352ec58b2e9506721733707b353a4c24253030e"
+    ],
+    "google/hdl/chisel/src/coralnpu/scalar/Mlu.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/scalar/Mlu.scala",
+      "5ed1c5212c1f489020eea2d0ec5b609f82fd34d7"
+    ],
+    "google/hdl/chisel/src/coralnpu/scalar/Regfile.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/scalar/Regfile.scala",
+      "4cebb6b320cc548ff8dd7c2e1569241ac865e313"
+    ],
+    "google/hdl/chisel/src/coralnpu/scalar/SCore.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/scalar/SCore.scala",
+      "ed5da0d5af95e1da39b6d87df0cc0dbc79d8dde6"
+    ],
+    "google/hdl/chisel/src/coralnpu/scalar/UncachedFetch.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/scalar/UncachedFetch.scala",
+      "87d8c7e754e0c5c89167274d81df38adfae7c768"
+    ],
+    "google/hdl/chisel/src/coralnpu/vector/VAlu.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/vector/VAlu.scala",
+      "764d7c01f99c3a7cacccbe1b77913d5a75a7df94"
+    ],
+    "google/hdl/chisel/src/coralnpu/vector/VAluInt.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/vector/VAluInt.scala",
+      "9d8d5729f03704ef9b73e2ca6796b9c10c898764"
+    ],
+    "google/hdl/chisel/src/coralnpu/vector/VCmdq.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/vector/VCmdq.scala",
+      "9323d278d8f2e611dfd516b42b914696b1ac972f"
+    ],
+    "google/hdl/chisel/src/coralnpu/vector/VCommon.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/vector/VCommon.scala",
+      "7e6dd306a61811c6177e6129ba4a4f1ca98bc70b"
+    ],
+    "google/hdl/chisel/src/coralnpu/vector/VConvAlu.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/vector/VConvAlu.scala",
+      "34d3b6c0bced147f22140f3da5f17911126e42ce"
+    ],
+    "google/hdl/chisel/src/coralnpu/vector/VConvCtrl.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/vector/VConvCtrl.scala",
+      "0e4203585131df36aa1320aefd69ee56ffdf01f1"
+    ],
+    "google/hdl/chisel/src/coralnpu/vector/VCore.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/vector/VCore.scala",
+      "fc009d6f11192ad2b756284db6ef0851accbf6c5"
+    ],
+    "google/hdl/chisel/src/coralnpu/vector/VDecode.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/vector/VDecode.scala",
+      "90c1eac747865cd28d9a00195e866c9a549a681a"
+    ],
+    "google/hdl/chisel/src/coralnpu/vector/VDecodeInstruction.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/vector/VDecodeInstruction.scala",
+      "b7d8ef6acbab1c78dd491ede335f832e92bfab8c"
+    ],
+    "google/hdl/chisel/src/coralnpu/vector/VDecodeOp.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/vector/VDecodeOp.scala",
+      "30eb33dd06288add38d986d9bc321ca0cf8c6f71"
+    ],
+    "google/hdl/chisel/src/coralnpu/vector/VDot.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/vector/VDot.scala",
+      "5742f52f9d6a867abe91f11f40fd5e9f5184d156"
+    ],
+    "google/hdl/chisel/src/coralnpu/vector/VEncodeOp.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/vector/VEncodeOp.scala",
+      "6a7f25156f8f5a4963f54c74127150640fe50f31"
+    ],
+    "google/hdl/chisel/src/coralnpu/vector/VInst.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/vector/VInst.scala",
+      "3a1da56e7ac2cf0c0ce1ed9e2590ff095f687edf"
+    ],
+    "google/hdl/chisel/src/coralnpu/vector/VLdSt.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/vector/VLdSt.scala",
+      "ac30d3215ac1319c920fca34b5ec33216cfa734d"
+    ],
+    "google/hdl/chisel/src/coralnpu/vector/VRegfile.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/vector/VRegfile.scala",
+      "59b0d56ba46d7493bb0f948af55a639da0a7d287"
+    ],
+    "google/hdl/chisel/src/coralnpu/vector/VRegfileSegment.scala": [
+      "google",
+      "hdl/chisel/src/coralnpu/vector/VRegfileSegment.scala",
+      "33139ce45a8601c622d0100851c7011ecd84cea6"
+    ],
+    "google/hdl/verilog/ClockGate.sv": [
+      "google",
+      "hdl/verilog/ClockGate.sv",
+      "52a3aefffc81e9b13e902f8c819691dd9c80e7c2"
+    ],
+    "google/hdl/verilog/RstSync.sv": [
+      "google",
+      "hdl/verilog/RstSync.sv",
+      "4e200d99753a423db33640dfee905e34d28dfd23"
+    ],
+    "google/hdl/verilog/Sram_12ffcp_128x128.v": [
+      "google",
+      "hdl/verilog/Sram_12ffcp_128x128.v",
+      "eae8c66ce2b8c5c77030ad4bf37c0693b626dc00"
+    ],
+    "google/hdl/verilog/Sram_2048x128.v": [
+      "google",
+      "hdl/verilog/Sram_2048x128.v",
+      "4fb84e19fff8ea5f8e635e121d9ffc5bacae8e8e"
+    ],
+    "google/hdl/verilog/Sram_512x128.v": [
+      "google",
+      "hdl/verilog/Sram_512x128.v",
+      "63033b0dc4b15bcfb72f4b4eaa0977444580f7c1"
+    ],
+    "google/lib/BUILD": [
+      "google",
+      "lib/BUILD",
+      "863821ef682ee204f9213673a972141f9ea5ffa5"
+    ],
+    "google/rules/chisel.bzl": [
+      "google",
+      "rules/chisel.bzl",
+      "9169be3c2b3e0078742ff1b3b913970741b5326d"
+    ],
+    "google/rules/deps.bzl": [
+      "google",
+      "rules/deps.bzl",
+      "5956b434f45412f42c5620ba4aef18f4d85d4a30"
+    ],
+    "google/rules/repos.bzl": [
+      "google",
+      "rules/repos.bzl",
+      "bd99b3e230f3c2aa7bd397a517a287e12648e838"
+    ],
+    "google/third_party/cvfpu/0001-Fix-max_num_lanes-issue-in-DC.patch": [
+      "google",
+      "third_party/cvfpu/0001-Fix-max_num_lanes-issue-in-DC.patch",
+      "7e1fbc4bf882e27e7a70337aa052130104739f7e"
+    ],
+    "google/third_party/cvfpu/0002-Remove-SVH-includes.patch": [
+      "google",
+      "third_party/cvfpu/0002-Remove-SVH-includes.patch",
+      "b3ca52cd06c89a3be8152de818557c2462d958d7"
+    ],
+    "google/third_party/cvfpu/0003-Fill-in-unreachable-state-in-fpnew_divsqrt_th_32-fsm.patch": [
+      "google",
+      "third_party/cvfpu/0003-Fill-in-unreachable-state-in-fpnew_divsqrt_th_32-fsm.patch",
+      "9068ba0f006e6e9a0aa853dad71d901ed3eef92a"
+    ],
+    "google/third_party/rocket_chip/BUILD.bazel": [
+      "google",
+      "third_party/rocket_chip/BUILD.bazel",
+      "78386bf1c440169a43797c17daa04df96adcb64c"
+    ],
+    "google/utils/scm_info.py": [
+      "google",
+      "utils/scm_info.py",
+      "eb97e47a6334571ebcca3a26c8a1f501a890dc91"
+    ],
+    "rocket/LICENSE.Berkeley": [
+      "rocket",
+      "LICENSE.Berkeley",
+      "7cff15e402df2b76b6e205536446a850ff66e000"
+    ],
+    "rocket/LICENSE.SiFive": [
+      "rocket",
+      "LICENSE.SiFive",
+      "7e709337548a437d5ac680af73c15c1a38a28d0e"
+    ],
+    "rocket/LICENSE.jtag": [
+      "rocket",
+      "LICENSE.jtag",
+      "42304239d58bbae501539b54c084162c5a3dde18"
+    ],
+    "rocket/src/main/scala/util/AsyncQueue.scala": [
+      "rocket",
+      "src/main/scala/util/AsyncQueue.scala",
+      "713393ce9e3418a95cd2ebebbb8adaedc48b2d42"
+    ],
+    "rocket/src/main/scala/util/AsyncResetReg.scala": [
+      "rocket",
+      "src/main/scala/util/AsyncResetReg.scala",
+      "a687115d157636dda13499132de10a787fa994f1"
+    ],
+    "rocket/src/main/scala/util/Counters.scala": [
+      "rocket",
+      "src/main/scala/util/Counters.scala",
+      "e1a700c9e64697f81c69038e4a2229d1b9aa8a3f"
+    ],
+    "rocket/src/main/scala/util/Crossing.scala": [
+      "rocket",
+      "src/main/scala/util/Crossing.scala",
+      "70ace66c574c7841d4e5c9cfcc679fdb24ba7462"
+    ],
+    "rocket/src/main/scala/util/ShiftReg.scala": [
+      "rocket",
+      "src/main/scala/util/ShiftReg.scala",
+      "fb17892bcf23a46d99cbea1d24e1b8f4acf69706"
+    ],
+    "rocket/src/main/scala/util/SynchronizerReg.scala": [
+      "rocket",
+      "src/main/scala/util/SynchronizerReg.scala",
+      "18c0d94d3dcfb3ab305b9a3d033faef3bd70b629"
+    ],
+    "rocket/src/main/scala/util/package.scala": [
+      "rocket",
+      "src/main/scala/util/package.scala",
+      "6ca4961d580ae8a1fe81b325c25f7535cbc91a41"
+    ]
+  },
+  "resources": {
+    "ClockGate.sv": [
+      "google/hdl/verilog/ClockGate.sv",
+      "44e296eb6ee460563fb89554457efd6f266e3e2226cf82ba9ad54e57d6fed27b"
+    ],
+    "RstSync.sv": [
+      "google/hdl/verilog/RstSync.sv",
+      "65efb70dcfcf20f559432e21891caf727aa7e495045a3a86d13849b953dcbefe"
+    ],
+    "external/common_cells/include/common_cells/registers.svh": [
+      "common_cells/include/common_cells/registers.svh",
+      "4958be84265b95bf22983f5698d657239f1d9e4eae635163a63186b6b2a6ba08"
+    ],
+    "external/common_cells/src/cf_math_pkg.sv": [
+      "common_cells/src/cf_math_pkg.sv",
+      "afc32fcae21f6cbb834c5ee602a1aaee1b518fc436a86d4fe1b97942473d35c8"
+    ],
+    "external/common_cells/src/lzc.sv": [
+      "common_cells/src/lzc.sv",
+      "e7fa6f18ede3319eb46fcd249415bbad929f5a168ef2461ee0ca9789986b4612"
+    ],
+    "external/common_cells/src/rr_arb_tree.sv": [
+      "common_cells/src/rr_arb_tree.sv",
+      "a0df0ff9c26920f5bc17b4ed115600a4f0c745a62c0fb116c160c84abfc9191c"
+    ],
+    "external/cvfpu/src/fpnew_cast_multi.sv": [
+      "cvfpu/src/fpnew_cast_multi.sv",
+      "2691ac472fdebeb44f3b3cab42311fc24628a98a6126ca19859403136848b4bf"
+    ],
+    "external/cvfpu/src/fpnew_classifier.sv": [
+      "cvfpu/src/fpnew_classifier.sv",
+      "cfff43772aea7d918cb0ab3c2e0e996ea34b8740d8edb43f359582ce9978546f"
+    ],
+    "external/cvfpu/src/fpnew_divsqrt_multi.sv": [
+      "cvfpu/src/fpnew_divsqrt_multi.sv",
+      "20c9afb653247815c17bd0ea13ed2f2a7566dc4a4f1293822154b9510e202fc4"
+    ],
+    "external/cvfpu/src/fpnew_divsqrt_th_32.sv": [
+      "cvfpu/src/fpnew_divsqrt_th_32.sv",
+      "ef5b9f14084a06f21bbc526243cfd48d8ec8c5ca22263924d9942be7e1bdc5d3"
+    ],
+    "external/cvfpu/src/fpnew_fma.sv": [
+      "cvfpu/src/fpnew_fma.sv",
+      "1370426b50427ac5ebf0df68fcc8c638b6b5204a3f8d30ba0eb54ce03b8c3408"
+    ],
+    "external/cvfpu/src/fpnew_fma_multi.sv": [
+      "cvfpu/src/fpnew_fma_multi.sv",
+      "8e449075182c303251670a10f6763196f33efe18c96578b91fe6fcd9aacaee46"
+    ],
+    "external/cvfpu/src/fpnew_noncomp.sv": [
+      "cvfpu/src/fpnew_noncomp.sv",
+      "e9e8c6e9fc6d9e9b74c69452fba40d58e6d65ee29bb27920318f9016e6899f76"
+    ],
+    "external/cvfpu/src/fpnew_opgroup_block.sv": [
+      "cvfpu/src/fpnew_opgroup_block.sv",
+      "20ba29a7d160470bd29206de04a3be265d1f0c137be73a2673fddc8d75f7557b"
+    ],
+    "external/cvfpu/src/fpnew_opgroup_fmt_slice.sv": [
+      "cvfpu/src/fpnew_opgroup_fmt_slice.sv",
+      "0f3e60cba5dfb4a5547b6c5945185bde57e7b5f5fbd891b6ab1465f0f3cfd7ec"
+    ],
+    "external/cvfpu/src/fpnew_opgroup_multifmt_slice.sv": [
+      "cvfpu/src/fpnew_opgroup_multifmt_slice.sv",
+      "ff42668de27c29048b65ae60b2cfcff481929b0f9bb681ddc39d4d270000da15"
+    ],
+    "external/cvfpu/src/fpnew_pkg.sv": [
+      "cvfpu/src/fpnew_pkg.sv",
+      "e47424761dec16cc1b70d59ec5f32b49a2a3017f63eea8ca22bfea4727f09d45"
+    ],
+    "external/cvfpu/src/fpnew_rounding.sv": [
+      "cvfpu/src/fpnew_rounding.sv",
+      "67d0a15d9e418159eea18a4b521e5d30a563f251e058049041cb2a0cbb0327bd"
+    ],
+    "external/cvfpu/src/fpnew_top.sv": [
+      "cvfpu/src/fpnew_top.sv",
+      "3a2ae45ff95ca1e6a377b312cca0f04b9d75524fe17bed9cbe648319fa83ffda"
+    ],
+    "external/cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/clk/rtl/gated_clk_cell.v": [
+      "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/clk/rtl/gated_clk_cell.v",
+      "22a4a5f41c7733bd4935adc8a036870a110a8e2f2a70f1f3cf64476b7a49eb9e"
+    ],
+    "external/cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_ctrl.v": [
+      "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_ctrl.v",
+      "082c8019b9191c700eeef514e1879b808f77acb85c825f0706f121151821b827"
+    ],
+    "external/cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_ff1.v": [
+      "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_ff1.v",
+      "1338016c22e25d93288bc7ade14c07a9f21d29c3d1541863787cc6ce96d4e49c"
+    ],
+    "external/cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_pack_single.v": [
+      "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_pack_single.v",
+      "e30b8a6d666bcce6d1fc2922c939aabb138a5ace4471c7f17c165ae7c89e67ec"
+    ],
+    "external/cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_prepare.v": [
+      "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_prepare.v",
+      "18cc2887533030d2049a518c0ad6b7afce03485d239bf6444b2e2a1f4c185339"
+    ],
+    "external/cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_round_single.v": [
+      "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_round_single.v",
+      "ba09bdc5e5b1bdfec7698f1bfdc6473bef5e7bdc2dfce884d9bc0dcb24855f1a"
+    ],
+    "external/cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_special.v": [
+      "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_special.v",
+      "dc74933f7b288a66240d1bbc7a6b8838d1bb819f9b08802d27b5846f64187ee3"
+    ],
+    "external/cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_srt_single.v": [
+      "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_srt_single.v",
+      "a336b8c70e5afc188122ededfa90b1d1390a2cdb974c8a1633a5f8861062c89b"
+    ],
+    "external/cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_top.v": [
+      "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_top.v",
+      "029a9a42c1a82501ce5a4cb546b399f5de922b0be7b8ce3bd9cee370ca90dbe8"
+    ],
+    "external/cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fpu/rtl/pa_fpu_dp.v": [
+      "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fpu/rtl/pa_fpu_dp.v",
+      "904561370d3130ca05d5a57a153b153af1b342c8bb8f9cd872e27c3975dfa4c8"
+    ],
+    "external/cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fpu/rtl/pa_fpu_frbus.v": [
+      "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fpu/rtl/pa_fpu_frbus.v",
+      "d347df146bae61e7b098d1d680baf06f0dc4f76779d39023708b49ba86832605"
+    ],
+    "external/cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fpu/rtl/pa_fpu_src_type.v": [
+      "cvfpu/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fpu/rtl/pa_fpu_src_type.v",
+      "2f31dbe04cb7f151a76eca5c698eddae8eaa773bf94f8906582762cd146cd4a7"
+    ],
+    "hdl/verilog/Sram_12ffcp_128x128.v": [
+      "google/hdl/verilog/Sram_12ffcp_128x128.v",
+      "536b386a5e5a358dea7c00927a24036793fccc20033fd573ac3ebec8d2e0a9ad"
+    ],
+    "hdl/verilog/Sram_2048x128.v": [
+      "google/hdl/verilog/Sram_2048x128.v",
+      "4832fff98d8ed749a8565ce4eb2e32e290ba343f68d85377ca5389551b3b5ba6"
+    ],
+    "hdl/verilog/Sram_512x128.v": [
+      "google/hdl/verilog/Sram_512x128.v",
+      "e4f70f8a9861cc914de6fa35381a6747a5b0ec8be6606339a626fa24294d47e3"
+    ]
+  },
+  "revision_source_sha256": "bc6ff55e534eeb08eb710bdfabc031e1d160b7b5e555ee63970a733e4d7ae5bb",
+  "scala": [
+    "diplomacy/diplomacy/src/diplomacy/nodes/HeterogeneousBag.scala",
+    "rocket/src/main/scala/util/AsyncQueue.scala",
+    "rocket/src/main/scala/util/AsyncResetReg.scala",
+    "rocket/src/main/scala/util/Counters.scala",
+    "rocket/src/main/scala/util/Crossing.scala",
+    "rocket/src/main/scala/util/ShiftReg.scala",
+    "rocket/src/main/scala/util/SynchronizerReg.scala",
+    "rocket/src/main/scala/util/package.scala",
+    "gen/ScmInfo.scala",
+    "google/hdl/chisel/src/bus/Axi.scala",
+    "google/hdl/chisel/src/bus/Axi2TLUL.scala",
+    "google/hdl/chisel/src/bus/CoralNPUMemIO.scala",
+    "google/hdl/chisel/src/bus/CoralNPUToTlul.scala",
+    "google/hdl/chisel/src/bus/SecdedEncoderTestbench.scala",
+    "google/hdl/chisel/src/bus/Spi2TLUL.scala",
+    "google/hdl/chisel/src/bus/TLUL2Axi.scala",
+    "google/hdl/chisel/src/bus/TileLinkUL.scala",
+    "google/hdl/chisel/src/bus/TlulFifoAsync.scala",
+    "google/hdl/chisel/src/bus/TlulFifoSync.scala",
+    "google/hdl/chisel/src/bus/TlulIntegrity.scala",
+    "google/hdl/chisel/src/bus/TlulIntegrityTestbench.scala",
+    "google/hdl/chisel/src/bus/TlulSocket1N.scala",
+    "google/hdl/chisel/src/bus/TlulSocketM1.scala",
+    "google/hdl/chisel/src/bus/TlulWidthBridge.scala",
+    "google/hdl/chisel/src/common/Aligner.scala",
+    "google/hdl/chisel/src/common/CircularBufferMulti.scala",
+    "google/hdl/chisel/src/common/CoralNPUArbiter.scala",
+    "google/hdl/chisel/src/common/Fifo.scala",
+    "google/hdl/chisel/src/common/FifoIxO.scala",
+    "google/hdl/chisel/src/common/FifoX.scala",
+    "google/hdl/chisel/src/common/FifoXe.scala",
+    "google/hdl/chisel/src/common/Fma.scala",
+    "google/hdl/chisel/src/common/Fp.scala",
+    "google/hdl/chisel/src/common/IDiv.scala",
+    "google/hdl/chisel/src/common/InstructionBuffer.scala",
+    "google/hdl/chisel/src/common/Library.scala",
+    "google/hdl/chisel/src/common/MathUtil.scala",
+    "google/hdl/chisel/src/common/ScatterGather.scala",
+    "google/hdl/chisel/src/common/Slice.scala",
+    "google/hdl/chisel/src/coralnpu/AxiSlave.scala",
+    "google/hdl/chisel/src/coralnpu/ClockGate.scala",
+    "google/hdl/chisel/src/coralnpu/Core.scala",
+    "google/hdl/chisel/src/coralnpu/CoreAxi.scala",
+    "google/hdl/chisel/src/coralnpu/CoreAxiCSR.scala",
+    "google/hdl/chisel/src/coralnpu/CoreTlul.scala",
+    "google/hdl/chisel/src/coralnpu/DBus2Axi.scala",
+    "google/hdl/chisel/src/coralnpu/DBusMux.scala",
+    "google/hdl/chisel/src/coralnpu/Fabric.scala",
+    "google/hdl/chisel/src/coralnpu/IBus2Axi.scala",
+    "google/hdl/chisel/src/coralnpu/Interfaces.scala",
+    "google/hdl/chisel/src/coralnpu/L1DCache.scala",
+    "google/hdl/chisel/src/coralnpu/L1ICache.scala",
+    "google/hdl/chisel/src/coralnpu/Library.scala",
+    "google/hdl/chisel/src/coralnpu/Parameters.scala",
+    "google/hdl/chisel/src/coralnpu/RetirementBuffer.scala",
+    "google/hdl/chisel/src/coralnpu/RstSync.scala",
+    "google/hdl/chisel/src/coralnpu/RvviTrace.scala",
+    "google/hdl/chisel/src/coralnpu/SRAM.scala",
+    "google/hdl/chisel/src/coralnpu/SramNx128.scala",
+    "google/hdl/chisel/src/coralnpu/Sram_12ffcp_128x128.scala",
+    "google/hdl/chisel/src/coralnpu/Sram_2048x128.scala",
+    "google/hdl/chisel/src/coralnpu/Sram_512x128.scala",
+    "google/hdl/chisel/src/coralnpu/TCM.scala",
+    "google/hdl/chisel/src/coralnpu/float/FloatCore.scala",
+    "google/hdl/chisel/src/coralnpu/float/FloatCoreInterface.scala",
+    "google/hdl/chisel/src/coralnpu/rvv/RvvAlu.scala",
+    "google/hdl/chisel/src/coralnpu/rvv/RvvCore.scala",
+    "google/hdl/chisel/src/coralnpu/rvv/RvvDecode.scala",
+    "google/hdl/chisel/src/coralnpu/rvv/RvvInterface.scala",
+    "google/hdl/chisel/src/coralnpu/scalar/Alu.scala",
+    "google/hdl/chisel/src/coralnpu/scalar/Bru.scala",
+    "google/hdl/chisel/src/coralnpu/scalar/Csr.scala",
+    "google/hdl/chisel/src/coralnpu/scalar/Debug.scala",
+    "google/hdl/chisel/src/coralnpu/scalar/Decode.scala",
+    "google/hdl/chisel/src/coralnpu/scalar/Dvu.scala",
+    "google/hdl/chisel/src/coralnpu/scalar/FRegfile.scala",
+    "google/hdl/chisel/src/coralnpu/scalar/FaultManager.scala",
+    "google/hdl/chisel/src/coralnpu/scalar/Fetch.scala",
+    "google/hdl/chisel/src/coralnpu/scalar/Fpu.scala",
+    "google/hdl/chisel/src/coralnpu/scalar/Lsu.scala",
+    "google/hdl/chisel/src/coralnpu/scalar/Mlu.scala",
+    "google/hdl/chisel/src/coralnpu/scalar/Regfile.scala",
+    "google/hdl/chisel/src/coralnpu/scalar/SCore.scala",
+    "google/hdl/chisel/src/coralnpu/scalar/UncachedFetch.scala",
+    "google/hdl/chisel/src/coralnpu/vector/VAlu.scala",
+    "google/hdl/chisel/src/coralnpu/vector/VAluInt.scala",
+    "google/hdl/chisel/src/coralnpu/vector/VCmdq.scala",
+    "google/hdl/chisel/src/coralnpu/vector/VCommon.scala",
+    "google/hdl/chisel/src/coralnpu/vector/VConvAlu.scala",
+    "google/hdl/chisel/src/coralnpu/vector/VConvCtrl.scala",
+    "google/hdl/chisel/src/coralnpu/vector/VCore.scala",
+    "google/hdl/chisel/src/coralnpu/vector/VDecode.scala",
+    "google/hdl/chisel/src/coralnpu/vector/VDecodeInstruction.scala",
+    "google/hdl/chisel/src/coralnpu/vector/VDecodeOp.scala",
+    "google/hdl/chisel/src/coralnpu/vector/VDot.scala",
+    "google/hdl/chisel/src/coralnpu/vector/VEncodeOp.scala",
+    "google/hdl/chisel/src/coralnpu/vector/VInst.scala",
+    "google/hdl/chisel/src/coralnpu/vector/VLdSt.scala",
+    "google/hdl/chisel/src/coralnpu/vector/VRegfile.scala",
+    "google/hdl/chisel/src/coralnpu/vector/VRegfileSegment.scala"
+  ],
+  "schema": 1,
+  "target": {
+    "flags": [
+      "--enableFetchL0=False",
+      "--fetchDataBits=128",
+      "--lsuDataBits=128",
+      "--enableVector=False",
+      "--enableFloat=True",
+      "--moduleName=CoreMini",
+      "--useAxi"
+    ],
+    "main": "coralnpu.EmitCore"
+  },
+  "tools": {
+    "firtool": {
+      "linux-x64": [
+        "org.chipsalliance/llvm-firtool/linux-x64/bin/firtool",
+        "911231835687e7ad5e7a466bdcdb53c847a670d9d811f9b52ec69dfcfe72ce22"
+      ],
+      "macos-x64": [
+        "org.chipsalliance/llvm-firtool/macos-x64/bin/firtool",
+        "2f0c191efcbfe83750ed59c82c6832bb032e1ff7ed82abe9be74c993c4dc71cc"
+      ],
+      "windows-x64": [
+        "org.chipsalliance/llvm-firtool/windows-x64/bin/firtool",
+        "b111e78b1cb04a2d0a0432dcedbfd863924de01123bad4639aaabfbf4591e143"
+      ]
+    },
+    "jars": {
+      "com_github_scopt": [
+        "com/github/scopt/scopt_2.13/3.7.1/scopt_2.13-3.7.1.jar",
+        "6592cd15368f6e26d1d73f81ed5bc93cf0dea713b8b2936a8f2f0edd3b392820"
+      ],
+      "com_lihaoyi_geny": [
+        "com/lihaoyi/geny_2.13/0.7.1/geny_2.13-0.7.1.jar",
+        "fc01dab696f7b84ba5ac28bbf2e60d8bcbd9ab96717e50fdbeb4e8acf3452a56"
+      ],
+      "com_lihaoyi_os_lib": [
+        "com/lihaoyi/os-lib_2.13/0.8.1/os-lib_2.13-0.8.1.jar",
+        "5036c31a889a702a107f30124efb5fd8ca462818723db001e96494c4360ff96f"
+      ],
+      "com_lihaoyi_upickle": [
+        "com/lihaoyi/upickle_2.13/2.0.0/upickle_2.13-2.0.0.jar",
+        "e372ec234360a794eca87124a52a7bfbea4c13556ba3c5eada5243733b6bb77f"
+      ],
+      "com_outr_moduload": [
+        "com/outr/moduload_2.13/1.1.7/moduload_2.13-1.1.7.jar",
+        "53bdf91631e018b2cbb3a96151d34576d8c7551288a398444fc4ce6e1fbdbea1"
+      ],
+      "com_outr_scribe": [
+        "com/outr/scribe_2.13/3.15.2/scribe_2.13-3.15.2.jar",
+        "d65a5e43cb562ea93f32663f0512e21bc6f4118467003c1c146016e456784898"
+      ],
+      "com_thoughtworks_paranamer": [
+        "com/thoughtworks/paranamer/paranamer/2.8/paranamer-2.8.jar",
+        "688cb118a6021d819138e855208c956031688be4b47a24bb615becc63acedf07"
+      ],
+      "io_github_alexarchambault_data_class": [
+        "io/github/alexarchambault/data-class_2.13/0.2.5/data-class_2.13-0.2.5.jar",
+        "debdf4eca3430173c5af8300276e194437b2c6c6608aca3a285fd3d98be54ce7"
+      ],
+      "net_jcazevedo_moultingyaml": [
+        "net/jcazevedo/moultingyaml_2.13/0.4.2/moultingyaml_2.13-0.4.2.jar",
+        "a304da2389f760f1a36513d8b10ba546d50243cf0b94415ea2a76906114d7197"
+      ],
+      "org_apache_commons_commons_lang3": [
+        "org/apache/commons/commons-lang3/3.11/commons-lang3-3.11.jar",
+        "4ee380259c068d1dbe9e84ab52186f2acd65de067ec09beff731fca1697fdb16"
+      ],
+      "org_apache_commons_commons_text": [
+        "org/apache/commons/commons-text/1.10.0/commons-text-1.10.0.jar",
+        "770cd903fa7b604d1f7ef7ba17f84108667294b2b478be8ed1af3bffb4ae0018"
+      ],
+      "org_chipsalliance_chisel": [
+        "org/chipsalliance/chisel_2.13/7.0.0-RC1/chisel_2.13-7.0.0-RC1.jar",
+        "2d807710cd655b4a9adfeb5211f1b288558e09707d912817d320a16ecae5630b"
+      ],
+      "org_chipsalliance_chisel_plugin": [
+        "org/chipsalliance/chisel-plugin_2.13.6/7.0.0-RC1/chisel-plugin_2.13.6-7.0.0-RC1.jar",
+        "f8ba4dea4cfcd28927bff4249758d690a85e3c59abf05c1b0105b2e7c692606a"
+      ],
+      "org_chipsalliance_firtool_resolver": [
+        "org/chipsalliance/firtool-resolver_2.13/2.0.0/firtool-resolver_2.13-2.0.0.jar",
+        "dab7354296f5b39de45c5b300fba33061ee70b9cae6f8994ad1ce00afa9a6f3d"
+      ],
+      "org_json4s_json4s_ast": [
+        "org/json4s/json4s-ast_2.13/4.0.6/json4s-ast_2.13-4.0.6.jar",
+        "c9fa3c4799615ebf299f616e4817efd16dcff341e1ee04e51e741d8add68bb43"
+      ],
+      "org_json4s_json4s_core": [
+        "org/json4s/json4s-core_2.13/4.0.6/json4s-core_2.13-4.0.6.jar",
+        "7f7a6b7802a05d75a7612d0f5c54832bd473a7c60118192713f45d80d1d51e71"
+      ],
+      "org_json4s_json4s_native": [
+        "org/json4s/json4s-native_2.13/4.0.6/json4s-native_2.13-4.0.6.jar",
+        "f7089df299f43c6f76cfa2876d3a9cf9fd4d983e952f6ecfe11ed4b5f129e0c6"
+      ],
+      "org_json4s_json4s_scalap": [
+        "org/json4s/json4s-scalap_2.13/4.0.6/json4s-scalap_2.13-4.0.6.jar",
+        "4ff2f359e2a6595d7b709ca1de43ed6da8c2cf67fe8b78f334e10f27c21c4361"
+      ],
+      "org_scala_lang_scala_reflect": [
+        "org/scala-lang/scala-reflect/2.13.11/scala-reflect-2.13.11.jar",
+        "6a46ed9b333857e8b5ea668bb254ed8e47dacd1116bf53ade9467aa4ae8f1818"
+      ],
+      "scala-compiler": [
+        "org/scala-lang/scala-compiler/2.13.11/scala-compiler-2.13.11.jar",
+        "c5a14770370e73a69367b131da1533890200b1e2aa70643b73f9ff31ef2e69ec"
+      ],
+      "scala-library": [
+        "org/scala-lang/scala-library/2.13.11/scala-library-2.13.11.jar",
+        "71853291f61bda32786a866533361cae474344f5b2772a379179b02112444ed3"
+      ]
+    }
+  }
+}

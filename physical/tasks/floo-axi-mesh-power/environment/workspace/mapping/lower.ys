@@ -1,0 +1,3 @@
+read_slang --top floo_mesh_router --single-unit --compat=vcs --ignore-assertions -DSYNTHESIS -IFlooNoC/hw/include -Iaxi/include -Icommon_cells/include -y FlooNoC/hw -y axi/src -y common_cells/src -y tech_cells_generic/src/rtl -Y .sv common_cells/src/cc_pkg.sv axi/src/axi_pkg.sv FlooNoC/hw/floo_pkg.sv generated/floo_axi_mesh_noc_pkg.sv router.sv
+hierarchy -check -top floo_mesh_router
+write_rtlil router.il

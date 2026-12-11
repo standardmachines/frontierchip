@@ -1,0 +1,12 @@
+Run python3 workload/check_mapped.py from the public input directory. The command
+authenticates the GcdWrapper netlist against its normalization receipt, moves
+27,788 scalar polarity-wire declarations ahead of their uses in a temporary
+copy, and drives the mapped SKY130 cells through the pin-level JTAG testbench.
+CORE_HALF_NS sets the core half-period in nanoseconds and defaults to 50.
+
+The physical assignment uses the six published operand pairs in
+workload/collection_inputs.hex. The pairs exercise both orders of a small
+example, consecutive large Fibonacci numbers and three dense near-1,024-bit
+coprime inputs drawn with the hardware authors' fixed seed. Each of the six
+2,049-bit scan words must report completion and two signed 1,024-bit
+coefficients satisfying a*x + b*y = gcd(a,b) in arbitrary-precision arithmetic.

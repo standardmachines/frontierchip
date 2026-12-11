@@ -1,0 +1,94 @@
+{
+  "available_sites": 13297103,
+  "dbu_per_um": 2000,
+  "die_um": [
+    0,
+    0,
+    3120.0,
+    3120.0
+  ],
+  "distinct_row_levels": 2226,
+  "fixed_macro_orientation": "N",
+  "fixed_macros": 261,
+  "fixed_signal_pin_directions": {
+    "INPUT": 125,
+    "OUTPUT": 238
+  },
+  "fixed_signal_pins": 363,
+  "fixed_supply_pins": 2,
+  "geometry_manifest_sha256": "83aab4cbdc302d540a371729bc40207d8db02f67a8d8fd1415e09445964a80fd",
+  "halo_um": [
+    22.4,
+    15.12
+  ],
+  "lef_sram_area_um2": 3611348.202,
+  "lef_standard_cell_area_um2": 1048554.976,
+  "placeable_row_area_um2": 3537029.398,
+  "power": {
+    "VDD": {
+      "M1_row_rail_segments": 13232,
+      "M1_to_M4_stacks": 17808,
+      "M4_macro_fingers_contacted": 7173,
+      "M4_trunk_to_M5_strap_contacts": 288,
+      "M4_trunks": 16,
+      "M5_straps": 18,
+      "M7_external_supply_pins_connected": 1,
+      "sram_instances_connected": 261,
+      "total_vias": 60887
+    },
+    "VSS": {
+      "M1_row_rail_segments": 13245,
+      "M1_to_M4_stacks": 17824,
+      "M4_macro_fingers_contacted": 7221,
+      "M4_trunk_to_M5_strap_contacts": 288,
+      "M4_trunks": 16,
+      "M5_straps": 18,
+      "M7_external_supply_pins_connected": 1,
+      "sram_instances_connected": 261,
+      "total_vias": 60983
+    }
+  },
+  "row_extent_um": [
+    1.14,
+    1.4,
+    3118.85,
+    3117.8
+  ],
+  "rows_after_sram_halo_cut": 26737,
+  "scope": "Geometric DEF readback. Every standard-cell row segment and every LEF M4 SRAM supply finger has a checked via-and-metal path to the correct M7 terminal. Combined with mapped.v by instance and pin identity. Electrical supply for standard cells uses wildcard terminal binding and followpin rails when placed. Native import, electrical signoff, detailed routing, IR/EM, functional evaluation and timing are unmeasured.",
+  "signal_route_count": 0,
+  "site_um": [
+    0.19,
+    1.4
+  ],
+  "sram_dimensions_um": {
+    "fakeram45_1024x32": [
+      152.19,
+      107.8
+    ],
+    "fakeram45_512x64": [
+      152.57,
+      113.4
+    ],
+    "fakeram45_64x28": [
+      20.14,
+      61.6
+    ],
+    "fakeram45_64x32": [
+      20.14,
+      61.6
+    ]
+  },
+  "sram_master_counts": {
+    "fakeram45_1024x32": 149,
+    "fakeram45_512x64": 64,
+    "fakeram45_64x28": 24,
+    "fakeram45_64x32": 24
+  },
+  "standard_cell_instances_in_mapped_verilog": 638207,
+  "standard_cell_locations_in_def": 0,
+  "standard_cell_row_utilization": 0.29645073817958695,
+  "theoretical_halo_area_um2": 6152373.2564,
+  "top": "ChipTop",
+  "track_patterns": 20
+}

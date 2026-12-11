@@ -1,0 +1,4649 @@
+{
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/author/xgcd/hardware/extended_gcd/update_bezout.py",
+      "sha256": "606c59e53aa3225246ba7f65e0ebee3d2cb1e977bddd1a768656c14b1e5dd7a5",
+      "size": 209731
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "812db1cf0cf7408cc276f3abce2f8027f9ea1a46f23356935655d304a6a56262",
+      "size": 380279769
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/geometry/initial.def",
+      "sha256": "874bfc30053beef5c1c797fcbcc0266746b4a91d960e59751189112ad71c12f3",
+      "size": 83183
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped/netlist.v",
+      "sha256": "c86aaad3518db2c3838763110fe06b6e0315879d86b4e7c61fa75c3afc06a20f",
+      "size": 195209679
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/user_project_wrapper.v.gz",
+      "sha256": "8af6a16b8a1a66b1ce5e4243e8e33a650f1387dca06ff900a99822d85a3fd566",
+      "size": 16899861
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a211o/sky130_fd_sc_hd__a211o.functional.v",
+      "sha256": "0edf23718e8566a767a9986887b132bd533ee987905ee2981899bf65ce2b2d65",
+      "size": 1443
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a211o/sky130_fd_sc_hd__a211o.v",
+      "sha256": "5d612c758067d55bd7e9842dc3f948aaad25cfa8ad3fac2e54c7f4cb395fe527",
+      "size": 1408
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a211o/sky130_fd_sc_hd__a211o_1.v",
+      "sha256": "90d2f08f6a16b6452f4f2fccf16bec1efadd105177af0bdc8c0cb7150019143a",
+      "size": 2348
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a211oi/sky130_fd_sc_hd__a211oi.functional.v",
+      "sha256": "a0e3b5ccbd644957b373a0c1d0426a3ca77c60b3d21cb1f09379bd616e4e39bb",
+      "size": 1457
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a211oi/sky130_fd_sc_hd__a211oi.v",
+      "sha256": "0ce47e9c126ec6a11cf1484d86cf0cceb0afe5964869fa87b5b8b9c3d85e6b1c",
+      "size": 1419
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a211oi/sky130_fd_sc_hd__a211oi_1.v",
+      "sha256": "b39bc748a08d68a13f0219cd623e3da19f3021d49b33454231a812a9edd078b5",
+      "size": 2361
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a211oi/sky130_fd_sc_hd__a211oi_2.v",
+      "sha256": "9856b0c0841e8e1bb3be2cdb6ccad8931284c005288ec9500ed913bf663c6ccb",
+      "size": 2361
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21bo/sky130_fd_sc_hd__a21bo.functional.v",
+      "sha256": "28a3484f128610bd36d36bb869581cddb7fe2a49f15b434f9ba20098b208bff4",
+      "size": 1483
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21bo/sky130_fd_sc_hd__a21bo.v",
+      "sha256": "11642df2fd015a7d49c57c5e7dc933d60b3df3fa6676e83a6bbe51fb2abd7893",
+      "size": 1438
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21bo/sky130_fd_sc_hd__a21bo_2.v",
+      "sha256": "d69448507279b98469c3821f4e93b75aec25e3694e02ea3dca39ccf5a4327d0f",
+      "size": 2318
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21boi/sky130_fd_sc_hd__a21boi.functional.v",
+      "sha256": "49729592d470e9c6f13f017c70ed580a1c20484895f873c231b60bc459720a05",
+      "size": 1543
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21boi/sky130_fd_sc_hd__a21boi.v",
+      "sha256": "60924c317c3f953dd2e307fa449f0dc5dbad7bd60b20211134aa0ccac3a739b1",
+      "size": 1450
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21boi/sky130_fd_sc_hd__a21boi_0.v",
+      "sha256": "12e4efe8657d95c8a069c90d246b6e491bea167a999142d772a92650f36058f4",
+      "size": 2332
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21boi/sky130_fd_sc_hd__a21boi_1.v",
+      "sha256": "a8d33bece73c21a7dfc1ce55d0847f99784267237cf70414518042b85c06caff",
+      "size": 2332
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21boi/sky130_fd_sc_hd__a21boi_2.v",
+      "sha256": "2a4e73a0e60fc5f5b22204a766cf22dee1bf70dc9b485090ef4badd858605a68",
+      "size": 2332
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21boi/sky130_fd_sc_hd__a21boi_4.v",
+      "sha256": "85f12f4bb65f3bc0ca7a1db488ce4fd27b6faabe2fb8236ed157c86097caf105",
+      "size": 2332
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21o/sky130_fd_sc_hd__a21o.functional.v",
+      "sha256": "ef3651349ea2e50f38284e2b04ac547a219631ee19907ad1b2ec4d43aa4b56a5",
+      "size": 1406
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21o/sky130_fd_sc_hd__a21o.v",
+      "sha256": "73de7a844045956e62747dbc796d532fc7c3883bfcf3e9a04075853bb95c176b",
+      "size": 1394
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21o/sky130_fd_sc_hd__a21o_1.v",
+      "sha256": "25b653c8badb1c5212b91f30d01a7ab241c42853b29b805c771d2b9eefaba4bc",
+      "size": 2248
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21o/sky130_fd_sc_hd__a21o_2.v",
+      "sha256": "74e647331b5aca233e1881f2782648506f7a1ab102120f4f532eab4b7b01e532",
+      "size": 2248
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21o/sky130_fd_sc_hd__a21o_4.v",
+      "sha256": "9bc7676a633d5c5e3f0da405e7bfd4c21b56f0eb8bff667c8ac2de1d902fed5f",
+      "size": 2248
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21oi/sky130_fd_sc_hd__a21oi.functional.v",
+      "sha256": "254ba316e323806ee5bf9dc3296692986647d8aeec56cab1979e4c741423327a",
+      "size": 1420
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21oi/sky130_fd_sc_hd__a21oi.v",
+      "sha256": "cb182f04d99176a98174bb875982f574f0ec153aa18b318ebfa023125bb1e87d",
+      "size": 1405
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21oi/sky130_fd_sc_hd__a21oi_1.v",
+      "sha256": "4a598c814ccce4c70c3a2d5a95573619575924a59a4ac9cf0b870471cc31e1fa",
+      "size": 2261
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21oi/sky130_fd_sc_hd__a21oi_2.v",
+      "sha256": "e86a64c83218553a688dd1d1b44fb39ff997131806643d1da6f21ed8a1bc7c77",
+      "size": 2261
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a21oi/sky130_fd_sc_hd__a21oi_4.v",
+      "sha256": "f7a029b74e81ae2041a2519cdc517bb9171480b70bded3c8e86b12644e440e0d",
+      "size": 2261
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a221oi/sky130_fd_sc_hd__a221oi.functional.v",
+      "sha256": "750f040c298d1e29afa979dd243d2469450a1a7bb05a9ab85889df5c98744da6",
+      "size": 1582
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a221oi/sky130_fd_sc_hd__a221oi.v",
+      "sha256": "616510065168b6193b41e160c4efb248c99a59a68ea0cce66b7f4b6976d53027",
+      "size": 1431
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a221oi/sky130_fd_sc_hd__a221oi_1.v",
+      "sha256": "8afc306bfe0662abda6c49edcfe6091703496b27c96508c3c8a1004a514260b8",
+      "size": 2457
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a221oi/sky130_fd_sc_hd__a221oi_2.v",
+      "sha256": "f76cb2ff1d3a030e683131de18526442fca5831e077a99f13b9faad653cbc62c",
+      "size": 2457
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a222oi/sky130_fd_sc_hd__a222oi.functional.v",
+      "sha256": "5c6c5cc6372dd504cdf302a0eccd201ff85f24d51f58e671cbd04ba73ee8bbec",
+      "size": 1735
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a222oi/sky130_fd_sc_hd__a222oi.v",
+      "sha256": "44cd7f7c576df0e1fd24095108ee249d9a72fc098658373db808a305566d8d98",
+      "size": 1432
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a222oi/sky130_fd_sc_hd__a222oi_1.v",
+      "sha256": "0ee389618c23d55c97183f581ff6ebdf57fae1b00ea26d66211fde4816b11b86",
+      "size": 2542
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a22o/sky130_fd_sc_hd__a22o.functional.v",
+      "sha256": "b14394ee95af7af686492f1e052b085ecc7dbde6716cac7da929de93093ff328",
+      "size": 1511
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a22o/sky130_fd_sc_hd__a22o.v",
+      "sha256": "ecef7b27d00147a6684e29c3d8c980232451c867f8be10a72ed0a4950e1f7bc0",
+      "size": 1401
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a22o/sky130_fd_sc_hd__a22o_1.v",
+      "sha256": "6e6399f21fbaee3cead4570b77f7729430e36fa3540aa7d30ef8b5781924f638",
+      "size": 2339
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a22o/sky130_fd_sc_hd__a22o_2.v",
+      "sha256": "304a80ed60a514543bc6b564ff1d746d2db2cf6e5d89f7bdd7ce5623a00f1644",
+      "size": 2339
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a22o/sky130_fd_sc_hd__a22o_4.v",
+      "sha256": "13b9ad2f441b935946665eaceff3c8e8ad55dca6a2b540c00e145de027e7dd0a",
+      "size": 2339
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a22oi/sky130_fd_sc_hd__a22oi.functional.v",
+      "sha256": "1348f4085d3f1c49e705a5e99399c0114428a473aa5113d0b5a14b28866493d1",
+      "size": 1545
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a22oi/sky130_fd_sc_hd__a22oi.v",
+      "sha256": "433236063891c0424287dee2fe7ef23c244d784f214d97f41033d8df949505e1",
+      "size": 1412
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a22oi/sky130_fd_sc_hd__a22oi_1.v",
+      "sha256": "daf27e989b1c3cc2254af7669c7a2f22bd5bc06ad1c02df421e8dee458d057fa",
+      "size": 2352
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a22oi/sky130_fd_sc_hd__a22oi_2.v",
+      "sha256": "655ef46d6f4310089c674b5726cdb4dac6fd61122a31596abee1131e00301c59",
+      "size": 2352
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a22oi/sky130_fd_sc_hd__a22oi_4.v",
+      "sha256": "fe7894735114c59a79aeff5900a32a50fcea1657fb07e0bea48b87f921b3879b",
+      "size": 2352
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a2bb2oi/sky130_fd_sc_hd__a2bb2oi.functional.v",
+      "sha256": "66ddaf5dd0a09d15d0a2b974a4bcb74f69f7e593233a463851e9ea7fab9ab256",
+      "size": 1626
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a2bb2oi/sky130_fd_sc_hd__a2bb2oi.v",
+      "sha256": "efe38fe71ceb5f9c485006da56ccd64fbdb37facde963b0ea62399d12b1a8c08",
+      "size": 1499
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a2bb2oi/sky130_fd_sc_hd__a2bb2oi_1.v",
+      "sha256": "efcece25ef9bd1f4a91e771d22a0d57e0c0edd47705088577b86f032a12f43a2",
+      "size": 2477
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a2bb2oi/sky130_fd_sc_hd__a2bb2oi_2.v",
+      "sha256": "bb9fcacf303d3b377acb516bdecf6bced5c9609350dc5f7e7f0edf9bd35c2114",
+      "size": 2477
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a311o/sky130_fd_sc_hd__a311o.functional.v",
+      "sha256": "d1914320aeefb118ca61a8ec66c967e588de714f21bc3f3963569ad99c640bbe",
+      "size": 1471
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a311o/sky130_fd_sc_hd__a311o.v",
+      "sha256": "1cfc01afe74f8a8d819b102700f09cd1925091740ca6272025f5d0474d400085",
+      "size": 1413
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a311o/sky130_fd_sc_hd__a311o_1.v",
+      "sha256": "4d00c9e83e977853f01b05a1c0640f54bd206a65ec83751c7da5f621972f353a",
+      "size": 2437
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a311o/sky130_fd_sc_hd__a311o_2.v",
+      "sha256": "4ae80243ab468fbd103ab4f4713695abb23be5b664013ed54f02414c7d88e2e1",
+      "size": 2437
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a311oi/sky130_fd_sc_hd__a311oi.functional.v",
+      "sha256": "694c1c49ece3ae001906b3a156d81864462a181cfe2c47e5fcfbe81ebdf784d2",
+      "size": 1485
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a311oi/sky130_fd_sc_hd__a311oi.v",
+      "sha256": "aa63f3779f4182fcfb0d1be14e81b370607f805d921ae9be0e1b8b568c99728c",
+      "size": 1424
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a311oi/sky130_fd_sc_hd__a311oi_1.v",
+      "sha256": "4febc3d8ee15f5cb2ec442f95a4c344ad08d2e96eb171f8b7b63dcb93ad775e9",
+      "size": 2450
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a311oi/sky130_fd_sc_hd__a311oi_2.v",
+      "sha256": "461b4c0d4a07930881d9e2732bf9c9bd9d4bb4a78bcce0339aee164406aabf8b",
+      "size": 2450
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a31o/sky130_fd_sc_hd__a31o.functional.v",
+      "sha256": "d53ac57d54cf4b31011b3bf5d603c36d5e1d74599e53bc8675028a09b971c19b",
+      "size": 1434
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a31o/sky130_fd_sc_hd__a31o.v",
+      "sha256": "9e9b7f637e85d406e5121b093e6ea97239ec4a8a5ec8ddaa00d6163ddf3dc3bc",
+      "size": 1399
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a31o/sky130_fd_sc_hd__a31o_1.v",
+      "sha256": "766d97fae1ebce353a708844e66a6376225c4e17584135714489b8de53acf75e",
+      "size": 2337
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a31o/sky130_fd_sc_hd__a31o_2.v",
+      "sha256": "538b2d9f9a58b4edbdcc71decb9d167128aaeb8925f8ac0c5a25a2e23ca1be9b",
+      "size": 2337
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a31oi/sky130_fd_sc_hd__a31oi.functional.v",
+      "sha256": "2c8eb70e0cdbd0474d6892df49e2dbc7c89a1ccc1119dddc07260fe7ad37b766",
+      "size": 1448
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a31oi/sky130_fd_sc_hd__a31oi.v",
+      "sha256": "4e30d9ff8c918ce044b554b014f4e0e6c5faacc3f682c5f9d37e2ffd32186c66",
+      "size": 1410
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a31oi/sky130_fd_sc_hd__a31oi_1.v",
+      "sha256": "b6e289e91e1e4fb2096add5c1addafc0be85d5f6ae58b7ecc9b94be0ea7a345d",
+      "size": 2350
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a31oi/sky130_fd_sc_hd__a31oi_2.v",
+      "sha256": "e869eb89f9a615e0ce6929d53d3e293c62ce1703a1163107100a9b0ca56bd095",
+      "size": 2350
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a32oi/sky130_fd_sc_hd__a32oi.functional.v",
+      "sha256": "0801feff429f0316b8935c9b899e26c0f4c1da7b585fb745969f6911a8306bf0",
+      "size": 1615
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a32oi/sky130_fd_sc_hd__a32oi.v",
+      "sha256": "19c28ca80f5f1395bcb310a6f7e91e15a0688bd1ff17d4309aaae8bb0d5e0b59",
+      "size": 1459
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a32oi/sky130_fd_sc_hd__a32oi_1.v",
+      "sha256": "b6961134f7d44014ae022df7fce5b06764658f57e71bf6283d0adc269912b1fa",
+      "size": 2483
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a32oi/sky130_fd_sc_hd__a32oi_2.v",
+      "sha256": "428540c179c50e36fafbdcbbf8f1da2f4706a0aeddef89a6ecc2cd058ed599f7",
+      "size": 2483
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a41oi/sky130_fd_sc_hd__a41oi.functional.v",
+      "sha256": "88009ecdc07ab4e1f171fcb55afce8641cdc810e47e192c914e29a02a1aabf10",
+      "size": 1476
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a41oi/sky130_fd_sc_hd__a41oi.v",
+      "sha256": "613dd704b5043c1b84091fe0ec6dcb34dbd118fd9db25e5aeee99ff5adb25525",
+      "size": 1415
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a41oi/sky130_fd_sc_hd__a41oi_1.v",
+      "sha256": "fc2ab70ad2558de8f8a7e0a781d98689dd443540d9d2beeb40e66d4ce3da096e",
+      "size": 2439
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/a41oi/sky130_fd_sc_hd__a41oi_2.v",
+      "sha256": "2d349330610be0d2b64386cb483cb823c14fdf89803807f1ede7a5c49c96ddfc",
+      "size": 2439
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and2/sky130_fd_sc_hd__and2.functional.v",
+      "sha256": "54e2f7fc00114938461c7f52edfcac8fc9d55d6d7f68e4439f6e62af59820d0c",
+      "size": 1254
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and2/sky130_fd_sc_hd__and2.v",
+      "sha256": "a517172b4b4b6a5b66b9432b74991189e19f756cbeafd9eb6ff151cb6b0dabf2",
+      "size": 1330
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and2/sky130_fd_sc_hd__and2_0.v",
+      "sha256": "89b4bb9e471c013c2ab8174a310b4c7a72fc3e30baf9286596992afb2d3866e2",
+      "size": 2086
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and2/sky130_fd_sc_hd__and2_1.v",
+      "sha256": "d944b1fdeff47a8b8e4ac900a30d5bce47f288f0963c2ab4d894e85026f9f161",
+      "size": 2086
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and2/sky130_fd_sc_hd__and2_2.v",
+      "sha256": "a4a25ef70c73337ee433969f2e164c60f3596a9328b62d2c9febe087b1a052f3",
+      "size": 2086
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and2/sky130_fd_sc_hd__and2_4.v",
+      "sha256": "98aace96b8c3b17ba23a256543ac43c0148a5c12bd4b3d4d161bc7c8e4871044",
+      "size": 2086
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and2b/sky130_fd_sc_hd__and2b.functional.v",
+      "sha256": "4b61ad2354b2e924d79e339190f2ec70e4579d816aa228fd1167fb7918e63f39",
+      "size": 1356
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and2b/sky130_fd_sc_hd__and2b.v",
+      "sha256": "4e10337bdc7a8110a491e870ad2bf33248a621eb2ca805fbbb77b120a6f9479b",
+      "size": 1360
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and2b/sky130_fd_sc_hd__and2b_1.v",
+      "sha256": "e89dba0bcf54cfbd2501ddf09cd59599e07a87b89b658cea2526781a058c1f1b",
+      "size": 2136
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and2b/sky130_fd_sc_hd__and2b_2.v",
+      "sha256": "d192d6d67b22464fa03b521e39e29a5996ecf7ef66780f766a9c45775bbf933c",
+      "size": 2136
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and2b/sky130_fd_sc_hd__and2b_4.v",
+      "sha256": "63079a1ff565e39394313036f202941c24cad7f33fb502b623068d59901251d5",
+      "size": 2136
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and3/sky130_fd_sc_hd__and3.functional.v",
+      "sha256": "a4ffc4b6c41a87b711d37898faa2b254ba5c73a9517e316a5b6737ab4e698137",
+      "size": 1275
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and3/sky130_fd_sc_hd__and3.v",
+      "sha256": "4c7bd6c53ce031956b5279d7f66cd8b7d89c125032ca219fedd3f0019752f5b3",
+      "size": 1330
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and3/sky130_fd_sc_hd__and3_1.v",
+      "sha256": "4dcb5fae09fa592ed0d5d15a7442f8fb6493ea0d4a8b43d0609f77102b437a5a",
+      "size": 2164
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and3/sky130_fd_sc_hd__and3_2.v",
+      "sha256": "d18affdfe06289b9cf33b1be8054ab72c572af717ace84815adc28487bab1233",
+      "size": 2164
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and3/sky130_fd_sc_hd__and3_4.v",
+      "sha256": "b221948a8ab64237e78ffab9eb57973fd7aebb8a6c84f9ddac6a0820828bd493",
+      "size": 2164
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and3b/sky130_fd_sc_hd__and3b.functional.v",
+      "sha256": "b3787103d299fe79afe82e446fd40b3f0c33519a1a4ec0ec8fef31bb2b2899a5",
+      "size": 1381
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and3b/sky130_fd_sc_hd__and3b.v",
+      "sha256": "e9c7082024bbf987fd377327b64538ab1d17c61eb33c1b546e40473a7cf30436",
+      "size": 1360
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and3b/sky130_fd_sc_hd__and3b_4.v",
+      "sha256": "ecea41fee66e009b71c0a8a8c73055f03e1903cfc5b727f1d014259ea5544882",
+      "size": 2218
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and4/sky130_fd_sc_hd__and4.functional.v",
+      "sha256": "db2a3895b3c2a6ffa1d1a107b8f7608fb49d0583a3bcaf3ac1e1e52f3c16e218",
+      "size": 1296
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and4/sky130_fd_sc_hd__and4.v",
+      "sha256": "e6a0ae21a52d3eb4205fc2b9dd963eb4990d131693ec0fa76b2f26ef9a4a5d9c",
+      "size": 1330
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/and4/sky130_fd_sc_hd__and4_4.v",
+      "sha256": "423dfb6fb33d6157b28d4a65f39936bb22ea3c4329363f96436a21d1b9a3aabb",
+      "size": 2242
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/conb/sky130_fd_sc_hd__conb.functional.v",
+      "sha256": "aebebd05d3c34d647b57d2798b279c61637b8ea61c76a8929e8e64459ae5484e",
+      "size": 1183
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/conb/sky130_fd_sc_hd__conb.v",
+      "sha256": "f4428eb0b4058109509da1bebf057617b0f9b137bdad826dbbec2f4d50b91f6c",
+      "size": 1352
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/conb/sky130_fd_sc_hd__conb_1.v",
+      "sha256": "41ffbfd2cbee31931ffa9c69e9d6346458b4e19dd5cb9d63c925c6e97e0e2184",
+      "size": 2042
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfrbp/sky130_fd_sc_hd__dfrbp.functional.v",
+      "sha256": "85702a5124207ba1759664bce0cd8471d9e291540e1627b8561c456f3b040444",
+      "size": 1759
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfrbp/sky130_fd_sc_hd__dfrbp.v",
+      "sha256": "99e99ce88c6a6f282c71d8179031367407f01e3d262f96b70ce1533dd80df297",
+      "size": 1376
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfrbp/sky130_fd_sc_hd__dfrbp_2.v",
+      "sha256": "1999659e23c0fb23d5eb7a44debb18c7f46d149b43fbb1ed67bdc246a663fdee",
+      "size": 2441
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfrtp/sky130_fd_sc_hd__dfrtp.functional.v",
+      "sha256": "511c8d4ac435d10674238dfe3ad764b2d0c4da56d0716b4cbba6d7a04cd251e0",
+      "size": 1642
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfrtp/sky130_fd_sc_hd__dfrtp.v",
+      "sha256": "876757daa388737c0b24e1c8a3a2ee62b46452cca20f41cdc52791f575473069",
+      "size": 1368
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfrtp/sky130_fd_sc_hd__dfrtp_1.v",
+      "sha256": "89781aecec739e2c58284c259ef5ae7a9615d1828f076b2604d1e92c911393e6",
+      "size": 2329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfrtp/sky130_fd_sc_hd__dfrtp_2.v",
+      "sha256": "acdb1d8142a7e3c17443c270b509fad5b1759c2841e1a30b2517d8c24819f286",
+      "size": 2329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfrtp/sky130_fd_sc_hd__dfrtp_4.v",
+      "sha256": "348b93bba96056a378a6104649964fa4dd0d8f586d361b9bb8c5793fab26d786",
+      "size": 2329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfsbp/sky130_fd_sc_hd__dfsbp.functional.v",
+      "sha256": "0b11ff1db8e4b932f60e219237eb6d34c9784544c236bfd0b97977d05bf87fc5",
+      "size": 1737
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfsbp/sky130_fd_sc_hd__dfsbp.v",
+      "sha256": "9f3b087ca04df489a36788ab66e0f02d0892d336dcab077eb5b43f90d51faa6e",
+      "size": 1374
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfsbp/sky130_fd_sc_hd__dfsbp_1.v",
+      "sha256": "9d9cac1e7a4297a9fe03f6bc80590fa5bd2c754775bb30c369a80e08bdd72d8e",
+      "size": 2377
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfsbp/sky130_fd_sc_hd__dfsbp_2.v",
+      "sha256": "0e60340f5c1491de5cb85240aae7369abf3059fa6e5668c714447da01aa5fd5c",
+      "size": 2377
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfstp/sky130_fd_sc_hd__dfstp.functional.v",
+      "sha256": "f7939b09532b9b9f600e155f9b93363a070a11ea312bcbfe68be9836cf230122",
+      "size": 1624
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfstp/sky130_fd_sc_hd__dfstp.v",
+      "sha256": "74695a9faee524dbc3afc3ca9e1bbed51af4e2e4bc94227cc5a25f13f6b9521b",
+      "size": 1366
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfstp/sky130_fd_sc_hd__dfstp_1.v",
+      "sha256": "9717e889bcff7fe211210adfa487db4e75af1003ea71665d4933e363001a14aa",
+      "size": 2273
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfstp/sky130_fd_sc_hd__dfstp_2.v",
+      "sha256": "599f9155330e932c0ef22afc4aec287f03dcd8ba3ef6bbcff51de0677b803126",
+      "size": 2273
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfstp/sky130_fd_sc_hd__dfstp_4.v",
+      "sha256": "72db9fff83050fe3b72c7de2cd7685702e5ad575d5407185b2dccdc86e691da9",
+      "size": 2273
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfxbp/sky130_fd_sc_hd__dfxbp.functional.v",
+      "sha256": "38ed806cae1e054b51be46e5be61d2df8d205a2ea1fad24b9bb87dcece777d5d",
+      "size": 1578
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfxbp/sky130_fd_sc_hd__dfxbp.v",
+      "sha256": "968684ef8df11d2752f74de95f09bd38a036cb98fa6211bb6a54a0cf14346083",
+      "size": 1360
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfxbp/sky130_fd_sc_hd__dfxbp_2.v",
+      "sha256": "de83164ae237ed39bafc6ae3af99430b34bbff7e1d6e0dfe8da86544e86ee091",
+      "size": 2226
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfxtp/sky130_fd_sc_hd__dfxtp.functional.v",
+      "sha256": "8cbb7aeb11582f32358c647694ebe9241fce7c4e2189a896dc6ede37e544859e",
+      "size": 1470
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfxtp/sky130_fd_sc_hd__dfxtp.v",
+      "sha256": "c8b3cfea1d0db8c8ab3b4f54dbee442834ffd6f6b12ef9f149c70f2f0b15946c",
+      "size": 1352
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfxtp/sky130_fd_sc_hd__dfxtp_1.v",
+      "sha256": "878b2d282e4ca373ef9f581bc992ba0deca97c613ea18d699478631f6437b8f6",
+      "size": 2128
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfxtp/sky130_fd_sc_hd__dfxtp_2.v",
+      "sha256": "e007cb2edafe5f3995fe32ac7d278f82d52876072d1ef3ebb3484a30b7a894f3",
+      "size": 2128
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/dfxtp/sky130_fd_sc_hd__dfxtp_4.v",
+      "sha256": "91307e2b157ff3de758513a1374e21394bcc3a3227f7418c8d35ffc8a2592949",
+      "size": 2128
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/edfxbp/sky130_fd_sc_hd__edfxbp.functional.v",
+      "sha256": "9f79017577615aa43505fec3edb59ef8421cec80906953a08c89387526902dcf",
+      "size": 1870
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/edfxbp/sky130_fd_sc_hd__edfxbp.v",
+      "sha256": "576184f2a10b2864e91e057434bc5f60e102a7290c7af94a2255842dcad188ed",
+      "size": 1420
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/edfxbp/sky130_fd_sc_hd__edfxbp_1.v",
+      "sha256": "d1c4608741a70bfcd9929bd7f5d50bc55e7fa4461570bbe8237ac2f62ec1230c",
+      "size": 2375
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/edfxtp/sky130_fd_sc_hd__edfxtp.functional.v",
+      "sha256": "7c01ed4be6ee4f756fcfb1d263a96a4279e7fc66403161befd08a7d30e374a4d",
+      "size": 1753
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/edfxtp/sky130_fd_sc_hd__edfxtp.v",
+      "sha256": "9555ffd7744723bf3a2011e73974eb377c796aaaa35d3ebfb0e41968c5c5c37d",
+      "size": 1412
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/edfxtp/sky130_fd_sc_hd__edfxtp_1.v",
+      "sha256": "9bfe402d6883f045783eb9b85ac65fe7c78e4c265980541af3dba472a56f5082",
+      "size": 2277
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/fa/sky130_fd_sc_hd__fa.functional.v",
+      "sha256": "e51512cc83a4a59bd65bf41191572938c60725b1b13fe402f74fa55aba7bb59f",
+      "size": 1881
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/fa/sky130_fd_sc_hd__fa.v",
+      "sha256": "f12ffb7d0d683d7aa986ed9419f799b0f5375a5a20afe0f48fc9616f137caf00",
+      "size": 1313
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/fa/sky130_fd_sc_hd__fa_1.v",
+      "sha256": "e2812b6b87bacfac811a24c4280dab7b0ed5c9e2d0d1039bff400b84756baf41",
+      "size": 2278
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/fa/sky130_fd_sc_hd__fa_2.v",
+      "sha256": "d7f99cc0d730ebf3cfd5861722903e1db178974c59b0f8db2381f0f78e2c48ba",
+      "size": 2278
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/fa/sky130_fd_sc_hd__fa_4.v",
+      "sha256": "a3b16b1b7271d5e9b8adea0481e5288dca31749fb90bf315b7002f29f52b1c06",
+      "size": 2278
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/fah/sky130_fd_sc_hd__fah.functional.v",
+      "sha256": "d8f5c1f467e662358b6bd2d6d6eb3179bc93e95e9d23c4bf6f359ec1dfa46d26",
+      "size": 1648
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/fah/sky130_fd_sc_hd__fah.v",
+      "sha256": "15cd1a671059823ee1322f389b594251d8a763ee02b2662501faccd46ba214c0",
+      "size": 1321
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/fah/sky130_fd_sc_hd__fah_1.v",
+      "sha256": "1c8f94a5bedb0c3c886691d3fa3ea223cb0aec2478671160d4acf23633743b64",
+      "size": 2283
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/ha/sky130_fd_sc_hd__ha.functional.v",
+      "sha256": "de8c4f65841944c440825260abeffe7349fdf700f41b5684f9ce08b4b24148a1",
+      "size": 1415
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/ha/sky130_fd_sc_hd__ha.v",
+      "sha256": "1fcf78afc4fa9a16e64eb777b6cdfe1ff8746b29832a754be1e500ebf0511a74",
+      "size": 1313
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/ha/sky130_fd_sc_hd__ha_2.v",
+      "sha256": "3cc0bdccab816623c84ae05b3a6abbbbbd90de38fb0690e2f139d6333107cc62",
+      "size": 2184
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/ha/sky130_fd_sc_hd__ha_4.v",
+      "sha256": "d617e52e6b16e4082d12c2abd7cf98af45866b07049c70e935c84e531eb64633",
+      "size": 2184
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/inv/sky130_fd_sc_hd__inv.functional.v",
+      "sha256": "064e13ca9b949888d2f1ef7e53759e0f59b881b912c24b1f3b3e156ab4ddbdda",
+      "size": 1225
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/inv/sky130_fd_sc_hd__inv.v",
+      "sha256": "1288970a9e14a311db6a2e7f91cceabc9e1a0542a8a218c58d1d7d48b1126b27",
+      "size": 1319
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/inv/sky130_fd_sc_hd__inv_1.v",
+      "sha256": "9d95227396b0398333d75f05f6847fcc5b01d5010ac56f73a114fa3fc15d5c91",
+      "size": 1995
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/maj3/sky130_fd_sc_hd__maj3.functional.v",
+      "sha256": "2149021d62906c2b65f860ba9ce8d5b477b45c19454328772a31111af434049c",
+      "size": 1485
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/maj3/sky130_fd_sc_hd__maj3.v",
+      "sha256": "6da61e6b3bda1b7e74d8a33f28f4021946f2c4b0af285236b3169c620b4f364a",
+      "size": 1340
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/maj3/sky130_fd_sc_hd__maj3_1.v",
+      "sha256": "ec6103fe51a19dd442548a5478ea6fb9b8fb63cfcb64da52b680a888d86e391e",
+      "size": 2174
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/maj3/sky130_fd_sc_hd__maj3_2.v",
+      "sha256": "40b99c6bf16b13f041ca4f4bd06afee0dce3e089fcb9ac0a25b714171883daeb",
+      "size": 2174
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/maj3/sky130_fd_sc_hd__maj3_4.v",
+      "sha256": "df308e99951cfad4f0189844962c61ad5011a5360264794891fde49b6f75ab1b",
+      "size": 2174
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/mux2i/sky130_fd_sc_hd__mux2i.functional.v",
+      "sha256": "abe0fd916ebc6f4e84a76db323a6b3d15bbe9ca5a11bb3605a5fb1addcc874f6",
+      "size": 1558
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/mux2i/sky130_fd_sc_hd__mux2i.v",
+      "sha256": "f95b9e2aa4154553ce2991dbef6f807362519f3ed45ce94cd92763804dd6d329",
+      "size": 1363
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/mux2i/sky130_fd_sc_hd__mux2i_1.v",
+      "sha256": "5667167c6fc8a2b1462e24e6da9538c93544f97eb0407c4304ab0a28bd77e092",
+      "size": 2214
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/mux2i/sky130_fd_sc_hd__mux2i_2.v",
+      "sha256": "c82dfa3cee27ba8ed3f1dceda00e300f134cd3cd49cd3b39a74294f7c5716ce3",
+      "size": 2214
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/mux2i/sky130_fd_sc_hd__mux2i_4.v",
+      "sha256": "cb26e56f33d50fa00c46e93e945d6634cd3a29863274df8702afcff199bd54f6",
+      "size": 2214
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/mux4/sky130_fd_sc_hd__mux4.functional.v",
+      "sha256": "799d066d3825d536e929795544a36711e778cc5ad33fcb38b67c5ab439a46cee",
+      "size": 1592
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/mux4/sky130_fd_sc_hd__mux4.v",
+      "sha256": "efa43f497112caf902459249e27ae197b0ab342ef908a3e8b291cc4fff996e8a",
+      "size": 1338
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/mux4/sky130_fd_sc_hd__mux4_2.v",
+      "sha256": "868bfc7636a1307f3662369239181268051ce7880927eb3acacc4796621de614",
+      "size": 2444
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand2/sky130_fd_sc_hd__nand2.functional.v",
+      "sha256": "572fc4b727d36e5f736edf400d99d81f12fa5308859effd8055ded34959585ae",
+      "size": 1270
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand2/sky130_fd_sc_hd__nand2.v",
+      "sha256": "f7262cc4ceab28838645f966577dee969030c849bbb880e40240e522b13e0d3c",
+      "size": 1339
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand2/sky130_fd_sc_hd__nand2_1.v",
+      "sha256": "d644b1b539fcc93df02fb1e2f9587bae2babecc5c912c0d3a1f152df3987554d",
+      "size": 2097
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand2/sky130_fd_sc_hd__nand2_2.v",
+      "sha256": "e34bc0fdb940adc43f895893cdd721f7d6f20a2d845d60dfe72f2c9750d3563d",
+      "size": 2097
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand2/sky130_fd_sc_hd__nand2_4.v",
+      "sha256": "b35e25b20e794577ed492b3b76ef05a16f5d1924d6f446d6c54d50ab20fd02c8",
+      "size": 2097
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand2/sky130_fd_sc_hd__nand2_8.v",
+      "sha256": "fc29e03e42314a62bb75d2d3e5a11d77d2061499fbef6d51e90c3c46b33637ed",
+      "size": 2097
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand2b/sky130_fd_sc_hd__nand2b.functional.v",
+      "sha256": "9521e5a2d48366b6ff7e47c84e8c81248662dcb07d5a5598c1f49c8742c39313",
+      "size": 1356
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand2b/sky130_fd_sc_hd__nand2b.v",
+      "sha256": "1e9144664c18fd993d5120be174531c9060c15f7ad5395017041891d15009d11",
+      "size": 1369
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand2b/sky130_fd_sc_hd__nand2b_1.v",
+      "sha256": "6a369c57db235e8904ea4c4bebd9d9974b27e14dd42ee53a7bfdce5d6def94e7",
+      "size": 2147
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand2b/sky130_fd_sc_hd__nand2b_2.v",
+      "sha256": "069b0ad178ffa4b49670693d3774d0e48adbcd2f1a57e83ac00df04bb339c1d5",
+      "size": 2147
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand2b/sky130_fd_sc_hd__nand2b_4.v",
+      "sha256": "495631f92d73a8f13e9ba83339f6dab651b586111524677e073862dbbd341a88",
+      "size": 2147
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand3/sky130_fd_sc_hd__nand3.functional.v",
+      "sha256": "8a9f541b662521210352292b965554c0ca034889ff453a21a783092d6a03f9ff",
+      "size": 1291
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand3/sky130_fd_sc_hd__nand3.v",
+      "sha256": "b92c0e164ce457e7a6c34050a276d14bac1ae50e57313808e3a44ae9cfb191b1",
+      "size": 1339
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand3/sky130_fd_sc_hd__nand3_1.v",
+      "sha256": "dff72edc4c150f8cbbbf62bf4e781979c4cc8756820a1b3b15ef64cd81dcef5b",
+      "size": 2175
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand3/sky130_fd_sc_hd__nand3_2.v",
+      "sha256": "3b97401574db326c25bf99da855563826045627cfe2b342dacbd479d848d58b1",
+      "size": 2175
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand3/sky130_fd_sc_hd__nand3_4.v",
+      "sha256": "2aed0c41492d2b985f2d5cfaf8a306db6a0b6599a9af4a531c9aa8da027bd6dd",
+      "size": 2175
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand3b/sky130_fd_sc_hd__nand3b.functional.v",
+      "sha256": "02539735a55234bbe7066a01c81ec31c0118253914ad9a5f3ea4a15db76237fe",
+      "size": 1401
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand3b/sky130_fd_sc_hd__nand3b.v",
+      "sha256": "f4dff8d38810786038a34bfe5715b5b07d1feaf3e2275284f148ee726f8665db",
+      "size": 1369
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand3b/sky130_fd_sc_hd__nand3b_1.v",
+      "sha256": "d40776c3db4ef3f44232349b905f3c7039a0eb3b757d3a0fd5723f7e20fa064a",
+      "size": 2229
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand3b/sky130_fd_sc_hd__nand3b_2.v",
+      "sha256": "95ae75310142cbcb3d152c4d19145666cca056d7f35f0aa1fefaaae12896362f",
+      "size": 2229
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand3b/sky130_fd_sc_hd__nand3b_4.v",
+      "sha256": "ab664e8c8b3537c73dae5d6d67473b3f4f35456dc731c8d612268512ebb5d484",
+      "size": 2229
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand4/sky130_fd_sc_hd__nand4.functional.v",
+      "sha256": "9c5a06ac9c1b84ecb31c0141c307da2aa7ba963e863d86eba21562a9c88b2861",
+      "size": 1312
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand4/sky130_fd_sc_hd__nand4.v",
+      "sha256": "df51b08acb4605356080979e7e655998a6fb62f1c4b36eac8a76284b2a485083",
+      "size": 1339
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand4/sky130_fd_sc_hd__nand4_1.v",
+      "sha256": "cf3d446d508ca43291f39f4f5500572b506373292808ae1cb133dec5135a867c",
+      "size": 2253
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand4/sky130_fd_sc_hd__nand4_2.v",
+      "sha256": "a781a1558a721dd1b53650740741b1da1d073a79a0749891744f032fb75ae37c",
+      "size": 2253
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand4/sky130_fd_sc_hd__nand4_4.v",
+      "sha256": "49e03b8104661630a259bf6442ef2d38b5b7d8eafd62ebb3fe0955321dd25285",
+      "size": 2253
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand4b/sky130_fd_sc_hd__nand4b.functional.v",
+      "sha256": "3403e68c535946a1688e25166f8b90a15ca093eb41527097687dcf8b06f8c42d",
+      "size": 1432
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand4b/sky130_fd_sc_hd__nand4b.v",
+      "sha256": "d0b9ead0cb24396370120d6f2e926775f10463aea2220fcf421c44d03d081247",
+      "size": 1369
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand4b/sky130_fd_sc_hd__nand4b_1.v",
+      "sha256": "6b81ac3f90987acf20f273737b015a1c21693794ad77d7bac6ee847b5bba0b74",
+      "size": 2311
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nand4b/sky130_fd_sc_hd__nand4b_4.v",
+      "sha256": "48e1fe12cb024c37dcc93bbc2b8e20b200ce0312524754369d742735237662ed",
+      "size": 2311
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor2/sky130_fd_sc_hd__nor2.functional.v",
+      "sha256": "3c31e1cb7cebf1bfe158ab3c51857e653c3e2bc1acd50035475a2b2d28fe39c3",
+      "size": 1254
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor2/sky130_fd_sc_hd__nor2.v",
+      "sha256": "2a4b061d6da3098cb490c95aea94aa382a1a6416e624053a54fb7597982e07a4",
+      "size": 1330
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor2/sky130_fd_sc_hd__nor2_1.v",
+      "sha256": "dedfe730a5fcacf105a135ae8af86654af31c286e948c7bb2e2a0d6601b888df",
+      "size": 2086
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor2/sky130_fd_sc_hd__nor2_2.v",
+      "sha256": "f920e19d048eb66de6faeac902f39df645d6bd0a07823b35d32b72bbbd1d08e4",
+      "size": 2086
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor2/sky130_fd_sc_hd__nor2_4.v",
+      "sha256": "51120196bde44cf619a2aad2dfc059a60f1483bffcb420c3dfcbcb0f6f9638d8",
+      "size": 2086
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor2/sky130_fd_sc_hd__nor2_8.v",
+      "sha256": "de837159f9635e01cfc9764919d1bb729423eaef3aafd71f4cb99ee83007a884",
+      "size": 2086
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor2b/sky130_fd_sc_hd__nor2b.functional.v",
+      "sha256": "d96f10ff98fa8c4ad0038585c072831376b9110738f0b4a8564cee17a928fe40",
+      "size": 1393
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor2b/sky130_fd_sc_hd__nor2b.v",
+      "sha256": "c5bd95025fa4c406c71a60483cf7c1571d81e79b9f62d42690030b5a3e0c7d8a",
+      "size": 1395
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor2b/sky130_fd_sc_hd__nor2b_1.v",
+      "sha256": "9f1a3b27353ab7d1f65f5695e699d1532f771c74132872ed150f6104cbda2a7a",
+      "size": 2173
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor2b/sky130_fd_sc_hd__nor2b_2.v",
+      "sha256": "7141f617c1d011bf18f00f729f4caf83693b27012ea1b2bdc74f63c192fb1cd2",
+      "size": 2173
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor2b/sky130_fd_sc_hd__nor2b_4.v",
+      "sha256": "67a9c630c8879524d99c1f8d8d69d5a0c30caf90e3a54cacddf88a486887ec67",
+      "size": 2173
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor3/sky130_fd_sc_hd__nor3.functional.v",
+      "sha256": "03e039c89896a1a6bb2af9bb86fe0229515e1a4d3394d653bba6d4a09471612f",
+      "size": 1309
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor3/sky130_fd_sc_hd__nor3.v",
+      "sha256": "a398ffbf7ee3755315a4fa78f8ba99e015bcec47b759ba4e5647326eeb958e30",
+      "size": 1364
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor3/sky130_fd_sc_hd__nor3_1.v",
+      "sha256": "3e5e03b03f9ca68859106ca247d18683b293b01f15382a40f0f3c346182bcab6",
+      "size": 2198
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor3/sky130_fd_sc_hd__nor3_2.v",
+      "sha256": "951b8fb5354ee16b4adcf6277c2eb2a668934b2aa93d2a350ffd0377db89db26",
+      "size": 2198
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor3/sky130_fd_sc_hd__nor3_4.v",
+      "sha256": "82da2fc2e005bc44c482ef72b5ded23c1c4b8c527b5df6ffd18bbd0105100bd3",
+      "size": 2198
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor3b/sky130_fd_sc_hd__nor3b.functional.v",
+      "sha256": "3d34c74edc42ccab0f4a144582e4946bb08369689c07aeb51881b3e68d6361a2",
+      "size": 1417
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor3b/sky130_fd_sc_hd__nor3b.v",
+      "sha256": "37ca8cd5be0f442ea1684873f47b6a9a59007f28f02afb153dcabac920f0c1f7",
+      "size": 1394
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor3b/sky130_fd_sc_hd__nor3b_1.v",
+      "sha256": "b6947230ec15cc1e7fd2ace1773f9a3a7c0dfb8c83f7c8595863de8112646bf6",
+      "size": 2254
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor3b/sky130_fd_sc_hd__nor3b_2.v",
+      "sha256": "1acb2a2dab610b5dd9534b63267f626a84a40840e748ab6901a0b0c22c983cac",
+      "size": 2254
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor3b/sky130_fd_sc_hd__nor3b_4.v",
+      "sha256": "4cd1919f23870542536f8ddcef71967f949dee5ebe582c9e9d776139088d1f7d",
+      "size": 2254
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor4/sky130_fd_sc_hd__nor4.functional.v",
+      "sha256": "496dad94255594719c89b1ff3831ed22ef1fd595164bd4a72fc6b7cd51a610c6",
+      "size": 1329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor4/sky130_fd_sc_hd__nor4.v",
+      "sha256": "77d41213d4704f5a74978df92d6d85b3ea97c1e0de08ae3858034996df9a3e3e",
+      "size": 1363
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor4/sky130_fd_sc_hd__nor4_1.v",
+      "sha256": "9436968aadec8348129d459dac02f4f794baf6a9fb8eca9a834b98b2991db548",
+      "size": 2275
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor4/sky130_fd_sc_hd__nor4_2.v",
+      "sha256": "e10c7fe0ddc2997cf03964759ae606a5b5e1a937943507b63491d9f9ad94898e",
+      "size": 2275
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor4/sky130_fd_sc_hd__nor4_4.v",
+      "sha256": "754b22188fbb30f9bd8505086afee4adc79b16776bdd632fe8fe5c7e283463b9",
+      "size": 2275
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor4b/sky130_fd_sc_hd__nor4b.functional.v",
+      "sha256": "70a324a84c3c4e142d7049b5fa5d6ea3d4e0649fa8747ca8476e7fd25998aab4",
+      "size": 1414
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor4b/sky130_fd_sc_hd__nor4b.v",
+      "sha256": "b5c4e382f9d52356ad01fd53f97a37d6926eeedd6b964a3c96e007b34218bc36",
+      "size": 1360
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor4b/sky130_fd_sc_hd__nor4b_1.v",
+      "sha256": "6ba839fc6c6bb533f1b58966b2c38e6aa56fbe61f1a8a6494512fd9665d08495",
+      "size": 2302
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor4b/sky130_fd_sc_hd__nor4b_4.v",
+      "sha256": "c0fdd8463d3bec2e629bfe096785c45a029db158e4a3a95145aa4faafe9dbf5f",
+      "size": 2302
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor4bb/sky130_fd_sc_hd__nor4bb.functional.v",
+      "sha256": "caf1c9ea9e7494192d20c602acd2dfc2ac5d92f0a1480ba11738b5e8728a940e",
+      "size": 1427
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor4bb/sky130_fd_sc_hd__nor4bb.v",
+      "sha256": "8ad8dfe09cbf6fafc48a406f9029fdb55b3b596f6b7bdb6726dd785661c02d56",
+      "size": 1373
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/nor4bb/sky130_fd_sc_hd__nor4bb_1.v",
+      "sha256": "adcf4fe7df06af1f3e9dc9ebabb967f8c88b6f5e4e2a80cae319a28bd37de47a",
+      "size": 2325
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o2111ai/sky130_fd_sc_hd__o2111ai.functional.v",
+      "sha256": "0010454d94a6ad67980c43024a196dd843b59891c1fec200623fdf37d0751e3b",
+      "size": 1514
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o2111ai/sky130_fd_sc_hd__o2111ai.v",
+      "sha256": "651f80cfdad729b638050b93fffe6054f94887d9f0c922331b9f0318683e1d74",
+      "size": 1433
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o2111ai/sky130_fd_sc_hd__o2111ai_1.v",
+      "sha256": "345a07e195e74562986ea0b3bbd0f13bbd428b32e5c6e390af82d99e89deb973",
+      "size": 2461
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o2111ai/sky130_fd_sc_hd__o2111ai_2.v",
+      "sha256": "b269dd26870f18cd0ee9bf1135cbe4d75971484ba596b05319e1f994c88726a6",
+      "size": 2461
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o211a/sky130_fd_sc_hd__o211a.functional.v",
+      "sha256": "31d8e73ac63883d7e78c4c429ef029842b5e58babb68084a1623067097bb8165",
+      "size": 1446
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o211a/sky130_fd_sc_hd__o211a.v",
+      "sha256": "ce579f67c1a464186568988cbd5faef0c19bcbf0c8d7ce7808eb0fbb09bf23e8",
+      "size": 1408
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o211a/sky130_fd_sc_hd__o211a_1.v",
+      "sha256": "907c9700426189144d1380b20567023f17925f26bfa6bba9ee152b8293c60fe7",
+      "size": 2348
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o211a/sky130_fd_sc_hd__o211a_2.v",
+      "sha256": "99e1a78f566d555f280bc94d68d96eea52ea1814ef27b38b2b5d6d365a0aec5b",
+      "size": 2348
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o211a/sky130_fd_sc_hd__o211a_4.v",
+      "sha256": "18a87f77b880d767c04dd8090f1a4cad3a15e9426dba0deeb1e0424d723d6ba7",
+      "size": 2348
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o211ai/sky130_fd_sc_hd__o211ai.functional.v",
+      "sha256": "db64d08e7ec330a9e6d622e57d82be5f23ddce439549ffa388c940818bcde6e1",
+      "size": 1468
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o211ai/sky130_fd_sc_hd__o211ai.v",
+      "sha256": "d7156233201cd7a6a1b07a7763cb254188740296aa38d774a7c520ea787710c1",
+      "size": 1419
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o211ai/sky130_fd_sc_hd__o211ai_1.v",
+      "sha256": "0862b70fb4ed4886395e475b780dd936c6a2e1c5031714fa0a69510808243ac9",
+      "size": 2361
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o211ai/sky130_fd_sc_hd__o211ai_2.v",
+      "sha256": "dd48e5cf538d9f4766d7903fe8ac40ff57c67fb2ae73d743693766420e0f0f50",
+      "size": 2361
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o211ai/sky130_fd_sc_hd__o211ai_4.v",
+      "sha256": "0085a8e07dfc30dd3708d8d8e2d08b7cb6dab34619a0f5e689fd81ffa6b2a293",
+      "size": 2361
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21a/sky130_fd_sc_hd__o21a.functional.v",
+      "sha256": "b4accfffd31fbec3256b6e020d233dc9780eda85d164169a7bd523b8d135bf55",
+      "size": 1412
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21a/sky130_fd_sc_hd__o21a.v",
+      "sha256": "70a2890651e1bed236ffe4efe331b759f150955402fc9fe49b392c0e5edafad1",
+      "size": 1394
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21a/sky130_fd_sc_hd__o21a_1.v",
+      "sha256": "2331790204cdff80347ac0438eb7754b9dd7e49927e0fe81fdcbc68e67211453",
+      "size": 2248
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21a/sky130_fd_sc_hd__o21a_2.v",
+      "sha256": "8b7ae0225a7355e128cfd7dc9e49c095ed9bf8c24acee1f8263db6ed5718bdf8",
+      "size": 2248
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21a/sky130_fd_sc_hd__o21a_4.v",
+      "sha256": "3668cc1114841fdbb43cde7219b1b3169df53db3ca29c42575203b36380ee8dc",
+      "size": 2248
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21ai/sky130_fd_sc_hd__o21ai.functional.v",
+      "sha256": "4ced1860c43a759918ea15dfd18e75fc99748384698b34035b6c598910c0dca3",
+      "size": 1434
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21ai/sky130_fd_sc_hd__o21ai.v",
+      "sha256": "8a2e132225434c878ccbc75c63c346dfc5e01876c24282e903b61e40208d1a3b",
+      "size": 1405
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21ai/sky130_fd_sc_hd__o21ai_0.v",
+      "sha256": "7acf575ff185c53a17a24766ace08118527c3fc50eb953859968c502f9b9f26a",
+      "size": 2261
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21ai/sky130_fd_sc_hd__o21ai_1.v",
+      "sha256": "c49fb5b654d8f1eab2f95d012b268056d8e6a24de2e1446ca57bd5d2abf492e3",
+      "size": 2261
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21ai/sky130_fd_sc_hd__o21ai_2.v",
+      "sha256": "6d4c5d52b9b115e2bf49637bfbf77dc4ba02a486e78d5c777d33695ad0c07072",
+      "size": 2261
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21ai/sky130_fd_sc_hd__o21ai_4.v",
+      "sha256": "d56b721d3b09523e79b181546d7e61b7d42304a7722c9a556f5bbd46e7d7ae9e",
+      "size": 2261
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21ba/sky130_fd_sc_hd__o21ba.functional.v",
+      "sha256": "ecc5b69a64a973a35f7f3cf94ff91080266d338d40f83ea1394e368c64af46ae",
+      "size": 1467
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21ba/sky130_fd_sc_hd__o21ba.v",
+      "sha256": "a5884bb18a867ad0799979c5e0673efb7eb9ddf096ff7ded832faed1a2130678",
+      "size": 1436
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21ba/sky130_fd_sc_hd__o21ba_2.v",
+      "sha256": "bdb4656ccfa678943751ec1e61cb891749bac21c5a121b10e245c230b1be9bf0",
+      "size": 2316
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21ba/sky130_fd_sc_hd__o21ba_4.v",
+      "sha256": "a8875266cee7a34f1531862441d47985001a68360991bd9877ae782d12340aea",
+      "size": 2316
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21bai/sky130_fd_sc_hd__o21bai.functional.v",
+      "sha256": "a558216d18ab2e122b2a645988c1a4cc1e1e1b16c32e8b3329a8a4acd010ae48",
+      "size": 1558
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21bai/sky130_fd_sc_hd__o21bai.v",
+      "sha256": "ba8957d0e4e91396572006a0d730aca006c0256fa782a02b7b9a925a65ddc923",
+      "size": 1447
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21bai/sky130_fd_sc_hd__o21bai_1.v",
+      "sha256": "2b99b7f9249b36e36daa41b4605283a1d16d9940a0c9073d95e771e1f7c11946",
+      "size": 2329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21bai/sky130_fd_sc_hd__o21bai_2.v",
+      "sha256": "cf614ecb8136c03faa500a59134cbb4c43537a1ea5cf5217282dccbf88dd566a",
+      "size": 2329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o21bai/sky130_fd_sc_hd__o21bai_4.v",
+      "sha256": "843f119603868a2a6de16c7ebc90b18f2f489f30e92a09f71cf374c867933bf6",
+      "size": 2329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o221a/sky130_fd_sc_hd__o221a.functional.v",
+      "sha256": "b6e1695bbba26efa5d2f584cd1501ab93f639702bfff43a99e1ef6d32020229f",
+      "size": 1566
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o221a/sky130_fd_sc_hd__o221a.v",
+      "sha256": "9d92ce0d12c6d1fd2b6b2766370b0a630519fbc882fba4e384aa14c44ccb5c95",
+      "size": 1420
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o221a/sky130_fd_sc_hd__o221a_1.v",
+      "sha256": "10be69c1d309dacd83c57537ee62a0145e34320fe71adcb01ff9ec817dfea819",
+      "size": 2444
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o221a/sky130_fd_sc_hd__o221a_2.v",
+      "sha256": "6649578fe0bd2a5f1a82a35cb7066649f26cc092df32a939ba8bbd577df8b04c",
+      "size": 2444
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o221ai/sky130_fd_sc_hd__o221ai.functional.v",
+      "sha256": "c01d74159d29a0883c065b081abc3ded5be50524fe53dd00d2c97f05ef3a7bc2",
+      "size": 1592
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o221ai/sky130_fd_sc_hd__o221ai.v",
+      "sha256": "635c6ab7c786e5e2a3b74f8c4b05a4c09d611ca7361475457a1bc7c4e5a2db4f",
+      "size": 1431
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o221ai/sky130_fd_sc_hd__o221ai_1.v",
+      "sha256": "80b08385b52aa1cf9739edd22c59815a7255d6dfa31723036ce055b8564e4c40",
+      "size": 2457
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o221ai/sky130_fd_sc_hd__o221ai_2.v",
+      "sha256": "28f61a6eb66cec00627e6a156d394894e6bf5a539fe3e7ab1f7308c56b6bd4b5",
+      "size": 2457
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o221ai/sky130_fd_sc_hd__o221ai_4.v",
+      "sha256": "4305681e4ad1d589b6cba15dddb755c88ac2afbddd3508b671c8c0844c2138e8",
+      "size": 2457
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o22a/sky130_fd_sc_hd__o22a.functional.v",
+      "sha256": "73374476139a9907c4e70d83315e30c4bf26f2dbfd2af258ef889a012dfb3bff",
+      "size": 1511
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o22a/sky130_fd_sc_hd__o22a.v",
+      "sha256": "e85323d36047d151a352526c117a5dee68bd85b2fa0147969a0d731c02b02cd8",
+      "size": 1401
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o22a/sky130_fd_sc_hd__o22a_1.v",
+      "sha256": "258fdfe8b35da7ab2b8c18ef70f43a46b97691cfa942563fbb9f7a50b548b67b",
+      "size": 2339
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o22ai/sky130_fd_sc_hd__o22ai.functional.v",
+      "sha256": "406f543a7dfb3f3f984b16045d7889afa59cf14140f66e2462c452298eb4ee4c",
+      "size": 1519
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o22ai/sky130_fd_sc_hd__o22ai.v",
+      "sha256": "7010ae63e327cd5b779c90cc4ce7238a12df39e472b7f6abc8fc7dd7371ec610",
+      "size": 1412
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o22ai/sky130_fd_sc_hd__o22ai_1.v",
+      "sha256": "82575990f5c5be8976ee25e8dc8926267338b413b1d4102a2047738bb9f580ac",
+      "size": 2352
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o22ai/sky130_fd_sc_hd__o22ai_2.v",
+      "sha256": "0bf10f2b0cbc838fb60504c402c93be0fd376ec1f79a35742935f6ad0b253e97",
+      "size": 2352
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o22ai/sky130_fd_sc_hd__o22ai_4.v",
+      "sha256": "602dbaab4022a5852d62d76688625bb0dd7a3b56bf95afd938c9015b51f84174",
+      "size": 2352
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o2bb2a/sky130_fd_sc_hd__o2bb2a.functional.v",
+      "sha256": "91c3fec2e7cf4426579d671a8e9ac1c309c5c438c3cc071d9513f53ea8c09859",
+      "size": 1562
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o2bb2a/sky130_fd_sc_hd__o2bb2a.v",
+      "sha256": "db0f0829d06d6f1152f2e3afe9b5f31befc95337b62e0d42c1115dcfe0ad1a78",
+      "size": 1422
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o2bb2a/sky130_fd_sc_hd__o2bb2a_2.v",
+      "sha256": "87921d2111af18ceb6e0a0c1ae7cdf9d1db5122275653f510f6ccfb422844043",
+      "size": 2398
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o2bb2ai/sky130_fd_sc_hd__o2bb2ai.functional.v",
+      "sha256": "c8af66e507142b74d57b0d82bacd040a4bf8bbdfd561d1bd13d9fd0c6709a737",
+      "size": 1578
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o2bb2ai/sky130_fd_sc_hd__o2bb2ai.v",
+      "sha256": "45e94563da49b9982711b2df6ec281ecb83546677dbfb32699e20a765c6b9d32",
+      "size": 1433
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o2bb2ai/sky130_fd_sc_hd__o2bb2ai_1.v",
+      "sha256": "4545d3b78b5682a7c8ec47242d32f31a094d8d7bba4fb9d02373c24dfaff405f",
+      "size": 2411
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o2bb2ai/sky130_fd_sc_hd__o2bb2ai_2.v",
+      "sha256": "aebaa21e9ed3a92aeec6753f60a96eb4236f6f5a7b2c541b6792ba809f0ef1ca",
+      "size": 2411
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o2bb2ai/sky130_fd_sc_hd__o2bb2ai_4.v",
+      "sha256": "f6828d6effb588c0b8e0dd73bfc8e6ecfdf98af7e4132c81fce434361aca816b",
+      "size": 2411
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o311ai/sky130_fd_sc_hd__o311ai.functional.v",
+      "sha256": "c0cc070e71ddfbf35596acbc713c5323ec540b977a0f51759fef80dee80df7a8",
+      "size": 1481
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o311ai/sky130_fd_sc_hd__o311ai.v",
+      "sha256": "547a4aad88d2e8a8983f17e849e557cd8388f96a5058a0b4852efb3a9b4ca95e",
+      "size": 1409
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o311ai/sky130_fd_sc_hd__o311ai_1.v",
+      "sha256": "ae19011afe1cf6f10b0cfd8287aaba99ca325319ed74675a208e538642716a88",
+      "size": 2435
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o31a/sky130_fd_sc_hd__o31a.functional.v",
+      "sha256": "11a19acabe968f83e83f3c96a9496a6819449b031f99459f301a78132f665135",
+      "size": 1425
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o31a/sky130_fd_sc_hd__o31a.v",
+      "sha256": "9b57d126c1a91196a1cb26a96236caa5a01966b30213d8e004af0e30f45a9cf3",
+      "size": 1384
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o31a/sky130_fd_sc_hd__o31a_1.v",
+      "sha256": "9fe2b5844a5e68836448e47944ed5fe4c03fa26bde99e9a2d926f7908f401775",
+      "size": 2322
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o31a/sky130_fd_sc_hd__o31a_2.v",
+      "sha256": "7813c4fa48005242777a3406e0dc401013e12ba71e2bfc04a850dafa2627481a",
+      "size": 2322
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o31ai/sky130_fd_sc_hd__o31ai.functional.v",
+      "sha256": "962a7a907f934ca8869ab891db18b8609f3e1276f4f0d175f98acd776de7f057",
+      "size": 1447
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o31ai/sky130_fd_sc_hd__o31ai.v",
+      "sha256": "e9b46c7daad2f07dc0292e8654c2428b207dfddcdbb01032f2085a681ed8fb9c",
+      "size": 1395
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/o31ai/sky130_fd_sc_hd__o31ai_1.v",
+      "sha256": "28419c302e0ebc0c91825d42838f84d9b1ab570dcd64df2e715447f3ebef6d66",
+      "size": 2335
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or2/sky130_fd_sc_hd__or2.functional.v",
+      "sha256": "27a5a3da939d21a65b3b5f3da1cf6d6a2bce34e253acf50af4eb597fb27e1362",
+      "size": 1244
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or2/sky130_fd_sc_hd__or2.v",
+      "sha256": "e71ddecd4b35eed3dac86338e07c00dfb1ea474ac8d335fdeb656d4f6303e04f",
+      "size": 1321
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or2/sky130_fd_sc_hd__or2_0.v",
+      "sha256": "62979b1ea26fee7f0bc44b7acac32544f90fb756844541632cebee852f201222",
+      "size": 2075
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or2/sky130_fd_sc_hd__or2_1.v",
+      "sha256": "194b6e9c792e63d2b9487ac99227d82a8298d35a1e77410c7e72bb2e25a90d8b",
+      "size": 2075
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or2/sky130_fd_sc_hd__or2_2.v",
+      "sha256": "90627347c08323b7c54e7c087b2966a55de8264b5b7fd157b36549000198b265",
+      "size": 2075
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or2/sky130_fd_sc_hd__or2_4.v",
+      "sha256": "930d9d025b1a650d6189b83d9ff6eb191e79b2435ff6327465280c560de76386",
+      "size": 2075
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or2b/sky130_fd_sc_hd__or2b.functional.v",
+      "sha256": "c7ee081492093208a708b9beebcb18eb5a5f8a7b66dbf3ecdb524a7fb5c9f28d",
+      "size": 1346
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or2b/sky130_fd_sc_hd__or2b.v",
+      "sha256": "0d488715175170e687fc279e5b4192288b0fc7cb9758f7257a270c3afb3177c7",
+      "size": 1351
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or2b/sky130_fd_sc_hd__or2b_1.v",
+      "sha256": "d03e4ab3eac41cd28456ee0c8d61ba4ca5d30f4568a22a385beffd18904d02d2",
+      "size": 2127
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or2b/sky130_fd_sc_hd__or2b_4.v",
+      "sha256": "f2e9d9899178dc2ad88cdf9bdea11f0abbe0c77982695a1de6c5566deba45fbe",
+      "size": 2127
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or3/sky130_fd_sc_hd__or3.functional.v",
+      "sha256": "5b0fbd8dce80204fabad52d3cb5524bb41e4f554a2f9af81648ce4cb141aded0",
+      "size": 1265
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or3/sky130_fd_sc_hd__or3.v",
+      "sha256": "07a63a0be9100a45ff0459d2fc84adcd78a2408f0d6899bef7c9822b663aca8e",
+      "size": 1321
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or3/sky130_fd_sc_hd__or3_1.v",
+      "sha256": "3294ee877041d91e1b84ea589a8838b75f91716ecaad398cd58f7a79faa29993",
+      "size": 2153
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or3/sky130_fd_sc_hd__or3_4.v",
+      "sha256": "60aac3acfb4f858e0b4f9aab9d2698fb2b2915bbfa3e0648744943d59fc1b61a",
+      "size": 2153
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or3b/sky130_fd_sc_hd__or3b.functional.v",
+      "sha256": "4da116c5724330110d6ea899f63a16be14e02c290d12472c43f2437e169ff76a",
+      "size": 1371
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or3b/sky130_fd_sc_hd__or3b.v",
+      "sha256": "8e446e40639b33f2b23f1f92b72d19feb34d2135cc7425cc03bc191fad3241bf",
+      "size": 1351
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or3b/sky130_fd_sc_hd__or3b_1.v",
+      "sha256": "a5acb0b73f720ad782ce40476b0b39d2910c225038db261d40e1115e21dc8d66",
+      "size": 2209
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or3b/sky130_fd_sc_hd__or3b_2.v",
+      "sha256": "20080500bfa84597217ebe50d892deb7f7d3433be3cb13338837e44cb944cc1f",
+      "size": 2209
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or4/sky130_fd_sc_hd__or4.functional.v",
+      "sha256": "3d2b2f52654a9649b01299b821ee85a2db364ea4dd59207eff742758be00b9f7",
+      "size": 1286
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or4/sky130_fd_sc_hd__or4.v",
+      "sha256": "f8c0b45d76d6fd8b04c9c1f13d71376b46819d898c2cb12ac84cee180ccd04db",
+      "size": 1321
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or4/sky130_fd_sc_hd__or4_1.v",
+      "sha256": "382e9062d08c1c7f8576f234a7eca5eb672adfd0aa8712fd2a1bbbf01895caba",
+      "size": 2231
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or4b/sky130_fd_sc_hd__or4b.functional.v",
+      "sha256": "41cb7b3e980057d81aaf6f99412be1117778bc13a53a22981cc13da14f1ee947",
+      "size": 1402
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or4b/sky130_fd_sc_hd__or4b.v",
+      "sha256": "b6274bc9f56ffbaf0e49908e6ba837d1e100ad5e6833df1f2ca2a67d5c0682fa",
+      "size": 1351
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/or4b/sky130_fd_sc_hd__or4b_1.v",
+      "sha256": "0ef569717fc0f064e6036847b48e16fdecf2721e1eb36eeb8eff2f95dc3023d0",
+      "size": 2291
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/sdlclkp/sky130_fd_sc_hd__sdlclkp.functional.v",
+      "sha256": "6696e864caab8cd1a896fea20bef95f59e54f8c0cf06a0c0f70c2ae80be25e40",
+      "size": 1772
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/sdlclkp/sky130_fd_sc_hd__sdlclkp.v",
+      "sha256": "1e263c671858542b0d396613eee068c2b3177b66877dfb3b3689489243acbcb3",
+      "size": 1359
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/sdlclkp/sky130_fd_sc_hd__sdlclkp_1.v",
+      "sha256": "843db3bb52b93ca809761e208c5fe8064a414ac4cc38ca7cc6715acf1cee0a9d",
+      "size": 2262
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/sdlclkp/sky130_fd_sc_hd__sdlclkp_2.v",
+      "sha256": "c5290d8fedfab2a3407a1b43531066710b69bcd4b1980c5eaaf6dd2ecd7d9c96",
+      "size": 2262
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/sdlclkp/sky130_fd_sc_hd__sdlclkp_4.v",
+      "sha256": "3de48a3ddd494561ae4f1c33755a0f30376a76dc3cafc0596c99669c9fe8393b",
+      "size": 2262
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xnor2/sky130_fd_sc_hd__xnor2.functional.v",
+      "sha256": "b0b55e4521f4c910818737aba61702db09828dec846dc8dbf7fdd5cf7245fe3f",
+      "size": 1305
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xnor2/sky130_fd_sc_hd__xnor2.v",
+      "sha256": "7842a9048294c1fa6bc850a2520964343423014a59ae9b369dc7fdf1b69e48c7",
+      "size": 1374
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xnor2/sky130_fd_sc_hd__xnor2_1.v",
+      "sha256": "5019eeaee0e26de21727e04b2966d7ef51d1895d99a6f2613974de8a7fc512df",
+      "size": 2132
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xnor2/sky130_fd_sc_hd__xnor2_2.v",
+      "sha256": "8037932aee1850647ee44332eb5078d5d8517485cc4d0f54c4f9b3e0b1a6d8dd",
+      "size": 2132
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xnor2/sky130_fd_sc_hd__xnor2_4.v",
+      "sha256": "50c3cb876502252372a49ca8b1802793d84e93b9cd6fd69ff53231dac3bcb496",
+      "size": 2132
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xnor3/sky130_fd_sc_hd__xnor3.functional.v",
+      "sha256": "81e13225614f2b48dc5f3ae50d21e059b057c81511154449ce54a5888b6b2b99",
+      "size": 1300
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xnor3/sky130_fd_sc_hd__xnor3.v",
+      "sha256": "0982278ab5c138f39f9cf48354e3abf96b684f01fbb7a1f7b6bbaf7dd294206b",
+      "size": 1348
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xnor3/sky130_fd_sc_hd__xnor3_1.v",
+      "sha256": "c135897e46d76934246b76f9a96a644f4596dfa35139cc80c15e25ade355a850",
+      "size": 2184
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xnor3/sky130_fd_sc_hd__xnor3_2.v",
+      "sha256": "f63b8a2a23d67a1c66fe3cc76d5f6183989dde1639010a97adb06bacb81871f2",
+      "size": 2184
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xor2/sky130_fd_sc_hd__xor2.functional.v",
+      "sha256": "336f12a30ab2b362a2bc323317ca030a1722ebd6a5fb1d50d7cbe731edc39804",
+      "size": 1285
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xor2/sky130_fd_sc_hd__xor2.v",
+      "sha256": "73a7d664279844013697a897cd5dc38cd0a6fc8cd7561a71d24778a1e6e74c92",
+      "size": 1361
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xor2/sky130_fd_sc_hd__xor2_1.v",
+      "sha256": "b706dee60a20631bbe5a874ab636e3dd1b96e830c92b0375cdbaec67672268fc",
+      "size": 2117
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xor2/sky130_fd_sc_hd__xor2_2.v",
+      "sha256": "e00eed03e1fbac3ab3780bd30b4f41718a41e4425a67e697983b7f5f2cf7912e",
+      "size": 2117
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xor2/sky130_fd_sc_hd__xor2_4.v",
+      "sha256": "48d041b063a5ef5e2c1ba69481d092d4e3cfd3f10a64cf658f1592f447fb828a",
+      "size": 2117
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xor3/sky130_fd_sc_hd__xor3.functional.v",
+      "sha256": "d6f8e26c368a51573fc487729885d8dbdfc2a7e6b444b1fc44df3e740be91c71",
+      "size": 1310
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xor3/sky130_fd_sc_hd__xor3.v",
+      "sha256": "fe6ac01d9f9a3e5cb56d418bc43886a39b128383e604589571e19020120d5431",
+      "size": 1365
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xor3/sky130_fd_sc_hd__xor3_1.v",
+      "sha256": "b9e665f74ff7d08a36f6a72b53df2caa4e13df0c4f094ebf4bc867df0c075ad1",
+      "size": 2199
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/cells/xor3/sky130_fd_sc_hd__xor3_2.v",
+      "sha256": "3635e0534ad8a276ab49db64c5bff575e69f7b1b9726a4612be840c63548dd15",
+      "size": 2199
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dff_nsr/sky130_fd_sc_hd__udp_dff_nsr.blackbox.v",
+      "sha256": "ea2cfbc24c95c4ad43a1c7b649d7f4ad1be3da319ba4ffac07d1f4ed45a3ace2",
+      "size": 1345
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dff_nsr/sky130_fd_sc_hd__udp_dff_nsr.v",
+      "sha256": "b1a89fb06f78849cca077829c349cf822e717d3a91867d0eace3a99b653a222f",
+      "size": 2145
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dff_nsr_pp_pg_n/sky130_fd_sc_hd__udp_dff_nsr_pp_pg_n.blackbox.v",
+      "sha256": "596f66fb1971f1bf3339f7962bffccf602cfe1eba2ecdc8f6cef42bc91e01e73",
+      "size": 1628
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dff_nsr_pp_pg_n/sky130_fd_sc_hd__udp_dff_nsr_pp_pg_n.v",
+      "sha256": "801de8342a2001a4f43675315c6706bfd8301a2f2138fd7674bf19576e6aec25",
+      "size": 3817
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dff_p/sky130_fd_sc_hd__udp_dff_p.blackbox.v",
+      "sha256": "c9a861205dd9f07bac68dcb1d2cf595bc5d1064cecef271c58d211e8d4f06ab3",
+      "size": 1202
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dff_p/sky130_fd_sc_hd__udp_dff_p.v",
+      "sha256": "04bf0d9bfe21e9f32e3d117f3924816bd5444a8db77e52730e8ace4ef4d3b76f",
+      "size": 1699
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dff_p_pp_pg_n/sky130_fd_sc_hd__udp_dff_p_pp_pg_n.blackbox.v",
+      "sha256": "137c5a89a1e5439aa3a5effba7f63619b9e642c1ab1ee5bcb913946482bea27d",
+      "size": 1395
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dff_p_pp_pg_n/sky130_fd_sc_hd__udp_dff_p_pp_pg_n.v",
+      "sha256": "422e6ffe5be51b385c514663905628a099b9e6746f1c4a7f8c2d5caa48b7d610",
+      "size": 2772
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dff_pr/sky130_fd_sc_hd__udp_dff_pr.blackbox.v",
+      "sha256": "f99b9471f9d6474e43bb73736dcf558a5425937c026ce34aa0c48e3c71190ecf",
+      "size": 1249
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dff_pr/sky130_fd_sc_hd__udp_dff_pr.v",
+      "sha256": "fc07ffbd37bc042a95531da8bb421436f1034b435966b57d05e3f1a83fb10e7b",
+      "size": 2097
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dff_pr_pp_pg_n/sky130_fd_sc_hd__udp_dff_pr_pp_pg_n.blackbox.v",
+      "sha256": "820ef6de2a16e9d69651b61fdf4220f9faeefc475ad6196b74eaf42418729b52",
+      "size": 1437
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dff_pr_pp_pg_n/sky130_fd_sc_hd__udp_dff_pr_pp_pg_n.v",
+      "sha256": "5b7f63c22f588396876fb2cf183cbafb16344e7685af0579b86b1df185dbad2b",
+      "size": 3334
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dff_ps/sky130_fd_sc_hd__udp_dff_ps.blackbox.v",
+      "sha256": "7f3390ff376c0da814b8155848863292150c3a2a6f924fb3780cada430f5339d",
+      "size": 1233
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dff_ps/sky130_fd_sc_hd__udp_dff_ps.v",
+      "sha256": "9f3d033b2d03d40595c9b7db40732d98c60b000df9e5b81f4e567834e3fd3728",
+      "size": 2067
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dff_ps_pp_pg_n/sky130_fd_sc_hd__udp_dff_ps_pp_pg_n.blackbox.v",
+      "sha256": "9c2a81f1600354451240222bed8fd8f80493527f9f27fdb949c39531edc928b8",
+      "size": 1437
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dff_ps_pp_pg_n/sky130_fd_sc_hd__udp_dff_ps_pp_pg_n.v",
+      "sha256": "bdb0d5c901a24b17a0a107a0e28b50b460b36d43558018efa2155d6dc30d7f77",
+      "size": 3315
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dlatch_lp/sky130_fd_sc_hd__udp_dlatch_lp.blackbox.v",
+      "sha256": "61f61c4ccde47bfdcbc242f562c7ff46ad47755ab79580ff64f551d164889085",
+      "size": 1253
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dlatch_lp/sky130_fd_sc_hd__udp_dlatch_lp.v",
+      "sha256": "a43e4a7f6090f2fabf3694a0e2ea6d368ddace84dbaa375f63e576271b1da181",
+      "size": 1599
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dlatch_lp_pp_pg_n/sky130_fd_sc_hd__udp_dlatch_lp_pp_pg_n.blackbox.v",
+      "sha256": "28eb1278df75f66751c100089db580f8b0c89943ad11648369c92a759f589840",
+      "size": 1426
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dlatch_lp_pp_pg_n/sky130_fd_sc_hd__udp_dlatch_lp_pp_pg_n.v",
+      "sha256": "472d864a9d106a05070b0572fb2d63189800147ad84f52ba9bfd0a8e885663e5",
+      "size": 2939
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dlatch_p/sky130_fd_sc_hd__udp_dlatch_p.blackbox.v",
+      "sha256": "3c993696f8d595b482ef3ad70211555ef43bc9a60d0e9309aa2a57593efb61dd",
+      "size": 1247
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dlatch_p/sky130_fd_sc_hd__udp_dlatch_p.v",
+      "sha256": "a50221f6fea6f60c0f12acde5ec2b82393451dca0587b2c3012e66a1ceb24468",
+      "size": 1592
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dlatch_p_pp_pg_n/sky130_fd_sc_hd__udp_dlatch_p_pp_pg_n.blackbox.v",
+      "sha256": "468ae02a70751a333972a95ed5d7cb5cdf493cf1815eddc88c5f34df76a8f64c",
+      "size": 1420
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dlatch_p_pp_pg_n/sky130_fd_sc_hd__udp_dlatch_p_pp_pg_n.v",
+      "sha256": "72c2833cc2a53d1450a95e95b2f6eb24b28d32183ec24cb2ddab1503a13400a6",
+      "size": 3028
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dlatch_pr/sky130_fd_sc_hd__udp_dlatch_pr.blackbox.v",
+      "sha256": "06896fb870dd1d080cd549163d541cbb909d0271028719c602c061cd3b38e999",
+      "size": 1291
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dlatch_pr/sky130_fd_sc_hd__udp_dlatch_pr.v",
+      "sha256": "d306e7e9d2d4edfd74fa336e9b3862d2cd6f3be47ec8e198192f0c8c502155af",
+      "size": 1904
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dlatch_pr_pp_pg_n/sky130_fd_sc_hd__udp_dlatch_pr_pp_pg_n.blackbox.v",
+      "sha256": "2a50716e05c040937c05a5a897e4afe4054566dab47a6dd64d8c15b9d3fde2d7",
+      "size": 1464
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_dlatch_pr_pp_pg_n/sky130_fd_sc_hd__udp_dlatch_pr_pp_pg_n.v",
+      "sha256": "3bcf3c170a2b14c6d93d5f97d59ebf5f8264e4cae7b5123395b3d90b3ff0b055",
+      "size": 4129
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_mux_2to1/sky130_fd_sc_hd__udp_mux_2to1.blackbox.v",
+      "sha256": "7fc8c22bb7418307bb978c9c4c9165394a0124b66f13166dd55fd6bd2e477fca",
+      "size": 1204
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_mux_2to1/sky130_fd_sc_hd__udp_mux_2to1.v",
+      "sha256": "4134f20855b0d1e3a5e5569d652b505d67e37b060f012eec2a5fefa0541603db",
+      "size": 1473
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_mux_2to1_n/sky130_fd_sc_hd__udp_mux_2to1_n.blackbox.v",
+      "sha256": "1aae480b2b65e98f29c4a239e74fe9ffd159bfeb9906649e2096bb53139dffe8",
+      "size": 1236
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_mux_2to1_n/sky130_fd_sc_hd__udp_mux_2to1_n.v",
+      "sha256": "ede25fb32763c543075febb2876f1fa54cd4a35b7a0c4388facf9960d1515c11",
+      "size": 1507
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_mux_4to2/sky130_fd_sc_hd__udp_mux_4to2.blackbox.v",
+      "sha256": "5855ebd5d7a49b7cb8bf2b42c7904b21b0cb247c0fef15586ac668690c856766",
+      "size": 1298
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_mux_4to2/sky130_fd_sc_hd__udp_mux_4to2.v",
+      "sha256": "17e039446e97da629363bbb9917b8033d0d054f7d5fad96e0dc79fa6e1e6d5d7",
+      "size": 2143
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_pwrgood_l_pp_g/sky130_fd_sc_hd__udp_pwrgood_l_pp_g.blackbox.v",
+      "sha256": "85dba6bbcd22e196b33a00d96625605efcb855d6aa960d639646516eadfb6cb8",
+      "size": 1259
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_pwrgood_l_pp_g/sky130_fd_sc_hd__udp_pwrgood_l_pp_g.v",
+      "sha256": "5b0d9889cfc177b44ace59f44700dcdc296f6bc382b33b4260292484ab3790eb",
+      "size": 1506
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_pwrgood_l_pp_pg/sky130_fd_sc_hd__udp_pwrgood_l_pp_pg.blackbox.v",
+      "sha256": "f2fed43082b5e2028f2be972a6be0e48b328ac52ee23d097bb1eb5bc6ab4570d",
+      "size": 1319
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_pwrgood_l_pp_pg/sky130_fd_sc_hd__udp_pwrgood_l_pp_pg.v",
+      "sha256": "6ef69a0add8291c4fd49072885b852709e7fa6c7d2326fb670c09cc662c4c503",
+      "size": 1665
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_pwrgood_l_pp_pg_s/sky130_fd_sc_hd__udp_pwrgood_l_pp_pg_s.blackbox.v",
+      "sha256": "73bfcfb9c915456f7432825cf63d6b6151683b9f1f7b83515634195252f937e8",
+      "size": 1361
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_pwrgood_l_pp_pg_s/sky130_fd_sc_hd__udp_pwrgood_l_pp_pg_s.v",
+      "sha256": "00c697cedece50702ea9fd95548f088b3e4908ad6d35ede1e99ae2a2dfed3428",
+      "size": 1877
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_pwrgood_pp_g/sky130_fd_sc_hd__udp_pwrgood_pp_g.blackbox.v",
+      "sha256": "94e3b6e0b620f353e881faceb64ac46039643f667674acf6460ca2d36cd365b5",
+      "size": 1251
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_pwrgood_pp_g/sky130_fd_sc_hd__udp_pwrgood_pp_g.v",
+      "sha256": "64fcab5ac63cfabae9a6bd7d34384f6a33512d31b2670e11d3b566786fa40d4b",
+      "size": 1487
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_pwrgood_pp_p/sky130_fd_sc_hd__udp_pwrgood_pp_p.blackbox.v",
+      "sha256": "ff8109ae6dd778b0825c14be7e2a28f3dbf9ff94d313b6062aff1b840cf24cea",
+      "size": 1251
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_pwrgood_pp_p/sky130_fd_sc_hd__udp_pwrgood_pp_p.v",
+      "sha256": "3c57775dc1084e67a2bf06def02bcf34695b31f0a1699e9da1485f378e4e7c09",
+      "size": 1487
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_pwrgood_pp_pg/sky130_fd_sc_hd__udp_pwrgood_pp_pg.blackbox.v",
+      "sha256": "95203e97abe5cbd479fca5a3c1ba9de38e396b7acfc76c521d97a1d7dd7b5343",
+      "size": 1311
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sim/sky130/models/udp_pwrgood_pp_pg/sky130_fd_sc_hd__udp_pwrgood_pp_pg.v",
+      "sha256": "7df975e93e814fff2d372d003083046b189c44e5bc76e76dd5bcf8e3e872315c",
+      "size": 1655
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sources/upstream.json",
+      "sha256": "23c075f0d72e2889e62f4ab064f90261d44411c1d21a6ec91e16a67a42467389",
+      "size": 124551
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/rcx_patterns.rules",
+      "sha256": "d5bd9b1077ceac9929416abca272a6d52e51cd9a575453a31d129817bb286476",
+      "size": 44745
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+      "size": 12800135
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sky130_fd_sc_hd_merged.lef",
+      "sha256": "44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5",
+      "size": 2258431
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/geometry/initial.def",
+      "sha256": "874bfc30053beef5c1c797fcbcc0266746b4a91d960e59751189112ad71c12f3",
+      "size": 83183
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/mapped/netlist.v",
+      "sha256": "c86aaad3518db2c3838763110fe06b6e0315879d86b4e7c61fa75c3afc06a20f",
+      "size": 195209679
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a211o/sky130_fd_sc_hd__a211o.functional.v",
+      "sha256": "0edf23718e8566a767a9986887b132bd533ee987905ee2981899bf65ce2b2d65",
+      "size": 1443
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a211o/sky130_fd_sc_hd__a211o.v",
+      "sha256": "5d612c758067d55bd7e9842dc3f948aaad25cfa8ad3fac2e54c7f4cb395fe527",
+      "size": 1408
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a211o/sky130_fd_sc_hd__a211o_1.v",
+      "sha256": "90d2f08f6a16b6452f4f2fccf16bec1efadd105177af0bdc8c0cb7150019143a",
+      "size": 2348
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a211oi/sky130_fd_sc_hd__a211oi.functional.v",
+      "sha256": "a0e3b5ccbd644957b373a0c1d0426a3ca77c60b3d21cb1f09379bd616e4e39bb",
+      "size": 1457
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a211oi/sky130_fd_sc_hd__a211oi.v",
+      "sha256": "0ce47e9c126ec6a11cf1484d86cf0cceb0afe5964869fa87b5b8b9c3d85e6b1c",
+      "size": 1419
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a211oi/sky130_fd_sc_hd__a211oi_1.v",
+      "sha256": "b39bc748a08d68a13f0219cd623e3da19f3021d49b33454231a812a9edd078b5",
+      "size": 2361
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a211oi/sky130_fd_sc_hd__a211oi_2.v",
+      "sha256": "9856b0c0841e8e1bb3be2cdb6ccad8931284c005288ec9500ed913bf663c6ccb",
+      "size": 2361
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21bo/sky130_fd_sc_hd__a21bo.functional.v",
+      "sha256": "28a3484f128610bd36d36bb869581cddb7fe2a49f15b434f9ba20098b208bff4",
+      "size": 1483
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21bo/sky130_fd_sc_hd__a21bo.v",
+      "sha256": "11642df2fd015a7d49c57c5e7dc933d60b3df3fa6676e83a6bbe51fb2abd7893",
+      "size": 1438
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21bo/sky130_fd_sc_hd__a21bo_2.v",
+      "sha256": "d69448507279b98469c3821f4e93b75aec25e3694e02ea3dca39ccf5a4327d0f",
+      "size": 2318
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21boi/sky130_fd_sc_hd__a21boi.functional.v",
+      "sha256": "49729592d470e9c6f13f017c70ed580a1c20484895f873c231b60bc459720a05",
+      "size": 1543
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21boi/sky130_fd_sc_hd__a21boi.v",
+      "sha256": "60924c317c3f953dd2e307fa449f0dc5dbad7bd60b20211134aa0ccac3a739b1",
+      "size": 1450
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21boi/sky130_fd_sc_hd__a21boi_0.v",
+      "sha256": "12e4efe8657d95c8a069c90d246b6e491bea167a999142d772a92650f36058f4",
+      "size": 2332
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21boi/sky130_fd_sc_hd__a21boi_1.v",
+      "sha256": "a8d33bece73c21a7dfc1ce55d0847f99784267237cf70414518042b85c06caff",
+      "size": 2332
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21boi/sky130_fd_sc_hd__a21boi_2.v",
+      "sha256": "2a4e73a0e60fc5f5b22204a766cf22dee1bf70dc9b485090ef4badd858605a68",
+      "size": 2332
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21boi/sky130_fd_sc_hd__a21boi_4.v",
+      "sha256": "85f12f4bb65f3bc0ca7a1db488ce4fd27b6faabe2fb8236ed157c86097caf105",
+      "size": 2332
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21o/sky130_fd_sc_hd__a21o.functional.v",
+      "sha256": "ef3651349ea2e50f38284e2b04ac547a219631ee19907ad1b2ec4d43aa4b56a5",
+      "size": 1406
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21o/sky130_fd_sc_hd__a21o.v",
+      "sha256": "73de7a844045956e62747dbc796d532fc7c3883bfcf3e9a04075853bb95c176b",
+      "size": 1394
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21o/sky130_fd_sc_hd__a21o_1.v",
+      "sha256": "25b653c8badb1c5212b91f30d01a7ab241c42853b29b805c771d2b9eefaba4bc",
+      "size": 2248
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21o/sky130_fd_sc_hd__a21o_2.v",
+      "sha256": "74e647331b5aca233e1881f2782648506f7a1ab102120f4f532eab4b7b01e532",
+      "size": 2248
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21o/sky130_fd_sc_hd__a21o_4.v",
+      "sha256": "9bc7676a633d5c5e3f0da405e7bfd4c21b56f0eb8bff667c8ac2de1d902fed5f",
+      "size": 2248
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21oi/sky130_fd_sc_hd__a21oi.functional.v",
+      "sha256": "254ba316e323806ee5bf9dc3296692986647d8aeec56cab1979e4c741423327a",
+      "size": 1420
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21oi/sky130_fd_sc_hd__a21oi.v",
+      "sha256": "cb182f04d99176a98174bb875982f574f0ec153aa18b318ebfa023125bb1e87d",
+      "size": 1405
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21oi/sky130_fd_sc_hd__a21oi_1.v",
+      "sha256": "4a598c814ccce4c70c3a2d5a95573619575924a59a4ac9cf0b870471cc31e1fa",
+      "size": 2261
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21oi/sky130_fd_sc_hd__a21oi_2.v",
+      "sha256": "e86a64c83218553a688dd1d1b44fb39ff997131806643d1da6f21ed8a1bc7c77",
+      "size": 2261
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a21oi/sky130_fd_sc_hd__a21oi_4.v",
+      "sha256": "f7a029b74e81ae2041a2519cdc517bb9171480b70bded3c8e86b12644e440e0d",
+      "size": 2261
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a221oi/sky130_fd_sc_hd__a221oi.functional.v",
+      "sha256": "750f040c298d1e29afa979dd243d2469450a1a7bb05a9ab85889df5c98744da6",
+      "size": 1582
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a221oi/sky130_fd_sc_hd__a221oi.v",
+      "sha256": "616510065168b6193b41e160c4efb248c99a59a68ea0cce66b7f4b6976d53027",
+      "size": 1431
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a221oi/sky130_fd_sc_hd__a221oi_1.v",
+      "sha256": "8afc306bfe0662abda6c49edcfe6091703496b27c96508c3c8a1004a514260b8",
+      "size": 2457
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a221oi/sky130_fd_sc_hd__a221oi_2.v",
+      "sha256": "f76cb2ff1d3a030e683131de18526442fca5831e077a99f13b9faad653cbc62c",
+      "size": 2457
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a222oi/sky130_fd_sc_hd__a222oi.functional.v",
+      "sha256": "5c6c5cc6372dd504cdf302a0eccd201ff85f24d51f58e671cbd04ba73ee8bbec",
+      "size": 1735
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a222oi/sky130_fd_sc_hd__a222oi.v",
+      "sha256": "44cd7f7c576df0e1fd24095108ee249d9a72fc098658373db808a305566d8d98",
+      "size": 1432
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a222oi/sky130_fd_sc_hd__a222oi_1.v",
+      "sha256": "0ee389618c23d55c97183f581ff6ebdf57fae1b00ea26d66211fde4816b11b86",
+      "size": 2542
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a22o/sky130_fd_sc_hd__a22o.functional.v",
+      "sha256": "b14394ee95af7af686492f1e052b085ecc7dbde6716cac7da929de93093ff328",
+      "size": 1511
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a22o/sky130_fd_sc_hd__a22o.v",
+      "sha256": "ecef7b27d00147a6684e29c3d8c980232451c867f8be10a72ed0a4950e1f7bc0",
+      "size": 1401
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a22o/sky130_fd_sc_hd__a22o_1.v",
+      "sha256": "6e6399f21fbaee3cead4570b77f7729430e36fa3540aa7d30ef8b5781924f638",
+      "size": 2339
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a22o/sky130_fd_sc_hd__a22o_2.v",
+      "sha256": "304a80ed60a514543bc6b564ff1d746d2db2cf6e5d89f7bdd7ce5623a00f1644",
+      "size": 2339
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a22o/sky130_fd_sc_hd__a22o_4.v",
+      "sha256": "13b9ad2f441b935946665eaceff3c8e8ad55dca6a2b540c00e145de027e7dd0a",
+      "size": 2339
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a22oi/sky130_fd_sc_hd__a22oi.functional.v",
+      "sha256": "1348f4085d3f1c49e705a5e99399c0114428a473aa5113d0b5a14b28866493d1",
+      "size": 1545
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a22oi/sky130_fd_sc_hd__a22oi.v",
+      "sha256": "433236063891c0424287dee2fe7ef23c244d784f214d97f41033d8df949505e1",
+      "size": 1412
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a22oi/sky130_fd_sc_hd__a22oi_1.v",
+      "sha256": "daf27e989b1c3cc2254af7669c7a2f22bd5bc06ad1c02df421e8dee458d057fa",
+      "size": 2352
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a22oi/sky130_fd_sc_hd__a22oi_2.v",
+      "sha256": "655ef46d6f4310089c674b5726cdb4dac6fd61122a31596abee1131e00301c59",
+      "size": 2352
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a22oi/sky130_fd_sc_hd__a22oi_4.v",
+      "sha256": "fe7894735114c59a79aeff5900a32a50fcea1657fb07e0bea48b87f921b3879b",
+      "size": 2352
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a2bb2oi/sky130_fd_sc_hd__a2bb2oi.functional.v",
+      "sha256": "66ddaf5dd0a09d15d0a2b974a4bcb74f69f7e593233a463851e9ea7fab9ab256",
+      "size": 1626
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a2bb2oi/sky130_fd_sc_hd__a2bb2oi.v",
+      "sha256": "efe38fe71ceb5f9c485006da56ccd64fbdb37facde963b0ea62399d12b1a8c08",
+      "size": 1499
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a2bb2oi/sky130_fd_sc_hd__a2bb2oi_1.v",
+      "sha256": "efcece25ef9bd1f4a91e771d22a0d57e0c0edd47705088577b86f032a12f43a2",
+      "size": 2477
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a2bb2oi/sky130_fd_sc_hd__a2bb2oi_2.v",
+      "sha256": "bb9fcacf303d3b377acb516bdecf6bced5c9609350dc5f7e7f0edf9bd35c2114",
+      "size": 2477
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a311o/sky130_fd_sc_hd__a311o.functional.v",
+      "sha256": "d1914320aeefb118ca61a8ec66c967e588de714f21bc3f3963569ad99c640bbe",
+      "size": 1471
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a311o/sky130_fd_sc_hd__a311o.v",
+      "sha256": "1cfc01afe74f8a8d819b102700f09cd1925091740ca6272025f5d0474d400085",
+      "size": 1413
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a311o/sky130_fd_sc_hd__a311o_1.v",
+      "sha256": "4d00c9e83e977853f01b05a1c0640f54bd206a65ec83751c7da5f621972f353a",
+      "size": 2437
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a311o/sky130_fd_sc_hd__a311o_2.v",
+      "sha256": "4ae80243ab468fbd103ab4f4713695abb23be5b664013ed54f02414c7d88e2e1",
+      "size": 2437
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a311oi/sky130_fd_sc_hd__a311oi.functional.v",
+      "sha256": "694c1c49ece3ae001906b3a156d81864462a181cfe2c47e5fcfbe81ebdf784d2",
+      "size": 1485
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a311oi/sky130_fd_sc_hd__a311oi.v",
+      "sha256": "aa63f3779f4182fcfb0d1be14e81b370607f805d921ae9be0e1b8b568c99728c",
+      "size": 1424
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a311oi/sky130_fd_sc_hd__a311oi_1.v",
+      "sha256": "4febc3d8ee15f5cb2ec442f95a4c344ad08d2e96eb171f8b7b63dcb93ad775e9",
+      "size": 2450
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a311oi/sky130_fd_sc_hd__a311oi_2.v",
+      "sha256": "461b4c0d4a07930881d9e2732bf9c9bd9d4bb4a78bcce0339aee164406aabf8b",
+      "size": 2450
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a31o/sky130_fd_sc_hd__a31o.functional.v",
+      "sha256": "d53ac57d54cf4b31011b3bf5d603c36d5e1d74599e53bc8675028a09b971c19b",
+      "size": 1434
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a31o/sky130_fd_sc_hd__a31o.v",
+      "sha256": "9e9b7f637e85d406e5121b093e6ea97239ec4a8a5ec8ddaa00d6163ddf3dc3bc",
+      "size": 1399
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a31o/sky130_fd_sc_hd__a31o_1.v",
+      "sha256": "766d97fae1ebce353a708844e66a6376225c4e17584135714489b8de53acf75e",
+      "size": 2337
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a31o/sky130_fd_sc_hd__a31o_2.v",
+      "sha256": "538b2d9f9a58b4edbdcc71decb9d167128aaeb8925f8ac0c5a25a2e23ca1be9b",
+      "size": 2337
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a31oi/sky130_fd_sc_hd__a31oi.functional.v",
+      "sha256": "2c8eb70e0cdbd0474d6892df49e2dbc7c89a1ccc1119dddc07260fe7ad37b766",
+      "size": 1448
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a31oi/sky130_fd_sc_hd__a31oi.v",
+      "sha256": "4e30d9ff8c918ce044b554b014f4e0e6c5faacc3f682c5f9d37e2ffd32186c66",
+      "size": 1410
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a31oi/sky130_fd_sc_hd__a31oi_1.v",
+      "sha256": "b6e289e91e1e4fb2096add5c1addafc0be85d5f6ae58b7ecc9b94be0ea7a345d",
+      "size": 2350
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a31oi/sky130_fd_sc_hd__a31oi_2.v",
+      "sha256": "e869eb89f9a615e0ce6929d53d3e293c62ce1703a1163107100a9b0ca56bd095",
+      "size": 2350
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a32oi/sky130_fd_sc_hd__a32oi.functional.v",
+      "sha256": "0801feff429f0316b8935c9b899e26c0f4c1da7b585fb745969f6911a8306bf0",
+      "size": 1615
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a32oi/sky130_fd_sc_hd__a32oi.v",
+      "sha256": "19c28ca80f5f1395bcb310a6f7e91e15a0688bd1ff17d4309aaae8bb0d5e0b59",
+      "size": 1459
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a32oi/sky130_fd_sc_hd__a32oi_1.v",
+      "sha256": "b6961134f7d44014ae022df7fce5b06764658f57e71bf6283d0adc269912b1fa",
+      "size": 2483
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a32oi/sky130_fd_sc_hd__a32oi_2.v",
+      "sha256": "428540c179c50e36fafbdcbbf8f1da2f4706a0aeddef89a6ecc2cd058ed599f7",
+      "size": 2483
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a41oi/sky130_fd_sc_hd__a41oi.functional.v",
+      "sha256": "88009ecdc07ab4e1f171fcb55afce8641cdc810e47e192c914e29a02a1aabf10",
+      "size": 1476
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a41oi/sky130_fd_sc_hd__a41oi.v",
+      "sha256": "613dd704b5043c1b84091fe0ec6dcb34dbd118fd9db25e5aeee99ff5adb25525",
+      "size": 1415
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a41oi/sky130_fd_sc_hd__a41oi_1.v",
+      "sha256": "fc2ab70ad2558de8f8a7e0a781d98689dd443540d9d2beeb40e66d4ce3da096e",
+      "size": 2439
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/a41oi/sky130_fd_sc_hd__a41oi_2.v",
+      "sha256": "2d349330610be0d2b64386cb483cb823c14fdf89803807f1ede7a5c49c96ddfc",
+      "size": 2439
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and2/sky130_fd_sc_hd__and2.functional.v",
+      "sha256": "54e2f7fc00114938461c7f52edfcac8fc9d55d6d7f68e4439f6e62af59820d0c",
+      "size": 1254
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and2/sky130_fd_sc_hd__and2.v",
+      "sha256": "a517172b4b4b6a5b66b9432b74991189e19f756cbeafd9eb6ff151cb6b0dabf2",
+      "size": 1330
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and2/sky130_fd_sc_hd__and2_0.v",
+      "sha256": "89b4bb9e471c013c2ab8174a310b4c7a72fc3e30baf9286596992afb2d3866e2",
+      "size": 2086
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and2/sky130_fd_sc_hd__and2_1.v",
+      "sha256": "d944b1fdeff47a8b8e4ac900a30d5bce47f288f0963c2ab4d894e85026f9f161",
+      "size": 2086
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and2/sky130_fd_sc_hd__and2_2.v",
+      "sha256": "a4a25ef70c73337ee433969f2e164c60f3596a9328b62d2c9febe087b1a052f3",
+      "size": 2086
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and2/sky130_fd_sc_hd__and2_4.v",
+      "sha256": "98aace96b8c3b17ba23a256543ac43c0148a5c12bd4b3d4d161bc7c8e4871044",
+      "size": 2086
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and2b/sky130_fd_sc_hd__and2b.functional.v",
+      "sha256": "4b61ad2354b2e924d79e339190f2ec70e4579d816aa228fd1167fb7918e63f39",
+      "size": 1356
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and2b/sky130_fd_sc_hd__and2b.v",
+      "sha256": "4e10337bdc7a8110a491e870ad2bf33248a621eb2ca805fbbb77b120a6f9479b",
+      "size": 1360
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and2b/sky130_fd_sc_hd__and2b_1.v",
+      "sha256": "e89dba0bcf54cfbd2501ddf09cd59599e07a87b89b658cea2526781a058c1f1b",
+      "size": 2136
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and2b/sky130_fd_sc_hd__and2b_2.v",
+      "sha256": "d192d6d67b22464fa03b521e39e29a5996ecf7ef66780f766a9c45775bbf933c",
+      "size": 2136
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and2b/sky130_fd_sc_hd__and2b_4.v",
+      "sha256": "63079a1ff565e39394313036f202941c24cad7f33fb502b623068d59901251d5",
+      "size": 2136
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and3/sky130_fd_sc_hd__and3.functional.v",
+      "sha256": "a4ffc4b6c41a87b711d37898faa2b254ba5c73a9517e316a5b6737ab4e698137",
+      "size": 1275
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and3/sky130_fd_sc_hd__and3.v",
+      "sha256": "4c7bd6c53ce031956b5279d7f66cd8b7d89c125032ca219fedd3f0019752f5b3",
+      "size": 1330
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and3/sky130_fd_sc_hd__and3_1.v",
+      "sha256": "4dcb5fae09fa592ed0d5d15a7442f8fb6493ea0d4a8b43d0609f77102b437a5a",
+      "size": 2164
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and3/sky130_fd_sc_hd__and3_2.v",
+      "sha256": "d18affdfe06289b9cf33b1be8054ab72c572af717ace84815adc28487bab1233",
+      "size": 2164
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and3/sky130_fd_sc_hd__and3_4.v",
+      "sha256": "b221948a8ab64237e78ffab9eb57973fd7aebb8a6c84f9ddac6a0820828bd493",
+      "size": 2164
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and3b/sky130_fd_sc_hd__and3b.functional.v",
+      "sha256": "b3787103d299fe79afe82e446fd40b3f0c33519a1a4ec0ec8fef31bb2b2899a5",
+      "size": 1381
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and3b/sky130_fd_sc_hd__and3b.v",
+      "sha256": "e9c7082024bbf987fd377327b64538ab1d17c61eb33c1b546e40473a7cf30436",
+      "size": 1360
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and3b/sky130_fd_sc_hd__and3b_4.v",
+      "sha256": "ecea41fee66e009b71c0a8a8c73055f03e1903cfc5b727f1d014259ea5544882",
+      "size": 2218
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and4/sky130_fd_sc_hd__and4.functional.v",
+      "sha256": "db2a3895b3c2a6ffa1d1a107b8f7608fb49d0583a3bcaf3ac1e1e52f3c16e218",
+      "size": 1296
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and4/sky130_fd_sc_hd__and4.v",
+      "sha256": "e6a0ae21a52d3eb4205fc2b9dd963eb4990d131693ec0fa76b2f26ef9a4a5d9c",
+      "size": 1330
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/and4/sky130_fd_sc_hd__and4_4.v",
+      "sha256": "423dfb6fb33d6157b28d4a65f39936bb22ea3c4329363f96436a21d1b9a3aabb",
+      "size": 2242
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/conb/sky130_fd_sc_hd__conb.functional.v",
+      "sha256": "aebebd05d3c34d647b57d2798b279c61637b8ea61c76a8929e8e64459ae5484e",
+      "size": 1183
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/conb/sky130_fd_sc_hd__conb.v",
+      "sha256": "f4428eb0b4058109509da1bebf057617b0f9b137bdad826dbbec2f4d50b91f6c",
+      "size": 1352
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/conb/sky130_fd_sc_hd__conb_1.v",
+      "sha256": "41ffbfd2cbee31931ffa9c69e9d6346458b4e19dd5cb9d63c925c6e97e0e2184",
+      "size": 2042
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfrbp/sky130_fd_sc_hd__dfrbp.functional.v",
+      "sha256": "85702a5124207ba1759664bce0cd8471d9e291540e1627b8561c456f3b040444",
+      "size": 1759
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfrbp/sky130_fd_sc_hd__dfrbp.v",
+      "sha256": "99e99ce88c6a6f282c71d8179031367407f01e3d262f96b70ce1533dd80df297",
+      "size": 1376
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfrbp/sky130_fd_sc_hd__dfrbp_2.v",
+      "sha256": "1999659e23c0fb23d5eb7a44debb18c7f46d149b43fbb1ed67bdc246a663fdee",
+      "size": 2441
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfrtp/sky130_fd_sc_hd__dfrtp.functional.v",
+      "sha256": "511c8d4ac435d10674238dfe3ad764b2d0c4da56d0716b4cbba6d7a04cd251e0",
+      "size": 1642
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfrtp/sky130_fd_sc_hd__dfrtp.v",
+      "sha256": "876757daa388737c0b24e1c8a3a2ee62b46452cca20f41cdc52791f575473069",
+      "size": 1368
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfrtp/sky130_fd_sc_hd__dfrtp_1.v",
+      "sha256": "89781aecec739e2c58284c259ef5ae7a9615d1828f076b2604d1e92c911393e6",
+      "size": 2329
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfrtp/sky130_fd_sc_hd__dfrtp_2.v",
+      "sha256": "acdb1d8142a7e3c17443c270b509fad5b1759c2841e1a30b2517d8c24819f286",
+      "size": 2329
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfrtp/sky130_fd_sc_hd__dfrtp_4.v",
+      "sha256": "348b93bba96056a378a6104649964fa4dd0d8f586d361b9bb8c5793fab26d786",
+      "size": 2329
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfsbp/sky130_fd_sc_hd__dfsbp.functional.v",
+      "sha256": "0b11ff1db8e4b932f60e219237eb6d34c9784544c236bfd0b97977d05bf87fc5",
+      "size": 1737
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfsbp/sky130_fd_sc_hd__dfsbp.v",
+      "sha256": "9f3b087ca04df489a36788ab66e0f02d0892d336dcab077eb5b43f90d51faa6e",
+      "size": 1374
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfsbp/sky130_fd_sc_hd__dfsbp_1.v",
+      "sha256": "9d9cac1e7a4297a9fe03f6bc80590fa5bd2c754775bb30c369a80e08bdd72d8e",
+      "size": 2377
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfsbp/sky130_fd_sc_hd__dfsbp_2.v",
+      "sha256": "0e60340f5c1491de5cb85240aae7369abf3059fa6e5668c714447da01aa5fd5c",
+      "size": 2377
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfstp/sky130_fd_sc_hd__dfstp.functional.v",
+      "sha256": "f7939b09532b9b9f600e155f9b93363a070a11ea312bcbfe68be9836cf230122",
+      "size": 1624
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfstp/sky130_fd_sc_hd__dfstp.v",
+      "sha256": "74695a9faee524dbc3afc3ca9e1bbed51af4e2e4bc94227cc5a25f13f6b9521b",
+      "size": 1366
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfstp/sky130_fd_sc_hd__dfstp_1.v",
+      "sha256": "9717e889bcff7fe211210adfa487db4e75af1003ea71665d4933e363001a14aa",
+      "size": 2273
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfstp/sky130_fd_sc_hd__dfstp_2.v",
+      "sha256": "599f9155330e932c0ef22afc4aec287f03dcd8ba3ef6bbcff51de0677b803126",
+      "size": 2273
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfstp/sky130_fd_sc_hd__dfstp_4.v",
+      "sha256": "72db9fff83050fe3b72c7de2cd7685702e5ad575d5407185b2dccdc86e691da9",
+      "size": 2273
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfxbp/sky130_fd_sc_hd__dfxbp.functional.v",
+      "sha256": "38ed806cae1e054b51be46e5be61d2df8d205a2ea1fad24b9bb87dcece777d5d",
+      "size": 1578
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfxbp/sky130_fd_sc_hd__dfxbp.v",
+      "sha256": "968684ef8df11d2752f74de95f09bd38a036cb98fa6211bb6a54a0cf14346083",
+      "size": 1360
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfxbp/sky130_fd_sc_hd__dfxbp_2.v",
+      "sha256": "de83164ae237ed39bafc6ae3af99430b34bbff7e1d6e0dfe8da86544e86ee091",
+      "size": 2226
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfxtp/sky130_fd_sc_hd__dfxtp.functional.v",
+      "sha256": "8cbb7aeb11582f32358c647694ebe9241fce7c4e2189a896dc6ede37e544859e",
+      "size": 1470
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfxtp/sky130_fd_sc_hd__dfxtp.v",
+      "sha256": "c8b3cfea1d0db8c8ab3b4f54dbee442834ffd6f6b12ef9f149c70f2f0b15946c",
+      "size": 1352
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfxtp/sky130_fd_sc_hd__dfxtp_1.v",
+      "sha256": "878b2d282e4ca373ef9f581bc992ba0deca97c613ea18d699478631f6437b8f6",
+      "size": 2128
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfxtp/sky130_fd_sc_hd__dfxtp_2.v",
+      "sha256": "e007cb2edafe5f3995fe32ac7d278f82d52876072d1ef3ebb3484a30b7a894f3",
+      "size": 2128
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/dfxtp/sky130_fd_sc_hd__dfxtp_4.v",
+      "sha256": "91307e2b157ff3de758513a1374e21394bcc3a3227f7418c8d35ffc8a2592949",
+      "size": 2128
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/edfxbp/sky130_fd_sc_hd__edfxbp.functional.v",
+      "sha256": "9f79017577615aa43505fec3edb59ef8421cec80906953a08c89387526902dcf",
+      "size": 1870
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/edfxbp/sky130_fd_sc_hd__edfxbp.v",
+      "sha256": "576184f2a10b2864e91e057434bc5f60e102a7290c7af94a2255842dcad188ed",
+      "size": 1420
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/edfxbp/sky130_fd_sc_hd__edfxbp_1.v",
+      "sha256": "d1c4608741a70bfcd9929bd7f5d50bc55e7fa4461570bbe8237ac2f62ec1230c",
+      "size": 2375
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/edfxtp/sky130_fd_sc_hd__edfxtp.functional.v",
+      "sha256": "7c01ed4be6ee4f756fcfb1d263a96a4279e7fc66403161befd08a7d30e374a4d",
+      "size": 1753
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/edfxtp/sky130_fd_sc_hd__edfxtp.v",
+      "sha256": "9555ffd7744723bf3a2011e73974eb377c796aaaa35d3ebfb0e41968c5c5c37d",
+      "size": 1412
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/edfxtp/sky130_fd_sc_hd__edfxtp_1.v",
+      "sha256": "9bfe402d6883f045783eb9b85ac65fe7c78e4c265980541af3dba472a56f5082",
+      "size": 2277
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/fa/sky130_fd_sc_hd__fa.functional.v",
+      "sha256": "e51512cc83a4a59bd65bf41191572938c60725b1b13fe402f74fa55aba7bb59f",
+      "size": 1881
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/fa/sky130_fd_sc_hd__fa.v",
+      "sha256": "f12ffb7d0d683d7aa986ed9419f799b0f5375a5a20afe0f48fc9616f137caf00",
+      "size": 1313
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/fa/sky130_fd_sc_hd__fa_1.v",
+      "sha256": "e2812b6b87bacfac811a24c4280dab7b0ed5c9e2d0d1039bff400b84756baf41",
+      "size": 2278
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/fa/sky130_fd_sc_hd__fa_2.v",
+      "sha256": "d7f99cc0d730ebf3cfd5861722903e1db178974c59b0f8db2381f0f78e2c48ba",
+      "size": 2278
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/fa/sky130_fd_sc_hd__fa_4.v",
+      "sha256": "a3b16b1b7271d5e9b8adea0481e5288dca31749fb90bf315b7002f29f52b1c06",
+      "size": 2278
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/fah/sky130_fd_sc_hd__fah.functional.v",
+      "sha256": "d8f5c1f467e662358b6bd2d6d6eb3179bc93e95e9d23c4bf6f359ec1dfa46d26",
+      "size": 1648
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/fah/sky130_fd_sc_hd__fah.v",
+      "sha256": "15cd1a671059823ee1322f389b594251d8a763ee02b2662501faccd46ba214c0",
+      "size": 1321
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/fah/sky130_fd_sc_hd__fah_1.v",
+      "sha256": "1c8f94a5bedb0c3c886691d3fa3ea223cb0aec2478671160d4acf23633743b64",
+      "size": 2283
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/ha/sky130_fd_sc_hd__ha.functional.v",
+      "sha256": "de8c4f65841944c440825260abeffe7349fdf700f41b5684f9ce08b4b24148a1",
+      "size": 1415
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/ha/sky130_fd_sc_hd__ha.v",
+      "sha256": "1fcf78afc4fa9a16e64eb777b6cdfe1ff8746b29832a754be1e500ebf0511a74",
+      "size": 1313
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/ha/sky130_fd_sc_hd__ha_2.v",
+      "sha256": "3cc0bdccab816623c84ae05b3a6abbbbbd90de38fb0690e2f139d6333107cc62",
+      "size": 2184
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/ha/sky130_fd_sc_hd__ha_4.v",
+      "sha256": "d617e52e6b16e4082d12c2abd7cf98af45866b07049c70e935c84e531eb64633",
+      "size": 2184
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/inv/sky130_fd_sc_hd__inv.functional.v",
+      "sha256": "064e13ca9b949888d2f1ef7e53759e0f59b881b912c24b1f3b3e156ab4ddbdda",
+      "size": 1225
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/inv/sky130_fd_sc_hd__inv.v",
+      "sha256": "1288970a9e14a311db6a2e7f91cceabc9e1a0542a8a218c58d1d7d48b1126b27",
+      "size": 1319
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/inv/sky130_fd_sc_hd__inv_1.v",
+      "sha256": "9d95227396b0398333d75f05f6847fcc5b01d5010ac56f73a114fa3fc15d5c91",
+      "size": 1995
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/maj3/sky130_fd_sc_hd__maj3.functional.v",
+      "sha256": "2149021d62906c2b65f860ba9ce8d5b477b45c19454328772a31111af434049c",
+      "size": 1485
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/maj3/sky130_fd_sc_hd__maj3.v",
+      "sha256": "6da61e6b3bda1b7e74d8a33f28f4021946f2c4b0af285236b3169c620b4f364a",
+      "size": 1340
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/maj3/sky130_fd_sc_hd__maj3_1.v",
+      "sha256": "ec6103fe51a19dd442548a5478ea6fb9b8fb63cfcb64da52b680a888d86e391e",
+      "size": 2174
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/maj3/sky130_fd_sc_hd__maj3_2.v",
+      "sha256": "40b99c6bf16b13f041ca4f4bd06afee0dce3e089fcb9ac0a25b714171883daeb",
+      "size": 2174
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/maj3/sky130_fd_sc_hd__maj3_4.v",
+      "sha256": "df308e99951cfad4f0189844962c61ad5011a5360264794891fde49b6f75ab1b",
+      "size": 2174
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/mux2i/sky130_fd_sc_hd__mux2i.functional.v",
+      "sha256": "abe0fd916ebc6f4e84a76db323a6b3d15bbe9ca5a11bb3605a5fb1addcc874f6",
+      "size": 1558
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/mux2i/sky130_fd_sc_hd__mux2i.v",
+      "sha256": "f95b9e2aa4154553ce2991dbef6f807362519f3ed45ce94cd92763804dd6d329",
+      "size": 1363
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/mux2i/sky130_fd_sc_hd__mux2i_1.v",
+      "sha256": "5667167c6fc8a2b1462e24e6da9538c93544f97eb0407c4304ab0a28bd77e092",
+      "size": 2214
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/mux2i/sky130_fd_sc_hd__mux2i_2.v",
+      "sha256": "c82dfa3cee27ba8ed3f1dceda00e300f134cd3cd49cd3b39a74294f7c5716ce3",
+      "size": 2214
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/mux2i/sky130_fd_sc_hd__mux2i_4.v",
+      "sha256": "cb26e56f33d50fa00c46e93e945d6634cd3a29863274df8702afcff199bd54f6",
+      "size": 2214
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/mux4/sky130_fd_sc_hd__mux4.functional.v",
+      "sha256": "799d066d3825d536e929795544a36711e778cc5ad33fcb38b67c5ab439a46cee",
+      "size": 1592
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/mux4/sky130_fd_sc_hd__mux4.v",
+      "sha256": "efa43f497112caf902459249e27ae197b0ab342ef908a3e8b291cc4fff996e8a",
+      "size": 1338
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/mux4/sky130_fd_sc_hd__mux4_2.v",
+      "sha256": "868bfc7636a1307f3662369239181268051ce7880927eb3acacc4796621de614",
+      "size": 2444
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand2/sky130_fd_sc_hd__nand2.functional.v",
+      "sha256": "572fc4b727d36e5f736edf400d99d81f12fa5308859effd8055ded34959585ae",
+      "size": 1270
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand2/sky130_fd_sc_hd__nand2.v",
+      "sha256": "f7262cc4ceab28838645f966577dee969030c849bbb880e40240e522b13e0d3c",
+      "size": 1339
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand2/sky130_fd_sc_hd__nand2_1.v",
+      "sha256": "d644b1b539fcc93df02fb1e2f9587bae2babecc5c912c0d3a1f152df3987554d",
+      "size": 2097
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand2/sky130_fd_sc_hd__nand2_2.v",
+      "sha256": "e34bc0fdb940adc43f895893cdd721f7d6f20a2d845d60dfe72f2c9750d3563d",
+      "size": 2097
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand2/sky130_fd_sc_hd__nand2_4.v",
+      "sha256": "b35e25b20e794577ed492b3b76ef05a16f5d1924d6f446d6c54d50ab20fd02c8",
+      "size": 2097
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand2/sky130_fd_sc_hd__nand2_8.v",
+      "sha256": "fc29e03e42314a62bb75d2d3e5a11d77d2061499fbef6d51e90c3c46b33637ed",
+      "size": 2097
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand2b/sky130_fd_sc_hd__nand2b.functional.v",
+      "sha256": "9521e5a2d48366b6ff7e47c84e8c81248662dcb07d5a5598c1f49c8742c39313",
+      "size": 1356
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand2b/sky130_fd_sc_hd__nand2b.v",
+      "sha256": "1e9144664c18fd993d5120be174531c9060c15f7ad5395017041891d15009d11",
+      "size": 1369
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand2b/sky130_fd_sc_hd__nand2b_1.v",
+      "sha256": "6a369c57db235e8904ea4c4bebd9d9974b27e14dd42ee53a7bfdce5d6def94e7",
+      "size": 2147
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand2b/sky130_fd_sc_hd__nand2b_2.v",
+      "sha256": "069b0ad178ffa4b49670693d3774d0e48adbcd2f1a57e83ac00df04bb339c1d5",
+      "size": 2147
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand2b/sky130_fd_sc_hd__nand2b_4.v",
+      "sha256": "495631f92d73a8f13e9ba83339f6dab651b586111524677e073862dbbd341a88",
+      "size": 2147
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand3/sky130_fd_sc_hd__nand3.functional.v",
+      "sha256": "8a9f541b662521210352292b965554c0ca034889ff453a21a783092d6a03f9ff",
+      "size": 1291
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand3/sky130_fd_sc_hd__nand3.v",
+      "sha256": "b92c0e164ce457e7a6c34050a276d14bac1ae50e57313808e3a44ae9cfb191b1",
+      "size": 1339
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand3/sky130_fd_sc_hd__nand3_1.v",
+      "sha256": "dff72edc4c150f8cbbbf62bf4e781979c4cc8756820a1b3b15ef64cd81dcef5b",
+      "size": 2175
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand3/sky130_fd_sc_hd__nand3_2.v",
+      "sha256": "3b97401574db326c25bf99da855563826045627cfe2b342dacbd479d848d58b1",
+      "size": 2175
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand3/sky130_fd_sc_hd__nand3_4.v",
+      "sha256": "2aed0c41492d2b985f2d5cfaf8a306db6a0b6599a9af4a531c9aa8da027bd6dd",
+      "size": 2175
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand3b/sky130_fd_sc_hd__nand3b.functional.v",
+      "sha256": "02539735a55234bbe7066a01c81ec31c0118253914ad9a5f3ea4a15db76237fe",
+      "size": 1401
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand3b/sky130_fd_sc_hd__nand3b.v",
+      "sha256": "f4dff8d38810786038a34bfe5715b5b07d1feaf3e2275284f148ee726f8665db",
+      "size": 1369
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand3b/sky130_fd_sc_hd__nand3b_1.v",
+      "sha256": "d40776c3db4ef3f44232349b905f3c7039a0eb3b757d3a0fd5723f7e20fa064a",
+      "size": 2229
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand3b/sky130_fd_sc_hd__nand3b_2.v",
+      "sha256": "95ae75310142cbcb3d152c4d19145666cca056d7f35f0aa1fefaaae12896362f",
+      "size": 2229
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand3b/sky130_fd_sc_hd__nand3b_4.v",
+      "sha256": "ab664e8c8b3537c73dae5d6d67473b3f4f35456dc731c8d612268512ebb5d484",
+      "size": 2229
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand4/sky130_fd_sc_hd__nand4.functional.v",
+      "sha256": "9c5a06ac9c1b84ecb31c0141c307da2aa7ba963e863d86eba21562a9c88b2861",
+      "size": 1312
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand4/sky130_fd_sc_hd__nand4.v",
+      "sha256": "df51b08acb4605356080979e7e655998a6fb62f1c4b36eac8a76284b2a485083",
+      "size": 1339
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand4/sky130_fd_sc_hd__nand4_1.v",
+      "sha256": "cf3d446d508ca43291f39f4f5500572b506373292808ae1cb133dec5135a867c",
+      "size": 2253
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand4/sky130_fd_sc_hd__nand4_2.v",
+      "sha256": "a781a1558a721dd1b53650740741b1da1d073a79a0749891744f032fb75ae37c",
+      "size": 2253
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand4/sky130_fd_sc_hd__nand4_4.v",
+      "sha256": "49e03b8104661630a259bf6442ef2d38b5b7d8eafd62ebb3fe0955321dd25285",
+      "size": 2253
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand4b/sky130_fd_sc_hd__nand4b.functional.v",
+      "sha256": "3403e68c535946a1688e25166f8b90a15ca093eb41527097687dcf8b06f8c42d",
+      "size": 1432
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand4b/sky130_fd_sc_hd__nand4b.v",
+      "sha256": "d0b9ead0cb24396370120d6f2e926775f10463aea2220fcf421c44d03d081247",
+      "size": 1369
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand4b/sky130_fd_sc_hd__nand4b_1.v",
+      "sha256": "6b81ac3f90987acf20f273737b015a1c21693794ad77d7bac6ee847b5bba0b74",
+      "size": 2311
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nand4b/sky130_fd_sc_hd__nand4b_4.v",
+      "sha256": "48e1fe12cb024c37dcc93bbc2b8e20b200ce0312524754369d742735237662ed",
+      "size": 2311
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor2/sky130_fd_sc_hd__nor2.functional.v",
+      "sha256": "3c31e1cb7cebf1bfe158ab3c51857e653c3e2bc1acd50035475a2b2d28fe39c3",
+      "size": 1254
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor2/sky130_fd_sc_hd__nor2.v",
+      "sha256": "2a4b061d6da3098cb490c95aea94aa382a1a6416e624053a54fb7597982e07a4",
+      "size": 1330
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor2/sky130_fd_sc_hd__nor2_1.v",
+      "sha256": "dedfe730a5fcacf105a135ae8af86654af31c286e948c7bb2e2a0d6601b888df",
+      "size": 2086
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor2/sky130_fd_sc_hd__nor2_2.v",
+      "sha256": "f920e19d048eb66de6faeac902f39df645d6bd0a07823b35d32b72bbbd1d08e4",
+      "size": 2086
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor2/sky130_fd_sc_hd__nor2_4.v",
+      "sha256": "51120196bde44cf619a2aad2dfc059a60f1483bffcb420c3dfcbcb0f6f9638d8",
+      "size": 2086
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor2/sky130_fd_sc_hd__nor2_8.v",
+      "sha256": "de837159f9635e01cfc9764919d1bb729423eaef3aafd71f4cb99ee83007a884",
+      "size": 2086
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor2b/sky130_fd_sc_hd__nor2b.functional.v",
+      "sha256": "d96f10ff98fa8c4ad0038585c072831376b9110738f0b4a8564cee17a928fe40",
+      "size": 1393
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor2b/sky130_fd_sc_hd__nor2b.v",
+      "sha256": "c5bd95025fa4c406c71a60483cf7c1571d81e79b9f62d42690030b5a3e0c7d8a",
+      "size": 1395
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor2b/sky130_fd_sc_hd__nor2b_1.v",
+      "sha256": "9f1a3b27353ab7d1f65f5695e699d1532f771c74132872ed150f6104cbda2a7a",
+      "size": 2173
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor2b/sky130_fd_sc_hd__nor2b_2.v",
+      "sha256": "7141f617c1d011bf18f00f729f4caf83693b27012ea1b2bdc74f63c192fb1cd2",
+      "size": 2173
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor2b/sky130_fd_sc_hd__nor2b_4.v",
+      "sha256": "67a9c630c8879524d99c1f8d8d69d5a0c30caf90e3a54cacddf88a486887ec67",
+      "size": 2173
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor3/sky130_fd_sc_hd__nor3.functional.v",
+      "sha256": "03e039c89896a1a6bb2af9bb86fe0229515e1a4d3394d653bba6d4a09471612f",
+      "size": 1309
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor3/sky130_fd_sc_hd__nor3.v",
+      "sha256": "a398ffbf7ee3755315a4fa78f8ba99e015bcec47b759ba4e5647326eeb958e30",
+      "size": 1364
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor3/sky130_fd_sc_hd__nor3_1.v",
+      "sha256": "3e5e03b03f9ca68859106ca247d18683b293b01f15382a40f0f3c346182bcab6",
+      "size": 2198
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor3/sky130_fd_sc_hd__nor3_2.v",
+      "sha256": "951b8fb5354ee16b4adcf6277c2eb2a668934b2aa93d2a350ffd0377db89db26",
+      "size": 2198
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor3/sky130_fd_sc_hd__nor3_4.v",
+      "sha256": "82da2fc2e005bc44c482ef72b5ded23c1c4b8c527b5df6ffd18bbd0105100bd3",
+      "size": 2198
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor3b/sky130_fd_sc_hd__nor3b.functional.v",
+      "sha256": "3d34c74edc42ccab0f4a144582e4946bb08369689c07aeb51881b3e68d6361a2",
+      "size": 1417
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor3b/sky130_fd_sc_hd__nor3b.v",
+      "sha256": "37ca8cd5be0f442ea1684873f47b6a9a59007f28f02afb153dcabac920f0c1f7",
+      "size": 1394
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor3b/sky130_fd_sc_hd__nor3b_1.v",
+      "sha256": "b6947230ec15cc1e7fd2ace1773f9a3a7c0dfb8c83f7c8595863de8112646bf6",
+      "size": 2254
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor3b/sky130_fd_sc_hd__nor3b_2.v",
+      "sha256": "1acb2a2dab610b5dd9534b63267f626a84a40840e748ab6901a0b0c22c983cac",
+      "size": 2254
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor3b/sky130_fd_sc_hd__nor3b_4.v",
+      "sha256": "4cd1919f23870542536f8ddcef71967f949dee5ebe582c9e9d776139088d1f7d",
+      "size": 2254
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor4/sky130_fd_sc_hd__nor4.functional.v",
+      "sha256": "496dad94255594719c89b1ff3831ed22ef1fd595164bd4a72fc6b7cd51a610c6",
+      "size": 1329
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor4/sky130_fd_sc_hd__nor4.v",
+      "sha256": "77d41213d4704f5a74978df92d6d85b3ea97c1e0de08ae3858034996df9a3e3e",
+      "size": 1363
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor4/sky130_fd_sc_hd__nor4_1.v",
+      "sha256": "9436968aadec8348129d459dac02f4f794baf6a9fb8eca9a834b98b2991db548",
+      "size": 2275
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor4/sky130_fd_sc_hd__nor4_2.v",
+      "sha256": "e10c7fe0ddc2997cf03964759ae606a5b5e1a937943507b63491d9f9ad94898e",
+      "size": 2275
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor4/sky130_fd_sc_hd__nor4_4.v",
+      "sha256": "754b22188fbb30f9bd8505086afee4adc79b16776bdd632fe8fe5c7e283463b9",
+      "size": 2275
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor4b/sky130_fd_sc_hd__nor4b.functional.v",
+      "sha256": "70a324a84c3c4e142d7049b5fa5d6ea3d4e0649fa8747ca8476e7fd25998aab4",
+      "size": 1414
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor4b/sky130_fd_sc_hd__nor4b.v",
+      "sha256": "b5c4e382f9d52356ad01fd53f97a37d6926eeedd6b964a3c96e007b34218bc36",
+      "size": 1360
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor4b/sky130_fd_sc_hd__nor4b_1.v",
+      "sha256": "6ba839fc6c6bb533f1b58966b2c38e6aa56fbe61f1a8a6494512fd9665d08495",
+      "size": 2302
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor4b/sky130_fd_sc_hd__nor4b_4.v",
+      "sha256": "c0fdd8463d3bec2e629bfe096785c45a029db158e4a3a95145aa4faafe9dbf5f",
+      "size": 2302
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor4bb/sky130_fd_sc_hd__nor4bb.functional.v",
+      "sha256": "caf1c9ea9e7494192d20c602acd2dfc2ac5d92f0a1480ba11738b5e8728a940e",
+      "size": 1427
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor4bb/sky130_fd_sc_hd__nor4bb.v",
+      "sha256": "8ad8dfe09cbf6fafc48a406f9029fdb55b3b596f6b7bdb6726dd785661c02d56",
+      "size": 1373
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/nor4bb/sky130_fd_sc_hd__nor4bb_1.v",
+      "sha256": "adcf4fe7df06af1f3e9dc9ebabb967f8c88b6f5e4e2a80cae319a28bd37de47a",
+      "size": 2325
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o2111ai/sky130_fd_sc_hd__o2111ai.functional.v",
+      "sha256": "0010454d94a6ad67980c43024a196dd843b59891c1fec200623fdf37d0751e3b",
+      "size": 1514
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o2111ai/sky130_fd_sc_hd__o2111ai.v",
+      "sha256": "651f80cfdad729b638050b93fffe6054f94887d9f0c922331b9f0318683e1d74",
+      "size": 1433
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o2111ai/sky130_fd_sc_hd__o2111ai_1.v",
+      "sha256": "345a07e195e74562986ea0b3bbd0f13bbd428b32e5c6e390af82d99e89deb973",
+      "size": 2461
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o2111ai/sky130_fd_sc_hd__o2111ai_2.v",
+      "sha256": "b269dd26870f18cd0ee9bf1135cbe4d75971484ba596b05319e1f994c88726a6",
+      "size": 2461
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o211a/sky130_fd_sc_hd__o211a.functional.v",
+      "sha256": "31d8e73ac63883d7e78c4c429ef029842b5e58babb68084a1623067097bb8165",
+      "size": 1446
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o211a/sky130_fd_sc_hd__o211a.v",
+      "sha256": "ce579f67c1a464186568988cbd5faef0c19bcbf0c8d7ce7808eb0fbb09bf23e8",
+      "size": 1408
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o211a/sky130_fd_sc_hd__o211a_1.v",
+      "sha256": "907c9700426189144d1380b20567023f17925f26bfa6bba9ee152b8293c60fe7",
+      "size": 2348
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o211a/sky130_fd_sc_hd__o211a_2.v",
+      "sha256": "99e1a78f566d555f280bc94d68d96eea52ea1814ef27b38b2b5d6d365a0aec5b",
+      "size": 2348
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o211a/sky130_fd_sc_hd__o211a_4.v",
+      "sha256": "18a87f77b880d767c04dd8090f1a4cad3a15e9426dba0deeb1e0424d723d6ba7",
+      "size": 2348
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o211ai/sky130_fd_sc_hd__o211ai.functional.v",
+      "sha256": "db64d08e7ec330a9e6d622e57d82be5f23ddce439549ffa388c940818bcde6e1",
+      "size": 1468
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o211ai/sky130_fd_sc_hd__o211ai.v",
+      "sha256": "d7156233201cd7a6a1b07a7763cb254188740296aa38d774a7c520ea787710c1",
+      "size": 1419
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o211ai/sky130_fd_sc_hd__o211ai_1.v",
+      "sha256": "0862b70fb4ed4886395e475b780dd936c6a2e1c5031714fa0a69510808243ac9",
+      "size": 2361
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o211ai/sky130_fd_sc_hd__o211ai_2.v",
+      "sha256": "dd48e5cf538d9f4766d7903fe8ac40ff57c67fb2ae73d743693766420e0f0f50",
+      "size": 2361
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o211ai/sky130_fd_sc_hd__o211ai_4.v",
+      "sha256": "0085a8e07dfc30dd3708d8d8e2d08b7cb6dab34619a0f5e689fd81ffa6b2a293",
+      "size": 2361
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21a/sky130_fd_sc_hd__o21a.functional.v",
+      "sha256": "b4accfffd31fbec3256b6e020d233dc9780eda85d164169a7bd523b8d135bf55",
+      "size": 1412
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21a/sky130_fd_sc_hd__o21a.v",
+      "sha256": "70a2890651e1bed236ffe4efe331b759f150955402fc9fe49b392c0e5edafad1",
+      "size": 1394
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21a/sky130_fd_sc_hd__o21a_1.v",
+      "sha256": "2331790204cdff80347ac0438eb7754b9dd7e49927e0fe81fdcbc68e67211453",
+      "size": 2248
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21a/sky130_fd_sc_hd__o21a_2.v",
+      "sha256": "8b7ae0225a7355e128cfd7dc9e49c095ed9bf8c24acee1f8263db6ed5718bdf8",
+      "size": 2248
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21a/sky130_fd_sc_hd__o21a_4.v",
+      "sha256": "3668cc1114841fdbb43cde7219b1b3169df53db3ca29c42575203b36380ee8dc",
+      "size": 2248
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21ai/sky130_fd_sc_hd__o21ai.functional.v",
+      "sha256": "4ced1860c43a759918ea15dfd18e75fc99748384698b34035b6c598910c0dca3",
+      "size": 1434
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21ai/sky130_fd_sc_hd__o21ai.v",
+      "sha256": "8a2e132225434c878ccbc75c63c346dfc5e01876c24282e903b61e40208d1a3b",
+      "size": 1405
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21ai/sky130_fd_sc_hd__o21ai_0.v",
+      "sha256": "7acf575ff185c53a17a24766ace08118527c3fc50eb953859968c502f9b9f26a",
+      "size": 2261
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21ai/sky130_fd_sc_hd__o21ai_1.v",
+      "sha256": "c49fb5b654d8f1eab2f95d012b268056d8e6a24de2e1446ca57bd5d2abf492e3",
+      "size": 2261
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21ai/sky130_fd_sc_hd__o21ai_2.v",
+      "sha256": "6d4c5d52b9b115e2bf49637bfbf77dc4ba02a486e78d5c777d33695ad0c07072",
+      "size": 2261
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21ai/sky130_fd_sc_hd__o21ai_4.v",
+      "sha256": "d56b721d3b09523e79b181546d7e61b7d42304a7722c9a556f5bbd46e7d7ae9e",
+      "size": 2261
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21ba/sky130_fd_sc_hd__o21ba.functional.v",
+      "sha256": "ecc5b69a64a973a35f7f3cf94ff91080266d338d40f83ea1394e368c64af46ae",
+      "size": 1467
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21ba/sky130_fd_sc_hd__o21ba.v",
+      "sha256": "a5884bb18a867ad0799979c5e0673efb7eb9ddf096ff7ded832faed1a2130678",
+      "size": 1436
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21ba/sky130_fd_sc_hd__o21ba_2.v",
+      "sha256": "bdb4656ccfa678943751ec1e61cb891749bac21c5a121b10e245c230b1be9bf0",
+      "size": 2316
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21ba/sky130_fd_sc_hd__o21ba_4.v",
+      "sha256": "a8875266cee7a34f1531862441d47985001a68360991bd9877ae782d12340aea",
+      "size": 2316
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21bai/sky130_fd_sc_hd__o21bai.functional.v",
+      "sha256": "a558216d18ab2e122b2a645988c1a4cc1e1e1b16c32e8b3329a8a4acd010ae48",
+      "size": 1558
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21bai/sky130_fd_sc_hd__o21bai.v",
+      "sha256": "ba8957d0e4e91396572006a0d730aca006c0256fa782a02b7b9a925a65ddc923",
+      "size": 1447
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21bai/sky130_fd_sc_hd__o21bai_1.v",
+      "sha256": "2b99b7f9249b36e36daa41b4605283a1d16d9940a0c9073d95e771e1f7c11946",
+      "size": 2329
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21bai/sky130_fd_sc_hd__o21bai_2.v",
+      "sha256": "cf614ecb8136c03faa500a59134cbb4c43537a1ea5cf5217282dccbf88dd566a",
+      "size": 2329
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o21bai/sky130_fd_sc_hd__o21bai_4.v",
+      "sha256": "843f119603868a2a6de16c7ebc90b18f2f489f30e92a09f71cf374c867933bf6",
+      "size": 2329
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o221a/sky130_fd_sc_hd__o221a.functional.v",
+      "sha256": "b6e1695bbba26efa5d2f584cd1501ab93f639702bfff43a99e1ef6d32020229f",
+      "size": 1566
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o221a/sky130_fd_sc_hd__o221a.v",
+      "sha256": "9d92ce0d12c6d1fd2b6b2766370b0a630519fbc882fba4e384aa14c44ccb5c95",
+      "size": 1420
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o221a/sky130_fd_sc_hd__o221a_1.v",
+      "sha256": "10be69c1d309dacd83c57537ee62a0145e34320fe71adcb01ff9ec817dfea819",
+      "size": 2444
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o221a/sky130_fd_sc_hd__o221a_2.v",
+      "sha256": "6649578fe0bd2a5f1a82a35cb7066649f26cc092df32a939ba8bbd577df8b04c",
+      "size": 2444
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o221ai/sky130_fd_sc_hd__o221ai.functional.v",
+      "sha256": "c01d74159d29a0883c065b081abc3ded5be50524fe53dd00d2c97f05ef3a7bc2",
+      "size": 1592
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o221ai/sky130_fd_sc_hd__o221ai.v",
+      "sha256": "635c6ab7c786e5e2a3b74f8c4b05a4c09d611ca7361475457a1bc7c4e5a2db4f",
+      "size": 1431
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o221ai/sky130_fd_sc_hd__o221ai_1.v",
+      "sha256": "80b08385b52aa1cf9739edd22c59815a7255d6dfa31723036ce055b8564e4c40",
+      "size": 2457
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o221ai/sky130_fd_sc_hd__o221ai_2.v",
+      "sha256": "28f61a6eb66cec00627e6a156d394894e6bf5a539fe3e7ab1f7308c56b6bd4b5",
+      "size": 2457
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o221ai/sky130_fd_sc_hd__o221ai_4.v",
+      "sha256": "4305681e4ad1d589b6cba15dddb755c88ac2afbddd3508b671c8c0844c2138e8",
+      "size": 2457
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o22a/sky130_fd_sc_hd__o22a.functional.v",
+      "sha256": "73374476139a9907c4e70d83315e30c4bf26f2dbfd2af258ef889a012dfb3bff",
+      "size": 1511
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o22a/sky130_fd_sc_hd__o22a.v",
+      "sha256": "e85323d36047d151a352526c117a5dee68bd85b2fa0147969a0d731c02b02cd8",
+      "size": 1401
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o22a/sky130_fd_sc_hd__o22a_1.v",
+      "sha256": "258fdfe8b35da7ab2b8c18ef70f43a46b97691cfa942563fbb9f7a50b548b67b",
+      "size": 2339
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o22ai/sky130_fd_sc_hd__o22ai.functional.v",
+      "sha256": "406f543a7dfb3f3f984b16045d7889afa59cf14140f66e2462c452298eb4ee4c",
+      "size": 1519
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o22ai/sky130_fd_sc_hd__o22ai.v",
+      "sha256": "7010ae63e327cd5b779c90cc4ce7238a12df39e472b7f6abc8fc7dd7371ec610",
+      "size": 1412
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o22ai/sky130_fd_sc_hd__o22ai_1.v",
+      "sha256": "82575990f5c5be8976ee25e8dc8926267338b413b1d4102a2047738bb9f580ac",
+      "size": 2352
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o22ai/sky130_fd_sc_hd__o22ai_2.v",
+      "sha256": "0bf10f2b0cbc838fb60504c402c93be0fd376ec1f79a35742935f6ad0b253e97",
+      "size": 2352
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o22ai/sky130_fd_sc_hd__o22ai_4.v",
+      "sha256": "602dbaab4022a5852d62d76688625bb0dd7a3b56bf95afd938c9015b51f84174",
+      "size": 2352
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o2bb2a/sky130_fd_sc_hd__o2bb2a.functional.v",
+      "sha256": "91c3fec2e7cf4426579d671a8e9ac1c309c5c438c3cc071d9513f53ea8c09859",
+      "size": 1562
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o2bb2a/sky130_fd_sc_hd__o2bb2a.v",
+      "sha256": "db0f0829d06d6f1152f2e3afe9b5f31befc95337b62e0d42c1115dcfe0ad1a78",
+      "size": 1422
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o2bb2a/sky130_fd_sc_hd__o2bb2a_2.v",
+      "sha256": "87921d2111af18ceb6e0a0c1ae7cdf9d1db5122275653f510f6ccfb422844043",
+      "size": 2398
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o2bb2ai/sky130_fd_sc_hd__o2bb2ai.functional.v",
+      "sha256": "c8af66e507142b74d57b0d82bacd040a4bf8bbdfd561d1bd13d9fd0c6709a737",
+      "size": 1578
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o2bb2ai/sky130_fd_sc_hd__o2bb2ai.v",
+      "sha256": "45e94563da49b9982711b2df6ec281ecb83546677dbfb32699e20a765c6b9d32",
+      "size": 1433
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o2bb2ai/sky130_fd_sc_hd__o2bb2ai_1.v",
+      "sha256": "4545d3b78b5682a7c8ec47242d32f31a094d8d7bba4fb9d02373c24dfaff405f",
+      "size": 2411
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o2bb2ai/sky130_fd_sc_hd__o2bb2ai_2.v",
+      "sha256": "aebaa21e9ed3a92aeec6753f60a96eb4236f6f5a7b2c541b6792ba809f0ef1ca",
+      "size": 2411
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o2bb2ai/sky130_fd_sc_hd__o2bb2ai_4.v",
+      "sha256": "f6828d6effb588c0b8e0dd73bfc8e6ecfdf98af7e4132c81fce434361aca816b",
+      "size": 2411
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o311ai/sky130_fd_sc_hd__o311ai.functional.v",
+      "sha256": "c0cc070e71ddfbf35596acbc713c5323ec540b977a0f51759fef80dee80df7a8",
+      "size": 1481
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o311ai/sky130_fd_sc_hd__o311ai.v",
+      "sha256": "547a4aad88d2e8a8983f17e849e557cd8388f96a5058a0b4852efb3a9b4ca95e",
+      "size": 1409
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o311ai/sky130_fd_sc_hd__o311ai_1.v",
+      "sha256": "ae19011afe1cf6f10b0cfd8287aaba99ca325319ed74675a208e538642716a88",
+      "size": 2435
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o31a/sky130_fd_sc_hd__o31a.functional.v",
+      "sha256": "11a19acabe968f83e83f3c96a9496a6819449b031f99459f301a78132f665135",
+      "size": 1425
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o31a/sky130_fd_sc_hd__o31a.v",
+      "sha256": "9b57d126c1a91196a1cb26a96236caa5a01966b30213d8e004af0e30f45a9cf3",
+      "size": 1384
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o31a/sky130_fd_sc_hd__o31a_1.v",
+      "sha256": "9fe2b5844a5e68836448e47944ed5fe4c03fa26bde99e9a2d926f7908f401775",
+      "size": 2322
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o31a/sky130_fd_sc_hd__o31a_2.v",
+      "sha256": "7813c4fa48005242777a3406e0dc401013e12ba71e2bfc04a850dafa2627481a",
+      "size": 2322
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o31ai/sky130_fd_sc_hd__o31ai.functional.v",
+      "sha256": "962a7a907f934ca8869ab891db18b8609f3e1276f4f0d175f98acd776de7f057",
+      "size": 1447
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o31ai/sky130_fd_sc_hd__o31ai.v",
+      "sha256": "e9b46c7daad2f07dc0292e8654c2428b207dfddcdbb01032f2085a681ed8fb9c",
+      "size": 1395
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/o31ai/sky130_fd_sc_hd__o31ai_1.v",
+      "sha256": "28419c302e0ebc0c91825d42838f84d9b1ab570dcd64df2e715447f3ebef6d66",
+      "size": 2335
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or2/sky130_fd_sc_hd__or2.functional.v",
+      "sha256": "27a5a3da939d21a65b3b5f3da1cf6d6a2bce34e253acf50af4eb597fb27e1362",
+      "size": 1244
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or2/sky130_fd_sc_hd__or2.v",
+      "sha256": "e71ddecd4b35eed3dac86338e07c00dfb1ea474ac8d335fdeb656d4f6303e04f",
+      "size": 1321
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or2/sky130_fd_sc_hd__or2_0.v",
+      "sha256": "62979b1ea26fee7f0bc44b7acac32544f90fb756844541632cebee852f201222",
+      "size": 2075
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or2/sky130_fd_sc_hd__or2_1.v",
+      "sha256": "194b6e9c792e63d2b9487ac99227d82a8298d35a1e77410c7e72bb2e25a90d8b",
+      "size": 2075
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or2/sky130_fd_sc_hd__or2_2.v",
+      "sha256": "90627347c08323b7c54e7c087b2966a55de8264b5b7fd157b36549000198b265",
+      "size": 2075
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or2/sky130_fd_sc_hd__or2_4.v",
+      "sha256": "930d9d025b1a650d6189b83d9ff6eb191e79b2435ff6327465280c560de76386",
+      "size": 2075
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or2b/sky130_fd_sc_hd__or2b.functional.v",
+      "sha256": "c7ee081492093208a708b9beebcb18eb5a5f8a7b66dbf3ecdb524a7fb5c9f28d",
+      "size": 1346
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or2b/sky130_fd_sc_hd__or2b.v",
+      "sha256": "0d488715175170e687fc279e5b4192288b0fc7cb9758f7257a270c3afb3177c7",
+      "size": 1351
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or2b/sky130_fd_sc_hd__or2b_1.v",
+      "sha256": "d03e4ab3eac41cd28456ee0c8d61ba4ca5d30f4568a22a385beffd18904d02d2",
+      "size": 2127
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or2b/sky130_fd_sc_hd__or2b_4.v",
+      "sha256": "f2e9d9899178dc2ad88cdf9bdea11f0abbe0c77982695a1de6c5566deba45fbe",
+      "size": 2127
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or3/sky130_fd_sc_hd__or3.functional.v",
+      "sha256": "5b0fbd8dce80204fabad52d3cb5524bb41e4f554a2f9af81648ce4cb141aded0",
+      "size": 1265
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or3/sky130_fd_sc_hd__or3.v",
+      "sha256": "07a63a0be9100a45ff0459d2fc84adcd78a2408f0d6899bef7c9822b663aca8e",
+      "size": 1321
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or3/sky130_fd_sc_hd__or3_1.v",
+      "sha256": "3294ee877041d91e1b84ea589a8838b75f91716ecaad398cd58f7a79faa29993",
+      "size": 2153
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or3/sky130_fd_sc_hd__or3_4.v",
+      "sha256": "60aac3acfb4f858e0b4f9aab9d2698fb2b2915bbfa3e0648744943d59fc1b61a",
+      "size": 2153
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or3b/sky130_fd_sc_hd__or3b.functional.v",
+      "sha256": "4da116c5724330110d6ea899f63a16be14e02c290d12472c43f2437e169ff76a",
+      "size": 1371
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or3b/sky130_fd_sc_hd__or3b.v",
+      "sha256": "8e446e40639b33f2b23f1f92b72d19feb34d2135cc7425cc03bc191fad3241bf",
+      "size": 1351
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or3b/sky130_fd_sc_hd__or3b_1.v",
+      "sha256": "a5acb0b73f720ad782ce40476b0b39d2910c225038db261d40e1115e21dc8d66",
+      "size": 2209
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or3b/sky130_fd_sc_hd__or3b_2.v",
+      "sha256": "20080500bfa84597217ebe50d892deb7f7d3433be3cb13338837e44cb944cc1f",
+      "size": 2209
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or4/sky130_fd_sc_hd__or4.functional.v",
+      "sha256": "3d2b2f52654a9649b01299b821ee85a2db364ea4dd59207eff742758be00b9f7",
+      "size": 1286
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or4/sky130_fd_sc_hd__or4.v",
+      "sha256": "f8c0b45d76d6fd8b04c9c1f13d71376b46819d898c2cb12ac84cee180ccd04db",
+      "size": 1321
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or4/sky130_fd_sc_hd__or4_1.v",
+      "sha256": "382e9062d08c1c7f8576f234a7eca5eb672adfd0aa8712fd2a1bbbf01895caba",
+      "size": 2231
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or4b/sky130_fd_sc_hd__or4b.functional.v",
+      "sha256": "41cb7b3e980057d81aaf6f99412be1117778bc13a53a22981cc13da14f1ee947",
+      "size": 1402
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or4b/sky130_fd_sc_hd__or4b.v",
+      "sha256": "b6274bc9f56ffbaf0e49908e6ba837d1e100ad5e6833df1f2ca2a67d5c0682fa",
+      "size": 1351
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/or4b/sky130_fd_sc_hd__or4b_1.v",
+      "sha256": "0ef569717fc0f064e6036847b48e16fdecf2721e1eb36eeb8eff2f95dc3023d0",
+      "size": 2291
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/sdlclkp/sky130_fd_sc_hd__sdlclkp.functional.v",
+      "sha256": "6696e864caab8cd1a896fea20bef95f59e54f8c0cf06a0c0f70c2ae80be25e40",
+      "size": 1772
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/sdlclkp/sky130_fd_sc_hd__sdlclkp.v",
+      "sha256": "1e263c671858542b0d396613eee068c2b3177b66877dfb3b3689489243acbcb3",
+      "size": 1359
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/sdlclkp/sky130_fd_sc_hd__sdlclkp_1.v",
+      "sha256": "843db3bb52b93ca809761e208c5fe8064a414ac4cc38ca7cc6715acf1cee0a9d",
+      "size": 2262
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/sdlclkp/sky130_fd_sc_hd__sdlclkp_2.v",
+      "sha256": "c5290d8fedfab2a3407a1b43531066710b69bcd4b1980c5eaaf6dd2ecd7d9c96",
+      "size": 2262
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/sdlclkp/sky130_fd_sc_hd__sdlclkp_4.v",
+      "sha256": "3de48a3ddd494561ae4f1c33755a0f30376a76dc3cafc0596c99669c9fe8393b",
+      "size": 2262
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xnor2/sky130_fd_sc_hd__xnor2.functional.v",
+      "sha256": "b0b55e4521f4c910818737aba61702db09828dec846dc8dbf7fdd5cf7245fe3f",
+      "size": 1305
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xnor2/sky130_fd_sc_hd__xnor2.v",
+      "sha256": "7842a9048294c1fa6bc850a2520964343423014a59ae9b369dc7fdf1b69e48c7",
+      "size": 1374
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xnor2/sky130_fd_sc_hd__xnor2_1.v",
+      "sha256": "5019eeaee0e26de21727e04b2966d7ef51d1895d99a6f2613974de8a7fc512df",
+      "size": 2132
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xnor2/sky130_fd_sc_hd__xnor2_2.v",
+      "sha256": "8037932aee1850647ee44332eb5078d5d8517485cc4d0f54c4f9b3e0b1a6d8dd",
+      "size": 2132
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xnor2/sky130_fd_sc_hd__xnor2_4.v",
+      "sha256": "50c3cb876502252372a49ca8b1802793d84e93b9cd6fd69ff53231dac3bcb496",
+      "size": 2132
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xnor3/sky130_fd_sc_hd__xnor3.functional.v",
+      "sha256": "81e13225614f2b48dc5f3ae50d21e059b057c81511154449ce54a5888b6b2b99",
+      "size": 1300
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xnor3/sky130_fd_sc_hd__xnor3.v",
+      "sha256": "0982278ab5c138f39f9cf48354e3abf96b684f01fbb7a1f7b6bbaf7dd294206b",
+      "size": 1348
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xnor3/sky130_fd_sc_hd__xnor3_1.v",
+      "sha256": "c135897e46d76934246b76f9a96a644f4596dfa35139cc80c15e25ade355a850",
+      "size": 2184
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xnor3/sky130_fd_sc_hd__xnor3_2.v",
+      "sha256": "f63b8a2a23d67a1c66fe3cc76d5f6183989dde1639010a97adb06bacb81871f2",
+      "size": 2184
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xor2/sky130_fd_sc_hd__xor2.functional.v",
+      "sha256": "336f12a30ab2b362a2bc323317ca030a1722ebd6a5fb1d50d7cbe731edc39804",
+      "size": 1285
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xor2/sky130_fd_sc_hd__xor2.v",
+      "sha256": "73a7d664279844013697a897cd5dc38cd0a6fc8cd7561a71d24778a1e6e74c92",
+      "size": 1361
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xor2/sky130_fd_sc_hd__xor2_1.v",
+      "sha256": "b706dee60a20631bbe5a874ab636e3dd1b96e830c92b0375cdbaec67672268fc",
+      "size": 2117
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xor2/sky130_fd_sc_hd__xor2_2.v",
+      "sha256": "e00eed03e1fbac3ab3780bd30b4f41718a41e4425a67e697983b7f5f2cf7912e",
+      "size": 2117
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xor2/sky130_fd_sc_hd__xor2_4.v",
+      "sha256": "48d041b063a5ef5e2c1ba69481d092d4e3cfd3f10a64cf658f1592f447fb828a",
+      "size": 2117
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xor3/sky130_fd_sc_hd__xor3.functional.v",
+      "sha256": "d6f8e26c368a51573fc487729885d8dbdfc2a7e6b444b1fc44df3e740be91c71",
+      "size": 1310
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xor3/sky130_fd_sc_hd__xor3.v",
+      "sha256": "fe6ac01d9f9a3e5cb56d418bc43886a39b128383e604589571e19020120d5431",
+      "size": 1365
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xor3/sky130_fd_sc_hd__xor3_1.v",
+      "sha256": "b9e665f74ff7d08a36f6a72b53df2caa4e13df0c4f094ebf4bc867df0c075ad1",
+      "size": 2199
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/cells/xor3/sky130_fd_sc_hd__xor3_2.v",
+      "sha256": "3635e0534ad8a276ab49db64c5bff575e69f7b1b9726a4612be840c63548dd15",
+      "size": 2199
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dff_nsr/sky130_fd_sc_hd__udp_dff_nsr.blackbox.v",
+      "sha256": "ea2cfbc24c95c4ad43a1c7b649d7f4ad1be3da319ba4ffac07d1f4ed45a3ace2",
+      "size": 1345
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dff_nsr/sky130_fd_sc_hd__udp_dff_nsr.v",
+      "sha256": "b1a89fb06f78849cca077829c349cf822e717d3a91867d0eace3a99b653a222f",
+      "size": 2145
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dff_nsr_pp_pg_n/sky130_fd_sc_hd__udp_dff_nsr_pp_pg_n.blackbox.v",
+      "sha256": "596f66fb1971f1bf3339f7962bffccf602cfe1eba2ecdc8f6cef42bc91e01e73",
+      "size": 1628
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dff_nsr_pp_pg_n/sky130_fd_sc_hd__udp_dff_nsr_pp_pg_n.v",
+      "sha256": "801de8342a2001a4f43675315c6706bfd8301a2f2138fd7674bf19576e6aec25",
+      "size": 3817
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dff_p/sky130_fd_sc_hd__udp_dff_p.blackbox.v",
+      "sha256": "c9a861205dd9f07bac68dcb1d2cf595bc5d1064cecef271c58d211e8d4f06ab3",
+      "size": 1202
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dff_p/sky130_fd_sc_hd__udp_dff_p.v",
+      "sha256": "04bf0d9bfe21e9f32e3d117f3924816bd5444a8db77e52730e8ace4ef4d3b76f",
+      "size": 1699
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dff_p_pp_pg_n/sky130_fd_sc_hd__udp_dff_p_pp_pg_n.blackbox.v",
+      "sha256": "137c5a89a1e5439aa3a5effba7f63619b9e642c1ab1ee5bcb913946482bea27d",
+      "size": 1395
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dff_p_pp_pg_n/sky130_fd_sc_hd__udp_dff_p_pp_pg_n.v",
+      "sha256": "422e6ffe5be51b385c514663905628a099b9e6746f1c4a7f8c2d5caa48b7d610",
+      "size": 2772
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dff_pr/sky130_fd_sc_hd__udp_dff_pr.blackbox.v",
+      "sha256": "f99b9471f9d6474e43bb73736dcf558a5425937c026ce34aa0c48e3c71190ecf",
+      "size": 1249
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dff_pr/sky130_fd_sc_hd__udp_dff_pr.v",
+      "sha256": "fc07ffbd37bc042a95531da8bb421436f1034b435966b57d05e3f1a83fb10e7b",
+      "size": 2097
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dff_pr_pp_pg_n/sky130_fd_sc_hd__udp_dff_pr_pp_pg_n.blackbox.v",
+      "sha256": "820ef6de2a16e9d69651b61fdf4220f9faeefc475ad6196b74eaf42418729b52",
+      "size": 1437
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dff_pr_pp_pg_n/sky130_fd_sc_hd__udp_dff_pr_pp_pg_n.v",
+      "sha256": "5b7f63c22f588396876fb2cf183cbafb16344e7685af0579b86b1df185dbad2b",
+      "size": 3334
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dff_ps/sky130_fd_sc_hd__udp_dff_ps.blackbox.v",
+      "sha256": "7f3390ff376c0da814b8155848863292150c3a2a6f924fb3780cada430f5339d",
+      "size": 1233
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dff_ps/sky130_fd_sc_hd__udp_dff_ps.v",
+      "sha256": "9f3d033b2d03d40595c9b7db40732d98c60b000df9e5b81f4e567834e3fd3728",
+      "size": 2067
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dff_ps_pp_pg_n/sky130_fd_sc_hd__udp_dff_ps_pp_pg_n.blackbox.v",
+      "sha256": "9c2a81f1600354451240222bed8fd8f80493527f9f27fdb949c39531edc928b8",
+      "size": 1437
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dff_ps_pp_pg_n/sky130_fd_sc_hd__udp_dff_ps_pp_pg_n.v",
+      "sha256": "bdb0d5c901a24b17a0a107a0e28b50b460b36d43558018efa2155d6dc30d7f77",
+      "size": 3315
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dlatch_lp/sky130_fd_sc_hd__udp_dlatch_lp.blackbox.v",
+      "sha256": "61f61c4ccde47bfdcbc242f562c7ff46ad47755ab79580ff64f551d164889085",
+      "size": 1253
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dlatch_lp/sky130_fd_sc_hd__udp_dlatch_lp.v",
+      "sha256": "a43e4a7f6090f2fabf3694a0e2ea6d368ddace84dbaa375f63e576271b1da181",
+      "size": 1599
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dlatch_lp_pp_pg_n/sky130_fd_sc_hd__udp_dlatch_lp_pp_pg_n.blackbox.v",
+      "sha256": "28eb1278df75f66751c100089db580f8b0c89943ad11648369c92a759f589840",
+      "size": 1426
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dlatch_lp_pp_pg_n/sky130_fd_sc_hd__udp_dlatch_lp_pp_pg_n.v",
+      "sha256": "472d864a9d106a05070b0572fb2d63189800147ad84f52ba9bfd0a8e885663e5",
+      "size": 2939
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dlatch_p/sky130_fd_sc_hd__udp_dlatch_p.blackbox.v",
+      "sha256": "3c993696f8d595b482ef3ad70211555ef43bc9a60d0e9309aa2a57593efb61dd",
+      "size": 1247
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dlatch_p/sky130_fd_sc_hd__udp_dlatch_p.v",
+      "sha256": "a50221f6fea6f60c0f12acde5ec2b82393451dca0587b2c3012e66a1ceb24468",
+      "size": 1592
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dlatch_p_pp_pg_n/sky130_fd_sc_hd__udp_dlatch_p_pp_pg_n.blackbox.v",
+      "sha256": "468ae02a70751a333972a95ed5d7cb5cdf493cf1815eddc88c5f34df76a8f64c",
+      "size": 1420
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dlatch_p_pp_pg_n/sky130_fd_sc_hd__udp_dlatch_p_pp_pg_n.v",
+      "sha256": "72c2833cc2a53d1450a95e95b2f6eb24b28d32183ec24cb2ddab1503a13400a6",
+      "size": 3028
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dlatch_pr/sky130_fd_sc_hd__udp_dlatch_pr.blackbox.v",
+      "sha256": "06896fb870dd1d080cd549163d541cbb909d0271028719c602c061cd3b38e999",
+      "size": 1291
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dlatch_pr/sky130_fd_sc_hd__udp_dlatch_pr.v",
+      "sha256": "d306e7e9d2d4edfd74fa336e9b3862d2cd6f3be47ec8e198192f0c8c502155af",
+      "size": 1904
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dlatch_pr_pp_pg_n/sky130_fd_sc_hd__udp_dlatch_pr_pp_pg_n.blackbox.v",
+      "sha256": "2a50716e05c040937c05a5a897e4afe4054566dab47a6dd64d8c15b9d3fde2d7",
+      "size": 1464
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_dlatch_pr_pp_pg_n/sky130_fd_sc_hd__udp_dlatch_pr_pp_pg_n.v",
+      "sha256": "3bcf3c170a2b14c6d93d5f97d59ebf5f8264e4cae7b5123395b3d90b3ff0b055",
+      "size": 4129
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_mux_2to1/sky130_fd_sc_hd__udp_mux_2to1.blackbox.v",
+      "sha256": "7fc8c22bb7418307bb978c9c4c9165394a0124b66f13166dd55fd6bd2e477fca",
+      "size": 1204
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_mux_2to1/sky130_fd_sc_hd__udp_mux_2to1.v",
+      "sha256": "4134f20855b0d1e3a5e5569d652b505d67e37b060f012eec2a5fefa0541603db",
+      "size": 1473
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_mux_2to1_n/sky130_fd_sc_hd__udp_mux_2to1_n.blackbox.v",
+      "sha256": "1aae480b2b65e98f29c4a239e74fe9ffd159bfeb9906649e2096bb53139dffe8",
+      "size": 1236
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_mux_2to1_n/sky130_fd_sc_hd__udp_mux_2to1_n.v",
+      "sha256": "ede25fb32763c543075febb2876f1fa54cd4a35b7a0c4388facf9960d1515c11",
+      "size": 1507
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_mux_4to2/sky130_fd_sc_hd__udp_mux_4to2.blackbox.v",
+      "sha256": "5855ebd5d7a49b7cb8bf2b42c7904b21b0cb247c0fef15586ac668690c856766",
+      "size": 1298
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_mux_4to2/sky130_fd_sc_hd__udp_mux_4to2.v",
+      "sha256": "17e039446e97da629363bbb9917b8033d0d054f7d5fad96e0dc79fa6e1e6d5d7",
+      "size": 2143
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_pwrgood_l_pp_g/sky130_fd_sc_hd__udp_pwrgood_l_pp_g.blackbox.v",
+      "sha256": "85dba6bbcd22e196b33a00d96625605efcb855d6aa960d639646516eadfb6cb8",
+      "size": 1259
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_pwrgood_l_pp_g/sky130_fd_sc_hd__udp_pwrgood_l_pp_g.v",
+      "sha256": "5b0d9889cfc177b44ace59f44700dcdc296f6bc382b33b4260292484ab3790eb",
+      "size": 1506
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_pwrgood_l_pp_pg/sky130_fd_sc_hd__udp_pwrgood_l_pp_pg.blackbox.v",
+      "sha256": "f2fed43082b5e2028f2be972a6be0e48b328ac52ee23d097bb1eb5bc6ab4570d",
+      "size": 1319
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_pwrgood_l_pp_pg/sky130_fd_sc_hd__udp_pwrgood_l_pp_pg.v",
+      "sha256": "6ef69a0add8291c4fd49072885b852709e7fa6c7d2326fb670c09cc662c4c503",
+      "size": 1665
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_pwrgood_l_pp_pg_s/sky130_fd_sc_hd__udp_pwrgood_l_pp_pg_s.blackbox.v",
+      "sha256": "73bfcfb9c915456f7432825cf63d6b6151683b9f1f7b83515634195252f937e8",
+      "size": 1361
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_pwrgood_l_pp_pg_s/sky130_fd_sc_hd__udp_pwrgood_l_pp_pg_s.v",
+      "sha256": "00c697cedece50702ea9fd95548f088b3e4908ad6d35ede1e99ae2a2dfed3428",
+      "size": 1877
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_pwrgood_pp_g/sky130_fd_sc_hd__udp_pwrgood_pp_g.blackbox.v",
+      "sha256": "94e3b6e0b620f353e881faceb64ac46039643f667674acf6460ca2d36cd365b5",
+      "size": 1251
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_pwrgood_pp_g/sky130_fd_sc_hd__udp_pwrgood_pp_g.v",
+      "sha256": "64fcab5ac63cfabae9a6bd7d34384f6a33512d31b2670e11d3b566786fa40d4b",
+      "size": 1487
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_pwrgood_pp_p/sky130_fd_sc_hd__udp_pwrgood_pp_p.blackbox.v",
+      "sha256": "ff8109ae6dd778b0825c14be7e2a28f3dbf9ff94d313b6062aff1b840cf24cea",
+      "size": 1251
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_pwrgood_pp_p/sky130_fd_sc_hd__udp_pwrgood_pp_p.v",
+      "sha256": "3c57775dc1084e67a2bf06def02bcf34695b31f0a1699e9da1485f378e4e7c09",
+      "size": 1487
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_pwrgood_pp_pg/sky130_fd_sc_hd__udp_pwrgood_pp_pg.blackbox.v",
+      "sha256": "95203e97abe5cbd479fca5a3c1ba9de38e396b7acfc76c521d97a1d7dd7b5343",
+      "size": 1311
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/sim/sky130/models/udp_pwrgood_pp_pg/sky130_fd_sc_hd__udp_pwrgood_pp_pg.v",
+      "sha256": "7df975e93e814fff2d372d003083046b189c44e5bc76e76dd5bcf8e3e872315c",
+      "size": 1655
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/rcx_patterns.rules",
+      "sha256": "d5bd9b1077ceac9929416abca272a6d52e51cd9a575453a31d129817bb286476",
+      "size": 44745
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+      "size": 12800135
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/sky130_fd_sc_hd_merged.lef",
+      "sha256": "44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5",
+      "size": 2258431
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,13 @@
+{
+  "design_id": "bc10",
+  "inputs": {
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "workload": [
+      "workload/requests/tb.sv",
+      "cells.v",
+      "ram.v"
+    ]
+  }
+}

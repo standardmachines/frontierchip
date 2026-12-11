@@ -1,0 +1,78 @@
+{
+  "design_id": "trainable-neural-network",
+  "inputs": {
+    "floorplan": [
+      "geometry/fixed.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped/netlist.v"
+    ],
+    "reference_rtl": [
+      "rtl.f",
+      "rtl/defines.v",
+      "rtl/config.v",
+      "rtl/macros.v",
+      "rtl/math.v",
+      "rtl/actfn.v",
+      "rtl/neuron.v",
+      "rtl/network.v",
+      "rtl/interface.v",
+      "rtl/trainable_nn.v"
+    ],
+    "route_constraints": [
+      "closure-clocks/200000000fs.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "seed_origin": [
+      "collection-seed/provenance.json"
+    ],
+    "source_proof": [
+      "licenses/NN-MIT",
+      "licenses/ORFS-LICENSE",
+      "licenses/PDK-LICENSE",
+      "provenance/graph.json",
+      "provenance/sources.json",
+      "source-port/public-check.json"
+    ],
+    "technology": [
+      "technology/fastroute.tcl",
+      "technology/make_tracks.tcl",
+      "technology/pdn.tcl",
+      "technology/rcx_patterns.rules",
+      "technology/setRC.tcl",
+      "technology/sky130_fd_sc_hd.tlef",
+      "technology/sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "technology/sky130_fd_sc_hd_merged.lef",
+      "technology/tapcell.tcl"
+    ],
+    "timing_constraints": [
+      "closure-clocks/200000000fs.sdc"
+    ],
+    "workload": [
+      "public-check.json",
+      "PUBLIC-CHECK.md",
+      "workload/check.py",
+      "workload/probe.sv",
+      "workload/vectors.py",
+      "workload/wishbone.txt",
+      "workload/WISHBONE.md",
+      "workload/replay.py"
+    ]
+  },
+  "objective": "power",
+  "operating_point": {
+    "target_period_fs": 200000000
+  },
+  "platform": "sky130hd",
+  "primary_clock": "wb_clk_i",
+  "schema_version": 2,
+  "top": "trainable_nn"
+}

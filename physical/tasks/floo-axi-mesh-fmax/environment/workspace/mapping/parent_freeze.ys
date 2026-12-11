@@ -1,0 +1,15 @@
+read_liberty -lib cells.lib
+read_rtlil parent_wiring.il
+read_verilog -overwrite floo_mesh_cluster_ni.v floo_mesh_hbm_ni.v
+hierarchy -check -top floo_axi_mesh_noc
+select -assert-count 16 t:floo_mesh_cluster_ni
+select -assert-count 4 t:floo_mesh_hbm_ni
+techmap floo_axi_mesh_noc/t:$buf
+opt_clean
+flatten -noscopeinfo
+hilomap -hicell LOGIC1_X1 Z -locell LOGIC0_X1 Z
+clean -purge
+select -assert-count 16 t:floo_mesh_router
+check -assert -mapped
+tee -o parent-stat.json stat -json -liberty cells.lib
+write_verilog -noattr -noexpr -nohex -nodec parent.v

@@ -1,0 +1,54 @@
+{
+  "top": "top_fft",
+  "mapping": {
+    "yosys": "b8e7da6f40ae8f552c116bf6c359b07c6533e159",
+    "byte_order": [
+      "parent",
+      "bank"
+    ],
+    "parent_sha256": "6771e4ccc50fec8f29e16191be7291ab024954eb7702c560ca15c20d711be0a8",
+    "bank_sha256": "2d96d34959df5295826fe10f06ade1c7a8d53c85d1810982136ef52550ea3110",
+    "combined_sha256": "6dee01f4b90a77f2268c39de2119025054566880c29609873c9b31165b9be464",
+    "parent_standard_cells": 135872,
+    "bank_instances": 16,
+    "bank_standard_cells": 14909,
+    "expanded_standard_cells": 374416,
+    "hard_macros": 0,
+    "physical_only": 0,
+    "netlist_format": "Each module digest covers the complete mapped Yosys output after removing only its first-line generator comment. Concatenate the two bodies in byte_order."
+  },
+  "floorplan": {
+    "fixed_def_sha256": "2601a2906817552efe3219f3b8335c4403d489151cd195750ae87b78627c372b",
+    "tech_lef_sha256": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+    "cell_lef_sha256": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+    "tracks_sha256": "8f8fbff8d8e0dfd232307058f6766973742e36f8f27bd1c717ea001e142cba99",
+    "cell_area_um2": "672763.210",
+    "target_core_utilization": 0.5,
+    "core_columns": 6106,
+    "core_rows": 829,
+    "site": "FreePDK45_38x28_10R_NP_162NW_34O",
+    "site_um": [
+      "0.19",
+      "1.4"
+    ],
+    "edge_margin_sites_x": 53,
+    "edge_margin_rows_y": 8,
+    "die_dbu": [
+      0,
+      0,
+      2360560,
+      2366000
+    ],
+    "dbu_per_micron": 2000,
+    "pin_assignment": {
+      "west": "clk, reset_i, host_access_i, host_write_i, host_addr_i[0] through [9]",
+      "east": "done",
+      "south": "host_data_i[0] through [63]",
+      "north": "host_data_o[0] through [63]"
+    },
+    "pin_geometry": "Pins are equally spaced by ordinal along each edge and rounded down to the nearest metal3 horizontal or metal2 vertical routing track. Each rectangle extends 1.12 um into the die with a 0.07 um wire width.",
+    "fixed_signal_pins": 143,
+    "placed_logic": 0,
+    "routed_nets": 0
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "clocks": [
+    "UserCLK"
+  ],
+  "defines": [],
+  "dream_design": "greyhound-efpga",
+  "dream_platform": "ihp-sg13g2",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "geometry/seed.def"
+  ],
+  "lefs": [
+    "technology/sg13g2_tech.lef",
+    "technology/sg13g2_stdcell.lef"
+  ],
+  "libs": [
+    "technology/sg13g2_stdcell_typ_1p20V_25C.lib"
+  ],
+  "macro_libs": [],
+  "mapped_netlist": "mapped/eFPGA.v",
+  "movable_macros": [],
+  "objective": "area",
+  "points": [
+    {
+      "clock_periods_ps": {},
+      "period_ps": 20000,
+      "sdc": "closure-clocks/20000000fs.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "technology/IHP_rcx_patterns.rules",
+  "resets": {},
+  "rtl": [],
+  "schema_version": 2,
+  "top": "eFPGA",
+  "workloads": [
+    {
+      "assets": [
+        "technology/sg13g2_stdcell.v",
+        "workload/RM_IHPSG13_1P_1024x16_c2_bm_bist.v",
+        "workload/RM_IHPSG13_1P_core_behavioral_bm_bist.v",
+        "workload/access_peripheral_sram.hex",
+        "workload/fabric_config.sv",
+        "workload/fabric_wrapper.sv",
+        "workload/rv32.py",
+        "workload/tb_icarus.sv",
+        "workload/words.hex"
+      ],
+      "completion": {
+        "reads": 224,
+        "writes": 224
+      },
+      "cycles": 20000,
+      "driver": "command",
+      "expect": [
+        "Greyhound passed 224 firmware writes and 224 reads across seven banks. UART Ok!"
+      ],
+      "program": "judge/judge_workload.py",
+      "runner": "python3",
+      "seed": 1,
+      "trace_format": "vcd",
+      "units": 448,
+      "vcd_scope": "tb/fabric_wrapper/eFPGA"
+    }
+  ]
+}

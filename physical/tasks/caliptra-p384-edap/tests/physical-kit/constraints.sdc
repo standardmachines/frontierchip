@@ -1,0 +1,6 @@
+set fc_primary_period_ns [expr {[info exists ::env(FC_PRIMARY_PERIOD_PS)] ? $::env(FC_PRIMARY_PERIOD_PS) * 0.001 : 1.751}]
+create_clock -name core -period $fc_primary_period_ns [get_ports clk]
+set_input_transition 0.030 [all_inputs]
+set_input_delay -clock core 0 [get_ports {haddr_i* hwdata_i* hsel_i hwrite_i hready_i htrans_i* hsize_i* kv_rd_resp* kv_wr_resp* pcr_signing_data* ocp_lock_in_progress debugUnlock_or_scan_mode_switch reset_n cptra_pwrgood}]
+set_output_delay -clock core 0 [all_outputs]
+set_load 1.0 [all_outputs]

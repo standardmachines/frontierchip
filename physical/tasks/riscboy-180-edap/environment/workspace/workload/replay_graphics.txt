@@ -1,0 +1,16 @@
+From the public project root in either participant image, run
+
+    sh workload/replay_graphics.sh
+
+The 24 MHz console runs three source-built ERAM images with its mapped gates, GF180
+cell models, external SRAM and 20 MHz two-wire debug link. The upstream test
+coroutine checks the debug-UART completion signature and every tagged LCD byte
+for full-width scanlines, palette rewrite and pixel doubling. A passing run ends with
+
+    PASS 3 graphics programs, 2304 pixels, 4608 tagged LCD transfers
+
+workload/firmware/build-receipt.json identifies the source revision, source and
+firmware hashes and toolchain. With Clang 22.1.8, LLD 22.1.2 and LLVM objcopy
+22.1.8 on PATH, reproduce the images with
+
+    python3 workload/firmware/rebuild.py --software console/software --output /tmp/riscboy-firmware

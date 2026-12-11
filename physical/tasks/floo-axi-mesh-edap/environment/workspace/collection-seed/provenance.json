@@ -1,0 +1,37 @@
+{
+  "fixed_instances": 0,
+  "floorplan": "geometry/fixed.def",
+  "inputs": {
+    "geometry/fixed.def": "sha256:f720564d1801a268715d9cb6b3a0e7d9f9155a27337b57934f7a67c64ef41003",
+    "mapped/mesh.v": "sha256:eea3b895de65e38bc51c85b7666cf67107372aa4ab5f2940d9e4717d390418d4",
+    "technology/cells.lef": "sha256:a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+    "technology/cells.lib": "sha256:8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "technology/tech.lef": "sha256:834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2"
+  },
+  "mapped_instances": 356980,
+  "mapped_netlist": [
+    "mapped/mesh.v"
+  ],
+  "openroad_binary_sha256": "sha256:433f46e3553ebdf6c34c329f2cfb1516dfb08fa931856b6b08bb9d4853fd4718",
+  "openroad_version": "26Q3-2676-g943a4d2c92",
+  "platform": "nangate45",
+  "readback": {
+    "instances": 356980,
+    "nets": 463220,
+    "pins": 11831,
+    "rows": 1349
+  },
+  "routing_layers": [
+    "metal2",
+    "metal4",
+    "metal10"
+  ],
+  "schema_version": 1,
+  "scripts": {
+    "import.tcl": "sha256:ac69ca6c86f9c0fd37b750390f396677f91ffd6769fe3a3819ec6ac569adb07b",
+    "readback.tcl": "sha256:c560b11395f1808f5b3f6cd44ab7693cd2ba9ab19293cd5b3656ea1547a3744b",
+    "verify.tcl": "sha256:ae700aecb9c23c917342c0110ffbe5b6a24b2c102f53ee5f0e75d15770172c63"
+  },
+  "seed_sha256": "sha256:cd4863327f1740795f4a2857ee23b76fc67ecf4ca73d1b3bb9c43b271b2589b8",
+  "top": "floo_axi_mesh_noc"
+}

@@ -1,0 +1,95 @@
+{
+  "design_id": "swerv-eh1",
+  "inputs": {
+    "floorplan": [
+      "mapped/macro_placed.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped/swerv_wrapper.v"
+    ],
+    "reference_rtl": [
+      "chipbench/flow/designs/src/swerv/swerv_wrapper.sv2v.v",
+      "chipbench/flow/designs/nangate45/swerv/macros.v",
+      "chipbench/flow/platforms/nangate45/cells_clkgate.v"
+    ],
+    "route_constraints": [
+      "closure-clocks/nominal.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "seed_origin": [
+      "collection-seed/provenance.json"
+    ],
+    "simulation_models": [
+      "nangate/Front_End/Verilog/NangateOpenCellLibrary.v",
+      "bsg/scripts/utils/generate_verilog.py",
+      "gate/fakeram45_2048x39.v",
+      "gate/fakeram45_256x34.v",
+      "gate/fakeram45_64x21.v"
+    ],
+    "source_proof": [
+      "dataset/README.md",
+      "dataset/chipbench_meta_data.json",
+      "chipbench/LICENSE",
+      "chipbench/flow/designs/nangate45/swerv_wrapper/config.mk",
+      "data/scripts/routed/nangate45/notices/Nangate-LICENSE",
+      "data/scripts/routed/nangate45/notices/Nangate-NOTICE",
+      "data/scripts/routed/nangate45/notices/Nangate-ORFS-README",
+      "data/scripts/routed/nangate45/notices/Nangate-SOURCES.txt",
+      "data/scripts/routed/nangate45/notices/OpenROAD-flow-scripts-LICENSE",
+      "data/LICENSES/License.txt",
+      "bsg/LICENSE",
+      "chipbench/flow/designs/src/swerv/README.md",
+      "chipbench/flow/designs/src/swerv/LICENSE",
+      "sources.json",
+      "dataset/data/swerv_wrapper/def/macro_placed.def"
+    ],
+    "technology": [
+      "dataset/data/swerv_wrapper/lef/NangateOpenCellLibrary.macro.mod.lef",
+      "dataset/data/swerv_wrapper/lef/NangateOpenCellLibrary.tech.lef",
+      "dataset/data/swerv_wrapper/lef/fakeram45_2048x39.lef",
+      "dataset/data/swerv_wrapper/lef/fakeram45_256x34.lef",
+      "dataset/data/swerv_wrapper/lef/fakeram45_64x21.lef",
+      "dataset/data/swerv_wrapper/lib/NangateOpenCellLibrary_typical.lib",
+      "dataset/data/swerv_wrapper/lib/fakeram45_2048x39.lib",
+      "dataset/data/swerv_wrapper/lib/fakeram45_256x34.lib",
+      "dataset/data/swerv_wrapper/lib/fakeram45_64x21.lib",
+      "chipbench/flow/platforms/nangate45/fastroute.tcl",
+      "chipbench/flow/platforms/nangate45/grid_strategy-M1-M4-M7.tcl",
+      "chipbench/flow/platforms/nangate45/make_tracks.tcl",
+      "chipbench/flow/platforms/nangate45/rcx_patterns.rules",
+      "chipbench/flow/platforms/nangate45/setRC.tcl",
+      "chipbench/flow/platforms/nangate45/tapcell.tcl",
+      "chipbench/flow/designs/nangate45/swerv_wrapper/fastroute.tcl"
+    ],
+    "timing_constraints": [
+      "closure-clocks/nominal.sdc"
+    ],
+    "workload": [
+      "data/tasks/eval/frontierchip/routed/mf10/bank_signature.S",
+      "data/tasks/eval/frontierchip/routed/mf10/example.sv",
+      "data/tasks/eval/frontierchip/routed/mf10/traffic.sv",
+      "data/scripts/routed/riscv_firmware.py",
+      "gate/example.sv",
+      "gate/rom.hex",
+      "gate/traffic.sv",
+      "workload/check.py",
+      "workload/check.txt"
+    ]
+  },
+  "objective": "fmax",
+  "operating_point": {
+    "nominal_period_fs": 2000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clk",
+  "schema_version": 2,
+  "top": "swerv_wrapper"
+}

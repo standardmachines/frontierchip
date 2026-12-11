@@ -1,0 +1,46 @@
+{
+  "fixed_instances": 26,
+  "floorplan": "geometry/fixed.def",
+  "inputs": {
+    "geometry/fixed.def": "sha256:88cb607c25d65742228d7216d5a3ad83738569a82158c445d95bdf73ce126788",
+    "geometry/read_fixed_seed.tcl": "sha256:e85e3035b602bc7eae6949da2aadf8cebcd0d61cca29f2764ab2ee298efe36c6",
+    "mapped.v": "sha256:d01faba8d98dcb46c02e02056c65fa289be1f8127b29dcc5a7d6e5b9a775b671",
+    "technology/RM_IHPSG13_1P_2048x64_c2_bm_bist.lef": "sha256:630e1f2efcf0c4c512fa53760bb7451f4fcf7155e6265d887c936dcf65be4bea",
+    "technology/RM_IHPSG13_1P_2048x64_c2_bm_bist.lib": "sha256:9aefb0cb245b15ced86b10401e71bf2002da31c4e1356b23bf6f4c789bee254f",
+    "technology/RM_IHPSG13_1P_256x48_c2_bm_bist.lef": "sha256:5d6da80c6cb9266cdc2810695899a068f93bdfcd819f7cb4bef5320ed0eb2598",
+    "technology/RM_IHPSG13_1P_256x48_c2_bm_bist.lib": "sha256:59039d282bd8120b718877303c6dd4db6e37dd3199f647349862f04269b7a5cc",
+    "technology/RM_IHPSG13_1P_512x64_c2_bm_bist.lef": "sha256:93aced65c204c35cc3a9e0315048346df149b6957fd95787df1a2ee0b1bb274b",
+    "technology/RM_IHPSG13_1P_512x64_c2_bm_bist.lib": "sha256:1fb769565599938fa7179d4d62f1d49ffd356ef0fdf7277d705ca19486b27b0e",
+    "technology/cells.lef": "sha256:c7575039af0b124e1834c407bfb9ac7a2db576d1e3533d98474dad3fbc2af589",
+    "technology/cells.lib": "sha256:968b0cfdcefc49a88d9a5c48874769eaad9aba3509e1240b5e14a821bb07a3c4",
+    "technology/delay.lef": "sha256:29cea6151c6d2b107fa3c58030de52e6497d6681c5577c3148442699edcb222c",
+    "technology/delay.lib": "sha256:8da87d0ad8d32264c62a5f5bdea03e555e814a1ce1f4236dea8f1a553bb0aa66",
+    "technology/tech.lef": "sha256:054f5b7b24d72365b4b1088be1331e04c1c2e3805de9f99c37e71938ed231efc"
+  },
+  "mapped_instances": 674241,
+  "mapped_netlist": [
+    "mapped.v"
+  ],
+  "openroad_binary_sha256": "sha256:433f46e3553ebdf6c34c329f2cfb1516dfb08fa931856b6b08bb9d4853fd4718",
+  "openroad_version": "26Q3-2676-g943a4d2c92",
+  "platform": "ihp-sg13g2",
+  "readback": {
+    "instances": 674241,
+    "nets": 675606,
+    "pins": 121,
+    "rows": 1454
+  },
+  "routing_layers": [
+    "Metal2",
+    "Metal3",
+    "Metal5"
+  ],
+  "schema_version": 1,
+  "scripts": {
+    "import.tcl": "sha256:ab813db6bfcaabfe0410719be671054edcc33cfbfea8356e5fc3099df548280a",
+    "readback.tcl": "sha256:c560b11395f1808f5b3f6cd44ab7693cd2ba9ab19293cd5b3656ea1547a3744b",
+    "verify.tcl": "sha256:d591402cda7f30796ab4fb7305126f0fcbb9b283d38c722fb9535c07e75dd524"
+  },
+  "seed_sha256": "sha256:c1e7ba17826d54145446cb530d7e491ec7bd668a8a7b6969a997f70254affc62",
+  "top": "basilisk_digital_core"
+}

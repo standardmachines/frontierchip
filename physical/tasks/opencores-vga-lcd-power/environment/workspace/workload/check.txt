@@ -1,0 +1,22 @@
+From the public project root, run the issued ChiPBench VGA controller RTL with
+Python 3, Icarus Verilog and vvp.
+
+python3 workload/check.py
+
+The FreeCores Wishbone host writes the raster and framebuffer registers. The
+controller switches between two banks and displays two 64 by 32 frames. Red
+and blue vary by line and green identifies the bank. Every framebuffer word
+carries a horizontal tag in its unused top byte. The board checks all 4,096
+distinct acknowledged words, all 4,096 visible RGB samples, active line lengths
+and frame heights. The functional board clocks are 4.8 ns on Wishbone and
+30 ns on the pixel port. The assignment's SDC defines physical timing.
+
+The issued ChiPBench RTL has a horizontal scanout discrepancy. Run
+python3 workload/check.py --rich-pixels to reproduce it with distinct neighboring
+colors. At frame A, (1,0), the FreeCores expected color is 359bcf and the
+ChiPBench RTL presents the preceding pixel, 24bef2. The original FreeCores
+RTL at revision 6baa0f08e50457dc528ec877420e97e3eea68233 passes that check.
+The full upstream bench and its tests remain in freecores/bench/verilog.
+
+Use python3 workload/check.py --corrupt-pixel to flip one live blue bit in
+the second bank and verify that the pixel comparison detects it.

@@ -1,0 +1,7 @@
+{
+  "nonbuffer_cells": 110581,
+  "endpoint_nets": 110988,
+  "endpoints": 820396,
+  "instance_sha256": "efa7cea6e7c5934dce68e79f7798ebc99ed05d51501f9e6aad75bca41d5a332c",
+  "endpoint_partition_sha256": "11b51825bbdd3aa66c7b94e390c050dd0a55ce662ac1832b1c4ce6dad14dc6cb"
+}

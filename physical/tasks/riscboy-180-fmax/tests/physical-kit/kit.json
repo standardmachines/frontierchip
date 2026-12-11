@@ -1,0 +1,123 @@
+{
+  "clock_sources": {
+    "clk_sys": {
+      "kind": "pin",
+      "name": "i_chip_core.clkroot_sys_u.magic_clkroot_anchor_u/Z"
+    },
+    "dck": {
+      "kind": "pin",
+      "name": "pad_DCK/PAD"
+    }
+  },
+  "clocks": [
+    "clk_sys",
+    "dck"
+  ],
+  "defines": [],
+  "dream_design": "riscboy-180",
+  "dream_platform": "gf180mcuD",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "geometry/fixed.def"
+  ],
+  "lefs": [
+    "pdk/gf180mcu_fd_sc_mcu9t5v0__nom.tlef",
+    "console/ip/gf180mcu_name_plate/lef/gf180mcu_name_plate.lef",
+    "console/ip/gf180mcu_ws_ip__id/lef/gf180mcu_ws_ip__id.lef",
+    "console/ip/gf180mcu_ws_ip__logo/lef/gf180mcu_ws_ip__logo.lef",
+    "pdk/gf180mcu_fd_io__bi_t.lef",
+    "pdk/gf180mcu_fd_io__cor.lef",
+    "pdk/gf180mcu_fd_io__fill1.lef",
+    "pdk/gf180mcu_fd_io__fill10.lef",
+    "pdk/gf180mcu_fd_io__fill5.lef",
+    "pdk/gf180mcu_fd_io__fillnc.lef",
+    "pdk/gf180mcu_fd_io__in_s.lef",
+    "pdk/gf180mcu_fd_ip_sram__sram256x8m8wm1.lef",
+    "pdk/gf180mcu_fd_ip_sram__sram512x8m8wm1.lef",
+    "pdk/gf180mcu_fd_sc_mcu9t5v0.lef",
+    "pdk/gf180mcu_ws_io__dvdd.lef",
+    "pdk/gf180mcu_ws_io__dvss.lef"
+  ],
+  "libs": [
+    "pdk/gf180mcu_fd_sc_mcu9t5v0__tt_025C_5v00.lib"
+  ],
+  "macro_libs": [
+    "console/ip/gf180mcu_name_plate/lib/gf180mcu_name_plate.lib",
+    "console/ip/gf180mcu_ws_ip__id/lib/gf180mcu_ws_ip__id.lib",
+    "console/ip/gf180mcu_ws_ip__logo/lib/gf180mcu_ws_ip__logo.lib",
+    "pdk/gf180mcu_fd_io__tt_025C_5v00.lib",
+    "pdk/gf180mcu_fd_ip_sram__sram256x8m8wm1__tt_025C_5v00.lib",
+    "pdk/gf180mcu_fd_ip_sram__sram512x8m8wm1__tt_025C_5v00.lib",
+    "pdk/gf180mcu_ws_io__tt_025C_5v00.lib"
+  ],
+  "mapped_netlist": "mapped/chip_top.v",
+  "movable_macros": [],
+  "objective": "fmax",
+  "points": [
+    {
+      "clock_periods_ps": {
+        "dck": 50000
+      },
+      "period_ps": 41667,
+      "sdc": "closure-clocks/nominal.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "pdk/rules.openrcx.gf180mcuD.nom",
+  "resets": {
+    "RSTn": 0
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "simulation_models": [
+    "console/cocotb/tb/gf180mcu_fd_ip_sram__sram256x8m8wm1.v",
+    "console/cocotb/tb/gf180mcu_fd_ip_sram__sram512x8m8wm1.v",
+    "pdk/gf180mcu_fd_io.v",
+    "pdk/gf180mcu_ws_io.v",
+    "console/ip/gf180mcu_name_plate/vh/gf180mcu_name_plate.v",
+    "console/ip/gf180mcu_ws_ip__id/vh/gf180mcu_ws_ip__id.v",
+    "console/ip/gf180mcu_ws_ip__logo/vh/gf180mcu_ws_ip__logo.v"
+  ],
+  "top": "chip_top",
+  "workloads": [
+    {
+      "asset_dirs": [
+        "console/cocotb/tb",
+        "console/ip",
+        "pdk",
+        "workload/firmware"
+      ],
+      "assets": [
+        "console/cocotb/chip_top_tb.py",
+        "workload/check.py",
+        "workload/logic_tb.v",
+        "workload/replay_graphics.py"
+      ],
+      "clock_map": {
+        "clk_sys": "CLK",
+        "dck": "DCK"
+      },
+      "completion": {
+        "pixels": 2304,
+        "programs": 3
+      },
+      "cycles": 5000000,
+      "driver": "command",
+      "expect": [
+        "PASS 3 graphics programs, 2304 pixels, 4608 tagged LCD transfers"
+      ],
+      "program": "judge/judge_workload.py",
+      "runner": "oss-cad-python3",
+      "seed": 1,
+      "trace_format": "vcd",
+      "units": 2304,
+      "vcd_scope": "tb/chip_u"
+    }
+  ]
+}

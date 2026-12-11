@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "workload/check_mapped.py"
+  ],
+  "entrypoint": "workload/check_mapped.py",
+  "instructions": "workload/check_mapped.txt",
+  "expected_lines": [
+    "XGCD verified six JTAG completions and signed Bezout identities"
+  ]
+}

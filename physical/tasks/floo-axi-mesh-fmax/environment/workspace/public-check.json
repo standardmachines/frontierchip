@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "workload/check.py"
+  ],
+  "entrypoint": "workload/check.py",
+  "instructions": "workload/WORKLOAD.md",
+  "expected_lines": [
+    "PASS FlooNoC reference and mapped mesh each completed 822 AXI writes and 822 ordered AXI reads."
+  ]
+}

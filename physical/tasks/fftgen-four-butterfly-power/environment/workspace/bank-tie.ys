@@ -1,0 +1,10 @@
+# Resolve direct aliases after unused RTL wires have been removed in logic.v.
+read_liberty -lib cells.lib
+read_verilog logic.v
+hierarchy -check -auto-top
+hilomap -singleton -hicell LOGIC1_X1 Z -locell LOGIC0_X1 Z
+insbuf -buf BUF_X1 A Z
+clean -purge
+check -assert -mapped
+stat -liberty cells.lib
+write_verilog -noattr -noexpr -nohex -nodec mapped.v

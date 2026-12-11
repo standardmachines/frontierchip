@@ -1,0 +1,11 @@
+{
+  "libraries": [
+    "cells.lib",
+    "fakeram45_2048x39.lib"
+  ],
+  "netlists": [
+    "mapped.v"
+  ],
+  "sdc_env": {},
+  "top": "gzip_compressor_top"
+}

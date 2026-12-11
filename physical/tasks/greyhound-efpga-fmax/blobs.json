@@ -1,0 +1,569 @@
+{
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/closure-clocks/nominal.sdc",
+      "sha256": "7c50e534c24a153e50f09b2f3d1b6c46894b095ee831c63fe7d3fea2ddb48f75",
+      "size": 385777
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "496efff901e0a06a90901d3dfe1e380f442be78f3a08d4c426cf4a0af7d77f00",
+      "size": 133842865
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/geometry/seed.def",
+      "sha256": "30bc091c213e1863881c02b044c7f0d79c929a538dc2518e4708e60e4b610567",
+      "size": 393080
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped/eFPGA.v",
+      "sha256": "c1e434c924bb7cf669c92fac4b352439333f5e61bef4877a3605383d5754b80b",
+      "size": 5307797
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/clk_buf.v",
+      "sha256": "f338a8996497efff8f327938d069f0ef08c72591be410da097279a3c6ad05c52",
+      "size": 162
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/fabric/fabric_ihp/macro/ihp-sg13g2/fabulous/eFPGA.v",
+      "sha256": "8265a0be96273df2bbfa95f2b85c679b1559fe2a01d0724e712ce2f24eb2a4a7",
+      "size": 462360
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/models_pack.v",
+      "sha256": "208f28026fc4adf8ee8ba0e232a41df5b0ec20547ed70cecf3494c0104ba92d0",
+      "size": 8179
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/DSP/DSP.v",
+      "sha256": "fd53357c02293fb6f548ff7fc11864c224f201e697145a88073c8a6936a3b43f",
+      "size": 12596
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/DSP/DSP_bot/DSP_bot.v",
+      "sha256": "e49112a336d4d972eda176b7b965e65db259aa4b1ec6859f5955436eafb47bdd",
+      "size": 41816
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/DSP/DSP_bot/DSP_bot_ConfigMem.v",
+      "sha256": "44407b2dffc347ed241298f032a9cbeed66989a5679705c2161fd4c559fba9fa",
+      "size": 74045
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/DSP/DSP_bot/DSP_bot_switch_matrix.v",
+      "sha256": "f2864f7a60d0aebdaffbce14cc271ba0ac0f86657daacdb633ec253057f81fca",
+      "size": 124707
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/DSP/DSP_bot/MULADD.v",
+      "sha256": "0c2aa9d132960bda76415529468e6814fbd453cb96c295eb5aafd57aba368097",
+      "size": 2436
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/DSP/DSP_top/DSP_top.v",
+      "sha256": "79eefa6b9a591f4c0bdc1eb2b2d2b74e17ec12a8b030b4f8ff96e522958a837e",
+      "size": 40117
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/DSP/DSP_top/DSP_top_ConfigMem.v",
+      "sha256": "79f77df28250e0f2ed0cc2818f0da12a116d755add15301a7bebd5ae7dde9e8c",
+      "size": 72265
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/DSP/DSP_top/DSP_top_switch_matrix.v",
+      "sha256": "c25c8156ddbddd122f0ee3659719e2c6e10717cee04ec745c00e632050cd0b7e",
+      "size": 124188
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/IHP_SRAM/IHP_SRAM.v",
+      "sha256": "eba6626c2fbcbdd12436b5b1bcbc4fa7dac1197a8f7d958e69f4a4135ca8f9ce",
+      "size": 15405
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/IHP_SRAM/IHP_SRAM_bot/IHP_SRAM_1024x32.v",
+      "sha256": "32b373906b26ed349e21396798c7ca923e2a95cf499d1f596a170b4790cbc8fd",
+      "size": 2236
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/IHP_SRAM/IHP_SRAM_bot/IHP_SRAM_bot.v",
+      "sha256": "1a34e36bde5738ef1d10a2baf48ceb2beb0a0db5b7f871cbbc27eca391dd4820",
+      "size": 33393
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/IHP_SRAM/IHP_SRAM_bot/IHP_SRAM_bot_ConfigMem.v",
+      "sha256": "a6a6ecec5e710a9cbf7f7edb8ed53f66c00461605825e8ba2656893bc2a0f5b6",
+      "size": 55070
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/IHP_SRAM/IHP_SRAM_bot/IHP_SRAM_bot_switch_matrix.v",
+      "sha256": "26af98f5a70c0d74f85f8218e5faa5ae1ce07753ad3bd80e06446ae3cd2fb459",
+      "size": 92916
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/IHP_SRAM/IHP_SRAM_top/IHP_SRAM_top.v",
+      "sha256": "ae65e79c31034aa0be060bfeb8b074310f267301c67970646ea181078158e059",
+      "size": 24748
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/IHP_SRAM/IHP_SRAM_top/IHP_SRAM_top_ConfigMem.v",
+      "sha256": "5d2f28b8a1c4ad3bc5fcaf9ec5b41072db7857810b3cb816fb8463a59abc8c5f",
+      "size": 52934
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/IHP_SRAM/IHP_SRAM_top/IHP_SRAM_top_switch_matrix.v",
+      "sha256": "4655e4601c38a7eca678dfecf2aadc305275d5798a9da78812bdfadc663deffe",
+      "size": 87435
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/LUT4AB/LUT4AB.v",
+      "sha256": "b987498d4a80620b1b311ccf2a3e8901329b367a519f5949dd9bc4337a7ace02",
+      "size": 44298
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/LUT4AB/LUT4AB_ConfigMem.v",
+      "sha256": "824cb4aa921a7003537f560a39cab8fdda85dfb4d2b91974a3148f9e28122fad",
+      "size": 109924
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/LUT4AB/LUT4AB_switch_matrix.v",
+      "sha256": "99427aeefe291e810c339a45fb0cc98aed7280b03df19351bef44e0581c16b1d",
+      "size": 139864
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/LUT4AB/LUT4c_frame_config_dffesr.v",
+      "sha256": "d23f1b0f4a452c5d965c08dcf86735fe56671405f0e64da95772a9bd776e0d12",
+      "size": 3727
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/LUT4AB/MUX8LUT_frame_config_mux.v",
+      "sha256": "0a15cd457bdd689ee46ca42e67cca98bc10db057cbee388defd4f78e342a0fe6",
+      "size": 3055
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_IO/Config_access.v",
+      "sha256": "53db41f301dc69b9fff3c7daecc4c0f8847fb1c65d1c50e8dd4885445f4847ed",
+      "size": 530
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_IO/IO_1_bidirectional_frame_config_pass.v",
+      "sha256": "30f8a2ad177b54a259360a510e952a7f31dc41b27c5088b0bb1d200abbc62a81",
+      "size": 2509
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_IO/N_IO.v",
+      "sha256": "a85e7d9d41f737aa4e6fa4b4cd86216bc30003042e337680176e940b6173cc5d",
+      "size": 14817
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_IO/N_IO_ConfigMem.v",
+      "sha256": "cc3ad6832c3d745c4b179de0f660106b2d1030a11502d61beba0d21a3b632d3c",
+      "size": 21714
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_IO/N_IO_switch_matrix.v",
+      "sha256": "ec91c55a75e6413f2e098d21e46ded977a25f9d798347c9a48d381a626918a95",
+      "size": 31445
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_term_DSP/N_term_DSP.v",
+      "sha256": "a2ef947c979e31620819a8f727b7b054f1c35fe0cd6dfb9f8262987be18bb5fc",
+      "size": 12869
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_term_DSP/N_term_DSP_ConfigMem.v",
+      "sha256": "4614a342d16fad5e962946901c73a0017b3278879950bbfb0cbd75f25d16ea03",
+      "size": 506
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_term_DSP/N_term_DSP_switch_matrix.v",
+      "sha256": "1743cc847ba202be7b079cd4b88fd72e2acec514145cc808be171d1da9501693",
+      "size": 6391
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_term_IHP_SRAM/N_term_IHP_SRAM.v",
+      "sha256": "6a156b14dc69410c54abd5033874b089e3a8a82f001a066648749937c9f474bf",
+      "size": 11831
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_term_IHP_SRAM/N_term_IHP_SRAM_ConfigMem.v",
+      "sha256": "9ab49929697ac677f4b9d5e768b7555eafcd6ccdb1707175525c4c53bc555f49",
+      "size": 512
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_term_IHP_SRAM/N_term_IHP_SRAM_switch_matrix.v",
+      "sha256": "cd90a9e2e54d65b5c7f23f96f4ab6fe40084972856bd67f90f6dffbfe0764a37",
+      "size": 4494
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_term_single/N_term_single.v",
+      "sha256": "2d0b4418a631718c637505ad377f639a0a0dd631ba855bf98885b9c4496dba36",
+      "size": 13000
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_term_single/N_term_single_ConfigMem.v",
+      "sha256": "3572e307705c33e695ddac93a9b52c1e455d7203d50ac9768697dec16f2a85bb",
+      "size": 509
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_term_single/N_term_single_switch_matrix.v",
+      "sha256": "6f3e4db6a6252169862b03887665ae17bbfbb4102a9416fdc724fb6514997991",
+      "size": 6413
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_term_single2/N_term_single2.v",
+      "sha256": "3969418f1dc2260c942b7f102e70da310a6617d3312b58d424135f2015133b4b",
+      "size": 12881
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_term_single2/N_term_single2_ConfigMem.v",
+      "sha256": "59a543274adf8915f8b94f37c8d33f6a4cd2b37c7e9a48a89edf21237272288f",
+      "size": 510
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/N_term_single2/N_term_single2_switch_matrix.v",
+      "sha256": "80d5c616a6de42df04f6e988c71b1db675944d30c91c46c4d2c18dd017fcbbb9",
+      "size": 6395
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/RegFile/RegFile.v",
+      "sha256": "b9bab96d9dde7a066eb07ed43813c919d4e13f3eafe212629e1a5341d2bc36bf",
+      "size": 40299
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/RegFile/RegFile_32x4.v",
+      "sha256": "da6eb5be962de57d227b63f9349f76dbf8082e3b2dbc85999da559c9e6d50b8d",
+      "size": 2310
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/RegFile/RegFile_ConfigMem.v",
+      "sha256": "e2edea24cff6a2617e312d02a1f7ac6a121573c5c4a1ef99e2275f5f32fbad7d",
+      "size": 73689
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/RegFile/RegFile_switch_matrix.v",
+      "sha256": "373f9f965937d5d86f40438364aa84fa20799ea5b64d4804898ee1d8e781749d",
+      "size": 123285
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_CPU_IF/CPU_IF.v",
+      "sha256": "cde7264678263927cc091a86365a11a1dcb2b5ea0d891ccaabdc84ae0013eb4d",
+      "size": 1054
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_CPU_IF/S_CPU_IF.v",
+      "sha256": "82e418d92f0bdae4231039948222899757b815f83dfca33e6bae5289b3146236",
+      "size": 15412
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_CPU_IF/S_CPU_IF_ConfigMem.v",
+      "sha256": "cd820b24d9f612b6de3eea21519b71c15686cf074e3af52f42683bfb6682ff7a",
+      "size": 15733
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_CPU_IF/S_CPU_IF_switch_matrix.v",
+      "sha256": "2294db8ddeb6641e4a6c1f937290343790a9726ad75f2e0d179773dc78186169",
+      "size": 28642
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_CPU_IRQ/CPU_IRQ.v",
+      "sha256": "da121df410745a7cbef479b2fd5877c064e82f2d1a15381c6b2329cc848831a1",
+      "size": 1152
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_CPU_IRQ/S_CPU_IRQ.v",
+      "sha256": "fa4a4f65d8ee3fb8b4f381fe1dde33ee8e700388537ea64d89b106f0fcbd61d0",
+      "size": 13862
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_CPU_IRQ/S_CPU_IRQ_ConfigMem.v",
+      "sha256": "bd788887b6a0baeab3e298369318a955f12346006768a3bbc1b3ace4f8971272",
+      "size": 2564
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_CPU_IRQ/S_CPU_IRQ_switch_matrix.v",
+      "sha256": "d5d03d410ee2cc828b89fcceb4124843700e97a6e340ecd24f8693796da062e9",
+      "size": 9228
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_WARMBOOT/S_WARMBOOT.v",
+      "sha256": "325012edb391bcf451daeca00ab30f199cc2e7fafce66bab2d1b33f4a1524406",
+      "size": 14092
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_WARMBOOT/S_WARMBOOT_ConfigMem.v",
+      "sha256": "aae7f7960f3ad9375df11353cceb083c885eeb2aa9f9fc0fe366878adc92f6f9",
+      "size": 3783
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_WARMBOOT/S_WARMBOOT_switch_matrix.v",
+      "sha256": "e5a1f4ee3a2fd7270c80dfac716ccfdc8ed3643ea3e9b5d34ee73d5215bd04e9",
+      "size": 11027
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_WARMBOOT/WARMBOOT.v",
+      "sha256": "2f8d09a4a444b54c512ea912567c1749fefe2a1dd80a502d9b441a6ddb941275",
+      "size": 1420
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_term_DSP/S_term_DSP.v",
+      "sha256": "c36ff622505763221b2abc556371af7835e9e5601370b7b560c25afa5599d376",
+      "size": 12869
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_term_DSP/S_term_DSP_ConfigMem.v",
+      "sha256": "8267e558b005ab6fdd61757e619716fa2de91d3d2a54ec8ab623524ee5b67e25",
+      "size": 506
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_term_DSP/S_term_DSP_switch_matrix.v",
+      "sha256": "1707f6c5ab883304672303c6128462be41d126cb1a05c09f0a86cc12e5632ba0",
+      "size": 6391
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_term_IHP_SRAM/S_term_IHP_SRAM.v",
+      "sha256": "c7d0db6bf7b3f10f9661c2acaf0436d40acc363422d998e6e3cdb3f3f9fe182e",
+      "size": 11831
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_term_IHP_SRAM/S_term_IHP_SRAM_ConfigMem.v",
+      "sha256": "cd942805a5bc5ac70ff7ead9241ea41d5c15e9bd23206ab8c9807bd391da45f5",
+      "size": 512
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_term_IHP_SRAM/S_term_IHP_SRAM_switch_matrix.v",
+      "sha256": "43f7054f0f3a6d898b0e124027d7443f4067a7e88cc4d976b35d9d331389eaba",
+      "size": 4494
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_term_single/S_term_single.v",
+      "sha256": "2be193060201f23cc77d9b745a225a5cb8d5ab476e116834d23baf0805f8eb48",
+      "size": 13002
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_term_single/S_term_single_ConfigMem.v",
+      "sha256": "adc969b7d3f336fd3f6a9f7a35ce879bc9e12525477d6f8ba4b78a58cffe0a23",
+      "size": 509
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_term_single/S_term_single_switch_matrix.v",
+      "sha256": "9010540c9a6a86e2a5e5bc3995e404dfde8bc82ab0961419c0d06641230d8c56",
+      "size": 6473
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_term_single2/S_term_single2.v",
+      "sha256": "8f0e1150235165caaf4197da5d8ce08939fe157438d612844ae1e8f09fd19187",
+      "size": 12881
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_term_single2/S_term_single2_ConfigMem.v",
+      "sha256": "0e43285a71e9d5507b7fc06fb4ccd16e4a3e02979e077a289b2c936a831d0665",
+      "size": 510
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/S_term_single2/S_term_single2_switch_matrix.v",
+      "sha256": "09ea341e3ddd7c63d2e2f607e6d9827d6614286d5a36172ad3b90fe2cc5cad50",
+      "size": 6395
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/W_IO/Config_access.v",
+      "sha256": "53db41f301dc69b9fff3c7daecc4c0f8847fb1c65d1c50e8dd4885445f4847ed",
+      "size": 530
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/W_IO/IO_1_bidirectional_frame_config_pass.v",
+      "sha256": "30f8a2ad177b54a259360a510e952a7f31dc41b27c5088b0bb1d200abbc62a81",
+      "size": 2509
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/W_IO/W_IO.v",
+      "sha256": "8ff6176a91a6fdb661ee5382bc197f08ce0a51a0a48f111e66966bd894a71101",
+      "size": 14484
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/W_IO/W_IO_ConfigMem.v",
+      "sha256": "f6fc0944e5ce1d4d679c81f26687bca8813649980c6ead7d70c45f745c8ab345",
+      "size": 20298
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/tiles/tiles/W_IO/W_IO_switch_matrix.v",
+      "sha256": "f10c09be1b8f332c21a71b076fcfa491fe4b6dc57d85f84e271a92ead511d928",
+      "size": 29203
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/identity-buffers.json",
+      "sha256": "2d3c8c4f0c8f06f5ae60562dfabe38d49b8a0637b22d268128b8a9beaf97fa76",
+      "size": 188
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/sources.json",
+      "sha256": "a4efd140ec00c1a72ff7c9c6ed910482c8c08e26019a4f5070aa3c0ee3d56657",
+      "size": 20938
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/IHP_rcx_patterns.rules",
+      "sha256": "ffda02d57a6ecb39b02268be9511d89ef072911f17bd2dcd095f3f3cbeb5a905",
+      "size": 50282
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sg13g2_stdcell.lef",
+      "sha256": "c7575039af0b124e1834c407bfb9ac7a2db576d1e3533d98474dad3fbc2af589",
+      "size": 188966
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sg13g2_stdcell_typ_1p20V_25C.lib",
+      "sha256": "968b0cfdcefc49a88d9a5c48874769eaad9aba3509e1240b5e14a821bb07a3c4",
+      "size": 1715351
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sg13g2_tech.lef",
+      "sha256": "e3470344dfac5347b176fb3f8e0f0548d17a66b8f433626a8987dcb2ae4828b6",
+      "size": 28396
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/timing/eFPGA.sdc",
+      "sha256": "cd1761903672d6bd0ac847f2fd3e165614817a1f9a957c304f430ea38bb72457",
+      "size": 385685
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/workload/fabric_wrapper.sv",
+      "sha256": "4f906fb19060ec91a714a5350ff71702b0a2a6af51d77dc175918392874ade25",
+      "size": 83864
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/closure-clocks/nominal.sdc",
+      "sha256": "7c50e534c24a153e50f09b2f3d1b6c46894b095ee831c63fe7d3fea2ddb48f75",
+      "size": 385777
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/geometry/seed.def",
+      "sha256": "30bc091c213e1863881c02b044c7f0d79c929a538dc2518e4708e60e4b610567",
+      "size": 393080
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/mapped/eFPGA.v",
+      "sha256": "c1e434c924bb7cf669c92fac4b352439333f5e61bef4877a3605383d5754b80b",
+      "size": 5307797
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/IHP_rcx_patterns.rules",
+      "sha256": "ffda02d57a6ecb39b02268be9511d89ef072911f17bd2dcd095f3f3cbeb5a905",
+      "size": 50282
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/sg13g2_stdcell.lef",
+      "sha256": "c7575039af0b124e1834c407bfb9ac7a2db576d1e3533d98474dad3fbc2af589",
+      "size": 188966
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/sg13g2_stdcell_typ_1p20V_25C.lib",
+      "sha256": "968b0cfdcefc49a88d9a5c48874769eaad9aba3509e1240b5e14a821bb07a3c4",
+      "size": 1715351
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/sg13g2_tech.lef",
+      "sha256": "e3470344dfac5347b176fb3f8e0f0548d17a66b8f433626a8987dcb2ae4828b6",
+      "size": 28396
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/workload/fabric_wrapper.sv",
+      "sha256": "4f906fb19060ec91a714a5350ff71702b0a2a6af51d77dc175918392874ade25",
+      "size": 83864
+    }
+  ],
+  "schema_version": 1
+}

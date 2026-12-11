@@ -1,0 +1,180 @@
+{
+  "design_id": "floo-axi-mesh",
+  "inputs": {
+    "floorplan": [
+      "geometry/fixed.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped/mesh.v"
+    ],
+    "mapping": [
+      "mapping/parent_wiring.il",
+      "mapping/floo_mesh_cluster_ni.v",
+      "mapping/floo_mesh_hbm_ni.v",
+      "mapping/parent_freeze.ys",
+      "prepare.py",
+      "mapping/endpoint_blackboxes.sv",
+      "mapping/floo_mesh_cluster_ni.sv",
+      "mapping/floo_mesh_cluster_ni.ys",
+      "mapping/floo_mesh_hbm_ni.sv",
+      "mapping/floo_mesh_hbm_ni.ys",
+      "mapping/lower.ys",
+      "mapping/parent_network.sv",
+      "mapping/parent_wiring.ys",
+      "mapping/port/floo_meta_buffer.sv",
+      "mapping/port/floo_rob.sv",
+      "mapping/router.sv",
+      "mapping/router_blackbox.sv",
+      "mapping/synth.ys",
+      "mapping/parent.v",
+      "mapping/router.v"
+    ],
+    "reference_rtl": [
+      "reference/FlooNoC/hw/floo_axi_chimney.sv",
+      "reference/FlooNoC/hw/floo_axi_router.sv",
+      "reference/FlooNoC/hw/floo_id_translation.sv",
+      "reference/FlooNoC/hw/floo_meta_buffer.sv",
+      "reference/FlooNoC/hw/floo_output_arbiter.sv",
+      "reference/FlooNoC/hw/floo_pkg.sv",
+      "reference/FlooNoC/hw/floo_reduction_arbiter.sv",
+      "reference/FlooNoC/hw/floo_reduction_sync.sv",
+      "reference/FlooNoC/hw/floo_reduction_unit.sv",
+      "reference/FlooNoC/hw/floo_rob.sv",
+      "reference/FlooNoC/hw/floo_rob_wrapper.sv",
+      "reference/FlooNoC/hw/floo_route_select.sv",
+      "reference/FlooNoC/hw/floo_route_xymask.sv",
+      "reference/FlooNoC/hw/floo_router.sv",
+      "reference/FlooNoC/hw/floo_simple_rob.sv",
+      "reference/FlooNoC/hw/floo_vc_arbiter.sv",
+      "reference/FlooNoC/hw/floo_wormhole_arbiter.sv",
+      "reference/FlooNoC/hw/include/floo_noc/typedef.svh",
+      "reference/axi/include/axi/assign.svh",
+      "reference/axi/include/axi/typedef.svh",
+      "reference/axi/src/axi_atop_filter.sv",
+      "reference/axi/src/axi_demux_id_counters.sv",
+      "reference/axi/src/axi_err_slv.sv",
+      "reference/axi/src/axi_pkg.sv",
+      "reference/common_cells/include/common_cells/assertions.svh",
+      "reference/common_cells/include/common_cells/deprecated/registers.svh",
+      "reference/common_cells/include/common_cells/registers.svh",
+      "reference/common_cells/src/cc_addr_decode.sv",
+      "reference/common_cells/src/cc_addr_decode_dync.sv",
+      "reference/common_cells/src/cc_counter.sv",
+      "reference/common_cells/src/cc_credit_counter.sv",
+      "reference/common_cells/src/cc_delta_counter.sv",
+      "reference/common_cells/src/cc_fifo.sv",
+      "reference/common_cells/src/cc_id_queue.sv",
+      "reference/common_cells/src/cc_lzc.sv",
+      "reference/common_cells/src/cc_onehot_to_bin.sv",
+      "reference/common_cells/src/cc_pkg.sv",
+      "reference/common_cells/src/cc_popcount.sv",
+      "reference/common_cells/src/cc_rr_arb_tree.sv",
+      "reference/common_cells/src/cc_spill_register.sv",
+      "reference/common_cells/src/cc_spill_register_flushable.sv",
+      "reference/common_cells/src/cc_stream_arbiter.sv",
+      "reference/common_cells/src/cc_stream_demux.sv",
+      "reference/common_cells/src/cc_stream_fifo.sv",
+      "reference/common_cells/src/cc_stream_fifo_optimal_wrap.sv",
+      "reference/common_cells/src/cc_stream_fork.sv",
+      "reference/common_cells/src/cc_stream_join_dynamic.sv",
+      "reference/common_cells/src/cc_stream_mux.sv",
+      "reference/common_cells/src/cc_stream_register.sv",
+      "reference/tech_cells_generic/src/rtl/tc_sram.sv",
+      "reference/tech_cells_generic/src/rtl/tc_sram_impl.sv",
+      "reference/generated/floo_axi_mesh_noc.sv",
+      "reference/generated/floo_axi_mesh_noc_pkg.sv"
+    ],
+    "route_constraints": [
+      "closure-clocks/nominal.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "seed_origin": [
+      "collection-seed/provenance.json"
+    ],
+    "simulation": [
+      "technology/cells.v"
+    ],
+    "source_proof": [
+      "reference/FlooNoC/Bender.lock",
+      "reference/FlooNoC/Bender.yml",
+      "reference/FlooNoC/LICENSE-APACHE",
+      "reference/FlooNoC/LICENSE-SHL",
+      "reference/FlooNoC/docs/floogen/overview.md",
+      "reference/FlooNoC/floogen/__init__.py",
+      "reference/FlooNoC/floogen/cli.py",
+      "reference/FlooNoC/floogen/config_parser.py",
+      "reference/FlooNoC/floogen/examples/axi_mesh_xy.yml",
+      "reference/FlooNoC/floogen/model/__init__.py",
+      "reference/FlooNoC/floogen/model/config.py",
+      "reference/FlooNoC/floogen/model/connection.py",
+      "reference/FlooNoC/floogen/model/endpoint.py",
+      "reference/FlooNoC/floogen/model/graph.py",
+      "reference/FlooNoC/floogen/model/link.py",
+      "reference/FlooNoC/floogen/model/network.py",
+      "reference/FlooNoC/floogen/model/network_interface.py",
+      "reference/FlooNoC/floogen/model/protocol.py",
+      "reference/FlooNoC/floogen/model/router.py",
+      "reference/FlooNoC/floogen/model/routing.py",
+      "reference/FlooNoC/floogen/model/traffic.py",
+      "reference/FlooNoC/floogen/params.py",
+      "reference/FlooNoC/floogen/query.py",
+      "reference/FlooNoC/floogen/templates/floo_addrmap.rdl.mako",
+      "reference/FlooNoC/floogen/templates/floo_axi_chimney.sv.mako",
+      "reference/FlooNoC/floogen/templates/floo_axi_router.sv.mako",
+      "reference/FlooNoC/floogen/templates/floo_axi_tile.sv.mako",
+      "reference/FlooNoC/floogen/templates/floo_noc.sv.mako",
+      "reference/FlooNoC/floogen/templates/floo_noc_pkg.sv.mako",
+      "reference/FlooNoC/floogen/templates/floo_nw_chimney.sv.mako",
+      "reference/FlooNoC/floogen/templates/floo_nw_router.sv.mako",
+      "reference/FlooNoC/floogen/utils.py",
+      "reference/FlooNoC/pyproject.toml",
+      "reference/FlooNoC/uv.lock",
+      "reference/axi/LICENSE",
+      "reference/common_cells/LICENSE",
+      "reference/tech_cells_generic/LICENSE",
+      "technology/licenses/Nangate-LICENSE",
+      "technology/licenses/Nangate-NOTICE",
+      "technology/licenses/Nangate-ORFS-README",
+      "technology/licenses/Nangate-SOURCES.txt",
+      "technology/licenses/OpenROAD-flow-scripts-LICENSE",
+      "technology/licenses/nangate45.txt",
+      "provenance/inputs.json",
+      "provenance/generated.json"
+    ],
+    "technology": [
+      "technology/cells.lib",
+      "technology/cells.lef",
+      "technology/tech.lef",
+      "technology/rcx_patterns.rules",
+      "technology/setRC.tcl",
+      "technology/make_tracks.tcl",
+      "technology/pdn.tcl"
+    ],
+    "timing_constraints": [
+      "closure-clocks/nominal.sdc"
+    ],
+    "workload": [
+      "workload/traffic.sv",
+      "workload/distributions.sv",
+      "workload/check.py",
+      "workload/WORKLOAD.md",
+      "public-check.json"
+    ]
+  },
+  "objective": "fmax",
+  "operating_point": {
+    "nominal_period_fs": 2000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clk_i",
+  "schema_version": 2,
+  "top": "floo_axi_mesh_noc"
+}

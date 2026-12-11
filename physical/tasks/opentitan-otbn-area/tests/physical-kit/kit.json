@@ -1,0 +1,74 @@
+{
+  "clocks": [
+    "clk_i",
+    "clk_edn_i",
+    "clk_otp_i"
+  ],
+  "defines": [],
+  "dream_design": "opentitan-otbn",
+  "dream_platform": "nangate45",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "seed.odb"
+  ],
+  "lefs": [
+    "tech.lef",
+    "cells.lef",
+    "fakeram45_2048x39.lef"
+  ],
+  "libs": [
+    "cells.lib"
+  ],
+  "macro_libs": [
+    "fakeram45_2048x39.lib"
+  ],
+  "mapped_netlist": "mapped.v",
+  "movable_macros": [],
+  "objective": "area",
+  "points": [
+    {
+      "clock_periods_ps": {
+        "clk_edn_i": 10000,
+        "clk_otp_i": 41666
+      },
+      "period_ps": 10000,
+      "sdc": "constraints.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "rcx_patterns.rules",
+  "resets": {
+    "rst_edn_ni": 0,
+    "rst_ni": 0,
+    "rst_otp_ni": 0
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "simulation_models": [
+    "cells.v",
+    "fakeram45_2048x39.v"
+  ],
+  "top": "otbn",
+  "workloads": [
+    {
+      "completion": {
+        "checked_words": 48,
+        "instructions": 31,
+        "unit": "arithmetic_job"
+      },
+      "cycles": 30000,
+      "driver": "verilog",
+      "expect": [],
+      "program": "workload/arithmetic/tb.sv",
+      "seed": 1,
+      "simulator": "verilator",
+      "units": 1
+    }
+  ]
+}

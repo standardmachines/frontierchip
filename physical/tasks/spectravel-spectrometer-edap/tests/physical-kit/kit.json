@@ -1,0 +1,68 @@
+{
+  "clocks": [
+    "wb_clk_i"
+  ],
+  "defines": [],
+  "dream_design": "spectravel-spectrometer",
+  "dream_platform": "sky130hd",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VGND"
+  ],
+  "includes": [],
+  "layouts": [
+    "geometry/initial.def"
+  ],
+  "lefs": [
+    "technology/sky130_fd_sc_hd.tlef",
+    "technology/sky130_fd_sc_hd_merged.lef"
+  ],
+  "libs": [
+    "technology/sky130_fd_sc_hd__tt_025C_1v80.lib"
+  ],
+  "macro_libs": [],
+  "mapped_netlist": "mapped/netlist.v",
+  "movable_macros": [],
+  "objective": "edap",
+  "points": [
+    {
+      "clock_periods_ps": {},
+      "period_ps": 50000,
+      "sdc": "closure-clocks/nominal.sdc"
+    }
+  ],
+  "power_nets": [
+    "VPWR"
+  ],
+  "rcx_rules": "technology/rcx_patterns.rules",
+  "resets": {
+    "wb_rst_i": 1
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "top": "user_project_wrapper",
+  "workloads": [
+    {
+      "assets": [
+        "workload/GoldenData.txt",
+        "workload/configuration.svh",
+        "workload/input.txt",
+        "workload/spectrum_burst.sv"
+      ],
+      "completion": {
+        "bins": 128
+      },
+      "cycles": 30000,
+      "driver": "command",
+      "expect": [
+        "SPECTRAVEL_COMPLETE 128"
+      ],
+      "program": "judge/judge_workload.py",
+      "runner": "python3",
+      "seed": 1,
+      "trace_format": "vcd",
+      "units": 1,
+      "vcd_scope": "spectrum_replay/dut"
+    }
+  ]
+}

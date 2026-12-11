@@ -1,0 +1,11 @@
+{
+  "design_id": "bc09",
+  "inputs": {
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "simulation_models": [
+      "cells.v"
+    ]
+  }
+}

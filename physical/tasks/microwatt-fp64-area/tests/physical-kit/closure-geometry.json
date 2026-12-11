@@ -1,0 +1,29 @@
+{
+  "die_dbu": [
+    0,
+    0,
+    2920000,
+    3520000
+  ],
+  "geometry_def": "geometry/fixed.def",
+  "grid": "manufacturing_and_placement_site",
+  "hard_macros": "movable_and_reorientable_immutable_masters",
+  "keepouts": "tunable",
+  "outline": "independently_resizable_width_and_height",
+  "pdn_policy": {
+    "dc_connectivity": "check_power_grid",
+    "followpins": "continuous_m1_on_occupied_rows",
+    "ir_drop_signoff": "analyze_power_grid",
+    "macro_pg_connection": "upper_metal_grid",
+    "max_ir_drop_vdd_pct": 5,
+    "min_upper_metal_strap_layers": 2,
+    "strap_orientation": "orthogonal_pdk_pdn_layers",
+    "zero_drc": true
+  },
+  "pins": "preserve_edge_and_order",
+  "rows_and_power_grid": "tunable_legal_rows_and_pdn",
+  "seed": "geometry/fixed.def",
+  "source_port_id": "sha256:81c40f027b462a9888ec08ea73958c91efe982cdd42ec64edeeb3eab368af1b5",
+  "units_per_micron": 1000,
+  "work_unit": "one completed PowerISA FP64 program"
+}

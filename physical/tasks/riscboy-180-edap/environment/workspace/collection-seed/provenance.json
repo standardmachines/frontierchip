@@ -1,0 +1,55 @@
+{
+  "fixed_instances": 111,
+  "floorplan": "geometry/fixed.def",
+  "inputs": {
+    "console/ip/gf180mcu_name_plate/lef/gf180mcu_name_plate.lef": "sha256:7b9171ca12474a4f2a2274dc76ed3d39fbf4a84ce3d7644cf4d89707896d57b7",
+    "console/ip/gf180mcu_ws_ip__id/lef/gf180mcu_ws_ip__id.lef": "sha256:5b95b4195df9ebe8fa141e7295452f87c7d321e603977a3b498fef1e6bbb7a22",
+    "console/ip/gf180mcu_ws_ip__logo/lef/gf180mcu_ws_ip__logo.lef": "sha256:1e6f99b7574c9918a3bbba64fecf0c442b3c174f453ebdba135ccc0dadd26279",
+    "geometry/fixed.def": "sha256:8ebda30b9aeb62d12281280d9ef56517fed5f934c12c6970b12a686e7776b826",
+    "mapped/chip_top.v": "sha256:d12027600757979b138106e57ae36bbf982ae79f7d55899bc3a13293aa13e7ba",
+    "pdk/gf180mcu_fd_io__bi_t.lef": "sha256:d9072587bcc81e6b4bbf3b62fccf641c6bf09766be1ab13f00dc0399d650e672",
+    "pdk/gf180mcu_fd_io__cor.lef": "sha256:45140a991b24ba314e3fa8aab72f565ed03b611c9826c394a09eac8958775454",
+    "pdk/gf180mcu_fd_io__fill1.lef": "sha256:3a2c29601ef3b9a33b3d4c453431211345b772f056e57d78621cce032fdb9755",
+    "pdk/gf180mcu_fd_io__fill10.lef": "sha256:8d4e507d22b296abd9751758182621f0c40d34db26eb0e050f5bd32d39d42aeb",
+    "pdk/gf180mcu_fd_io__fill5.lef": "sha256:3efa87eea1fcd70c00c97261eac4786b59d4e943829cb4dc5464ed967b3a6e8e",
+    "pdk/gf180mcu_fd_io__fillnc.lef": "sha256:721aad522f31c2ba7ad7c1898d6614ad2c42b14d85b8ab19a01666dfb433d2cc",
+    "pdk/gf180mcu_fd_io__in_s.lef": "sha256:7b367a911bd837db029b298de82aede87a646e243bbeddf0116b643487b6db2e",
+    "pdk/gf180mcu_fd_io__tt_025C_5v00.lib": "sha256:e9fcfb37fd18a133588836655ae141cf74a5d1d7b6823a99646f8d4d1450938c",
+    "pdk/gf180mcu_fd_ip_sram__sram256x8m8wm1.lef": "sha256:9e0bd9c73f8cc42cda72e219aff0681710c0b196e96adada0fda39e85bb8897e",
+    "pdk/gf180mcu_fd_ip_sram__sram256x8m8wm1__tt_025C_5v00.lib": "sha256:653e4a9d30183ffda2b76750e2ddf3b90d5613546952f0876bf44ff787f04622",
+    "pdk/gf180mcu_fd_ip_sram__sram512x8m8wm1.lef": "sha256:f30453be8a3919de697ad6f9828cc0e31602ed5ad7cc462dd85b7d54e47872af",
+    "pdk/gf180mcu_fd_ip_sram__sram512x8m8wm1__tt_025C_5v00.lib": "sha256:37176ba5b13be51f6197d1da2cd34f6c2710fd10d53f24e9bda67fec7d333446",
+    "pdk/gf180mcu_fd_sc_mcu9t5v0.lef": "sha256:38afbef95529165e1d8999d5b5613c4aec9869df8c1ce6b5555e74586ba4c826",
+    "pdk/gf180mcu_fd_sc_mcu9t5v0__nom.tlef": "sha256:332ae93d61ac55f793da97a6391703f78bc415653cb60e76dd8eb0092124485a",
+    "pdk/gf180mcu_fd_sc_mcu9t5v0__tt_025C_5v00.lib": "sha256:36ef3fc0d9c41cd1e070c2842d7c0089023f23a5d1e746d47a43799eee11f2ab",
+    "pdk/gf180mcu_ws_io__dvdd.lef": "sha256:2b1b8deafd6a050ab22575a9e99a1ab62aa9ab9711575746856a382a613973d7",
+    "pdk/gf180mcu_ws_io__dvss.lef": "sha256:4f1c2a23011aa7b3ef6a3461d72e7409c357a9f96f04a7d17ec964e7cbff125a",
+    "pdk/gf180mcu_ws_io__tt_025C_5v00.lib": "sha256:67b3875f54443702e91588fe02812955cb9b94ceda40a702248f7d10855ba69d"
+  },
+  "mapped_instances": 66059,
+  "mapped_netlist": [
+    "mapped/chip_top.v"
+  ],
+  "openroad_binary_sha256": "sha256:433f46e3553ebdf6c34c329f2cfb1516dfb08fa931856b6b08bb9d4853fd4718",
+  "openroad_version": "26Q3-2676-g943a4d2c92",
+  "platform": "gf180mcuD",
+  "readback": {
+    "instances": 66059,
+    "nets": 66279,
+    "pins": 58,
+    "rows": 3694
+  },
+  "routing_layers": [
+    "Metal2",
+    "Metal3",
+    "Metal5"
+  ],
+  "schema_version": 1,
+  "scripts": {
+    "import.tcl": "sha256:62d0496e1339fda9b7dc28cbb725634a3d7ab23c6c2b4f7624d17dd31ec1af84",
+    "readback.tcl": "sha256:c560b11395f1808f5b3f6cd44ab7693cd2ba9ab19293cd5b3656ea1547a3744b",
+    "verify.tcl": "sha256:2c618048525407dfde404dc92c047c1c42a868753ce6e0d30b6c5cfba7fa92ed"
+  },
+  "seed_sha256": "sha256:948826da5b3245553aaaf0e1b10e49e28fee2a5cf053069b3b7609a7cba19034",
+  "top": "chip_top"
+}

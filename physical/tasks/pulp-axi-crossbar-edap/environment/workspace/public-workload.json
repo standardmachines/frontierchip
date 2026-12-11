@@ -1,0 +1,13 @@
+{
+  "completion": {
+    "error_transactions": 12,
+    "mapped_reads": 96,
+    "mapped_writes": 48,
+    "read_beats": 192,
+    "unit": "verified_transaction",
+    "units": 144,
+    "write_beats": 96
+  },
+  "cycles": 4000,
+  "design": "bc12"
+}

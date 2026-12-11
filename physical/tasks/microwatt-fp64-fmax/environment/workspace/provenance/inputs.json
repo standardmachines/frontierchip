@@ -1,0 +1,189 @@
+{
+  "repositories": {
+    "orfs": {
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts",
+      "commit": "bc334a4aa4093a61080a56f4eb50087bd185dd23"
+    },
+    "microwatt": {
+      "url": "https://github.com/antonblanchard/microwatt-mpw5",
+      "commit": "b207c13383642fce3e79ac8df7f65bca35f90574"
+    }
+  },
+  "files": [
+    {
+      "repository": "orfs",
+      "path": "LICENSE_BUILD_RUN_SCRIPTS",
+      "git_blob": "3e788361459a5bd5d91f740333ff30cc6c7cda09",
+      "sha256": "fae0db7a4c00c3125f037e5818e8cd0c8aa5c67fff2e8c558312068e9f2d1592",
+      "role": "input"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/sky130hd/microwatt/config.mk",
+      "git_blob": "aeffdeba18d31ea95efe3bfe8402a37c2c3f0202",
+      "sha256": "9019505f56b7524e38e7d4d91770e2a0b76a2d5848f688823542978c8c5bd0b2",
+      "role": "input"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/IPs/Microwatt_FP_DFFRFile.v",
+      "git_blob": "eb98777b61a1aee0c8e61af01516df34e5039d65",
+      "sha256": "d4baff89ee5c5cd8c8a5f3a0af904d53667906fa89b38e923174ad14477967ab",
+      "role": "input"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/IPs/RAM32_1RW1R.v",
+      "git_blob": "071bc9aa2d52de0ce0085d0480597d44d8053edb",
+      "sha256": "7671cc7860ebbd3e66903c664f35816fc07aed108271bc3fd6bcb7da0ab8cc05",
+      "role": "input"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/IPs/RAM512.v",
+      "git_blob": "7378b9c74bff8812626f22766d2cc5181851d0f2",
+      "sha256": "50fdf9f93771747a733194fcaee1cee58898f3765028e898c8ca27d5939a0987",
+      "role": "input"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/IPs/multiply_add_64x64.v",
+      "git_blob": "a485eb2e44d1db93987d0de24f055862e3a0f5de",
+      "sha256": "e5b7e0c688cead7003747e0b174c7da826cdfdd989991901fa9a9479e9f4308c",
+      "role": "input"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/microwatt.v",
+      "git_blob": "ef5a2685f050fd15dd2c86241aa701a6db7bc5e6",
+      "sha256": "3a9c4806ccf970bfcac551b115c0c387687758923f968e9338970fa79f523470",
+      "role": "rtl"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/raminfr.v",
+      "git_blob": "090f7515e15d92e7e6c6fe58941054b99dcd4b22",
+      "sha256": "543c6e345a8c6ca5aa28ab8bc845c94fd4762c49a5143c0411c4f315a90a22d1",
+      "role": "rtl"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/simplebus_host.v",
+      "git_blob": "2ea86d9a5b48c6eb518c7879fbddd2efca133ad1",
+      "sha256": "0e5ff9ba25f69bb20e8557793ccc4551f4bbc2849dd9db8fe81598f45ff97901",
+      "role": "rtl"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/tap_top.v",
+      "git_blob": "4a0e2ab15b614633e560212f4e185a512d6a1c45",
+      "sha256": "1cc948dd06eec42d6e5de1a2f4e921587ba67b7f45c8031626fc155c5086ae1d",
+      "role": "rtl"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/uart_defines.v",
+      "git_blob": "fca7b6a50e347d508b3f40aee37ca72d63bf96b3",
+      "sha256": "ef24f4a1e770bb642706331e8d2396e72539d7f63523f6c375e3e780116a7851",
+      "role": "input"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/uart_receiver.v",
+      "git_blob": "44c29367c37ee7b06c55fe6d0799980bbaefd746",
+      "sha256": "e4b978015160990148b05e058af8e38202b8488639e8231e54cb86b8a4f12c82",
+      "role": "rtl"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/uart_regs.v",
+      "git_blob": "931632c47647daa82bf7204e5d5ee74acde62908",
+      "sha256": "5873a70ad5d5e684396989bd2a57eb2573016c4f6dbace5794ad35d2af55bd39",
+      "role": "rtl"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/uart_rfifo.v",
+      "git_blob": "59a29b9306da5cad7856ce01009a4738f5c6ef25",
+      "sha256": "43f19c1f5a6e0b8b00823f26e33d6adbb65f045ad0a9922533c9643f70007ed3",
+      "role": "rtl"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/uart_sync_flops.v",
+      "git_blob": "82a3a61576069c5f7827be4eb81844e33acf09ea",
+      "sha256": "ba118bd7a7c44075c65b4585c7c7f13d7fe87ef8e73c25049153f5347693085d",
+      "role": "rtl"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/uart_tfifo.v",
+      "git_blob": "5b254cba35abaa79030f236045838bde72b0f9dd",
+      "sha256": "0f7b90001b2a219d043631c6ff60e3fa49ccfd86cca40a36072ca318dd2047a9",
+      "role": "rtl"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/uart_top.v",
+      "git_blob": "528f2f723754f17384d305981cd344bf62f03b1c",
+      "sha256": "6544ef07cbe3ce2518bb797a44220a774b3f13998bf7f46013dbcf8198a7f00a",
+      "role": "rtl"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/uart_transmitter.v",
+      "git_blob": "e2e8cf3965feb1358fd032fc9fd8b2eb2c6cdb8f",
+      "sha256": "ab50f1813c8de0dd6969e59cf33dac49bfdc37ad9d8c7e6c734cfa3fbe9fe369",
+      "role": "rtl"
+    },
+    {
+      "repository": "orfs",
+      "path": "flow/designs/src/microwatt/uart_wb.v",
+      "git_blob": "d537b700746281d27ef3700a6c569ef5f9401eaa",
+      "sha256": "67dc2b781488eefde2c0cb20b2ead7a1bd9d655c9f10648bc32a29d9cd9d7923",
+      "role": "rtl"
+    },
+    {
+      "repository": "microwatt",
+      "path": "LICENSE",
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "role": "input"
+    },
+    {
+      "repository": "microwatt",
+      "path": "README.md",
+      "git_blob": "8944366d5fb03149cad97fe0b6ebd8d304b1206c",
+      "sha256": "588f7b6c6b37d588905b804dea557493206ad562082e9a1c2fd9c104592f4460",
+      "role": "input"
+    },
+    {
+      "repository": "microwatt",
+      "path": "verilog/rtl/RAM32_1RW1R.v",
+      "git_blob": "9ecb90b8182f0f02ad05784cc4614439008e7d6e",
+      "sha256": "36ab9f58c95fa3467ed3524b7bf9191d18598a4c014421028d7bfd1b92b238e0",
+      "role": "hard-model"
+    },
+    {
+      "repository": "microwatt",
+      "path": "verilog/rtl/RAM512.v",
+      "git_blob": "4b5a3afa60b695cc092f32be4e24267516da340b",
+      "sha256": "f421bfaca98d57eda73e95089124279f79e25776519bfbf079f1e8d9651420f6",
+      "role": "hard-model"
+    },
+    {
+      "repository": "microwatt",
+      "path": "verilog/rtl/Microwatt_FP_DFFRFile.v",
+      "git_blob": "b880c6cb503c9a6b1427fec8be5430a8cecedcfa",
+      "sha256": "6a7713683377411afaab5a16a74e0a3fff7b12e194490495552170ad23c0ece0",
+      "role": "hard-model"
+    },
+    {
+      "repository": "microwatt",
+      "path": "verilog/rtl/multiply_add_64x64.v",
+      "git_blob": "303ed24cdefa5f8e2310db31d6e98f49943e076c",
+      "sha256": "34ebf1670ada01ed24cd25ba1f492a92152fe9647cdb981294a68a0d71e6ac87",
+      "role": "hard-model"
+    }
+  ]
+}

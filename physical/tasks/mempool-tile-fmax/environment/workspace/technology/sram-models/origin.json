@@ -1,0 +1,10 @@
+{
+  "repo": "https://github.com/AcKoucher/bsg_fakeram",
+  "commit": "f20c6d274bf3d58fe1c3978a19232233669df871",
+  "source": "scripts/utils/generate_verilog.py",
+  "git_blob": "819035ea9d257d6f5d59c74469bb51fba954e4ae",
+  "models": {
+    "fakeram45_256x32.v": "35b79acb36320d643bb722c84a5dc3660bc076c24095bea72a5a0494b51f9c3c",
+    "fakeram45_64x64.v": "0d2b1e5d37fd5d3caf6cef71a41230ac789ce1de796ca1f9b7648a41b4a90154"
+  }
+}

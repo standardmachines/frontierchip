@@ -1,0 +1,14 @@
+{
+  "standard_cell_area_dbu2": 5191551609600,
+  "dbu_per_um": 1000,
+  "site_dbu": [
+    460,
+    2720
+  ],
+  "core_side_dbu": 3128000,
+  "die_side_dbu": 3253120,
+  "rows": 1150,
+  "absolute_pin_poses": 116,
+  "hard_macros": 0,
+  "provenance": "Authored using the frozen map, cell LEF and site/track grids. No physical solution or extracted operating point was used."
+}

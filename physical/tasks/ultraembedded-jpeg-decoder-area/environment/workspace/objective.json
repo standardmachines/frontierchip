@@ -1,0 +1,78 @@
+{
+  "design_id": "ultraembedded-jpeg-decoder",
+  "inputs": {
+    "def_exports": [
+      "def-exports.json"
+    ],
+    "floorplan": [
+      "seed.odb"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "reference_rtl": [
+      "src_v/jpeg_bitbuffer.v",
+      "src_v/jpeg_core.v",
+      "src_v/jpeg_dht.v",
+      "src_v/jpeg_dht_std_cx_ac.v",
+      "src_v/jpeg_dht_std_cx_dc.v",
+      "src_v/jpeg_dht_std_y_ac.v",
+      "src_v/jpeg_dht_std_y_dc.v",
+      "src_v/jpeg_dqt.v",
+      "src_v/jpeg_idct.v",
+      "src_v/jpeg_idct_fifo.v",
+      "src_v/jpeg_idct_ram.v",
+      "src_v/jpeg_idct_ram_dp.v",
+      "src_v/jpeg_idct_transpose.v",
+      "src_v/jpeg_idct_transpose_ram.v",
+      "src_v/jpeg_idct_x.v",
+      "src_v/jpeg_idct_y.v",
+      "src_v/jpeg_input.v",
+      "src_v/jpeg_mcu_id.v",
+      "src_v/jpeg_mcu_proc.v",
+      "src_v/jpeg_output.v",
+      "src_v/jpeg_output_cx_ram.v",
+      "src_v/jpeg_output_fifo.v",
+      "src_v/jpeg_output_y_ram.v"
+    ],
+    "route_constraints": [
+      "constraints.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "simulation_models": [
+      "cells.v"
+    ],
+    "technology": [
+      "tech.lef",
+      "cells.lef",
+      "cells.lib",
+      "setRC.tcl",
+      "rcx_patterns.rules",
+      "make_tracks.tcl",
+      "pdn.tcl",
+      "tapcell.tcl"
+    ],
+    "timing_constraints": [
+      "constraints.sdc"
+    ],
+    "workload": [
+      "workload/README.md",
+      "workload/example.json",
+      "workload/replay.py",
+      "check.sv"
+    ]
+  },
+  "objective": "area",
+  "operating_point": {
+    "target_period_fs": 10000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clk_i",
+  "schema_version": 2,
+  "top": "jpeg_core"
+}

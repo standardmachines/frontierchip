@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "workload/check.py"
+  ],
+  "entrypoint": "workload/check.py",
+  "instructions": "workload/WORKLOAD.md",
+  "expected_lines": [
+    "PASS Microwatt reference and mapped processors each verified two rounded binary64 products."
+  ]
+}

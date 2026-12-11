@@ -1,0 +1,48 @@
+{
+  "source_repository": "https://github.com/Wren6991/RISCBoy-180.git",
+  "source_revision": "8d8606a7f98fca547a0f266fabb9200976f161be",
+  "source_sha256": {
+    "common/crt0_eram.S": "0076c849b324586ce5d387f4f1bee6392f484c124943977b246a47e42f926d2d",
+    "common/libc.S": "af79c572f795c104df979a22a2c260bd13528a8dd930002ba1c85058eab2012e",
+    "include/addressmap.h": "c4ff91bb69e4fe0af07d2347403c753f4dbbe265a3de58524abf299e2309689c",
+    "include/delay.h": "a35ef17521ef927d7ec88d72935f04fe87979ae2c282daa56f56e5bf43b12a8c",
+    "include/dispctrl.h": "dc7cb09a09e7ee902a1e8ffeb0c76f428e5cf22d1b1c20e455110108c19f92f4",
+    "include/gpio.h": "6fefb98612475405638e4688822587f7e56ff93d193f5e72e1349a3bbbe7528b",
+    "include/hazard3_csr.h": "14446af39cd7c02359eddcd36cf6bd187236cac21169470a4d80432f43c9fde9",
+    "include/hw/gpio_regs.h": "46e5fbd8b3d9b049795f98b5aef9d4144f4684f0989b2a9e531aa96b388c428a",
+    "include/hw/padctrl_regs.h": "d1f040f383cffde82e8fe05c1b1423ac33035a8b791e7a032c181612afc4ea39",
+    "include/hw/ppu_dispctrl_rb180_regs.h": "545d0a80c804f125a20ebe6d82d080aeb20caa1675d4081d24981ff9630eaf8f",
+    "include/hw/ppu_regs.h": "945e680b5766b402397018f433e2a5c805a80c3e0c4142f76a7a4ed7eaa8cbfa",
+    "include/hw/syscfg_regs.h": "f6bd6763e9bed316dc36d40b9af116df2b64582206f939cf2e38a5a687afef04",
+    "include/hw/vuart_dev_regs.h": "78e3bdaae70d65f313d875402e50b8e0d99faa473904fa0afe4287a5d0c03ea6",
+    "include/ppu.h": "74afa4c949cad4cc0bf7cdfb01f5d759a56abfd4b02e4e6c7c60aa58a28fe619",
+    "include/vuart.h": "d7f0389612656d963d05507397dea43f5a858fa46143cdef7b7fac9fac86b2dd",
+    "ldscript/eram.ld": "ed00bfb0f856f33b4b84e7be81ca72cd9154b5672a8c79f1000fdd4ff7b55dc4",
+    "tests/eram/ppu_parallel_pixel_double.c": "6130b7a72ee4bd748774981eb48996a7213fc2a687063543fa52fd0bd9a1bcf8",
+    "tests/eram/ppu_parallel_pram_write.c": "354429b073639e162d437d4d039bd6c62bb727143111d01f06eda34eb9be98c8",
+    "tests/eram/ppu_parallel_scanbuf_width.c": "bda804676ccffcbbd5e1c81e733f304ff76a445caf42f63c00f0dd8cd0f80dc1"
+  },
+  "toolchain": {
+    "clang": "Homebrew clang version 22.1.8",
+    "ld.lld": "LLD 22.1.2 (https://github.com/rust-lang/llvm-project.git 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e) (compatible with GNU linkers)",
+    "llvm-objcopy": "Homebrew LLVM version 22.1.8",
+    "llvm-nm": "Homebrew LLVM version 22.1.8"
+  },
+  "images": {
+    "ppu_parallel_pixel_double.bin": {
+      "bytes": 1120,
+      "sha256": "e1778be8b10254b1312af9e97c189e1635dd6e05384a54e06a68f04013d57d93",
+      "sprite_address": 840
+    },
+    "ppu_parallel_pram_write.bin": {
+      "bytes": 1084,
+      "sha256": "a26fbed91e697ecab35f4d243286ef1ca0e5fb90d5e0f905e8699b56a3e8390c",
+      "sprite_address": 804
+    },
+    "ppu_parallel_scanbuf_width.bin": {
+      "bytes": 2768,
+      "sha256": "31273bafd9e31721ea7298fdbc1cdedc01b2e50844e52079227907cfb407b089",
+      "sprite_address": 696
+    }
+  }
+}

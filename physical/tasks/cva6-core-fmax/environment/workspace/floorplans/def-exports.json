@@ -1,0 +1,9 @@
+{
+  "def_exports": {
+    "floorplans/standard.odb": {
+      "def": "floorplans/standard.def",
+      "def_sha256": "e8dc9fc88631aa5812d71eb39a99a9e5b76a08546d2ab91f666c6310fa0c3449",
+      "odb_sha256": "20e1acfdad25a2ca4a78a77fd03643b2d3c49cc163ccfbe79febd23e18db664d"
+    }
+  }
+}

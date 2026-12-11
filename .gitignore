@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+._*
+
+# Local blob hydration cache & materialized binary payloads
+physical/.blob-cache/
+physical/blobs/
+physical/runtimes/
+physical/tasks/**/tests/runtime/
+physical/tasks/**/environment/workspace/**/*.odb
+physical/tasks/**/environment/workspace/**/*.def
+physical/tasks/**/environment/workspace/**/*.gds
+physical/tasks/**/environment/workspace/**/*.gds2
+physical/tasks/**/environment/workspace/**/*.lef
+physical/tasks/**/environment/workspace/**/*.lib
+physical/tasks/**/environment/workspace/**/*.lib.gz
+physical/tasks/**/environment/workspace/**/*.spef
+physical/tasks/**/environment/workspace/**/*.vcd
+physical/tasks/**/environment/workspace/**/*.saif
+physical/tasks/**/environment/workspace/**/*.rules
+physical/tasks/**/tests/physical-kit/**/*.odb
+physical/tasks/**/tests/physical-kit/**/*.def
+physical/tasks/**/tests/physical-kit/**/*.gds
+physical/tasks/**/tests/physical-kit/**/*.gds2
+physical/tasks/**/tests/physical-kit/**/*.lef
+physical/tasks/**/tests/physical-kit/**/*.lib
+physical/tasks/**/tests/physical-kit/**/*.lib.gz
+physical/tasks/**/tests/physical-kit/**/*.spef
+physical/tasks/**/tests/physical-kit/**/*.vcd
+physical/tasks/**/tests/physical-kit/**/*.saif
+physical/tasks/**/tests/physical-kit/**/*.rules
+
+# Harbor job outputs
+jobs/
+*.log

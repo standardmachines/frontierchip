@@ -1,0 +1,1 @@
+FrontierChip Physical changed the zero-delay clock-to-output specify path in functional/fakeram45_256x32.v and functional/fakeram45_64x64.v to an explicit rd_out destination expression accepted by Icarus. The generated original files are supplied alongside origin.json and LICENSE.

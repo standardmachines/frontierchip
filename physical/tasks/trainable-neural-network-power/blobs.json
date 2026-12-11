@@ -1,0 +1,143 @@
+{
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/closure-clocks/200000000fs.sdc",
+      "sha256": "434096aaef5fa4982a71e62ee9a3a43b3e672abb2325652b134689195470639e",
+      "size": 124617
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "07ae14844577ee99c9aeac37005d821bc93624dad559c92f16da9c1a77672cbf",
+      "size": 59937148
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/geometry/fixed.def",
+      "sha256": "61dadfdf7f63ebab67726be1384dfd57b41c8b3e44d9e9b8927294594cce5d1d",
+      "size": 146007
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped/netlist.v",
+      "sha256": "864aa3d53fe6f67932059ffff646b33b0dc891fa9285748f4c998d00c963df0d",
+      "size": 9382068
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/actfn.v",
+      "sha256": "f9486c3ca7b4ad4f04dc27e818d2e32bfc3259c716c6f909b6752d4bd88dd1be",
+      "size": 5296
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/config.v",
+      "sha256": "c3ac691bb20d78e2ebcb700be152d482f05dc36cfdce3d69a43ba17af901cadf",
+      "size": 1069
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/defines.v",
+      "sha256": "d4396effd5abd7fd2fa5cf6a9e9c2f0e737feed6d654046365cc8ca4ceb2d02d",
+      "size": 2235
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/interface.v",
+      "sha256": "e951f21d680761bc180f626768be7c4590a9fe7db64ad6ccf30a87fdf02c9e82",
+      "size": 3373
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/macros.v",
+      "sha256": "de96d8fefda2a0c723f8a55269273328c6949a16e494da77d90cb012c81cdbe1",
+      "size": 813
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/math.v",
+      "sha256": "0cbd5996bc0ab7e53d3019bdd7551b062b844c307adbc72d81811cc5dcf51b3f",
+      "size": 3411
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/network.v",
+      "sha256": "d3194433a7c64afb48b5d8387754f0d7935ebd8aadfc14d247eef2e1338772f3",
+      "size": 11070
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/neuron.v",
+      "sha256": "118e0188aca481269683a41f0fe265327ccb8d3f978a03231491ec95b5f6767c",
+      "size": 2207
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/trainable_nn.v",
+      "sha256": "3ff47eeafa7f61bd2ed3b30de894e6e0eaa9bf4d7ff3d51a3c28acfaea5d75c6",
+      "size": 1746
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/rcx_patterns.rules",
+      "sha256": "d5bd9b1077ceac9929416abca272a6d52e51cd9a575453a31d129817bb286476",
+      "size": 44745
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+      "size": 12800135
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sky130_fd_sc_hd_merged.lef",
+      "sha256": "44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5",
+      "size": 2258431
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/timing/constraints.sdc",
+      "sha256": "434096aaef5fa4982a71e62ee9a3a43b3e672abb2325652b134689195470639e",
+      "size": 124617
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/closure-clocks/200000000fs.sdc",
+      "sha256": "434096aaef5fa4982a71e62ee9a3a43b3e672abb2325652b134689195470639e",
+      "size": 124617
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/geometry/fixed.def",
+      "sha256": "61dadfdf7f63ebab67726be1384dfd57b41c8b3e44d9e9b8927294594cce5d1d",
+      "size": 146007
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/mapped/netlist.v",
+      "sha256": "864aa3d53fe6f67932059ffff646b33b0dc891fa9285748f4c998d00c963df0d",
+      "size": 9382068
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/rcx_patterns.rules",
+      "sha256": "d5bd9b1077ceac9929416abca272a6d52e51cd9a575453a31d129817bb286476",
+      "size": 44745
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+      "size": 12800135
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/sky130_fd_sc_hd_merged.lef",
+      "sha256": "44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5",
+      "size": 2258431
+    }
+  ],
+  "schema_version": 1
+}

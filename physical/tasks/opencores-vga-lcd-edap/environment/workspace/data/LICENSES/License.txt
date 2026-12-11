@@ -1,0 +1,14 @@
+Standard Machines Environment Licence
+
+Copyright (c) 2026 Standard Machines Inc. All rights reserved.
+
+This licence covers content authored by Standard Machines within this repository:
+design sources, reference models, specifications, correct-variant banks and the
+manifests describing them.
+
+This content is proprietary and is not granted for redistribution or for use as
+training data except under a separate written agreement. Tranches delivered to a
+customer are governed by that agreement, not by this file.
+
+Third-party content carries its own licence, recorded per file as an SPDX header and
+per family in design.toml. Nothing in this licence modifies those terms.

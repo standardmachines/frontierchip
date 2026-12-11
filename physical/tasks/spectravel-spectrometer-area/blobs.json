@@ -1,0 +1,125 @@
+{
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "2a3b81068321dc9f1ab749ae10f72053db355459b965640ab412835a032cdc37",
+      "size": 65269589
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/geometry/initial.def",
+      "sha256": "66408dc5e4250e46e28d1844e629bcadb0d6a6baae71c40b19c9f2a674b4e2f9",
+      "size": 306274
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/geometry/template.def",
+      "sha256": "21977396b1a33e3d9b2a479d074db86fb06490c5a0bc8f7a52561362f2aafdbd",
+      "size": 331329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped/netlist.v",
+      "sha256": "ec49202f775ffecdf574a714fac8c561e9f0efa29f60d7e5ce72b0eec9f92c4f",
+      "size": 25588388
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/SpectrometerTest.v",
+      "sha256": "67ee2465ff28df995c58e316342287442a27893168130c06385af5624fd74c8f",
+      "size": 1571250
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/defines.v",
+      "sha256": "2ba25d50685b14e60b7b55b35d4ef0a5a2caefcd2af52730893d8cd124f9ee10",
+      "size": 1381
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/plusarg_reader.v",
+      "sha256": "64dd8fa7f3e1ba573c86af3349ac0847eb88d65020ed91f318e62057d9183780",
+      "size": 553
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/skidbuffer.v",
+      "sha256": "b2c9bbd27e41a29ae0fa981a758af3104aeec47ba695da4c3d74a40adf39a2c7",
+      "size": 8558
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/user_proj_example.v",
+      "sha256": "5e204f2ed17f1e4b2e517786683d162981b7be0ab0e0ae2058d48c6110e106f3",
+      "size": 10686
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/user_project_wrapper.v",
+      "sha256": "72159e76e0cb567817540eb9d46670f5f21dc31d0946d0b577480a9eb5844b5c",
+      "size": 3497
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/wbm2axisp.v",
+      "sha256": "6aff713cb676665293e40841f1485956c13f2922c478ada10f5f987561ed4a6f",
+      "size": 29729
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/functional.v",
+      "sha256": "e01450e9863fad3f0e128d9b1d010aee28af9a8fa12e96efbb0943c5b031d6a4",
+      "size": 169577
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/rcx_patterns.rules",
+      "sha256": "d5bd9b1077ceac9929416abca272a6d52e51cd9a575453a31d129817bb286476",
+      "size": 44745
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+      "size": 12800135
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sky130_fd_sc_hd_merged.lef",
+      "sha256": "44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5",
+      "size": 2258431
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/geometry/initial.def",
+      "sha256": "66408dc5e4250e46e28d1844e629bcadb0d6a6baae71c40b19c9f2a674b4e2f9",
+      "size": 306274
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/mapped/netlist.v",
+      "sha256": "ec49202f775ffecdf574a714fac8c561e9f0efa29f60d7e5ce72b0eec9f92c4f",
+      "size": 25588388
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/rcx_patterns.rules",
+      "sha256": "d5bd9b1077ceac9929416abca272a6d52e51cd9a575453a31d129817bb286476",
+      "size": 44745
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+      "size": 12800135
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/technology/sky130_fd_sc_hd_merged.lef",
+      "sha256": "44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5",
+      "size": 2258431
+    }
+  ],
+  "schema_version": 1
+}

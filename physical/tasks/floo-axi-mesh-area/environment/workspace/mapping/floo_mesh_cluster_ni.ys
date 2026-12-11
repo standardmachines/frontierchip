@@ -1,0 +1,10 @@
+read_slang --top floo_mesh_cluster_ni --single-unit --compat=vcs --ignore-assertions -Y .sv -DSYNTHESIS -IFlooNoC/hw/include -Iaxi/include -Icommon_cells/include -y FlooNoC/hw -y axi/src -y common_cells/src -y tech_cells_generic/src/rtl common_cells/src/cc_pkg.sv axi/src/axi_pkg.sv FlooNoC/hw/floo_pkg.sv generated/floo_axi_mesh_noc_pkg.sv port/floo_meta_buffer.sv port/floo_rob.sv floo_mesh_cluster_ni.sv
+hierarchy -check -top floo_mesh_cluster_ni
+synth -flatten -noabc -top floo_mesh_cluster_ni
+dfflibmap -liberty cells.lib
+abc -liberty cells.lib
+clean -purge
+read_liberty -lib cells.lib
+check -assert -mapped
+stat -liberty cells.lib
+write_verilog -noattr -noexpr -nohex -nodec floo_mesh_cluster_ni.v

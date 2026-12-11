@@ -1,0 +1,85 @@
+{
+  "clocks": [
+    "io_aclk"
+  ],
+  "defines": [],
+  "dream_design": "coralnpu-scalar",
+  "dream_platform": "asap7",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "collection-seed/seed.odb"
+  ],
+  "lefs": [
+    "technology/tech.lef",
+    "memories/Sram_2048x128.lef",
+    "memories/Sram_512x128.lef",
+    "technology/cells.lef"
+  ],
+  "libs": [
+    "technology/AO.lib",
+    "technology/INVBUF.lib",
+    "technology/OA.lib",
+    "technology/SEQ.lib",
+    "technology/SIMPLE.lib"
+  ],
+  "macro_libs": [
+    "memories/Sram_2048x128.lib",
+    "memories/Sram_512x128.lib"
+  ],
+  "mapped_netlist": "mapped.v",
+  "movable_macros": [],
+  "objective": "fmax",
+  "points": [
+    {
+      "clock_periods_ps": {},
+      "period_ps": 2000,
+      "sdc": "constraints.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "technology/rcx_patterns.rules",
+  "resets": {
+    "io_aresetn": 0
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "simulation_models": [
+    "technology/verilog/asap7sc7p5t_AO_RVT_TT_201020.v",
+    "technology/verilog/asap7sc7p5t_INVBUF_RVT_TT_201020.v",
+    "technology/verilog/asap7sc7p5t_OA_RVT_TT_201020.v",
+    "technology/verilog/asap7sc7p5t_SEQ_RVT_TT_220101.v",
+    "technology/verilog/asap7sc7p5t_SIMPLE_RVT_TT_201020.v",
+    "technology/memories/byte_ram.sv",
+    "technology/memories/masked_tcm.sv"
+  ],
+  "top": "CoreMiniAxi",
+  "workloads": [
+    {
+      "assets": [
+        "itcm.hex",
+        "initial.hex",
+        "expected.hex"
+      ],
+      "completion": {
+        "bytes_checked": 800,
+        "unit": "element"
+      },
+      "cycles": 10000,
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "driver": "verilog",
+      "expect": [],
+      "program": "coral_judge_tb.sv",
+      "seed": 17,
+      "simulator": "verilator",
+      "units": 42
+    }
+  ]
+}

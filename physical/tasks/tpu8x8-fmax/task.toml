@@ -1,0 +1,55 @@
+schema_version = "1.4"
+artifacts = [
+    { service = "main", source = "/var/lib/handoff", destination = "handoff" },
+    { service = "main", source = "/var/lib/routed-checkpoints", destination = "checkpoints" },
+]
+
+[task]
+name = "standardmachines/tpu8x8-fmax"
+version = "1.0.0"
+description = "Physical design of tpu8x8 with openroad"
+keywords = ["hardware", "physical-design"]
+authors = [{ name = "Standard Machines" }]
+
+[metadata]
+task_id = "tpu8x8-fmax"
+episode_tool = "openroad"
+judge_tool = "openroad"
+route_recipe = "recipe/openroad.sh"
+package_id = "sha256:071b6df0c876fd85a7d66cbbb75d41d8857d4516e79b604294761baee510d390"
+submission_kind = "routed_odb"
+checkpoint_time_source = "collector-accepted-v1"
+submission_archive = "ustar-gzip-period-v1"
+submission_max_bytes = 4294967296
+
+[environment]
+workdir = "/workspace/tpu8x8"
+cpus = 8
+memory_mb = 32768
+storage_mb = 131072
+build_timeout_sec = 900
+
+[environment.healthcheck]
+command = "command -v episode-tool && command -v make && command -v submit && command -v python3 && test -r /workspace/tpu8x8/objective.json && /usr/local/bin/submit --status"
+retries = 5
+
+[agent]
+user = "agent"
+timeout_sec = 28800
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 10800
+
+[[verifier.collect]]
+service = "main"
+user = "root"
+command = "{ if pkill -KILL -u routed-custodian; then :; else test $? = 1; fi && flock -x /var/lib/checkpoints/.lock true; } && { set -u; keepalive=1; keep_info=$(ps -o sid=,pgid=,uid= -p \"$keepalive\") && read -r keep keep_pgid keep_uid <<< \"$keep_info\" && [[ $keep =~ ^[1-9][0-9]*$ && $keep_pgid =~ ^[1-9][0-9]*$ && $keep_uid =~ ^[0-9]+$ ]] || { echo 'container keepalive has no session' >&2; exit 1; }; uid=$(id -u agent) && [[ $uid =~ ^[0-9]+$ ]] || { echo 'agent user is unknown' >&2; exit 1; }; settle() { local signal=$1 listing pid pgid sid stat owner busy=0 nuked=0; listing=$(ps -e -o pid=,pgid=,sid=,stat=,uid=) && [[ -n $listing ]] || { echo 'process listing failed' >&2; exit 1; }; while read -r pid pgid sid stat owner; do if (( owner != uid || pid == keepalive )) || [[ $stat == [ZX]* ]]; then continue; fi; if (( sid != keep )); then busy=1; if (( signal )); then if (( keep_uid != uid && ! nuked )); then nuked=1; su -s /bin/sh agent -c 'kill -KILL -1' 2>/dev/null || true; fi; (( pgid > 1 && pgid != keep_pgid )) && kill -KILL -- \"-$pgid\" 2>/dev/null; kill -KILL \"$pid\" 2>/dev/null; fi; elif [[ $stat != T* ]]; then busy=1; (( signal )) && kill -STOP \"$pid\" 2>/dev/null; fi; done <<< \"$listing\"; return $busy; }; for attempt in $(seq 100); do settle 1 && break; sleep 0.1; done; if ! settle 0; then echo 'agent processes survived collection' >&2; exit 1; fi; if [[ -L /var/lib/handoff || ( -e /var/lib/handoff && ! -d /var/lib/handoff ) ]]; then rm -f -- /var/lib/handoff; fi && install -d -m 0700 -- /var/lib/handoff && (shopt -s dotglob nullglob; set -- \"/var/lib/handoff\"/*; (( $# == 0 )) || rm -rf -- \"$@\") || exit 1; failed() { : > /var/lib/handoff/tree.tar; printf '{\"schema_version\":2,\"tar_bytes\":0,\"checkpoint\":\"collection_failed\"}\\n' > /var/lib/handoff/.collected.json.partial && mv -f -- /var/lib/handoff/.collected.json.partial /var/lib/handoff/collected.json; echo 'checkpoint copy failed' >&2; exit 1; }; store=/var/lib/checkpoints; [[ -d $store && ! -L $store ]] || { echo 'checkpoint store is missing' >&2; exit 1; }; : > /var/lib/handoff/tree.tar || exit 1; size=0; checkpoint=null; pointer=\"$store/latest\"; if [[ -e $pointer || -L $pointer ]]; then checkpoint='\"invalid\"'; if [[ -f $pointer && ! -L $pointer ]]; then line=$(head -c 128 -- \"$pointer\") || exit 1; if [[ $line =~ ^([1-9][0-9]{0,8})' '([0-9a-f]{64})$ ]]; then sequence=${BASH_REMATCH[1]}; recorded=${BASH_REMATCH[2]}; source=\"$store/$sequence.tar\"; if [[ -f $source && ! -L $source ]]; then links=$(stat -c %h -- \"$source\") && bytes=$(stat -c %s -- \"$source\") || exit 1; if (( links == 1 && bytes <= 536870912 )); then cat -- \"$source\" > /var/lib/handoff/tree.tar || failed; observed=$(sha256sum -- /var/lib/handoff/tree.tar) || failed; observed=${observed%% *}; if [[ $observed == \"$recorded\" ]]; then size=$(stat -c %s /var/lib/handoff/tree.tar) || failed; checkpoint=\"{\\\"sequence\\\":$sequence,\\\"sha256\\\":\\\"$observed\\\"}\"; else : > /var/lib/handoff/tree.tar || exit 1; fi; fi; fi; fi; fi; fi; printf '{\"schema_version\":2,\"tar_bytes\":%d,\"checkpoint\":%s}\\n' \"$size\" \"$checkpoint\" > /var/lib/handoff/.collected.json.partial && mv -f -- /var/lib/handoff/.collected.json.partial /var/lib/handoff/collected.json; } && /usr/bin/python3 -I /usr/local/lib/routed-history.py 536870912 1879048192"
+timeout_sec = 600
+
+[verifier.environment]
+workdir = "/app"
+cpus = 8
+memory_mb = 32768
+storage_mb = 131072
+build_timeout_sec = 900

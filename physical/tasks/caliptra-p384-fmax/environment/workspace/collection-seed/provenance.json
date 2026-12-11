@@ -1,0 +1,50 @@
+{
+  "def_sha256": "f2dec720d29e09e89fc05225e69739b5ea2478151b66bb957c4ff9b3d1b888c3",
+  "floorplan": "floorplans/initial.def",
+  "geometry_parameters": {
+    "expected_cells": 445967,
+    "expected_signal_pins": 1404,
+    "utilization_percent": 55
+  },
+  "geometry_scripts": {
+    "config.mk": "sha256:1d8e639ccc138e72b5fe02dc0130e167455aee1c53b5aa3ee50ff442dc47d6cc",
+    "geometry.tcl": "sha256:61b64436d377ee968b0510a0872a7e3a274bd3a7919d6e8e4c450eb4b373c864",
+    "pdn.tcl": "sha256:13f6979391f4e5373b6e0b9e9df6f8f07f69787e970e13e5d170f830b83006db",
+    "physical.sdc": "sha256:a247f43be30cd9783f2e33549e9d6dbf80d4216dd41298eaaa99c1e3d24288a0",
+    "tapcell.tcl": "sha256:ed63997dc12c57c5542e4058338c63e63b13773ded5e0f4b261ac41f769299c0",
+    "tracks.tcl": "sha256:8f8fbff8d8e0dfd232307058f6766973742e36f8f27bd1c717ea001e142cba99"
+  },
+  "geometry_source": "The 55% stock floorplan uses Nangate tracks, tapcells, boundary placement and the issued power grid. Every mapped standard cell is unplaced.",
+  "inputs": {
+    "cells.lef": "sha256:a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+    "cells.lib": "sha256:8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "floorplans/initial.def": "sha256:f2dec720d29e09e89fc05225e69739b5ea2478151b66bb957c4ff9b3d1b888c3",
+    "mapped.v": "sha256:beb34fa5c86bcfd10ce0ab82e148b34c623c6c1aba47ce05c7baf16b0d079273",
+    "pdn.tcl": "sha256:13f6979391f4e5373b6e0b9e9df6f8f07f69787e970e13e5d170f830b83006db",
+    "tech.lef": "sha256:834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2"
+  },
+  "mapped_netlist": [
+    "mapped.v"
+  ],
+  "openroad_binary_sha256": "sha256:433f46e3553ebdf6c34c329f2cfb1516dfb08fa931856b6b08bb9d4853fd4718",
+  "openroad_version": "26Q3-2676-g943a4d2c92",
+  "platform": "nangate45",
+  "readback": {
+    "dbu": "2000",
+    "die": "0 0 2331700 2331700",
+    "fixed_signal_pins": "1404",
+    "logic_instances": "445967",
+    "physical_instances": "5319",
+    "rails": "VDD 1 VSS 1",
+    "rows": "817",
+    "statuses": "NONE 445967 LOCKED 5319",
+    "top": "ecc_top"
+  },
+  "schema_version": 1,
+  "seed_sha256": "sha256:7184fd7165be95811d6c99d128fe0f8d7f6701dad53161bce79b694e20c90abc",
+  "top": "ecc_top",
+  "verification_scripts": {
+    "verify.tcl": "sha256:77fd2e89924f4b9bed05ff28e8911721a2c2c288a2b44c9eb260452c82fec533",
+    "verify_artifacts.py": "sha256:637f17bbb2a2cb68eed8c4084c3ebb4a555d4cd161f4bed7c9d4c4da8acbefbf"
+  }
+}

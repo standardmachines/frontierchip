@@ -1,0 +1,14 @@
+read_verilog -lib rtl/fft_bank.v
+read_verilog -sv rtl/addsub.v rtl/bank_wrappers.v rtl/butterfly_OT_TEST5_OW_32.v rtl/fftclock_D_1.v rtl/fftctl_ST_TRUE_2PORT_NFP_1024_SA_round7_UPC_4.v rtl/fftram_ST_TRUE_2PORT_NBU_4_NFP_1024_OW_64_TM_TEST5.v rtl/fpu_O_add.v rtl/fpu_O_mul.v rtl/fpu_O_sub.v rtl/sradd.v rtl/srmul.v rtl/srsub.v rtl/swizzle_NBU_4_NFP_1024_SA_round7.v rtl/top_fft.v rtl/twiddle_DW_32_NFP_1024_UPC_4.v
+hierarchy -check -top top_fft
+proc
+delete t:$print
+synth -flatten -noshare -top top_fft -noabc
+dfflibmap -liberty cells.lib
+abc -liberty cells.lib
+clean -purge
+read_liberty -lib cells.lib
+select -assert-count 16 top_fft/t:fft_bank
+check -assert -mapped
+stat -liberty cells.lib
+write_verilog -noattr -noexpr -nohex -nodec logic.v

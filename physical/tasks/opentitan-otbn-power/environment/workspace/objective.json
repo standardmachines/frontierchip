@@ -1,0 +1,59 @@
+{
+  "design_id": "opentitan-otbn",
+  "inputs": {
+    "def_exports": [
+      "def-exports.json"
+    ],
+    "floorplan": [
+      "seed.odb"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "route_constraints": [
+      "constraints.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "simulation_models": [
+      "cells.v"
+    ],
+    "sram_model_sources": [
+      "fakeram45_2048x39.v"
+    ],
+    "technology": [
+      "tech.lef",
+      "cells.lef",
+      "fakeram45_2048x39.lef",
+      "cells.lib",
+      "fakeram45_2048x39.lib",
+      "setRC.tcl",
+      "rcx_patterns.rules",
+      "make_tracks.tcl",
+      "pdn.tcl",
+      "tapcell.tcl"
+    ],
+    "timing_constraints": [
+      "constraints.sdc"
+    ],
+    "workload": [
+      "workload/README.md",
+      "workload/arithmetic.s",
+      "workload/arithmetic/tb.sv",
+      "workload/check.py",
+      "workload/inputs.json"
+    ]
+  },
+  "objective": "power",
+  "operating_point": {
+    "target_period_fs": 10000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clk_i",
+  "schema_version": 2,
+  "top": "otbn"
+}

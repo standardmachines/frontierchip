@@ -1,0 +1,18 @@
+{
+  "external_slang_sha256": "715719a8beb5d84010fb55a9e672b5f04130a1237158ca09b960b18563fca854",
+  "input_manifest_sha256": "c221f1f66dacb3f90a0a679ed2af9be9fc890e5a4d1818318b0b4c0207cef996",
+  "outputs_sha256": {
+    "cells.v": "30ec104837d111849e5befd0992ab0988f8b424718d17eacf7332bcbbb7a3f23",
+    "macros.txt": "8e0b02da43f987f91456f426587a72edbc45f13ba1567b7869cc852cd157ab25",
+    "mapped.v": "f8a8296d215d341633aa74a3eb06fee8e73e855436da822b9de1775be880bac0",
+    "statistics.json": "31130684c9c8bc3ec59de63a32434605894666b87084dbdd5c59218f79fca2d3"
+  },
+  "physical_memories": {
+    "fakeram45_1024x32": 149,
+    "fakeram45_512x64": 64,
+    "fakeram45_64x28": 24,
+    "fakeram45_64x32": 24
+  },
+  "yosys_sha256": "edb5e7c4a160a2474c24899da0ea06593ac672056edcc3cc85c54b5b0a10a5d8",
+  "yosys_version": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, AppleClang clang++ 21.0.0.21000099)"
+}

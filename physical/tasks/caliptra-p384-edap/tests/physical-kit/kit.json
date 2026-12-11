@@ -1,0 +1,70 @@
+{
+  "clocks": [
+    "clk"
+  ],
+  "defines": [],
+  "dream_design": "caliptra-p384",
+  "dream_platform": "nangate45",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "collection-seed/seed.odb"
+  ],
+  "lefs": [
+    "tech.lef",
+    "cells.lef"
+  ],
+  "libs": [
+    "cells.lib"
+  ],
+  "macro_libs": [],
+  "mapped_netlist": "mapped.v",
+  "movable_macros": [],
+  "objective": "edap",
+  "points": [
+    {
+      "clock_periods_ps": {},
+      "period_ps": 1751,
+      "sdc": "constraints.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "rcx_patterns.rules",
+  "resets": {
+    "reset_n": 0
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "top": "ecc_top",
+  "workloads": [
+    {
+      "assets": [
+        "rtl/src/ecc/tb/test_vectors/ecc_drbg_mbedtls.hex",
+        "rtl/src/integration/rtl/caliptra_reg/caliptra_reg_defines.svh",
+        "rtl/src/integration/rtl/caliptra_reg/caliptra_reg_field_defines.svh",
+        "rtl/src/keyvault/rtl/kv_defines_pkg.sv",
+        "workload/ecc_top_tb.sv",
+        "workload/verify_vectors.py"
+      ],
+      "completion": {
+        "operations": 8
+      },
+      "cycles": 8000000,
+      "driver": "command",
+      "expect": [
+        "CALIPTRA_P384_GATE_PASS"
+      ],
+      "program": "judge/judge_workload.py",
+      "runner": "python3",
+      "seed": 1,
+      "trace_format": "vcd",
+      "units": 8,
+      "vcd_scope": "tb/dut"
+    }
+  ]
+}

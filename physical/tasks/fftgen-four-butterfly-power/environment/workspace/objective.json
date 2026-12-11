@@ -1,0 +1,99 @@
+{
+  "design_id": "fftgen-four-butterfly",
+  "inputs": {
+    "floorplan": [
+      "fixed.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "reference_rtl": [
+      "rtl/addsub.v",
+      "rtl/bank_wrappers.v",
+      "rtl/butterfly_OT_TEST5_OW_32.v",
+      "rtl/fft_bank.v",
+      "rtl/fftclock_D_1.v",
+      "rtl/fftctl_ST_TRUE_2PORT_NFP_1024_SA_round7_UPC_4.v",
+      "rtl/fftram_ST_TRUE_2PORT_NBU_4_NFP_1024_OW_64_TM_TEST5.v",
+      "rtl/fpu_O_add.v",
+      "rtl/fpu_O_mul.v",
+      "rtl/fpu_O_sub.v",
+      "rtl/sradd.v",
+      "rtl/srmul.v",
+      "rtl/srsub.v",
+      "rtl/swizzle_NBU_4_NFP_1024_SA_round7.v",
+      "rtl/top_fft.v",
+      "rtl/twiddle_DW_32_NFP_1024_UPC_4.v"
+    ],
+    "route_constraints": [
+      "closure-clocks/10000000fs.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "seed_origin": [
+      "collection-seed/provenance.json"
+    ],
+    "source_proof": [
+      "generator-source.json",
+      "Nangate45.txt",
+      "synth.ys",
+      "tie.ys",
+      "licenses/FFTGEN",
+      "licenses/FPU",
+      "licenses/GENESIS2",
+      "licenses/Nangate-LICENSE",
+      "licenses/Nangate-NOTICE",
+      "licenses/Nangate-ORFS-README",
+      "licenses/Nangate-SOURCES.txt",
+      "licenses/OpenROAD-flow-scripts-LICENSE",
+      "bank-synth.ys",
+      "bank-tie.ys",
+      "source-proof.json",
+      "yosys_netlist.py"
+    ],
+    "technology": [
+      "cells.lib",
+      "cells.lef",
+      "tech.lef",
+      "make_tracks.tcl",
+      "setRC.tcl",
+      "tapcell.tcl",
+      "pdn.tcl",
+      "rcx_patterns.rules"
+    ],
+    "timing_constraints": [
+      "closure-clocks/10000000fs.sdc"
+    ],
+    "workload": [
+      "public-check.json",
+      "workload/README.md",
+      "workload/example.json",
+      "workload/impulse/bounds.hex",
+      "workload/impulse/input.hex",
+      "workload/mixed/bounds.hex",
+      "workload/mixed/input.hex",
+      "workload/replay.py",
+      "workload/seeded/bounds.hex",
+      "workload/seeded/input.hex",
+      "workload/tb.sv",
+      "workload/tone/bounds.hex",
+      "workload/tone/input.hex",
+      "workload/vectors.py"
+    ]
+  },
+  "objective": "power",
+  "operating_point": {
+    "target_period_fs": 10000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clk",
+  "schema_version": 2,
+  "top": "top_fft"
+}

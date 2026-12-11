@@ -1,0 +1,18 @@
+read_liberty -lib cells.lib
+read_liberty -lib sram/fakeram45_1024x32.lib
+read_liberty -lib sram/fakeram45_512x64.lib
+read_liberty -lib sram/fakeram45_64x28.lib
+read_liberty -lib sram/fakeram45_64x32.lib
+read_verilog logic.v
+hierarchy -check -top ChipTop
+hilomap -singleton -hicell LOGIC1_X1 Z -locell LOGIC0_X1 Z
+insbuf -buf BUF_X1 A Z
+clean -purge
+select -assert-count 149 t:fakeram45_1024x32
+select -assert-count 64 t:fakeram45_512x64
+select -assert-count 24 t:fakeram45_64x28
+select -assert-count 24 t:fakeram45_64x32
+tee -o macros.txt select -list t:fakeram45_1024x32 t:fakeram45_512x64 t:fakeram45_64x28 t:fakeram45_64x32
+check -assert -mapped
+tee -o statistics.json stat -json -liberty cells.lib
+write_verilog -noattr -noexpr -nohex -nodec mapped.v

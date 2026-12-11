@@ -1,0 +1,68 @@
+{
+  "design_id": "tpu8x8",
+  "inputs": {
+    "def_exports": [
+      "seed-def-export.json"
+    ],
+    "example_routes": [
+      "recipe/openroad.sh",
+      "recipe/participant_clock.py"
+    ],
+    "floorplan": [
+      "seed.odb"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "mapping_recipe": [
+      "recipe/synth.ys",
+      "recipe/inputs.json",
+      "recipe/mapped-lock.json"
+    ],
+    "reference_rtl": [
+      "rtl/addr_sel.v",
+      "rtl/quantize.v",
+      "rtl/systolic.v",
+      "rtl/systolic_controll.v",
+      "rtl/tpu_core.v",
+      "rtl/tpu_top.v",
+      "rtl/write_out.v"
+    ],
+    "route_constraints": [
+      "constraints.sdc"
+    ],
+    "technology": [
+      "tech.lef",
+      "cells.lef",
+      "RM_IHPSG13_1P_256x64_c2_bm_bist.lef",
+      "RM_IHPSG13_1P_64x64_c2_bm_bist.lef",
+      "cells.lib",
+      "RM_IHPSG13_1P_256x64_c2_bm_bist.lib",
+      "RM_IHPSG13_1P_64x64_c2_bm_bist.lib",
+      "rcx_patterns.rules",
+      "simulation_cells.v",
+      "gds/RM_IHPSG13_1P_256x64_c2_bm_bist.gds",
+      "gds/RM_IHPSG13_1P_64x64_c2_bm_bist.gds",
+      "gds/cells.gds"
+    ],
+    "timing_constraints": [
+      "constraints.sdc"
+    ],
+    "workload": [
+      "workload/tb.sv",
+      "workload/check.py",
+      "workload/README.md"
+    ]
+  },
+  "objective": "fmax",
+  "operating_point": {
+    "nominal_period_fs": 40000000
+  },
+  "platform": "ihp-sg13g2",
+  "primary_clock": "clk",
+  "schema_version": 2,
+  "top": "tpu_top"
+}

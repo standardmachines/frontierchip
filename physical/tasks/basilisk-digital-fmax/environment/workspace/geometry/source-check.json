@@ -1,0 +1,372 @@
+{
+  "boundary_sha256": "57a8656c5db680d347b5fb65a8fd73ce0e4151912d271422565eba3f125fd972",
+  "build_sha256": "ff3b051b9e1061e33c29a42a70842c082b17a221bf49d452340ac0ffc0dc42dc",
+  "def_sha256": "88cb607c25d65742228d7216d5a3ad83738569a82158c445d95bdf73ce126788",
+  "design": "basilisk_digital_core",
+  "fixed_macros": [
+    {
+      "bbox": [
+        8000,
+        245340,
+        792480,
+        436680
+      ],
+      "master": "RM_IHPSG13_1P_512x64_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_cva6_cores\\[0\\].i_core_cva6.gen_cache_wt.i_cache_subsystem.i_cva6_icache.gen_sram\\[0\\].data_sram.i_tc_sram.gen_512x128xBx1.i_cut_high",
+      "orient": "S"
+    },
+    {
+      "bbox": [
+        824480,
+        245340,
+        1608960,
+        436680
+      ],
+      "master": "RM_IHPSG13_1P_512x64_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_cva6_cores\\[0\\].i_core_cva6.gen_cache_wt.i_cache_subsystem.i_cva6_icache.gen_sram\\[0\\].data_sram.i_tc_sram.gen_512x128xBx1.i_cut_low",
+      "orient": "S"
+    },
+    {
+      "bbox": [
+        8000,
+        476680,
+        126780,
+        1073160
+      ],
+      "master": "RM_IHPSG13_1P_256x48_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_cva6_cores\\[0\\].i_core_cva6.gen_cache_wt.i_cache_subsystem.i_cva6_icache.gen_sram\\[0\\].tag_sram.i_tc_sram.gen_512x44xBx1.gen_cuts\\[0\\].i_cut",
+      "orient": "W"
+    },
+    {
+      "bbox": [
+        8000,
+        1113160,
+        126780,
+        1709640
+      ],
+      "master": "RM_IHPSG13_1P_256x48_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_cva6_cores\\[0\\].i_core_cva6.gen_cache_wt.i_cache_subsystem.i_cva6_icache.gen_sram\\[0\\].tag_sram.i_tc_sram.gen_512x44xBx1.gen_cuts\\[1\\].i_cut",
+      "orient": "W"
+    },
+    {
+      "bbox": [
+        8000,
+        14000,
+        792480,
+        205340
+      ],
+      "master": "RM_IHPSG13_1P_512x64_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_cva6_cores\\[0\\].i_core_cva6.gen_cache_wt.i_cache_subsystem.i_cva6_icache.gen_sram\\[1\\].data_sram.i_tc_sram.gen_512x128xBx1.i_cut_high",
+      "orient": "S"
+    },
+    {
+      "bbox": [
+        824480,
+        14000,
+        1608960,
+        205340
+      ],
+      "master": "RM_IHPSG13_1P_512x64_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_cva6_cores\\[0\\].i_core_cva6.gen_cache_wt.i_cache_subsystem.i_cva6_icache.gen_sram\\[1\\].data_sram.i_tc_sram.gen_512x128xBx1.i_cut_low",
+      "orient": "S"
+    },
+    {
+      "bbox": [
+        8000,
+        1749640,
+        126780,
+        2346120
+      ],
+      "master": "RM_IHPSG13_1P_256x48_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_cva6_cores\\[0\\].i_core_cva6.gen_cache_wt.i_cache_subsystem.i_cva6_icache.gen_sram\\[1\\].tag_sram.i_tc_sram.gen_512x44xBx1.gen_cuts\\[0\\].i_cut",
+      "orient": "W"
+    },
+    {
+      "bbox": [
+        8000,
+        2386120,
+        126780,
+        2982600
+      ],
+      "master": "RM_IHPSG13_1P_256x48_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_cva6_cores\\[0\\].i_core_cva6.gen_cache_wt.i_cache_subsystem.i_cva6_icache.gen_sram\\[1\\].tag_sram.i_tc_sram.gen_512x44xBx1.gen_cuts\\[1\\].i_cut",
+      "orient": "W"
+    },
+    {
+      "bbox": [
+        2457440,
+        14000,
+        3241920,
+        205340
+      ],
+      "master": "RM_IHPSG13_1P_512x64_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_cva6_cores\\[0\\].i_core_cva6.gen_cache_wt.i_cache_subsystem.i_wt_dcache.i_wt_dcache_mem.gen_data_banks\\[0\\].i_data_sram.i_tc_sram.gen_512x128xBx1.i_cut_high",
+      "orient": "S"
+    },
+    {
+      "bbox": [
+        4090400,
+        14000,
+        4874880,
+        205340
+      ],
+      "master": "RM_IHPSG13_1P_512x64_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_cva6_cores\\[0\\].i_core_cva6.gen_cache_wt.i_cache_subsystem.i_wt_dcache.i_wt_dcache_mem.gen_data_banks\\[0\\].i_data_sram.i_tc_sram.gen_512x128xBx1.i_cut_low",
+      "orient": "S"
+    },
+    {
+      "bbox": [
+        1640960,
+        14000,
+        2425440,
+        205340
+      ],
+      "master": "RM_IHPSG13_1P_512x64_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_cva6_cores\\[0\\].i_core_cva6.gen_cache_wt.i_cache_subsystem.i_wt_dcache.i_wt_dcache_mem.gen_data_banks\\[1\\].i_data_sram.i_tc_sram.gen_512x128xBx1.i_cut_high",
+      "orient": "S"
+    },
+    {
+      "bbox": [
+        3273920,
+        14000,
+        4058400,
+        205340
+      ],
+      "master": "RM_IHPSG13_1P_512x64_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_cva6_cores\\[0\\].i_core_cva6.gen_cache_wt.i_cache_subsystem.i_wt_dcache.i_wt_dcache_mem.gen_data_banks\\[1\\].i_data_sram.i_tc_sram.gen_512x128xBx1.i_cut_low",
+      "orient": "S"
+    },
+    {
+      "bbox": [
+        5302500,
+        1286960,
+        5421280,
+        1883440
+      ],
+      "master": "RM_IHPSG13_1P_256x48_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_cva6_cores\\[0\\].i_core_cva6.gen_cache_wt.i_cache_subsystem.i_wt_dcache.i_wt_dcache_mem.gen_tag_srams\\[0\\].i_tag_sram.i_tc_sram.gen_512x44xBx1.gen_cuts\\[0\\].i_cut",
+      "orient": "E"
+    },
+    {
+      "bbox": [
+        5302500,
+        1923440,
+        5421280,
+        2519920
+      ],
+      "master": "RM_IHPSG13_1P_256x48_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_cva6_cores\\[0\\].i_core_cva6.gen_cache_wt.i_cache_subsystem.i_wt_dcache.i_wt_dcache_mem.gen_tag_srams\\[0\\].i_tag_sram.i_tc_sram.gen_512x44xBx1.gen_cuts\\[1\\].i_cut",
+      "orient": "E"
+    },
+    {
+      "bbox": [
+        5302500,
+        14000,
+        5421280,
+        610480
+      ],
+      "master": "RM_IHPSG13_1P_256x48_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_cva6_cores\\[0\\].i_core_cva6.gen_cache_wt.i_cache_subsystem.i_wt_dcache.i_wt_dcache_mem.gen_tag_srams\\[1\\].i_tag_sram.i_tc_sram.gen_512x44xBx1.gen_cuts\\[0\\].i_cut",
+      "orient": "E"
+    },
+    {
+      "bbox": [
+        5302500,
+        650480,
+        5421280,
+        1246960
+      ],
+      "master": "RM_IHPSG13_1P_256x48_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_cva6_cores\\[0\\].i_core_cva6.gen_cache_wt.i_cache_subsystem.i_wt_dcache.i_wt_dcache_mem.gen_tag_srams\\[1\\].i_tag_sram.i_tc_sram.gen_512x44xBx1.gen_cuts\\[1\\].i_cut",
+      "orient": "E"
+    },
+    {
+      "bbox": [
+        3567840,
+        4543080,
+        4164320,
+        4661860
+      ],
+      "master": "RM_IHPSG13_1P_256x48_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_llc.i_llc.i_axi_llc_top_raw.i_hit_miss_unit.i_tag_store.gen_tag_macros\\[0\\].i_tag_store.gen_256x36xBx1.i_cut",
+      "orient": "N"
+    },
+    {
+      "bbox": [
+        4196320,
+        4543080,
+        4792800,
+        4661860
+      ],
+      "master": "RM_IHPSG13_1P_256x48_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_llc.i_llc.i_axi_llc_top_raw.i_hit_miss_unit.i_tag_store.gen_tag_macros\\[1\\].i_tag_store.gen_256x36xBx1.i_cut",
+      "orient": "N"
+    },
+    {
+      "bbox": [
+        4824800,
+        4543080,
+        5421280,
+        4661860
+      ],
+      "master": "RM_IHPSG13_1P_256x48_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_llc.i_llc.i_axi_llc_top_raw.i_hit_miss_unit.i_tag_store.gen_tag_macros\\[2\\].i_tag_store.gen_256x36xBx1.i_cut",
+      "orient": "N"
+    },
+    {
+      "bbox": [
+        5302500,
+        3906600,
+        5421280,
+        4503080
+      ],
+      "master": "RM_IHPSG13_1P_256x48_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_llc.i_llc.i_axi_llc_top_raw.i_hit_miss_unit.i_tag_store.gen_tag_macros\\[3\\].i_tag_store.gen_256x36xBx1.i_cut",
+      "orient": "E"
+    },
+    {
+      "bbox": [
+        8000,
+        4035160,
+        792480,
+        4661860
+      ],
+      "master": "RM_IHPSG13_1P_2048x64_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_llc.i_llc.i_axi_llc_top_raw.i_llc_ways.gen_data_ways\\[0\\].i_data_way.i_data_sram.gen_2048x64xBx1.i_cut",
+      "orient": "N"
+    },
+    {
+      "bbox": [
+        824480,
+        4035160,
+        1608960,
+        4661860
+      ],
+      "master": "RM_IHPSG13_1P_2048x64_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_llc.i_llc.i_axi_llc_top_raw.i_llc_ways.gen_data_ways\\[1\\].i_data_way.i_data_sram.gen_2048x64xBx1.i_cut",
+      "orient": "N"
+    },
+    {
+      "bbox": [
+        2457440,
+        4035160,
+        3241920,
+        4661860
+      ],
+      "master": "RM_IHPSG13_1P_2048x64_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_llc.i_llc.i_axi_llc_top_raw.i_llc_ways.gen_data_ways\\[2\\].i_data_way.i_data_sram.gen_2048x64xBx1.i_cut",
+      "orient": "N"
+    },
+    {
+      "bbox": [
+        1640960,
+        4035160,
+        2425440,
+        4661860
+      ],
+      "master": "RM_IHPSG13_1P_2048x64_c2_bm_bist",
+      "name": "core.i_cheshire_soc.gen_llc.i_llc.i_axi_llc_top_raw.i_llc_ways.gen_data_ways\\[3\\].i_data_way.i_data_sram.gen_2048x64xBx1.i_cut",
+      "orient": "N"
+    },
+    {
+      "bbox": [
+        0,
+        3273480,
+        39840,
+        3315060
+      ],
+      "master": "delay_line_D4_O1_6P000",
+      "name": "core.i_hyperbus.genblk1.i_delay_tx_clk_90.i_delay.i_delay_line",
+      "orient": "N"
+    },
+    {
+      "bbox": [
+        0,
+        3228120,
+        39840,
+        3269700
+      ],
+      "master": "delay_line_D4_O1_6P000",
+      "name": "core.i_hyperbus.i_phy.genblk1.i_phy.i_trx.i_delay_rx_rwds_90.i_delay.i_delay_line",
+      "orient": "N"
+    }
+  ],
+  "hard_macro_supply_ports": 4248,
+  "hard_macro_supply_terms": 76,
+  "mapped_sha256": "d01faba8d98dcb46c02e02056c65fa289be1f8127b29dcc5a7d6e5b9a775b671",
+  "mapped_standard_cells": 674215,
+  "original_commit": "560f00f1c14a7f2f22861df6bb4816eacf7f2e7e",
+  "outline_nm": [
+    5429280,
+    4675860
+  ],
+  "pdn": {
+    "all_emitted_geometry_checks": {
+      "Metal1": 48135,
+      "Metal2": 93316,
+      "Metal3": 93316,
+      "Metal4": 97540,
+      "Metal5": 102998,
+      "TopMetal1": 51492,
+      "TopMetal2": 3588,
+      "TopVia1": 47892,
+      "TopVia2": 3510,
+      "Via1": 46658,
+      "Via2": 46658,
+      "Via3": 46658,
+      "Via4": 50882
+    },
+    "core_grid_offsets_nm": [
+      30000,
+      35000
+    ],
+    "core_grid_width_pitch_spacing_nm": [
+      8000,
+      120000,
+      16000
+    ],
+    "followpin_width_nm": 440,
+    "macro_halo_nm": 1000,
+    "named_via_instances": {
+      "VDD": 121833,
+      "VSS": 120425
+    },
+    "wire_segments": {
+      "VDD": 3606,
+      "VSS": 2263
+    }
+  },
+  "placed_standard_cells": 0,
+  "power_grid": {
+    "power_grid.tcl_git_blob": "32bef04b26220871bafaabab756790801836c47d",
+    "power_grid_stripes.tcl_git_blob": "86e82c3a2460835cba221b89d6a589de9937fa3c"
+  },
+  "rows_and_pieces": 1454,
+  "schema": 1,
+  "scope": "Physical floorplan overlay for the separately linked public mapped.v. Keeps the source two-way ring macro geometry and pin rectangles. Authors site-cut rows, Metal1 rails and a padless two-rail grid. Native import, PSM, detailed DRC, timing, routing, EM and IR remain unmeasured.",
+  "signal_pins": 119,
+  "site_nm": [
+    480,
+    3780
+  ],
+  "sites": 11637489,
+  "sites_removed_for_disconnected_slivers": 62887,
+  "source_ring_sha256": "9b3349fd412ec3ba64ec77290b8f780d77be3cb06987c480d316c3c073d59101",
+  "source_rotations": {
+    "E": 5,
+    "N": 9,
+    "S": 8,
+    "W": 4
+  },
+  "sources": {
+    "RM_IHPSG13_1P_2048x64_c2_bm_bist": "630e1f2efcf0c4c512fa53760bb7451f4fcf7155e6265d887c936dcf65be4bea",
+    "RM_IHPSG13_1P_256x48_c2_bm_bist": "5d6da80c6cb9266cdc2810695899a068f93bdfcd819f7cb4bef5320ed0eb2598",
+    "RM_IHPSG13_1P_512x64_c2_bm_bist": "93aced65c204c35cc3a9e0315048346df149b6957fd95787df1a2ee0b1bb274b",
+    "cells": "c7575039af0b124e1834c407bfb9ac7a2db576d1e3533d98474dad3fbc2af589",
+    "delay": "29cea6151c6d2b107fa3c58030de52e6497d6681c5577c3148442699edcb222c",
+    "tech": "054f5b7b24d72365b4b1088be1331e04c1c2e3805de9f99c37e71938ed231efc"
+  },
+  "status": "static_floorplan_overlay",
+  "supply_pins": 2,
+  "technology_commit": "bc334a4aa4093a61080a56f4eb50087bd185dd23"
+}

@@ -1,0 +1,9 @@
+Run the SweRV reference RTL, behavioral SRAMs and AXI signature board with
+Python 3, Verilator 5, Make and a C++ compiler in the public project root.
+
+python3 workload/check.py
+
+The public RV32 program writes 64 words to data SRAM and reads them in reverse
+order. The board checks each externally stored word, instruction retirements,
+the final signature and activity on all eight DCCM banks, sixteen instruction
+data banks and four tag banks. The issued core clock period is 2 ns.

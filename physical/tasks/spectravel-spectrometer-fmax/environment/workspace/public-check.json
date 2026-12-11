@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "workload/check_burst.py"
+  ],
+  "entrypoint": "workload/check_burst.py",
+  "expected_lines": [
+    "SPECTRAVEL rtl PASS 128",
+    "SPECTRAVEL mapped PASS 128"
+  ],
+  "instructions": "workload/SPECTRUM-BURST.md"
+}

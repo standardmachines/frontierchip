@@ -1,0 +1,522 @@
+[
+  {
+    "name": "FlooNoC",
+    "repository": "pulp-platform/FlooNoC",
+    "commit": "3623659e1a8e3c788bb4bbf572caaf537670192f",
+    "files": [
+      {
+        "path": "Bender.lock",
+        "output": "FlooNoC/Bender.lock",
+        "git_blob": "2ee867daa9d996e9a820467c1f131af850816783"
+      },
+      {
+        "path": "Bender.yml",
+        "output": "FlooNoC/Bender.yml",
+        "git_blob": "aeaac99dd704b61401d984180b0deec80ca8fb65"
+      },
+      {
+        "path": "LICENSE-APACHE",
+        "output": "FlooNoC/LICENSE-APACHE",
+        "git_blob": "8e4ed11e51037fe8c0aa373d28362b0a96517f84"
+      },
+      {
+        "path": "LICENSE-SHL",
+        "output": "FlooNoC/LICENSE-SHL",
+        "git_blob": "18e4f67692a9203423564bcd81b8c6c85140e747"
+      },
+      {
+        "path": "docs/floogen/overview.md",
+        "output": "FlooNoC/docs/floogen/overview.md",
+        "git_blob": "8076d70435718f56233746be46aaef254c097d7b"
+      },
+      {
+        "path": "floogen/__init__.py",
+        "output": "FlooNoC/floogen/__init__.py",
+        "git_blob": "bdff708cd7b70c77ee70ab9dd47565a5a682bc0b"
+      },
+      {
+        "path": "floogen/cli.py",
+        "output": "FlooNoC/floogen/cli.py",
+        "git_blob": "905c50419f1bca75fe4c120ec50e8f140b7be7ce"
+      },
+      {
+        "path": "floogen/config_parser.py",
+        "output": "FlooNoC/floogen/config_parser.py",
+        "git_blob": "cf582074ae5baa7bea314b41ba60ff6c924f3717"
+      },
+      {
+        "path": "floogen/examples/axi_mesh_xy.yml",
+        "output": "FlooNoC/floogen/examples/axi_mesh_xy.yml",
+        "git_blob": "f11de61c6d8c531b1969b79666b65485147f6211"
+      },
+      {
+        "path": "floogen/model/__init__.py",
+        "output": "FlooNoC/floogen/model/__init__.py",
+        "git_blob": "bdff708cd7b70c77ee70ab9dd47565a5a682bc0b"
+      },
+      {
+        "path": "floogen/model/config.py",
+        "output": "FlooNoC/floogen/model/config.py",
+        "git_blob": "3c23ae091aed41c7cb50d0fd11b7e33d9d97987b"
+      },
+      {
+        "path": "floogen/model/connection.py",
+        "output": "FlooNoC/floogen/model/connection.py",
+        "git_blob": "133273cc484c4119fbd1ba5e9605d57c19b7a641"
+      },
+      {
+        "path": "floogen/model/endpoint.py",
+        "output": "FlooNoC/floogen/model/endpoint.py",
+        "git_blob": "e55833b74e7144a6662a4e85a998b5e15b6e1105"
+      },
+      {
+        "path": "floogen/model/graph.py",
+        "output": "FlooNoC/floogen/model/graph.py",
+        "git_blob": "c568b7c814a3f17b41527f19bd68fe9710091854"
+      },
+      {
+        "path": "floogen/model/link.py",
+        "output": "FlooNoC/floogen/model/link.py",
+        "git_blob": "efbab0bdeea781bd4e8ecf1ed230729e0cac60bc"
+      },
+      {
+        "path": "floogen/model/network.py",
+        "output": "FlooNoC/floogen/model/network.py",
+        "git_blob": "c77fc900951422aa4b80eaded21f1f7bdfdd92cd"
+      },
+      {
+        "path": "floogen/model/network_interface.py",
+        "output": "FlooNoC/floogen/model/network_interface.py",
+        "git_blob": "3f4febedeae23c50ef0546f748ae9108eb80e140"
+      },
+      {
+        "path": "floogen/model/protocol.py",
+        "output": "FlooNoC/floogen/model/protocol.py",
+        "git_blob": "e793c6f9e2333c1dc2087b99807d3c8c40e22d8b"
+      },
+      {
+        "path": "floogen/model/router.py",
+        "output": "FlooNoC/floogen/model/router.py",
+        "git_blob": "2480ae2ed08768eaa5f9e33b97b669e4538f0011"
+      },
+      {
+        "path": "floogen/model/routing.py",
+        "output": "FlooNoC/floogen/model/routing.py",
+        "git_blob": "fbf8f355ef48b3a46b27054b5faaf0ec00ef7aea"
+      },
+      {
+        "path": "floogen/model/traffic.py",
+        "output": "FlooNoC/floogen/model/traffic.py",
+        "git_blob": "5b678d0864d8f9e848d77da1f5ea3b29b9b8acf9"
+      },
+      {
+        "path": "floogen/params.py",
+        "output": "FlooNoC/floogen/params.py",
+        "git_blob": "a7714b63805f3e111fc768226b98948cebec994b"
+      },
+      {
+        "path": "floogen/query.py",
+        "output": "FlooNoC/floogen/query.py",
+        "git_blob": "2e539f931a57b692bc82808621e615dada9553c9"
+      },
+      {
+        "path": "floogen/templates/floo_addrmap.rdl.mako",
+        "output": "FlooNoC/floogen/templates/floo_addrmap.rdl.mako",
+        "git_blob": "ff4e4a3870eb02784276515f9246e8bd8caa9451"
+      },
+      {
+        "path": "floogen/templates/floo_axi_chimney.sv.mako",
+        "output": "FlooNoC/floogen/templates/floo_axi_chimney.sv.mako",
+        "git_blob": "874513ab9696edcee8e01f980705fe7c41d3705f"
+      },
+      {
+        "path": "floogen/templates/floo_axi_router.sv.mako",
+        "output": "FlooNoC/floogen/templates/floo_axi_router.sv.mako",
+        "git_blob": "9168d42ac9b2838b1687ad624bf49bc50cbecd2e"
+      },
+      {
+        "path": "floogen/templates/floo_axi_tile.sv.mako",
+        "output": "FlooNoC/floogen/templates/floo_axi_tile.sv.mako",
+        "git_blob": "e64eb6df92b8f64efd349f02767929f13085c557"
+      },
+      {
+        "path": "floogen/templates/floo_noc.sv.mako",
+        "output": "FlooNoC/floogen/templates/floo_noc.sv.mako",
+        "git_blob": "8feb21e0c20c569b6ebeebf5b1c4ecba699b2e4b"
+      },
+      {
+        "path": "floogen/templates/floo_noc_pkg.sv.mako",
+        "output": "FlooNoC/floogen/templates/floo_noc_pkg.sv.mako",
+        "git_blob": "4d3c96e45667833c8287ec48020526725508764a"
+      },
+      {
+        "path": "floogen/templates/floo_nw_chimney.sv.mako",
+        "output": "FlooNoC/floogen/templates/floo_nw_chimney.sv.mako",
+        "git_blob": "c3b41debc5aeff6287404b2c423bdf576f55428b"
+      },
+      {
+        "path": "floogen/templates/floo_nw_router.sv.mako",
+        "output": "FlooNoC/floogen/templates/floo_nw_router.sv.mako",
+        "git_blob": "ec58fcec2f9b0f19c851465231391bce9ec05e36"
+      },
+      {
+        "path": "floogen/utils.py",
+        "output": "FlooNoC/floogen/utils.py",
+        "git_blob": "6fb00fbb9084b13f60ca1bba9a2c321bd364def7"
+      },
+      {
+        "path": "hw/floo_axi_chimney.sv",
+        "output": "FlooNoC/hw/floo_axi_chimney.sv",
+        "git_blob": "54adc5bf39328bd724cfe046ce28824b7229847c"
+      },
+      {
+        "path": "hw/floo_axi_router.sv",
+        "output": "FlooNoC/hw/floo_axi_router.sv",
+        "git_blob": "7be18d2f86ef50100831e4225f507a6b0655c85b"
+      },
+      {
+        "path": "hw/floo_id_translation.sv",
+        "output": "FlooNoC/hw/floo_id_translation.sv",
+        "git_blob": "47907c6496fb62140e8d588a977d3da1a5d95242"
+      },
+      {
+        "path": "hw/floo_meta_buffer.sv",
+        "output": "FlooNoC/hw/floo_meta_buffer.sv",
+        "git_blob": "ea2ddc45b28cb4319a476b2488fb28d6fc6459f9"
+      },
+      {
+        "path": "hw/floo_output_arbiter.sv",
+        "output": "FlooNoC/hw/floo_output_arbiter.sv",
+        "git_blob": "ebdcf0832f2d2c73002374a5f68adc6e04e410c7"
+      },
+      {
+        "path": "hw/floo_pkg.sv",
+        "output": "FlooNoC/hw/floo_pkg.sv",
+        "git_blob": "58ad6c54a90bfd9d9cedf5239ac3fe6847ad4e4a"
+      },
+      {
+        "path": "hw/floo_reduction_arbiter.sv",
+        "output": "FlooNoC/hw/floo_reduction_arbiter.sv",
+        "git_blob": "f8ebb3f8ecb9aae99369ada15dfbd96594ebe7c5"
+      },
+      {
+        "path": "hw/floo_reduction_sync.sv",
+        "output": "FlooNoC/hw/floo_reduction_sync.sv",
+        "git_blob": "309af31d5340b137744394879077c64c73880cae"
+      },
+      {
+        "path": "hw/floo_reduction_unit.sv",
+        "output": "FlooNoC/hw/floo_reduction_unit.sv",
+        "git_blob": "6928b823eeada8dac3c47d2a38aa574a9e7c4f50"
+      },
+      {
+        "path": "hw/floo_rob.sv",
+        "output": "FlooNoC/hw/floo_rob.sv",
+        "git_blob": "fa7857b61d246f995af642dad0a332917c3d45a5"
+      },
+      {
+        "path": "hw/floo_rob_wrapper.sv",
+        "output": "FlooNoC/hw/floo_rob_wrapper.sv",
+        "git_blob": "35185f3b91b12c16f808df8e51410b4d9f29f3ec"
+      },
+      {
+        "path": "hw/floo_route_select.sv",
+        "output": "FlooNoC/hw/floo_route_select.sv",
+        "git_blob": "5f411ebfbce061b810b27af083158b4491523fe9"
+      },
+      {
+        "path": "hw/floo_route_xymask.sv",
+        "output": "FlooNoC/hw/floo_route_xymask.sv",
+        "git_blob": "8d3a79bb8957f314eabb6c6b7a98c169fdc0f452"
+      },
+      {
+        "path": "hw/floo_router.sv",
+        "output": "FlooNoC/hw/floo_router.sv",
+        "git_blob": "64b8dd296b7f91bf77c100af6ebb49388b098489"
+      },
+      {
+        "path": "hw/floo_simple_rob.sv",
+        "output": "FlooNoC/hw/floo_simple_rob.sv",
+        "git_blob": "2db501da89286e822bb2a8a3e19ae9bbca8d38d2"
+      },
+      {
+        "path": "hw/floo_vc_arbiter.sv",
+        "output": "FlooNoC/hw/floo_vc_arbiter.sv",
+        "git_blob": "9af4062d2b9b3f58d3a6889ec6a9e7f5cad38d96"
+      },
+      {
+        "path": "hw/floo_wormhole_arbiter.sv",
+        "output": "FlooNoC/hw/floo_wormhole_arbiter.sv",
+        "git_blob": "87e3be041e84ebff1ea4f5c9baff9ccfb569a6e9"
+      },
+      {
+        "path": "hw/include/floo_noc/typedef.svh",
+        "output": "FlooNoC/hw/include/floo_noc/typedef.svh",
+        "git_blob": "51e8c669e2b0e2c460a052f2519ce517e8ac342b"
+      },
+      {
+        "path": "pyproject.toml",
+        "output": "FlooNoC/pyproject.toml",
+        "git_blob": "27f0049a1fcca21def31e1486b33d53870eda0a4"
+      },
+      {
+        "path": "uv.lock",
+        "output": "FlooNoC/uv.lock",
+        "git_blob": "ae8e33b2bf3d152a0821807ce4bd3d666a5a3609"
+      }
+    ]
+  },
+  {
+    "name": "axi",
+    "repository": "pulp-platform/axi",
+    "commit": "0ccc838fe06aeeb857eb83c6be9a915c4bf99566",
+    "files": [
+      {
+        "path": "LICENSE",
+        "output": "axi/LICENSE",
+        "git_blob": "18e4f67692a9203423564bcd81b8c6c85140e747"
+      },
+      {
+        "path": "include/axi/assign.svh",
+        "output": "axi/include/axi/assign.svh",
+        "git_blob": "927ee67ad463a2aef6483e7679748ccca602ca84"
+      },
+      {
+        "path": "include/axi/typedef.svh",
+        "output": "axi/include/axi/typedef.svh",
+        "git_blob": "bd341a059e86d20c3a3c53fd2707a72439b82c7c"
+      },
+      {
+        "path": "src/axi_atop_filter.sv",
+        "output": "axi/src/axi_atop_filter.sv",
+        "git_blob": "d4254908324188b11af3140a8347cf90740821af"
+      },
+      {
+        "path": "src/axi_demux_id_counters.sv",
+        "output": "axi/src/axi_demux_id_counters.sv",
+        "git_blob": "776bfe8b2ac0fecf08eb4981296b9ea327b74097"
+      },
+      {
+        "path": "src/axi_err_slv.sv",
+        "output": "axi/src/axi_err_slv.sv",
+        "git_blob": "f0be3291438b5515e8641e405ce91a186a8823f2"
+      },
+      {
+        "path": "src/axi_pkg.sv",
+        "output": "axi/src/axi_pkg.sv",
+        "git_blob": "f14d6c36e5afadaed0c8505d32d126797c158d5d"
+      }
+    ]
+  },
+  {
+    "name": "common_cells",
+    "repository": "pulp-platform/common_cells",
+    "commit": "63b7c50d43e462b59506f69d341ff1e40202866d",
+    "files": [
+      {
+        "path": "LICENSE",
+        "output": "common_cells/LICENSE",
+        "git_blob": "18e4f67692a9203423564bcd81b8c6c85140e747"
+      },
+      {
+        "path": "include/common_cells/assertions.svh",
+        "output": "common_cells/include/common_cells/assertions.svh",
+        "git_blob": "8757726d89f1977c43a41388bb5ccae06d9b6ede"
+      },
+      {
+        "path": "include/common_cells/deprecated/registers.svh",
+        "output": "common_cells/include/common_cells/deprecated/registers.svh",
+        "git_blob": "9e1e2fd8720942cd1732b932ee6901b32e2326a8"
+      },
+      {
+        "path": "include/common_cells/registers.svh",
+        "output": "common_cells/include/common_cells/registers.svh",
+        "git_blob": "79632add3774e2e5cf685d011ff98e2eb2a53032"
+      },
+      {
+        "path": "src/cc_addr_decode.sv",
+        "output": "common_cells/src/cc_addr_decode.sv",
+        "git_blob": "b69ae48d64c6e5e2cc52f69e51586b8599880332"
+      },
+      {
+        "path": "src/cc_addr_decode_dync.sv",
+        "output": "common_cells/src/cc_addr_decode_dync.sv",
+        "git_blob": "4f6ab5cc725714a8145133539eea3e170c1074e7"
+      },
+      {
+        "path": "src/cc_counter.sv",
+        "output": "common_cells/src/cc_counter.sv",
+        "git_blob": "65003b212a0effc432d0446bd08777a022d95f45"
+      },
+      {
+        "path": "src/cc_credit_counter.sv",
+        "output": "common_cells/src/cc_credit_counter.sv",
+        "git_blob": "25b1594444e602b66270cbfaa872548cd8299e3b"
+      },
+      {
+        "path": "src/cc_delta_counter.sv",
+        "output": "common_cells/src/cc_delta_counter.sv",
+        "git_blob": "85d759331149ca3f60af4eb1feca89498161411f"
+      },
+      {
+        "path": "src/cc_fifo.sv",
+        "output": "common_cells/src/cc_fifo.sv",
+        "git_blob": "25b2ce179f162d7f83e4ce59aba5073b9b33c96b"
+      },
+      {
+        "path": "src/cc_id_queue.sv",
+        "output": "common_cells/src/cc_id_queue.sv",
+        "git_blob": "724fa9836f2dabe507101b512f09f439b53fa6e1"
+      },
+      {
+        "path": "src/cc_lzc.sv",
+        "output": "common_cells/src/cc_lzc.sv",
+        "git_blob": "e11508d62be68ebd6ec60334a169540b479c470e"
+      },
+      {
+        "path": "src/cc_onehot_to_bin.sv",
+        "output": "common_cells/src/cc_onehot_to_bin.sv",
+        "git_blob": "d81809892aa75c737d6110978b456b2d33cd3d2e"
+      },
+      {
+        "path": "src/cc_pkg.sv",
+        "output": "common_cells/src/cc_pkg.sv",
+        "git_blob": "e44bd4bc106bbaba083cde5ceba2614bdd22ea7f"
+      },
+      {
+        "path": "src/cc_popcount.sv",
+        "output": "common_cells/src/cc_popcount.sv",
+        "git_blob": "53fe112de75fa4525b7f6e4e90e6e55ba3191760"
+      },
+      {
+        "path": "src/cc_rr_arb_tree.sv",
+        "output": "common_cells/src/cc_rr_arb_tree.sv",
+        "git_blob": "aead2a122213609c6ede0a2baefdfa914aceea57"
+      },
+      {
+        "path": "src/cc_spill_register.sv",
+        "output": "common_cells/src/cc_spill_register.sv",
+        "git_blob": "4b63f0b801e308236bfd19c11d56fcb31f66c913"
+      },
+      {
+        "path": "src/cc_spill_register_flushable.sv",
+        "output": "common_cells/src/cc_spill_register_flushable.sv",
+        "git_blob": "d9a5892de603b42496fbd27d231a33ffa1cc4c33"
+      },
+      {
+        "path": "src/cc_stream_arbiter.sv",
+        "output": "common_cells/src/cc_stream_arbiter.sv",
+        "git_blob": "38615ec2355a3eff35a66de449f23197d4c93e5c"
+      },
+      {
+        "path": "src/cc_stream_demux.sv",
+        "output": "common_cells/src/cc_stream_demux.sv",
+        "git_blob": "c96ed6f239f315223c93e1a71d8343c87235f352"
+      },
+      {
+        "path": "src/cc_stream_fifo.sv",
+        "output": "common_cells/src/cc_stream_fifo.sv",
+        "git_blob": "f54ee9bf76fbe77eae6fcef1e72f6bf50f0c3e60"
+      },
+      {
+        "path": "src/cc_stream_fifo_optimal_wrap.sv",
+        "output": "common_cells/src/cc_stream_fifo_optimal_wrap.sv",
+        "git_blob": "bb53e8798a1b936a52dd2dc91cb60d4ec340f8fe"
+      },
+      {
+        "path": "src/cc_stream_fork.sv",
+        "output": "common_cells/src/cc_stream_fork.sv",
+        "git_blob": "87efcf5b3093b25f390b382b11c51e1435cd59b7"
+      },
+      {
+        "path": "src/cc_stream_join_dynamic.sv",
+        "output": "common_cells/src/cc_stream_join_dynamic.sv",
+        "git_blob": "12212cbc1c81e5364f5505c148895e7da9ad7044"
+      },
+      {
+        "path": "src/cc_stream_mux.sv",
+        "output": "common_cells/src/cc_stream_mux.sv",
+        "git_blob": "a2a823df3c3fee2613e7d250e3d40ab41fff769c"
+      },
+      {
+        "path": "src/cc_stream_register.sv",
+        "output": "common_cells/src/cc_stream_register.sv",
+        "git_blob": "57bd6298d3560e5c8a67b231ed0881f10d5dcec2"
+      }
+    ]
+  },
+  {
+    "name": "tech_cells_generic",
+    "repository": "pulp-platform/tech_cells_generic",
+    "commit": "3a3de73632a06826b1bd9c65a0a2e92b32016845",
+    "files": [
+      {
+        "path": "LICENSE",
+        "output": "tech_cells_generic/LICENSE",
+        "git_blob": "18e4f67692a9203423564bcd81b8c6c85140e747"
+      },
+      {
+        "path": "src/rtl/tc_sram.sv",
+        "output": "tech_cells_generic/src/rtl/tc_sram.sv",
+        "git_blob": "aa70cba6b4040575eb44ff926aad5bb22574554f"
+      },
+      {
+        "path": "src/rtl/tc_sram_impl.sv",
+        "output": "tech_cells_generic/src/rtl/tc_sram_impl.sv",
+        "git_blob": "ae82f5532fc789663861d23f0ac810fd755a0b08"
+      }
+    ]
+  },
+  {
+    "name": "orfs",
+    "repository": "The-OpenROAD-Project/OpenROAD-flow-scripts",
+    "commit": "bc334a4aa4093a61080a56f4eb50087bd185dd23",
+    "files": [
+      {
+        "path": "flow/platforms/nangate45/lef/NangateOpenCellLibrary.tech.lef",
+        "output": "tech.lef",
+        "git_blob": "db9ccc17e72a9f574264928dce8c89eda6c79f98"
+      },
+      {
+        "path": "flow/platforms/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef",
+        "output": "cells.lef",
+        "git_blob": "b9ff5073223361e1ba883286d260c598c8217b23"
+      },
+      {
+        "path": "flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib",
+        "output": "cells.lib",
+        "git_blob": "90e4afb274cfc6514c587c434c77903d554117d1"
+      },
+      {
+        "path": "flow/platforms/nangate45/rcx_patterns.rules",
+        "output": "rcx_patterns.rules",
+        "git_blob": "85806baf6b28bf27d8d648648a6da31cdea71a81"
+      },
+      {
+        "path": "flow/platforms/nangate45/make_tracks.tcl",
+        "output": "make_tracks.tcl",
+        "git_blob": "0411a74b728031740c943d88d5ad9b543f98d75d"
+      },
+      {
+        "path": "flow/platforms/nangate45/LICENSE",
+        "output": "licenses/nangate45.txt",
+        "git_blob": "f433b1a53f5b830a205fd2df78e2b34974656c7b"
+      },
+      {
+        "path": "flow/platforms/nangate45/tapcell.tcl",
+        "output": "tapcell.tcl",
+        "git_blob": "edd4e1d15bee86862839374078811930c6267c1e"
+      },
+      {
+        "path": "flow/platforms/nangate45/grid_strategy-M1-M4-M7.tcl",
+        "output": "pdn.tcl",
+        "git_blob": "eca9dce29a4838e6c0eff4344e3aa88f6c5138aa"
+      },
+      {
+        "path": "flow/platforms/nangate45/setRC.tcl",
+        "output": "setRC.tcl",
+        "git_blob": "5df1dbaea2dfa466e6e638be6153b4365d1a66c0"
+      }
+    ]
+  }
+]

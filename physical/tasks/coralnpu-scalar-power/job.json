@@ -1,0 +1,15 @@
+{
+  "environment": {
+    "mounts": [
+      {
+        "source": "",
+        "target": "/logs/verifier",
+        "type": "volume"
+      }
+    ],
+    "type": "docker"
+  },
+  "extra_instructions": [
+    "Write routed.odb in the project root and run make submit."
+  ]
+}

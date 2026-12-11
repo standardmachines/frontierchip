@@ -1,0 +1,12 @@
+read_slang -j 1 --compat=vcs --ignore-assertions --unroll-limit=100000 --top basilisk_digital_core --blackboxed-module RM_IHPSG13_1P_2048x64_c2_bm_bist --blackboxed-module RM_IHPSG13_1P_256x48_c2_bm_bist --blackboxed-module RM_IHPSG13_1P_512x64_c2_bm_bist --blackboxed-module sg13g2_inv_1 --blackboxed-module sg13g2_buf_1 --blackboxed-module sg13g2_mux2_1 --blackboxed-module sg13g2_slgcp_1 --blackboxed-module ixc013_i16x --blackboxed-module ixc013_b16m --blackboxed-module ixc013_b16mpup --blackboxed-module ixc013_b16mpdn --blackboxed-module vddcore --blackboxed-module gndcore --blackboxed-module vddpad --blackboxed-module gndpad --blackboxed-module filler10u --blackboxed-module filler4u --blackboxed-module filler1u --blackboxed-module corner --blackboxed-module delay_line_D4_O1_6P000 -f mapping/files.f mapping/basilisk_digital_core.sv
+hierarchy -check -top basilisk_digital_core
+synth -top basilisk_digital_core -flatten -booth -noabc
+dfflibmap -liberty technology/cells.lib
+abc -liberty technology/cells.lib
+read_liberty -lib technology/cells.lib
+hilomap -singleton -hicell sg13g2_tiehi L_HI -locell sg13g2_tielo L_LO
+insbuf -buf sg13g2_buf_1 A X
+clean -purge
+check -assert -mapped
+stat -json -liberty technology/cells.lib
+write_verilog -noattr -noexpr -nohex -nodec mapped.v

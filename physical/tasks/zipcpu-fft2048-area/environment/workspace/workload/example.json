@@ -1,0 +1,21 @@
+{
+  "rtl": "rtl/*.v",
+  "testbench": "workload/check.sv",
+  "units": 6144,
+  "unit": "complex_bin",
+  "expected_lines": [
+    "2048-point FFT: 6144 checked complex bins across 3 frames"
+  ],
+  "compile_flags": [],
+  "roms": [
+    "cmem_1024.hex",
+    "cmem_128.hex",
+    "cmem_16.hex",
+    "cmem_2048.hex",
+    "cmem_256.hex",
+    "cmem_32.hex",
+    "cmem_512.hex",
+    "cmem_64.hex",
+    "cmem_8.hex"
+  ]
+}

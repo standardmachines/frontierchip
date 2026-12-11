@@ -1,0 +1,29 @@
+{
+  "die_dbu": [
+    0,
+    0,
+    100000,
+    100000
+  ],
+  "geometry_def": "layout-100.def",
+  "grid": "manufacturing_and_placement_site",
+  "hard_macros": "movable_and_reorientable_immutable_masters",
+  "keepouts": "tunable",
+  "outline": "exact",
+  "pdn_policy": {
+    "dc_connectivity": "check_power_grid",
+    "followpins": "continuous_m1_on_occupied_rows",
+    "ir_drop_signoff": "analyze_power_grid",
+    "macro_pg_connection": "upper_metal_grid",
+    "max_ir_drop_vdd_pct": 5,
+    "min_upper_metal_strap_layers": 2,
+    "strap_orientation": "orthogonal_pdk_pdn_layers",
+    "zero_drc": true
+  },
+  "pins": "exact",
+  "rows_and_power_grid": "tunable_legal_rows_and_pdn",
+  "seed": "layout-100.odb",
+  "source_port_id": "sha256:ec5301fcf10f4d789a549acb9cbc8e1ce4a4aace802feb5eeda76c22b85abea5",
+  "units_per_micron": 1000,
+  "work_unit": "one complete Ethernet frame"
+}

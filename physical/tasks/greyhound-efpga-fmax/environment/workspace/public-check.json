@@ -1,0 +1,11 @@
+{
+  "entrypoint": "workload/collection_check.py",
+  "instructions": "workload/COLLECTION-CHECK.md",
+  "argv": [
+    "python3",
+    "workload/collection_check.py"
+  ],
+  "expected_lines": [
+    "Greyhound passed 224 firmware writes and 224 reads across seven banks. UART Ok!"
+  ]
+}

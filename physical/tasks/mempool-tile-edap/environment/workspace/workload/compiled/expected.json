@@ -1,0 +1,7 @@
+{
+  "stdout": "48134545\n",
+  "exit_code": 0,
+  "halted": true,
+  "units": 1,
+  "unit": "one four-core 8 by 8 matrix product"
+}

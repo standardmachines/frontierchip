@@ -1,0 +1,46 @@
+{
+  "fixed_instances": 261,
+  "floorplan": "geometry/fixed.def",
+  "inputs": {
+    "cells.lib": "sha256:8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "geometry/fixed.def": "sha256:83aab4cbdc302d540a371729bc40207d8db02f67a8d8fd1415e09445964a80fd",
+    "geometry/read_fixed_seed.tcl": "sha256:e85e3035b602bc7eae6949da2aadf8cebcd0d61cca29f2764ab2ee298efe36c6",
+    "mapped.v": "sha256:f8a8296d215d341633aa74a3eb06fee8e73e855436da822b9de1775be880bac0",
+    "sram/fakeram45_1024x32.lef": "sha256:9ed78783be3cd409ede4d49ca946fab89ad2e7b835f5a50e7a21e9f653de7ac6",
+    "sram/fakeram45_1024x32.lib": "sha256:713385b60a8e3b0268525b6f5b8ebfcf546f7ff4da2270c13c8b26feb9eb3418",
+    "sram/fakeram45_512x64.lef": "sha256:2d88d8204b5990182efad59f783c62253395a7a11c60b2c998a0b0088f496f62",
+    "sram/fakeram45_512x64.lib": "sha256:52bec9c35e3ed922459e336aa0e3f9a9e90c1caff6a6d9fff1743902e00e5dce",
+    "sram/fakeram45_64x28.lef": "sha256:00cf7cc5cbbc73f30df50cc6ce27990583a3c9cfa3aa04fc6cbc15917928132f",
+    "sram/fakeram45_64x28.lib": "sha256:a4a68502cb76b9001094ea51e8e0e6f7b943471b23c8ec9b546461e4b21dc836",
+    "sram/fakeram45_64x32.lef": "sha256:7b7ee9ce7519684b4430b407d333ab23621fc725b9615480121ecf8c32e35ee3",
+    "sram/fakeram45_64x32.lib": "sha256:bcf9eb40daf072b0fdeb1d98f13b0b9cfebc07e446f3c6dadc5702eaa3e9e8a7",
+    "technology/cells.lef": "sha256:a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+    "technology/tech.lef": "sha256:834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2"
+  },
+  "mapped_instances": 638468,
+  "mapped_netlist": [
+    "mapped.v"
+  ],
+  "openroad_binary_sha256": "sha256:433f46e3553ebdf6c34c329f2cfb1516dfb08fa931856b6b08bb9d4853fd4718",
+  "openroad_version": "26Q3-2676-g943a4d2c92",
+  "platform": "nangate45",
+  "readback": {
+    "instances": 638468,
+    "nets": 734371,
+    "pins": 365,
+    "rows": 26737
+  },
+  "routing_layers": [
+    "metal2",
+    "metal4",
+    "metal10"
+  ],
+  "schema_version": 1,
+  "scripts": {
+    "import.tcl": "sha256:0c88147dce12e4c5926e391b92f0df1678baca82c17fb5cd713844fecdce33b3",
+    "readback.tcl": "sha256:c560b11395f1808f5b3f6cd44ab7693cd2ba9ab19293cd5b3656ea1547a3744b",
+    "verify.tcl": "sha256:fc45464a4c07f9649fada468129bcae9ea811817e7281c5e4a927f1e36ab93b4"
+  },
+  "seed_sha256": "sha256:bdbea0a20ce27da18b1501107cfbc5d4e438ae226cf1107e9e87215a5bad78b1",
+  "top": "ChipTop"
+}

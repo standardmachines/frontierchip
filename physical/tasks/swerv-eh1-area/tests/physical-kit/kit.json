@@ -1,0 +1,82 @@
+{
+  "clocks": [
+    "clk"
+  ],
+  "defines": [],
+  "dream_design": "swerv-eh1",
+  "dream_platform": "nangate45",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "mapped/macro_placed.def"
+  ],
+  "lefs": [
+    "dataset/data/swerv_wrapper/lef/NangateOpenCellLibrary.tech.lef",
+    "dataset/data/swerv_wrapper/lef/NangateOpenCellLibrary.macro.mod.lef",
+    "dataset/data/swerv_wrapper/lef/fakeram45_2048x39.lef",
+    "dataset/data/swerv_wrapper/lef/fakeram45_256x34.lef",
+    "dataset/data/swerv_wrapper/lef/fakeram45_64x21.lef"
+  ],
+  "libs": [
+    "dataset/data/swerv_wrapper/lib/NangateOpenCellLibrary_typical.lib"
+  ],
+  "macro_libs": [
+    "dataset/data/swerv_wrapper/lib/fakeram45_2048x39.lib",
+    "dataset/data/swerv_wrapper/lib/fakeram45_256x34.lib",
+    "dataset/data/swerv_wrapper/lib/fakeram45_64x21.lib"
+  ],
+  "mapped_netlist": "mapped/swerv_wrapper.v",
+  "movable_macros": [],
+  "objective": "area",
+  "points": [
+    {
+      "clock_periods_ps": {},
+      "period_ps": 2000,
+      "sdc": "closure-clocks/2000000fs.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "chipbench/flow/platforms/nangate45/rcx_patterns.rules",
+  "resets": {
+    "rst_l": 0
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "simulation_models": [
+    "gate/fakeram45_2048x39.v",
+    "gate/fakeram45_256x34.v",
+    "gate/fakeram45_64x21.v"
+  ],
+  "top": "swerv_wrapper",
+  "workloads": [
+    {
+      "assets": [
+        "gate/example.sv",
+        "gate/fakeram45_2048x39.v",
+        "gate/fakeram45_256x34.v",
+        "gate/fakeram45_64x21.v",
+        "gate/rom.hex",
+        "gate/traffic.sv"
+      ],
+      "completion": {
+        "words": 64
+      },
+      "cycles": 30000,
+      "driver": "command",
+      "expect": [
+        "SWERV_DCCM_SIGNATURE_PASS words=64 dccm_read_write_banks=8 icache_data_read_banks=16 icache_tag_read_banks=4"
+      ],
+      "program": "judge/judge_workload.py",
+      "runner": "python3",
+      "seed": 1,
+      "trace_format": "vcd",
+      "units": 1,
+      "vcd_scope": "mf10_example/dut"
+    }
+  ]
+}

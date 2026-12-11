@@ -1,0 +1,11 @@
+# Map the complete 4,096-bit master before creating its physical views.
+read_verilog fft_bank.v
+hierarchy -check -top fft_bank
+synth -flatten -top fft_bank -noabc
+dfflibmap -liberty cells.lib
+abc -liberty cells.lib
+clean -purge
+read_liberty -lib cells.lib
+check -assert -mapped
+stat -liberty cells.lib
+write_verilog -noattr -noexpr -nohex -nodec logic.v

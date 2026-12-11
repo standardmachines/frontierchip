@@ -1,0 +1,38 @@
+{
+  "origins": {
+    "dataset": {
+      "url": "https://huggingface.co/datasets/MIRA-Lab/ChiPBench-D",
+      "revision": "7dbe2a0a6af5b72017c323cf74b30dbcb7814baf"
+    },
+    "chipbench": {
+      "url": "https://github.com/MIRALab-USTC/ChiPBench",
+      "revision": "ea28bebab06977b348a74d3fd07275bb828ca68e"
+    },
+    "data": {
+      "url": "https://github.com/standardmachines/data",
+      "revision": "b246c48b71b1ffe2a3811d8a7353608e9d35e94f"
+    },
+    "nangate": {
+      "url": "https://foss-eda-tools.googlesource.com/third_party/freepdk45",
+      "revision": "954b16e2fcd52994e9d3c8b5af35b5f91d261889"
+    },
+    "freecores": {
+      "url": "https://github.com/freecores/vga_lcd",
+      "revision": "6baa0f08e50457dc528ec877420e97e3eea68233"
+    }
+  },
+  "layout": "Each source path begins with its snapshot name. Files under gate/ are reproduced by scripts.routed.chipbench_port.",
+  "dataset_licenses": {
+    "dataset_card": "BSD-3-Clause",
+    "croissant_metadata": "MIT",
+    "additional_terms": "The upstream RTL notices, platform library terms and SRAM view notices are retained separately."
+  },
+  "memory_wrapper_license": {
+    "spdx": "LGPL-2.1-or-later",
+    "text": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt",
+    "files": [
+      "generic_spram.v",
+      "generic_dpram.v"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "entrypoint": "workload/replay.py",
+  "instructions": "workload/README.md",
+  "argv": [
+    "python3",
+    "workload/replay.py"
+  ],
+  "expected_lines": [
+    "complex impulse: 1024 checked FFT bins",
+    "mixed sparse input: 1024 checked FFT bins",
+    "complex tone at bin 37: 1024 checked FFT bins",
+    "seeded dense complex input: 1024 checked FFT bins"
+  ]
+}

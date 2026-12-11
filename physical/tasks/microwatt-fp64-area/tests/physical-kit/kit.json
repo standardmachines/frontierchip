@@ -1,0 +1,96 @@
+{
+  "clocks": [
+    "ext_clk",
+    "jtag_tck"
+  ],
+  "defines": [],
+  "dream_design": "microwatt-fp64",
+  "dream_platform": "sky130hd",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VGND"
+  ],
+  "includes": [],
+  "layouts": [
+    "geometry/fixed.def"
+  ],
+  "lefs": [
+    "technology/tech.lef",
+    "technology/cells.lef",
+    "technology/Microwatt_FP_DFFRFile.lef",
+    "technology/RAM32_1RW1R.lef",
+    "technology/RAM512.lef",
+    "technology/multiply_add_64x64.lef"
+  ],
+  "libs": [
+    "technology/cells.lib"
+  ],
+  "macro_libs": [
+    "technology/Microwatt_FP_DFFRFile.lib",
+    "technology/RAM32_1RW1R.lib",
+    "technology/RAM512.lib",
+    "technology/multiply_add_64x64.lib"
+  ],
+  "mapped_netlist": "mapped/microwatt.v",
+  "movable_macros": [],
+  "objective": "area",
+  "points": [
+    {
+      "clock_periods_ps": {
+        "jtag_tck": 100000
+      },
+      "period_ps": 15000,
+      "sdc": "closure-clocks/15000000fs.sdc"
+    }
+  ],
+  "power_nets": [
+    "VPWR"
+  ],
+  "rcx_rules": "technology/rcx_patterns.rules",
+  "resets": {
+    "ext_rst": 0
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "simulation_models": [
+    "reference/microwatt/verilog/rtl/Microwatt_FP_DFFRFile.v",
+    "reference/microwatt/verilog/rtl/RAM32_1RW1R.v",
+    "reference/microwatt/verilog/rtl/RAM512.v",
+    "reference/microwatt/verilog/rtl/multiply_add_64x64.v"
+  ],
+  "top": "microwatt",
+  "unused_macro_inputs": {
+    "multiply_add_64x64": [
+      "rst"
+    ]
+  },
+  "workloads": [
+    {
+      "asset_dirs": [
+        "simulation/sky130_fd_sc_hd"
+      ],
+      "assets": [
+        "reference/microwatt/verilog/rtl/Microwatt_FP_DFFRFile.v",
+        "reference/microwatt/verilog/rtl/RAM32_1RW1R.v",
+        "reference/microwatt/verilog/rtl/RAM512.v",
+        "reference/microwatt/verilog/rtl/multiply_add_64x64.v",
+        "simulation/fp64.hex",
+        "workload/service.sv"
+      ],
+      "completion": {
+        "programs": 1
+      },
+      "cycles": 150000,
+      "driver": "command",
+      "expect": [
+        "PASS Microwatt booted, multiplied the GPIO operand, and verified SRAM readback"
+      ],
+      "program": "judge/judge_workload.py",
+      "runner": "python3",
+      "seed": 1,
+      "trace_format": "vcd",
+      "units": 1,
+      "vcd_scope": "public_microwatt_service/dut"
+    }
+  ]
+}

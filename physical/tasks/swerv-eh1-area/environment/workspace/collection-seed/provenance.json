@@ -1,0 +1,43 @@
+{
+  "fixed_instances": 28,
+  "floorplan": "mapped/macro_placed.def",
+  "inputs": {
+    "dataset/data/swerv_wrapper/lef/NangateOpenCellLibrary.macro.mod.lef": "sha256:a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+    "dataset/data/swerv_wrapper/lef/NangateOpenCellLibrary.tech.lef": "sha256:834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+    "dataset/data/swerv_wrapper/lef/fakeram45_2048x39.lef": "sha256:45deb6479b953073225c88018f164f51f2775d39275246eee5b25241fb797dfa",
+    "dataset/data/swerv_wrapper/lef/fakeram45_256x34.lef": "sha256:2445d41d3cd0621a4e8bd9e768ae208b52944a1b66dfe420a7c83e2a34e5025d",
+    "dataset/data/swerv_wrapper/lef/fakeram45_64x21.lef": "sha256:ff1fba6e051992ad118bff1fc0f115d7068c81ccdf25af909e8c127e1fa6ee4d",
+    "dataset/data/swerv_wrapper/lib/NangateOpenCellLibrary_typical.lib": "sha256:8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "dataset/data/swerv_wrapper/lib/fakeram45_2048x39.lib": "sha256:d131db4a5eea3f8d945783e0da8de2edd74d089c7611baa651e9480abc88d5c4",
+    "dataset/data/swerv_wrapper/lib/fakeram45_256x34.lib": "sha256:a927beee6594a4fdba8d752084c811c525421d644288899d52be813e98d21202",
+    "dataset/data/swerv_wrapper/lib/fakeram45_64x21.lib": "sha256:3f1a01bcb63318f2c91b2438ead6b20a5443a7434e428ae0b0f6e156071127ab",
+    "mapped/macro_placed.def": "sha256:00fa4dfec9536bab42e5aa963852502f1f50c6c8e3df100e90a855028a8b6ee7",
+    "mapped/swerv_wrapper.v": "sha256:50f73662bdaa7490fdb7e82c05dfe260ef891ffb3aa705f3e2e302dfde3b396b"
+  },
+  "mapped_instances": 99483,
+  "mapped_netlist": [
+    "mapped/swerv_wrapper.v"
+  ],
+  "openroad_binary_sha256": "sha256:433f46e3553ebdf6c34c329f2cfb1516dfb08fa931856b6b08bb9d4853fd4718",
+  "openroad_version": "26Q3-2676-g943a4d2c92",
+  "platform": "nangate45",
+  "readback": {
+    "instances": 99483,
+    "nets": 114917,
+    "pins": 1416,
+    "rows": 699
+  },
+  "routing_layers": [
+    "metal2",
+    "metal4",
+    "metal10"
+  ],
+  "schema_version": 1,
+  "scripts": {
+    "import.tcl": "sha256:6455441f613e6e9b494f6810b060ee61aaba28f16e3e31effaa84a8764d6cbb7",
+    "readback.tcl": "sha256:c560b11395f1808f5b3f6cd44ab7693cd2ba9ab19293cd5b3656ea1547a3744b",
+    "verify.tcl": "sha256:ca6a00003c3447dfd9ba6355873ecbf8c5364ee170c0e14c71b6e0fb36b178af"
+  },
+  "seed_sha256": "sha256:93e752fce5a2194c8f270990874577ded102c10bf040f2aa5c277bf8b128f216",
+  "top": "swerv_wrapper"
+}

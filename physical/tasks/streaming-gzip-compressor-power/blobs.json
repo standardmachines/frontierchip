@@ -1,0 +1,239 @@
+{
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/cells.lef",
+      "sha256": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+      "size": 255903
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/cells.lib",
+      "sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "size": 6692032
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/fakeram45_2048x39.lef",
+      "sha256": "45deb6479b953073225c88018f164f51f2775d39275246eee5b25241fb797dfa",
+      "size": 35140
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/fakeram45_2048x39.lib",
+      "sha256": "d131db4a5eea3f8d945783e0da8de2edd74d089c7611baa651e9480abc88d5c4",
+      "size": 8335
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped.v",
+      "sha256": "ef9c830e279bffcf4f1c70bdf94f32e344515cb2df189efdf0dbb394e888165d",
+      "size": 40999582
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rcx_patterns.rules",
+      "sha256": "2f65fafbe2c704b378563c53a680b93cef080c2799997019d43df7d1e5a563e9",
+      "size": 134186
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/seed.def",
+      "sha256": "1f3270036f1d44c5022c763d66ae170f42e7e6c6c973f4257f39925d796acd8e",
+      "size": 67805172
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/seed.odb",
+      "sha256": "da0ff2ab5c9aca260047d25226d8c80e1abeeeff5ce6bc7ace722b903af2f8cb",
+      "size": 160083695
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/REBUILD.md",
+      "sha256": "61faa821ea5bd346e34f9026729d9423b10467ca6e8d96dc4d2400955b44e054",
+      "size": 391
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/RTL/calc_length_and_crc32.v",
+      "sha256": "81ca789d55a09b747d1d5c11c167120006e0b2ec9342e676c1217afa9b8a0b74",
+      "size": 2349
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/RTL/convert_lz77_to_symbols.v",
+      "sha256": "d3db46fc56a288f1a6e59db59aa7c638bf5fd4dffcf0986ea5e3af71ce0c8ef5",
+      "size": 5061
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/RTL/dist_huffman_builder.v",
+      "sha256": "6e544894780a05403d15ee270d910c9995dad52ea9dbbd4e9f0fcbf2c14a0621",
+      "size": 14457
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/RTL/elastic_fifo_for_output.v",
+      "sha256": "79fed3f4560df4187e02270e1f4fa3ebdcf54ea0df8864a597d086541c7777cd",
+      "size": 2288
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/RTL/fifo2_for_input.v",
+      "sha256": "eaf3c1007f3f81cb198d44cd52d990e35c7868ce9b3c623226b9055ca19e2649",
+      "size": 2124
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/RTL/gzip_compressor_top.v",
+      "sha256": "4a6bef516065da28baec1acc7f70eb570c6c71cf1c55bf7b7ed0f43b3fa72e8c",
+      "size": 11762
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/RTL/huffman_compress.v",
+      "sha256": "18457c72191463686715a554c4604131d6f6bc0cfb2a9af624261a620f09f09c",
+      "size": 53162
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/RTL/lz77_encoder.v",
+      "sha256": "96b6ea64e0c5cdfb59258659538f77635fd160b13735255a2bc1cacfdbf0b71a",
+      "size": 19442
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/RTL/lz77_hash_table_ram.v",
+      "sha256": "d17f822d9166eebb68732c9e4e4c7aeec199f04449e4f96001160c2dcf2f812c",
+      "size": 847
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/RTL/lz77_past_byte_ram.v",
+      "sha256": "14808badd01dfef2e9d06f3306fb636899bf5c29d40562cf40f8f152e779a53e",
+      "size": 2087
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/RTL/split_stream_to_block.v",
+      "sha256": "a56635379aa21e69406168e562b6b8f2fb03677a13f940f6cc8af553ab3faaa7",
+      "size": 1676
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/RTL/static_huffman_table.v",
+      "sha256": "396c3415ee55b8797760994f3f6104e5bf0813a93bd0b826f5d5af6db11180b5",
+      "size": 17573
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/RTL/symbol_huffman_builder.v",
+      "sha256": "0064ec3be307119e2c8b273365e48faa271b1ba26d8740cb4431bcf60884a23d",
+      "size": 21038
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/cells.ys",
+      "sha256": "356fa058aace29947e80e65aa650da649920864777cfcdf532e1544eaebbcc63",
+      "size": 112
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/fakeram-source.json",
+      "sha256": "fddace5f1c716ecd2e8ea1931b02b85dfcc60fb23c1c639cf3ff5921682cf889",
+      "size": 782
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/fakeram.cfg",
+      "sha256": "c798b1c2c9900045287394fad71fe1759bdbe17dccf1e92181d065d676c64aaf",
+      "size": 4227
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/infer.ys",
+      "sha256": "6ba01ae0ca5886747c8b4ec414268415761531a2f8489e867044af0dd4611695",
+      "size": 122
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/map_memories.py",
+      "sha256": "459f7f5585ff40ba2254f092bacd83b012d7a53a4f0d0821adc13da2230f79a2",
+      "size": 4979
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/memory.sv",
+      "sha256": "18cee860ca64756384913719acae6e77de3c4b2925fc2957ffde6ee0a18b6c62",
+      "size": 3405
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/synth.ys",
+      "sha256": "ca1c28c60f15c128041dc75eb74e20a05153ba576051ebfb7e61d00ccfc6d4ab",
+      "size": 507
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/tech.lef",
+      "sha256": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+      "size": 19485
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/cells.lef",
+      "sha256": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+      "size": 255903
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/cells.lib",
+      "sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "size": 6692032
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/fakeram45_2048x39.lef",
+      "sha256": "45deb6479b953073225c88018f164f51f2775d39275246eee5b25241fb797dfa",
+      "size": 35140
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/fakeram45_2048x39.lib",
+      "sha256": "d131db4a5eea3f8d945783e0da8de2edd74d089c7611baa651e9480abc88d5c4",
+      "size": 8335
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/mapped.v",
+      "sha256": "ef9c830e279bffcf4f1c70bdf94f32e344515cb2df189efdf0dbb394e888165d",
+      "size": 40999582
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/rcx_patterns.rules",
+      "sha256": "2f65fafbe2c704b378563c53a680b93cef080c2799997019d43df7d1e5a563e9",
+      "size": 134186
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/seed.def",
+      "sha256": "1f3270036f1d44c5022c763d66ae170f42e7e6c6c973f4257f39925d796acd8e",
+      "size": 67805172
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/seed.odb",
+      "sha256": "da0ff2ab5c9aca260047d25226d8c80e1abeeeff5ce6bc7ace722b903af2f8cb",
+      "size": 160083695
+    },
+    {
+      "mode": "0644",
+      "path": "tests/physical-kit/tech.lef",
+      "sha256": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+      "size": 19485
+    }
+  ],
+  "schema_version": 1
+}

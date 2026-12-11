@@ -1,0 +1,61 @@
+{
+  "clocks": [
+    "clk_i"
+  ],
+  "defines": [],
+  "dream_design": "ultraembedded-jpeg-decoder",
+  "dream_platform": "nangate45",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "seed.odb"
+  ],
+  "lefs": [
+    "tech.lef",
+    "cells.lef"
+  ],
+  "libs": [
+    "cells.lib"
+  ],
+  "macro_libs": [],
+  "mapped_netlist": "mapped.v",
+  "movable_macros": [],
+  "objective": "edap",
+  "points": [
+    {
+      "clock_periods_ps": {},
+      "period_ps": 10000,
+      "sdc": "constraints.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "rcx_patterns.rules",
+  "resets": {
+    "rst_i": 1
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "simulation_models": [
+    "cells.v"
+  ],
+  "top": "jpeg_core",
+  "workloads": [
+    {
+      "completion": {
+        "unit": "pixel"
+      },
+      "cycles": 30000,
+      "driver": "verilog",
+      "expect": [],
+      "program": "check.sv",
+      "seed": 0,
+      "simulator": "iverilog",
+      "units": 1024
+    }
+  ]
+}

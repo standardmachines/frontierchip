@@ -1,0 +1,73 @@
+{
+  "clocks": [
+    "clk"
+  ],
+  "defines": [],
+  "dream_design": "verigpu-four-core",
+  "dream_platform": "nangate45",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "geometry/fixed.def"
+  ],
+  "lefs": [
+    "technology/NangateOpenCellLibrary.tech.lef",
+    "technology/NangateOpenCellLibrary.macro.mod.lef",
+    "technology/small_mem.lef"
+  ],
+  "libs": [
+    "technology/NangateOpenCellLibrary_typical.lib"
+  ],
+  "macro_libs": [
+    "technology/small_mem.lib"
+  ],
+  "mapped_netlist": "mapped/netlist.v",
+  "movable_macros": [],
+  "objective": "edap",
+  "points": [
+    {
+      "clock_periods_ps": {},
+      "period_ps": 1200,
+      "sdc": "closure-clocks/nominal.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "technology/rcx_patterns.rules",
+  "resets": {
+    "rst": 0
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "simulation_models": [
+    "technology/small_mem.sv"
+  ],
+  "top": "gpu_card",
+  "workloads": [
+    {
+      "assets": [
+        "technology/small_mem.sv",
+        "workload/kernel.hex",
+        "workload/probe.sv"
+      ],
+      "completion": {
+        "lanes": 4
+      },
+      "cycles": 30000,
+      "driver": "command",
+      "expect": [
+        "VeriGPU four-core arithmetic and 12 bank readbacks verified"
+      ],
+      "program": "judge/judge_workload.py",
+      "runner": "python3",
+      "seed": 1,
+      "trace_format": "vcd",
+      "units": 4,
+      "vcd_scope": "copy_and_kernel/dut"
+    }
+  ]
+}

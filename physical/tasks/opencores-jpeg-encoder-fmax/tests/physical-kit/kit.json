@@ -1,0 +1,66 @@
+{
+  "clocks": [
+    "clk"
+  ],
+  "defines": [],
+  "dream_design": "opencores-jpeg-encoder",
+  "dream_platform": "nangate45",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "floorplan/initial-80.odb"
+  ],
+  "lefs": [
+    "tech.lef",
+    "cells.lef"
+  ],
+  "libs": [
+    "cells.lib"
+  ],
+  "macro_libs": [],
+  "mapped_netlist": "mapped.v",
+  "movable_macros": [],
+  "objective": "fmax",
+  "points": [
+    {
+      "clock_periods_ps": {},
+      "period_ps": 1000,
+      "sdc": "constraints/1000ps.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "rcx_patterns.rules",
+  "resets": {
+    "rst": 0
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "top": "jpeg_encoder",
+  "workloads": [
+    {
+      "assets": [
+        "workload/sample.bin"
+      ],
+      "completion": {
+        "blocks": 16,
+        "tokens": 56
+      },
+      "cycles": 5000,
+      "driver": "command",
+      "expect": [
+        "16 image blocks, 56 valid coefficient tokens"
+      ],
+      "program": "judge/judge_workload.py",
+      "runner": "python3",
+      "seed": 1,
+      "trace_format": "vcd",
+      "units": 16,
+      "vcd_scope": "tb/dut"
+    }
+  ]
+}

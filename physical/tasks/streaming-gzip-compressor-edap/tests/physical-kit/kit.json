@@ -1,0 +1,66 @@
+{
+  "clocks": [
+    "clk"
+  ],
+  "defines": [],
+  "dream_design": "streaming-gzip-compressor",
+  "dream_platform": "nangate45",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "seed.odb"
+  ],
+  "lefs": [
+    "tech.lef",
+    "cells.lef",
+    "fakeram45_2048x39.lef"
+  ],
+  "libs": [
+    "cells.lib"
+  ],
+  "macro_libs": [
+    "fakeram45_2048x39.lib"
+  ],
+  "mapped_netlist": "mapped.v",
+  "movable_macros": [],
+  "objective": "edap",
+  "points": [
+    {
+      "clock_periods_ps": {},
+      "period_ps": 20000,
+      "sdc": "constraints.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "rcx_patterns.rules",
+  "resets": {
+    "rstn": 0
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "simulation_models": [
+    "cells.v",
+    "fakeram45_2048x39.v"
+  ],
+  "top": "gzip_compressor_top",
+  "workloads": [
+    {
+      "completion": {
+        "encoded_bytes": 5000,
+        "members": 3
+      },
+      "cycles": 30000,
+      "driver": "verilog",
+      "expect": [],
+      "program": "workload/members/tb.sv",
+      "seed": 1,
+      "simulator": "iverilog",
+      "units": 5377
+    }
+  ]
+}

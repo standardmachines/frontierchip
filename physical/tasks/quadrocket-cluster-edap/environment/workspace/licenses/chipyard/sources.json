@@ -1,0 +1,149 @@
+{
+  "chipyard": "157dd69e49b9866be2bf8db390ee78bc38cd4438",
+  "source_files": [
+    {
+      "component": ".",
+      "distribution_path": "chipyard-LICENSE",
+      "git_blob": "251d54f64481ee8dafed7c356f513227d15c4d5c",
+      "path": "LICENSE",
+      "repository": "https://github.com/ucb-bar/chipyard",
+      "revision": "157dd69e49b9866be2bf8db390ee78bc38cd4438",
+      "sha256": "c36c8dd92ba95a48aaed1b89de09a636d5a4e1dd2e726428d0c0b3644a267cd5"
+    },
+    {
+      "component": ".",
+      "distribution_path": "chipyard-LICENSE.SiFive",
+      "git_blob": "7e709337548a437d5ac680af73c15c1a38a28d0e",
+      "path": "LICENSE.SiFive",
+      "repository": "https://github.com/ucb-bar/chipyard",
+      "revision": "157dd69e49b9866be2bf8db390ee78bc38cd4438",
+      "sha256": "63b453c2c3f5e5d31007f55eaacc2b72e8b7a40e6ab33eae6972ba010fa7acc4"
+    },
+    {
+      "component": "generators/rocket-chip",
+      "distribution_path": "rocket-chip-LICENSE.Berkeley",
+      "git_blob": "7cff15e402df2b76b6e205536446a850ff66e000",
+      "path": "LICENSE.Berkeley",
+      "repository": "https://github.com/chipsalliance/rocket-chip.git",
+      "revision": "ece7b9ad544b07df39cd13b6fd7236562a26355d",
+      "sha256": "54349a017a8a0876fcc5ef281fc37aedbf5a008158395eaad0f589ade7f019cc"
+    },
+    {
+      "component": "generators/rocket-chip",
+      "distribution_path": "chipyard-LICENSE.SiFive",
+      "git_blob": "7e709337548a437d5ac680af73c15c1a38a28d0e",
+      "path": "LICENSE.SiFive",
+      "repository": "https://github.com/chipsalliance/rocket-chip.git",
+      "revision": "ece7b9ad544b07df39cd13b6fd7236562a26355d",
+      "sha256": "63b453c2c3f5e5d31007f55eaacc2b72e8b7a40e6ab33eae6972ba010fa7acc4"
+    },
+    {
+      "component": "generators/rocket-chip",
+      "distribution_path": "rocket-chip-LICENSE.jtag",
+      "git_blob": "42304239d58bbae501539b54c084162c5a3dde18",
+      "path": "LICENSE.jtag",
+      "repository": "https://github.com/chipsalliance/rocket-chip.git",
+      "revision": "ece7b9ad544b07df39cd13b6fd7236562a26355d",
+      "sha256": "8d0cdcf66ae00aefe3b2f4d48798bca923651cb1ad297ff007b16cfab122ec00"
+    },
+    {
+      "component": "generators/rocket-chip-blocks",
+      "distribution_path": "rocket-chip-blocks-LICENSE",
+      "git_blob": "56daab2854259b31423be9e26f0d9c166b13a6ce",
+      "path": "LICENSE",
+      "repository": "https://github.com/chipsalliance/rocket-chip-blocks.git",
+      "revision": "f8c7fddbd7639b15fefc968af59fcc4a8f7df73b",
+      "sha256": "dc7e40dac5108db5c7b8f782fa7b3aab54b70e5a8d7129301bb735b049618ea6"
+    },
+    {
+      "component": "generators/rocket-chip-inclusive-cache",
+      "distribution_path": "rocket-chip-inclusive-cache-LICENSE",
+      "git_blob": "0b3d8575189e61b43c93986e358969051914697f",
+      "path": "LICENSE",
+      "repository": "https://github.com/chipsalliance/rocket-chip-inclusive-cache.git",
+      "revision": "27df9284e60136a6f7f1b19224dfbe99d112ea77",
+      "sha256": "4ac4fd9919f4337d3f7e474f018dbeb4a62751d8f792c5b10f0ac236e1d051e0"
+    },
+    {
+      "component": "generators/diplomacy",
+      "distribution_path": "chipyard-LICENSE.SiFive",
+      "git_blob": "7e709337548a437d5ac680af73c15c1a38a28d0e",
+      "path": "LICENSE.SiFive",
+      "repository": "https://github.com/chipsalliance/diplomacy.git",
+      "revision": "fe5e131d4fc8adec14a3ce4a4935bb5c0a269871",
+      "sha256": "63b453c2c3f5e5d31007f55eaacc2b72e8b7a40e6ab33eae6972ba010fa7acc4"
+    },
+    {
+      "component": "generators/hardfloat",
+      "distribution_path": "hardfloat-LICENSE",
+      "git_blob": "d1912de3d1c4da766d36ad31d8d63588be36a490",
+      "path": "LICENSE",
+      "repository": "https://github.com/ucb-bar/berkeley-hardfloat.git",
+      "revision": "0ecaef097ce2accbd16a61613699450ed5533f29",
+      "sha256": "8e0236c9027ba0a243febb71f0e3dce559b50658f8d14fab31a626c9f214fdf3"
+    },
+    {
+      "component": "generators/testchipip",
+      "distribution_path": "testchipip-LICENSE",
+      "git_blob": "41fdb70d7cd3472f2b4dd6116325ddb9e621a4b0",
+      "path": "LICENSE",
+      "repository": "https://github.com/ucb-bar/testchipip.git",
+      "revision": "555ff3fbc12f81a8feff7a4801930fb384ddd2ae",
+      "sha256": "eba57d4e1ea3d0129496fe9651e426b949e82523cedf18415319962c67c7c760"
+    },
+    {
+      "component": "generators/boom",
+      "distribution_path": "boom-LICENSE",
+      "git_blob": "f22c14f966ce00d5eec15f6d6af51be1763ee402",
+      "path": "LICENSE",
+      "repository": "https://github.com/riscv-boom/riscv-boom.git",
+      "revision": "ba03175e0a3cf5c0d5a7f14d385ac1c8998c4428",
+      "sha256": "0dff9c3cc0950c7ae66a0d88eec0cee96a978d0bb3525a9cddc309fcd860b004"
+    },
+    {
+      "component": "generators/boom",
+      "distribution_path": "chipyard-LICENSE.SiFive",
+      "git_blob": "7e709337548a437d5ac680af73c15c1a38a28d0e",
+      "path": "LICENSE.SiFive",
+      "repository": "https://github.com/riscv-boom/riscv-boom.git",
+      "revision": "ba03175e0a3cf5c0d5a7f14d385ac1c8998c4428",
+      "sha256": "63b453c2c3f5e5d31007f55eaacc2b72e8b7a40e6ab33eae6972ba010fa7acc4"
+    },
+    {
+      "component": "generators/gemmini",
+      "distribution_path": "gemmini-LICENSE",
+      "git_blob": "17824de7324f7cf4b8b72e3f8d66138fc48841fd",
+      "path": "LICENSE",
+      "repository": "https://github.com/ucb-bar/gemmini.git",
+      "revision": "8c3f9923a44a2fe2c7930587be297d6d4f8c09ca",
+      "sha256": "c41aaa8016faefb6d266f5cfbbaeefc32b5ae0ff3c67670be2b1b0cf291ef6e0"
+    },
+    {
+      "component": "generators/gemmini/software/gemmini-rocc-tests",
+      "distribution_path": "gemmini-rocc-tests-LICENSE",
+      "git_blob": "b372142f9158683a62b536e2088f753c4ad8eaa5",
+      "path": "LICENSE",
+      "repository": "https://github.com/ucb-bar/gemmini-rocc-tests.git",
+      "revision": "7c540b3adf1b86ad93d07f893abe3a73489b568e",
+      "sha256": "c3b204bde93ad5054b0797fdbbb23a36e68d25672dc2d5ed39c3f69299457fac"
+    },
+    {
+      "component": "generators/gemmini/software/gemmini-rocc-tests/rocc-software",
+      "distribution_path": "rocc-software-LICENSE",
+      "git_blob": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "path": "LICENSE",
+      "repository": "https://github.com/ibm/rocc-software",
+      "revision": "fddb795a0b52e82f8f4ce9ead9b1428440a62ab0",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    {
+      "component": "Chisel 6.7.0",
+      "distribution_path": "chisel-6.7.0-LICENSE",
+      "git_blob": "83a82c68d9192e918a8bbc4632d8463d0b3f94dc",
+      "path": "LICENSE",
+      "repository": "https://github.com/chipsalliance/chisel",
+      "revision": "8db8c1e063c22440c6fcbc61ea7e8923a969ad15",
+      "sha256": "a750f7f60edf8ed0479e399ae319301131bf926875c794a517f3a83306b071ea"
+    }
+  ]
+}

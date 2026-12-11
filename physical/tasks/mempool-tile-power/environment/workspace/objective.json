@@ -1,0 +1,123 @@
+{
+  "design_id": "mempool-tile",
+  "inputs": {
+    "example_routes": [
+      "routes/inputs.tcl",
+      "routes/openroad.sh",
+      "routes/openroad.tcl",
+      "routes/participant_clock.py",
+      "routes/route.py",
+      "routes/sdc",
+      "routes/seed"
+    ],
+    "floorplan": [
+      "seed.odb"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "reference_rtl": [
+      "rtl/axi/src/axi_pkg.sv",
+      "rtl/common_cells/src/cf_math_pkg.sv",
+      "rtl/snitch/src/riscv_instr.sv",
+      "rtl/snitch/src/snitch_pkg.sv",
+      "rtl/mempool_pkg.sv",
+      "rtl/cluster_interconnect/rtl/tcdm_interconnect/tcdm_interconnect_pkg.sv",
+      "rtl/cluster_interconnect/rtl/variable_latency_interconnect/variable_latency_interconnect.sv",
+      "rtl/axi_hier_interco.sv",
+      "rtl/mempool_tile.sv",
+      "rtl/axi/src/axi_mux.sv",
+      "rtl/axi/src/axi_id_remap.sv",
+      "rtl/mempool_cc.sv",
+      "rtl/snitch/src/snitch_icache/snitch_icache_pkg.sv",
+      "rtl/snitch/src/snitch_icache/snitch_icache.sv",
+      "rtl/tcdm_adapter.sv",
+      "rtl/fakeram45_256x32.sv",
+      "rtl/fakeram45_64x64.sv",
+      "rtl/tech_cells_generic/src/rtl/tc_sram.sv",
+      "rtl/common_cells/src/spill_register.sv",
+      "rtl/common_cells/src/fall_through_register.sv",
+      "rtl/common_cells/src/stream_xbar.sv",
+      "rtl/address_scrambler.sv",
+      "rtl/tcdm_shim.sv",
+      "rtl/snitch/src/snitch_demux.sv",
+      "rtl/snitch/src/snitch_axi_adapter.sv",
+      "rtl/axi/src/axi_cut.sv",
+      "rtl/axi/src/axi_id_prepend.sv",
+      "rtl/common_cells/src/rr_arb_tree.sv",
+      "rtl/common_cells/src/fifo_v3.sv",
+      "rtl/common_cells/src/lzc.sv",
+      "rtl/snitch/src/snitch.sv",
+      "rtl/snitch/src/snitch_ipu.sv",
+      "rtl/common_cells/src/isochronous_spill_register.sv",
+      "rtl/snitch/src/snitch_icache/snitch_icache_lookup.sv",
+      "rtl/snitch/src/snitch_icache/snitch_icache_l0.sv",
+      "rtl/common_cells/src/stream_arbiter.sv",
+      "rtl/snitch/src/snitch_icache/snitch_icache_refill.sv",
+      "rtl/common_cells/src/onehot_to_bin.sv",
+      "rtl/common_cells/src/stream_demux.sv",
+      "rtl/common_cells/src/deprecated/fifo_v2.sv",
+      "rtl/common_cells/src/spill_register_flushable.sv",
+      "rtl/common_cells/src/stream_arbiter_flushable.sv",
+      "rtl/latch_scm.sv",
+      "rtl/snitch/src/snitch_lsu.sv",
+      "rtl/tech_cells_generic/src/rtl/tc_clk.sv",
+      "rtl/snitch/src/snitch_icache/snitch_icache_handler.sv",
+      "rtl/snitch_addr_demux.sv",
+      "rtl/snitch/src/snitch_regfile_ff.sv",
+      "rtl/snitch/src/snitch_shared_muldiv.sv",
+      "rtl/common_cells/src/deprecated/find_first_one.sv",
+      "rtl/snitch/src/snitch_onehot.sv",
+      "rtl/snitch/src/snitch_icache/snitch_icache_lfsr.sv",
+      "rtl/axi/src/axi_intf.sv",
+      "rtl/mempool_group.sv",
+      "rtl/axi/assign.svh",
+      "rtl/axi/typedef.svh",
+      "rtl/common_cells/assertions.svh",
+      "rtl/common_cells/registers.svh",
+      "rtl/mempool/mempool.svh",
+      "rtl/register_interface/include/register_interface/assign.svh",
+      "rtl/register_interface/include/register_interface/typedef.svh"
+    ],
+    "technology": [
+      "tech.lef",
+      "cells.lef",
+      "fakeram45_256x32.lef",
+      "fakeram45_64x64.lef",
+      "cells.lib",
+      "fakeram45_256x32.lib",
+      "fakeram45_64x64.lib",
+      "setRC.tcl",
+      "rcx_patterns.rules",
+      "make_tracks.tcl",
+      "tapcell.tcl",
+      "grid_strategy-M1-M4-M7.tcl"
+    ],
+    "timing_constraints": [
+      "constraints.sdc"
+    ],
+    "workload": [
+      "workload/README.md",
+      "workload/boot.S",
+      "workload/build.py",
+      "workload/check.py",
+      "workload/compiled/expected.json",
+      "workload/compiled/tile-matmul.bin",
+      "workload/matrix_tb.sv",
+      "workload/remote-tcdm.sv",
+      "workload/tile.c",
+      "workload/tile.ld"
+    ]
+  },
+  "objective": "power",
+  "operating_point": {
+    "target_period_fs": 6000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clk_i",
+  "schema_version": 2,
+  "top": "mempool_group"
+}

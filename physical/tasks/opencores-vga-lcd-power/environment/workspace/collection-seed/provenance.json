@@ -1,0 +1,43 @@
+{
+  "fixed_instances": 62,
+  "floorplan": "dataset/data/vga_lcd/def/macro_placed.def",
+  "inputs": {
+    "dataset/data/vga_lcd/def/macro_placed.def": "sha256:ee74e49fdfb3da406bc509217e204b52f726620322698c9facb508bee1be760a",
+    "dataset/data/vga_lcd/lef/NangateOpenCellLibrary.macro.mod.lef": "sha256:a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+    "dataset/data/vga_lcd/lef/NangateOpenCellLibrary.tech.lef": "sha256:834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+    "dataset/data/vga_lcd/lef/memory_block_128x8.lef": "sha256:5f41a50f086938f484aa4e12ac2bbc469f8e46d1ade19ce863c091bb271b8cce",
+    "dataset/data/vga_lcd/lef/memory_block_64x24.lef": "sha256:ccda98fea7f3bf4d38d64c7ca98b87f365cc6658a01f6df81cff6853d366e460",
+    "dataset/data/vga_lcd/lef/memory_block_64x8.lef": "sha256:926875abdbdd72b5c27f71c74b5b7bceb45c8c02b449c7296939ae9108d283cd",
+    "dataset/data/vga_lcd/lib/NangateOpenCellLibrary_typical.lib": "sha256:8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "dataset/data/vga_lcd/lib/memory_block_128x8.lib": "sha256:03a92b2845e245d87092492830e885000d5582f453d7dc539d2c9d464c5ff745",
+    "dataset/data/vga_lcd/lib/memory_block_64x24.lib": "sha256:c87d797943c3431d4d4252267b9e90ec688cf585f55aac9021c55a40cf0ffb7c",
+    "dataset/data/vga_lcd/lib/memory_block_64x8.lib": "sha256:babe863c4fc8b3f23b962166bec0ed9818c201351633763f9628d1359f356278",
+    "dataset/data/vga_lcd/vga_lcd.v": "sha256:f59a68c975b85647d3cf277e61e7e259ec0f3d27c546aa990efe0104cc3c3cee"
+  },
+  "mapped_instances": 127066,
+  "mapped_netlist": [
+    "dataset/data/vga_lcd/vga_lcd.v"
+  ],
+  "openroad_binary_sha256": "sha256:433f46e3553ebdf6c34c329f2cfb1516dfb08fa931856b6b08bb9d4853fd4718",
+  "openroad_version": "26Q3-2676-g943a4d2c92",
+  "platform": "nangate45",
+  "readback": {
+    "instances": 127066,
+    "nets": 151946,
+    "pins": 198,
+    "rows": 905
+  },
+  "routing_layers": [
+    "metal2",
+    "metal4",
+    "metal10"
+  ],
+  "schema_version": 1,
+  "scripts": {
+    "import.tcl": "sha256:2813b7d528262ed7e2111e2dcfbe3dd8f1969fe7628d68983589be090e46d656",
+    "readback.tcl": "sha256:c560b11395f1808f5b3f6cd44ab7693cd2ba9ab19293cd5b3656ea1547a3744b",
+    "verify.tcl": "sha256:04b716a1230187385f5f28b21d51109795169403848867ae0e30f0fc2d38af0b"
+  },
+  "seed_sha256": "sha256:f3a9f48bca05f277e1f6f22adb672270703a401808b9cb8f2cc97231d4b82832",
+  "top": "vga_enh_top"
+}

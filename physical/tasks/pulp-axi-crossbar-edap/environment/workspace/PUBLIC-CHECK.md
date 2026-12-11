@@ -1,0 +1,1 @@
+Run `python3 check.py` from the workspace root to simulate the published six-initiator crossbar. The public traffic checks address decoding, byte enables, response ordering, target data and decode errors at 10 ns.

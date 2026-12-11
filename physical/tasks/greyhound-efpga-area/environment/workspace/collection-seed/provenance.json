@@ -1,0 +1,37 @@
+{
+  "fixed_instances": 0,
+  "floorplan": "geometry/seed.def",
+  "inputs": {
+    "geometry/seed.def": "sha256:30bc091c213e1863881c02b044c7f0d79c929a538dc2518e4708e60e4b610567",
+    "mapped/eFPGA.v": "sha256:c1e434c924bb7cf669c92fac4b352439333f5e61bef4877a3605383d5754b80b",
+    "technology/sg13g2_stdcell.lef": "sha256:c7575039af0b124e1834c407bfb9ac7a2db576d1e3533d98474dad3fbc2af589",
+    "technology/sg13g2_stdcell_typ_1p20V_25C.lib": "sha256:968b0cfdcefc49a88d9a5c48874769eaad9aba3509e1240b5e14a821bb07a3c4",
+    "technology/sg13g2_tech.lef": "sha256:e3470344dfac5347b176fb3f8e0f0548d17a66b8f433626a8987dcb2ae4828b6"
+  },
+  "mapped_instances": 249695,
+  "mapped_netlist": [
+    "mapped/eFPGA.v"
+  ],
+  "openroad_binary_sha256": "sha256:433f46e3553ebdf6c34c329f2cfb1516dfb08fa931856b6b08bb9d4853fd4718",
+  "openroad_version": "26Q3-2676-g943a4d2c92",
+  "platform": "ihp-sg13g2",
+  "readback": {
+    "instances": 249695,
+    "nets": 253878,
+    "pins": 1888,
+    "rows": 921
+  },
+  "routing_layers": [
+    "Metal2",
+    "Metal3",
+    "Metal5"
+  ],
+  "schema_version": 1,
+  "scripts": {
+    "import.tcl": "sha256:34ce7b0d3fd7a7801cdf1022c56c87fc0223fb90d00114b45496a66b4b958e2a",
+    "readback.tcl": "sha256:c560b11395f1808f5b3f6cd44ab7693cd2ba9ab19293cd5b3656ea1547a3744b",
+    "verify.tcl": "sha256:451a958cf88430eadd0757d265c7eaa9c2937ac2d6837e6ab9c7adb41f679840"
+  },
+  "seed_sha256": "sha256:496efff901e0a06a90901d3dfe1e380f442be78f3a08d4c426cf4a0af7d77f00",
+  "top": "eFPGA"
+}

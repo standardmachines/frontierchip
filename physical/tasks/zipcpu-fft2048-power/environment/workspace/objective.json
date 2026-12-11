@@ -1,0 +1,86 @@
+{
+  "design_id": "zipcpu-fft2048",
+  "inputs": {
+    "coefficient_roms": [
+      "cmem_1024.hex",
+      "cmem_128.hex",
+      "cmem_16.hex",
+      "cmem_2048.hex",
+      "cmem_256.hex",
+      "cmem_32.hex",
+      "cmem_512.hex",
+      "cmem_64.hex",
+      "cmem_8.hex"
+    ],
+    "def_exports": [
+      "def-exports.json"
+    ],
+    "floorplan": [
+      "seed.odb"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "reference_rtl": [
+      "rtl/bimpy.v",
+      "rtl/bitreverse.v",
+      "rtl/butterfly.v",
+      "rtl/convround.v",
+      "rtl/fakeram45_2048x39.v",
+      "rtl/fftmain.v",
+      "rtl/fftstage.v",
+      "rtl/hwbfly.v",
+      "rtl/laststage.v",
+      "rtl/longbimpy.v",
+      "rtl/permutation_ram.v",
+      "rtl/qtrstage.v"
+    ],
+    "route_constraints": [
+      "constraints.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "simulation_models": [
+      "cells.v"
+    ],
+    "sram_model_sources": [
+      "rtl/fakeram45_2048x39.v"
+    ],
+    "technology": [
+      "tech.lef",
+      "cells.lef",
+      "permutation.lef",
+      "cells.lib",
+      "permutation.lib",
+      "setRC.tcl",
+      "rcx_patterns.rules",
+      "make_tracks.tcl",
+      "pdn.tcl",
+      "tapcell.tcl"
+    ],
+    "timing_constraints": [
+      "constraints.sdc"
+    ],
+    "workload": [
+      "workload/README.md",
+      "workload/check.sv",
+      "workload/example.json",
+      "workload/expected.hex",
+      "workload/input.hex",
+      "workload/replay.py",
+      "workload/vectors.py"
+    ]
+  },
+  "objective": "power",
+  "operating_point": {
+    "target_period_fs": 10000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "i_clk",
+  "schema_version": 2,
+  "top": "fftmain"
+}

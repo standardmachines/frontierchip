@@ -1,0 +1,15 @@
+{
+  "rtl": "src_v/*.v",
+  "testbench": "check.sv",
+  "units": 1024,
+  "unit": "pixel",
+  "expected_lines": [
+    "grayscale JPEG: 1024 checked RGB pixels",
+    "4:4:4 JPEG: 1024 checked RGB pixels",
+    "4:2:0 JPEG: 1024 checked RGB pixels"
+  ],
+  "compile_flags": [
+    "-DRTL"
+  ],
+  "roms": []
+}

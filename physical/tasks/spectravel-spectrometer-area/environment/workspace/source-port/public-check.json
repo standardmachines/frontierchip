@@ -1,0 +1,6 @@
+{
+  "argv": ["python3", "workload/replay.py"],
+  "entrypoint": "workload/replay.py",
+  "instructions": "PUBLIC-CHECK.md",
+  "expected_lines": ["SPECTRAVEL rtl PASS 128", "SPECTRAVEL mapped PASS 128"]
+}

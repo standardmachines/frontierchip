@@ -1,0 +1,76 @@
+{
+  "clocks": [
+    "clk_i"
+  ],
+  "defines": [],
+  "dream_design": "floo-axi-mesh",
+  "dream_platform": "nangate45",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "geometry/fixed.def"
+  ],
+  "lefs": [
+    "technology/tech.lef",
+    "technology/cells.lef"
+  ],
+  "libs": [
+    "technology/cells.lib"
+  ],
+  "macro_libs": [],
+  "mapped_netlist": "mapped/mesh.v",
+  "movable_macros": [],
+  "objective": "area",
+  "points": [
+    {
+      "clock_periods_ps": {},
+      "period_ps": 2000,
+      "sdc": "closure-clocks/2000000fs.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "technology/rcx_patterns.rules",
+  "resets": {
+    "rst_ni": 0
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "top": "floo_axi_mesh_noc",
+  "workloads": [
+    {
+      "asset_dirs": [
+        "reference/FlooNoC/hw/include",
+        "reference/axi/include",
+        "reference/common_cells/include"
+      ],
+      "assets": [
+        "reference/FlooNoC/hw/floo_pkg.sv",
+        "reference/axi/src/axi_pkg.sv",
+        "reference/common_cells/src/cc_pkg.sv",
+        "reference/generated/floo_axi_mesh_noc_pkg.sv",
+        "workload/distributions.sv",
+        "workload/traffic.sv"
+      ],
+      "completion": {
+        "reads": 822,
+        "writes": 822
+      },
+      "cycles": 40000,
+      "driver": "command",
+      "expect": [
+        "PASS FlooNoC mesh completed 822 AXI writes and 822 ordered AXI reads"
+      ],
+      "program": "judge/judge_workload.py",
+      "runner": "python3",
+      "seed": 17,
+      "trace_format": "vcd",
+      "units": 822,
+      "vcd_scope": "tb/dut"
+    }
+  ]
+}

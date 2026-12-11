@@ -1,0 +1,11 @@
+{
+  "design": "bc10",
+  "cycles": 4000,
+  "completion": {
+    "unit": "tagged_cache_request",
+    "reads": 20,
+    "writebacks": 10,
+    "amo_add": 1,
+    "units": 35
+  }
+}

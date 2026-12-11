@@ -1,0 +1,24 @@
+read_slang -j1 --top ChipTop --single-unit -f files.f
+hierarchy -check -top ChipTop
+synth -top ChipTop -flatten -noabc
+select -assert-count 149 t:fakeram45_1024x32
+select -assert-count 64 t:fakeram45_512x64
+select -assert-count 24 t:fakeram45_64x28
+select -assert-count 24 t:fakeram45_64x32
+techmap -map cells_latch.v -map output_enable_map.v
+dfflibmap -liberty cells.lib
+abc -liberty cells.lib
+hilomap -singleton -hicell LOGIC1_X1 Z -locell LOGIC0_X1 Z
+splitnets
+clean -purge
+read_liberty -lib cells.lib
+read_liberty -lib sram/fakeram45_1024x32.lib
+read_liberty -lib sram/fakeram45_512x64.lib
+read_liberty -lib sram/fakeram45_64x28.lib
+read_liberty -lib sram/fakeram45_64x32.lib
+select -assert-count 149 t:fakeram45_1024x32
+select -assert-count 64 t:fakeram45_512x64
+select -assert-count 24 t:fakeram45_64x28
+select -assert-count 24 t:fakeram45_64x32
+check -assert -mapped
+write_verilog -noattr -noexpr -nohex -nodec logic.v

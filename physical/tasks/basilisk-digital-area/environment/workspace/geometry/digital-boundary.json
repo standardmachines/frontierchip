@@ -1,0 +1,2381 @@
+{
+  "area_nm2": 25386553180800,
+  "corners_nm": [
+    0,
+    0,
+    5429280,
+    4675860
+  ],
+  "original_core_bbox_nm": [
+    400320,
+    400680,
+    5829600,
+    5076540
+  ],
+  "original_module": "iguana_soc",
+  "original_wrapper": "iguana_chip",
+  "pins": {
+    "boot_mode_i[0]": {
+      "box_nm": [
+        0,
+        518180,
+        750,
+        518380
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "boot_mode_0_i",
+          "pad": "pad_boot_mode_0",
+          "side": "WEST",
+          "slot_offset_nm": 890000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "boot_mode_i[1]": {
+      "box_nm": [
+        781820,
+        0,
+        782020,
+        750
+      ],
+      "direction": "input",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "boot_mode_1_i",
+          "pad": "pad_boot_mode_1",
+          "side": "SOUTH",
+          "slot_offset_nm": 1153000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "clk_i": {
+      "box_nm": [
+        1885820,
+        0,
+        1886020,
+        750
+      ],
+      "direction": "input",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "clk_i",
+          "pad": "pad_clk",
+          "side": "SOUTH",
+          "slot_offset_nm": 2257000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "gpio_en_o[0]": {
+      "box_nm": [
+        5428530,
+        3249860,
+        5429280,
+        3250060
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_0_io",
+          "pad": "pad_gpio_0",
+          "side": "EAST",
+          "slot_offset_nm": 3620000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "gpio_en_o[10]": {
+      "box_nm": [
+        3819740,
+        0,
+        3819940,
+        750
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "gpio_10_io",
+          "pad": "pad_gpio_10",
+          "side": "SOUTH",
+          "slot_offset_nm": 4189000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "gpio_en_o[11]": {
+      "box_nm": [
+        3681500,
+        0,
+        3681700,
+        750
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "gpio_11_io",
+          "pad": "pad_gpio_11",
+          "side": "SOUTH",
+          "slot_offset_nm": 4051000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "gpio_en_o[1]": {
+      "box_nm": [
+        5428530,
+        3380060,
+        5429280,
+        3380260
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_1_io",
+          "pad": "pad_gpio_1",
+          "side": "EAST",
+          "slot_offset_nm": 3750000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "gpio_en_o[2]": {
+      "box_nm": [
+        5428530,
+        3510260,
+        5429280,
+        3510460
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_2_io",
+          "pad": "pad_gpio_2",
+          "side": "EAST",
+          "slot_offset_nm": 3880000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "gpio_en_o[3]": {
+      "box_nm": [
+        5428530,
+        3640040,
+        5429280,
+        3640240
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_3_io",
+          "pad": "pad_gpio_3",
+          "side": "EAST",
+          "slot_offset_nm": 4010000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "gpio_en_o[4]": {
+      "box_nm": [
+        5428530,
+        3770240,
+        5429280,
+        3770440
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_4_io",
+          "pad": "pad_gpio_4",
+          "side": "EAST",
+          "slot_offset_nm": 4140000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "gpio_en_o[5]": {
+      "box_nm": [
+        5428530,
+        3900020,
+        5429280,
+        3900220
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_5_io",
+          "pad": "pad_gpio_5",
+          "side": "EAST",
+          "slot_offset_nm": 4270000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "gpio_en_o[6]": {
+      "box_nm": [
+        5428530,
+        4030220,
+        5429280,
+        4030420
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_6_io",
+          "pad": "pad_gpio_6",
+          "side": "EAST",
+          "slot_offset_nm": 4400000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "gpio_en_o[7]": {
+      "box_nm": [
+        5428530,
+        4160000,
+        5429280,
+        4160200
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_7_io",
+          "pad": "pad_gpio_7",
+          "side": "EAST",
+          "slot_offset_nm": 4530000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "gpio_en_o[8]": {
+      "box_nm": [
+        4095740,
+        0,
+        4095940,
+        750
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "gpio_8_io",
+          "pad": "pad_gpio_8",
+          "side": "SOUTH",
+          "slot_offset_nm": 4465000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "gpio_en_o[9]": {
+      "box_nm": [
+        3957500,
+        0,
+        3957700,
+        750
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "gpio_9_io",
+          "pad": "pad_gpio_9",
+          "side": "SOUTH",
+          "slot_offset_nm": 4327000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "gpio_i[0]": {
+      "box_nm": [
+        5428530,
+        3248180,
+        5429280,
+        3248380
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_0_io",
+          "pad": "pad_gpio_0",
+          "side": "EAST",
+          "slot_offset_nm": 3620000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "gpio_i[10]": {
+      "box_nm": [
+        3817820,
+        0,
+        3818020,
+        750
+      ],
+      "direction": "input",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "gpio_10_io",
+          "pad": "pad_gpio_10",
+          "side": "SOUTH",
+          "slot_offset_nm": 4189000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "gpio_i[11]": {
+      "box_nm": [
+        3679580,
+        0,
+        3679780,
+        750
+      ],
+      "direction": "input",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "gpio_11_io",
+          "pad": "pad_gpio_11",
+          "side": "SOUTH",
+          "slot_offset_nm": 4051000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "gpio_i[1]": {
+      "box_nm": [
+        5428530,
+        3378380,
+        5429280,
+        3378580
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_1_io",
+          "pad": "pad_gpio_1",
+          "side": "EAST",
+          "slot_offset_nm": 3750000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "gpio_i[2]": {
+      "box_nm": [
+        5428530,
+        3508580,
+        5429280,
+        3508780
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_2_io",
+          "pad": "pad_gpio_2",
+          "side": "EAST",
+          "slot_offset_nm": 3880000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "gpio_i[3]": {
+      "box_nm": [
+        5428530,
+        3638360,
+        5429280,
+        3638560
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_3_io",
+          "pad": "pad_gpio_3",
+          "side": "EAST",
+          "slot_offset_nm": 4010000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "gpio_i[4]": {
+      "box_nm": [
+        5428530,
+        3768560,
+        5429280,
+        3768760
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_4_io",
+          "pad": "pad_gpio_4",
+          "side": "EAST",
+          "slot_offset_nm": 4140000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "gpio_i[5]": {
+      "box_nm": [
+        5428530,
+        3898340,
+        5429280,
+        3898540
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_5_io",
+          "pad": "pad_gpio_5",
+          "side": "EAST",
+          "slot_offset_nm": 4270000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "gpio_i[6]": {
+      "box_nm": [
+        5428530,
+        4028540,
+        5429280,
+        4028740
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_6_io",
+          "pad": "pad_gpio_6",
+          "side": "EAST",
+          "slot_offset_nm": 4400000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "gpio_i[7]": {
+      "box_nm": [
+        5428530,
+        4158320,
+        5429280,
+        4158520
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_7_io",
+          "pad": "pad_gpio_7",
+          "side": "EAST",
+          "slot_offset_nm": 4530000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "gpio_i[8]": {
+      "box_nm": [
+        4093820,
+        0,
+        4094020,
+        750
+      ],
+      "direction": "input",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "gpio_8_io",
+          "pad": "pad_gpio_8",
+          "side": "SOUTH",
+          "slot_offset_nm": 4465000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "gpio_i[9]": {
+      "box_nm": [
+        3955580,
+        0,
+        3955780,
+        750
+      ],
+      "direction": "input",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "gpio_9_io",
+          "pad": "pad_gpio_9",
+          "side": "SOUTH",
+          "slot_offset_nm": 4327000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "gpio_o[0]": {
+      "box_nm": [
+        5428530,
+        3249020,
+        5429280,
+        3249220
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_0_io",
+          "pad": "pad_gpio_0",
+          "side": "EAST",
+          "slot_offset_nm": 3620000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "gpio_o[10]": {
+      "box_nm": [
+        3818780,
+        0,
+        3818980,
+        750
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "gpio_10_io",
+          "pad": "pad_gpio_10",
+          "side": "SOUTH",
+          "slot_offset_nm": 4189000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "gpio_o[11]": {
+      "box_nm": [
+        3680540,
+        0,
+        3680740,
+        750
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "gpio_11_io",
+          "pad": "pad_gpio_11",
+          "side": "SOUTH",
+          "slot_offset_nm": 4051000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "gpio_o[1]": {
+      "box_nm": [
+        5428530,
+        3379220,
+        5429280,
+        3379420
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_1_io",
+          "pad": "pad_gpio_1",
+          "side": "EAST",
+          "slot_offset_nm": 3750000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "gpio_o[2]": {
+      "box_nm": [
+        5428530,
+        3509420,
+        5429280,
+        3509620
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_2_io",
+          "pad": "pad_gpio_2",
+          "side": "EAST",
+          "slot_offset_nm": 3880000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "gpio_o[3]": {
+      "box_nm": [
+        5428530,
+        3639200,
+        5429280,
+        3639400
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_3_io",
+          "pad": "pad_gpio_3",
+          "side": "EAST",
+          "slot_offset_nm": 4010000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "gpio_o[4]": {
+      "box_nm": [
+        5428530,
+        3769400,
+        5429280,
+        3769600
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_4_io",
+          "pad": "pad_gpio_4",
+          "side": "EAST",
+          "slot_offset_nm": 4140000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "gpio_o[5]": {
+      "box_nm": [
+        5428530,
+        3899180,
+        5429280,
+        3899380
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_5_io",
+          "pad": "pad_gpio_5",
+          "side": "EAST",
+          "slot_offset_nm": 4270000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "gpio_o[6]": {
+      "box_nm": [
+        5428530,
+        4029380,
+        5429280,
+        4029580
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_6_io",
+          "pad": "pad_gpio_6",
+          "side": "EAST",
+          "slot_offset_nm": 4400000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "gpio_o[7]": {
+      "box_nm": [
+        5428530,
+        4159160,
+        5429280,
+        4159360
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "gpio_7_io",
+          "pad": "pad_gpio_7",
+          "side": "EAST",
+          "slot_offset_nm": 4530000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "gpio_o[8]": {
+      "box_nm": [
+        4094780,
+        0,
+        4094980,
+        750
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "gpio_8_io",
+          "pad": "pad_gpio_8",
+          "side": "SOUTH",
+          "slot_offset_nm": 4465000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "gpio_o[9]": {
+      "box_nm": [
+        3956540,
+        0,
+        3956740,
+        750
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "gpio_9_io",
+          "pad": "pad_gpio_9",
+          "side": "SOUTH",
+          "slot_offset_nm": 4327000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "hyper_ck_no": {
+      "box_nm": [
+        0,
+        1299380,
+        750,
+        1299580
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_ck_no",
+          "pad": "pad_hyper_ck_n",
+          "side": "WEST",
+          "slot_offset_nm": 1670000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "hyper_ck_o": {
+      "box_nm": [
+        0,
+        1429160,
+        750,
+        1429360
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_ck_o",
+          "pad": "pad_hyper_ck",
+          "side": "WEST",
+          "slot_offset_nm": 1800000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "hyper_cs_no[0]": {
+      "box_nm": [
+        0,
+        1169180,
+        750,
+        1169380
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_cs_0_no",
+          "pad": "pad_hyper_cs_0_n",
+          "side": "WEST",
+          "slot_offset_nm": 1540000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "hyper_cs_no[1]": {
+      "box_nm": [
+        0,
+        1039400,
+        750,
+        1039600
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_cs_1_no",
+          "pad": "pad_hyper_cs_1_n",
+          "side": "WEST",
+          "slot_offset_nm": 1410000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "hyper_dq_i[0]": {
+      "box_nm": [
+        0,
+        3638360,
+        750,
+        3638560
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_0_io",
+          "pad": "pad_hyper_dq_0",
+          "side": "WEST",
+          "slot_offset_nm": 4010000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "hyper_dq_i[1]": {
+      "box_nm": [
+        0,
+        3248180,
+        750,
+        3248380
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_1_io",
+          "pad": "pad_hyper_dq_1",
+          "side": "WEST",
+          "slot_offset_nm": 3620000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "hyper_dq_i[2]": {
+      "box_nm": [
+        0,
+        3898340,
+        750,
+        3898540
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_2_io",
+          "pad": "pad_hyper_dq_2",
+          "side": "WEST",
+          "slot_offset_nm": 4270000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "hyper_dq_i[3]": {
+      "box_nm": [
+        0,
+        4028540,
+        750,
+        4028740
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_3_io",
+          "pad": "pad_hyper_dq_3",
+          "side": "WEST",
+          "slot_offset_nm": 4400000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "hyper_dq_i[4]": {
+      "box_nm": [
+        0,
+        4158320,
+        750,
+        4158520
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_4_io",
+          "pad": "pad_hyper_dq_4",
+          "side": "WEST",
+          "slot_offset_nm": 4530000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "hyper_dq_i[5]": {
+      "box_nm": [
+        0,
+        3768560,
+        750,
+        3768760
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_5_io",
+          "pad": "pad_hyper_dq_5",
+          "side": "WEST",
+          "slot_offset_nm": 4140000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "hyper_dq_i[6]": {
+      "box_nm": [
+        0,
+        3508580,
+        750,
+        3508780
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_6_io",
+          "pad": "pad_hyper_dq_6",
+          "side": "WEST",
+          "slot_offset_nm": 3880000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "hyper_dq_i[7]": {
+      "box_nm": [
+        0,
+        3378380,
+        750,
+        3378580
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_7_io",
+          "pad": "pad_hyper_dq_7",
+          "side": "WEST",
+          "slot_offset_nm": 3750000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "hyper_dq_o[0]": {
+      "box_nm": [
+        0,
+        3639200,
+        750,
+        3639400
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_0_io",
+          "pad": "pad_hyper_dq_0",
+          "side": "WEST",
+          "slot_offset_nm": 4010000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "hyper_dq_o[1]": {
+      "box_nm": [
+        0,
+        3249020,
+        750,
+        3249220
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_1_io",
+          "pad": "pad_hyper_dq_1",
+          "side": "WEST",
+          "slot_offset_nm": 3620000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "hyper_dq_o[2]": {
+      "box_nm": [
+        0,
+        3899180,
+        750,
+        3899380
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_2_io",
+          "pad": "pad_hyper_dq_2",
+          "side": "WEST",
+          "slot_offset_nm": 4270000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "hyper_dq_o[3]": {
+      "box_nm": [
+        0,
+        4029380,
+        750,
+        4029580
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_3_io",
+          "pad": "pad_hyper_dq_3",
+          "side": "WEST",
+          "slot_offset_nm": 4400000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "hyper_dq_o[4]": {
+      "box_nm": [
+        0,
+        4159160,
+        750,
+        4159360
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_4_io",
+          "pad": "pad_hyper_dq_4",
+          "side": "WEST",
+          "slot_offset_nm": 4530000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "hyper_dq_o[5]": {
+      "box_nm": [
+        0,
+        3769400,
+        750,
+        3769600
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_5_io",
+          "pad": "pad_hyper_dq_5",
+          "side": "WEST",
+          "slot_offset_nm": 4140000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "hyper_dq_o[6]": {
+      "box_nm": [
+        0,
+        3509420,
+        750,
+        3509620
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_6_io",
+          "pad": "pad_hyper_dq_6",
+          "side": "WEST",
+          "slot_offset_nm": 3880000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "hyper_dq_o[7]": {
+      "box_nm": [
+        0,
+        3379220,
+        750,
+        3379420
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_7_io",
+          "pad": "pad_hyper_dq_7",
+          "side": "WEST",
+          "slot_offset_nm": 3750000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "hyper_dq_oe_o": {
+      "box_nm": [
+        0,
+        3705140,
+        750,
+        3705340
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_dq_0_io",
+          "pad": "pad_hyper_dq_0",
+          "side": "WEST",
+          "slot_offset_nm": 4010000,
+          "terminal": "oe_i"
+        },
+        {
+          "package_pin": "hyper_dq_1_io",
+          "pad": "pad_hyper_dq_1",
+          "side": "WEST",
+          "slot_offset_nm": 3620000,
+          "terminal": "oe_i"
+        },
+        {
+          "package_pin": "hyper_dq_2_io",
+          "pad": "pad_hyper_dq_2",
+          "side": "WEST",
+          "slot_offset_nm": 4270000,
+          "terminal": "oe_i"
+        },
+        {
+          "package_pin": "hyper_dq_3_io",
+          "pad": "pad_hyper_dq_3",
+          "side": "WEST",
+          "slot_offset_nm": 4400000,
+          "terminal": "oe_i"
+        },
+        {
+          "package_pin": "hyper_dq_4_io",
+          "pad": "pad_hyper_dq_4",
+          "side": "WEST",
+          "slot_offset_nm": 4530000,
+          "terminal": "oe_i"
+        },
+        {
+          "package_pin": "hyper_dq_5_io",
+          "pad": "pad_hyper_dq_5",
+          "side": "WEST",
+          "slot_offset_nm": 4140000,
+          "terminal": "oe_i"
+        },
+        {
+          "package_pin": "hyper_dq_6_io",
+          "pad": "pad_hyper_dq_6",
+          "side": "WEST",
+          "slot_offset_nm": 3880000,
+          "terminal": "oe_i"
+        },
+        {
+          "package_pin": "hyper_dq_7_io",
+          "pad": "pad_hyper_dq_7",
+          "side": "WEST",
+          "slot_offset_nm": 3750000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "hyper_reset_no": {
+      "box_nm": [
+        0,
+        909200,
+        750,
+        909400
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_reset_no",
+          "pad": "pad_hyper_reset_n",
+          "side": "WEST",
+          "slot_offset_nm": 1280000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "hyper_rwds_i": {
+      "box_nm": [
+        0,
+        3118400,
+        750,
+        3118600
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_rwds_io",
+          "pad": "pad_hyper_rwds",
+          "side": "WEST",
+          "slot_offset_nm": 3490000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "hyper_rwds_o": {
+      "box_nm": [
+        0,
+        3119240,
+        750,
+        3119440
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_rwds_io",
+          "pad": "pad_hyper_rwds",
+          "side": "WEST",
+          "slot_offset_nm": 3490000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "hyper_rwds_oe_o": {
+      "box_nm": [
+        0,
+        3120080,
+        750,
+        3120280
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "hyper_rwds_io",
+          "pad": "pad_hyper_rwds",
+          "side": "WEST",
+          "slot_offset_nm": 3490000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "i2c_scl_en_o": {
+      "box_nm": [
+        0,
+        780260,
+        750,
+        780460
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "i2c_scl_io",
+          "pad": "pad_i2c_scl",
+          "side": "WEST",
+          "slot_offset_nm": 1150000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "i2c_scl_i": {
+      "box_nm": [
+        0,
+        778580,
+        750,
+        778780
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "i2c_scl_io",
+          "pad": "pad_i2c_scl",
+          "side": "WEST",
+          "slot_offset_nm": 1150000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "i2c_scl_o": {
+      "box_nm": [
+        0,
+        779420,
+        750,
+        779620
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "i2c_scl_io",
+          "pad": "pad_i2c_scl",
+          "side": "WEST",
+          "slot_offset_nm": 1150000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "i2c_sda_en_o": {
+      "box_nm": [
+        0,
+        650060,
+        750,
+        650260
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "i2c_sda_io",
+          "pad": "pad_i2c_sda",
+          "side": "WEST",
+          "slot_offset_nm": 1020000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "i2c_sda_i": {
+      "box_nm": [
+        0,
+        648380,
+        750,
+        648580
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "i2c_sda_io",
+          "pad": "pad_i2c_sda",
+          "side": "WEST",
+          "slot_offset_nm": 1020000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "i2c_sda_o": {
+      "box_nm": [
+        0,
+        649220,
+        750,
+        649420
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "i2c_sda_io",
+          "pad": "pad_i2c_sda",
+          "side": "WEST",
+          "slot_offset_nm": 1020000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "jtag_tck_i": {
+      "box_nm": [
+        1333820,
+        0,
+        1334020,
+        750
+      ],
+      "direction": "input",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "jtag_tck_i",
+          "pad": "pad_jtag_tck",
+          "side": "SOUTH",
+          "slot_offset_nm": 1705000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "jtag_tdi_i": {
+      "box_nm": [
+        1057820,
+        0,
+        1058020,
+        750
+      ],
+      "direction": "input",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "jtag_tdi_i",
+          "pad": "pad_jtag_tdi",
+          "side": "SOUTH",
+          "slot_offset_nm": 1429000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "jtag_tdo_o": {
+      "box_nm": [
+        920540,
+        0,
+        920740,
+        750
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "jtag_tdo_o",
+          "pad": "pad_jtag_tdo",
+          "side": "SOUTH",
+          "slot_offset_nm": 1291000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "jtag_tdo_oe_o": {
+      "box_nm": [
+        921500,
+        0,
+        921700,
+        750
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "jtag_tdo_o",
+          "pad": "pad_jtag_tdo",
+          "side": "SOUTH",
+          "slot_offset_nm": 1291000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "jtag_tms_i": {
+      "box_nm": [
+        1195580,
+        0,
+        1195780,
+        750
+      ],
+      "direction": "input",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "jtag_tms_i",
+          "pad": "pad_jtag_tms",
+          "side": "SOUTH",
+          "slot_offset_nm": 1567000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "jtag_trst_ni": {
+      "box_nm": [
+        1471580,
+        0,
+        1471780,
+        750
+      ],
+      "direction": "input",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "jtag_trst_ni",
+          "pad": "pad_jtag_trst_n",
+          "side": "SOUTH",
+          "slot_offset_nm": 1843000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "rst_ni": {
+      "box_nm": [
+        1747580,
+        0,
+        1747780,
+        750
+      ],
+      "direction": "input",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "rst_ni",
+          "pad": "pad_rst_n",
+          "side": "SOUTH",
+          "slot_offset_nm": 2119000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "rtc_i": {
+      "box_nm": [
+        1609820,
+        0,
+        1610020,
+        750
+      ],
+      "direction": "input",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "rtc_i",
+          "pad": "pad_rtc",
+          "side": "SOUTH",
+          "slot_offset_nm": 1981000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "slink_i[0]": {
+      "box_nm": [
+        5428530,
+        778580,
+        5429280,
+        778780
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "slink_0_i",
+          "pad": "pad_slink_0_i",
+          "side": "EAST",
+          "slot_offset_nm": 1150000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "slink_i[1]": {
+      "box_nm": [
+        5428530,
+        908360,
+        5429280,
+        908560
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "slink_1_i",
+          "pad": "pad_slink_1_i",
+          "side": "EAST",
+          "slot_offset_nm": 1280000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "slink_i[2]": {
+      "box_nm": [
+        5428530,
+        1038560,
+        5429280,
+        1038760
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "slink_2_i",
+          "pad": "pad_slink_2_i",
+          "side": "EAST",
+          "slot_offset_nm": 1410000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "slink_i[3]": {
+      "box_nm": [
+        5428530,
+        1168340,
+        5429280,
+        1168540
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "slink_3_i",
+          "pad": "pad_slink_3_i",
+          "side": "EAST",
+          "slot_offset_nm": 1540000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "slink_o[0]": {
+      "box_nm": [
+        4232540,
+        0,
+        4232740,
+        750
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "slink_0_o",
+          "pad": "pad_slink_0_o",
+          "side": "SOUTH",
+          "slot_offset_nm": 4603000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "slink_o[1]": {
+      "box_nm": [
+        4370780,
+        0,
+        4370980,
+        750
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "slink_1_o",
+          "pad": "pad_slink_1_o",
+          "side": "SOUTH",
+          "slot_offset_nm": 4741000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "slink_o[2]": {
+      "box_nm": [
+        4508540,
+        0,
+        4508740,
+        750
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "slink_2_o",
+          "pad": "pad_slink_2_o",
+          "side": "SOUTH",
+          "slot_offset_nm": 4879000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "slink_o[3]": {
+      "box_nm": [
+        4646780,
+        0,
+        4646980,
+        750
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "slink_3_o",
+          "pad": "pad_slink_3_o",
+          "side": "SOUTH",
+          "slot_offset_nm": 5017000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "slink_rcv_clk_i": {
+      "box_nm": [
+        5428530,
+        648380,
+        5429280,
+        648580
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "slink_clk_i",
+          "pad": "pad_slink_clk_i",
+          "side": "EAST",
+          "slot_offset_nm": 1020000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "slink_rcv_clk_o": {
+      "box_nm": [
+        5428530,
+        519020,
+        5429280,
+        519220
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "slink_clk_o",
+          "pad": "pad_slink_clk_o",
+          "side": "EAST",
+          "slot_offset_nm": 890000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "spih_csb_en_o[0]": {
+      "box_nm": [
+        3957500,
+        4675110,
+        3957700,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_csb_0_o",
+          "pad": "pad_spih_csb_0",
+          "side": "NORTH",
+          "slot_offset_nm": 4327000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "spih_csb_en_o[1]": {
+      "box_nm": [
+        3819740,
+        4675110,
+        3819940,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_csb_1_o",
+          "pad": "pad_spih_csb_1",
+          "side": "NORTH",
+          "slot_offset_nm": 4189000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "spih_csb_o[0]": {
+      "box_nm": [
+        3956540,
+        4675110,
+        3956740,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_csb_0_o",
+          "pad": "pad_spih_csb_0",
+          "side": "NORTH",
+          "slot_offset_nm": 4327000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "spih_csb_o[1]": {
+      "box_nm": [
+        3818780,
+        4675110,
+        3818980,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_csb_1_o",
+          "pad": "pad_spih_csb_1",
+          "side": "NORTH",
+          "slot_offset_nm": 4189000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "spih_sck_en_o": {
+      "box_nm": [
+        4095740,
+        4675110,
+        4095940,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_sck_o",
+          "pad": "pad_spih_sck",
+          "side": "NORTH",
+          "slot_offset_nm": 4465000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "spih_sck_o": {
+      "box_nm": [
+        4094780,
+        4675110,
+        4094980,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_sck_o",
+          "pad": "pad_spih_sck",
+          "side": "NORTH",
+          "slot_offset_nm": 4465000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "spih_sd_en_o[0]": {
+      "box_nm": [
+        4647740,
+        4675110,
+        4647940,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_sd_0_io",
+          "pad": "pad_spih_sd_0",
+          "side": "NORTH",
+          "slot_offset_nm": 5017000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "spih_sd_en_o[1]": {
+      "box_nm": [
+        4509500,
+        4675110,
+        4509700,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_sd_1_io",
+          "pad": "pad_spih_sd_1",
+          "side": "NORTH",
+          "slot_offset_nm": 4879000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "spih_sd_en_o[2]": {
+      "box_nm": [
+        4371740,
+        4675110,
+        4371940,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_sd_2_io",
+          "pad": "pad_spih_sd_2",
+          "side": "NORTH",
+          "slot_offset_nm": 4741000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "spih_sd_en_o[3]": {
+      "box_nm": [
+        4233500,
+        4675110,
+        4233700,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_sd_3_io",
+          "pad": "pad_spih_sd_3",
+          "side": "NORTH",
+          "slot_offset_nm": 4603000,
+          "terminal": "oe_i"
+        }
+      ]
+    },
+    "spih_sd_i[0]": {
+      "box_nm": [
+        4645820,
+        4675110,
+        4646020,
+        4675860
+      ],
+      "direction": "input",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_sd_0_io",
+          "pad": "pad_spih_sd_0",
+          "side": "NORTH",
+          "slot_offset_nm": 5017000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "spih_sd_i[1]": {
+      "box_nm": [
+        4507580,
+        4675110,
+        4507780,
+        4675860
+      ],
+      "direction": "input",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_sd_1_io",
+          "pad": "pad_spih_sd_1",
+          "side": "NORTH",
+          "slot_offset_nm": 4879000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "spih_sd_i[2]": {
+      "box_nm": [
+        4369820,
+        4675110,
+        4370020,
+        4675860
+      ],
+      "direction": "input",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_sd_2_io",
+          "pad": "pad_spih_sd_2",
+          "side": "NORTH",
+          "slot_offset_nm": 4741000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "spih_sd_i[3]": {
+      "box_nm": [
+        4231580,
+        4675110,
+        4231780,
+        4675860
+      ],
+      "direction": "input",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_sd_3_io",
+          "pad": "pad_spih_sd_3",
+          "side": "NORTH",
+          "slot_offset_nm": 4603000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "spih_sd_o[0]": {
+      "box_nm": [
+        4646780,
+        4675110,
+        4646980,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_sd_0_io",
+          "pad": "pad_spih_sd_0",
+          "side": "NORTH",
+          "slot_offset_nm": 5017000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "spih_sd_o[1]": {
+      "box_nm": [
+        4508540,
+        4675110,
+        4508740,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_sd_1_io",
+          "pad": "pad_spih_sd_1",
+          "side": "NORTH",
+          "slot_offset_nm": 4879000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "spih_sd_o[2]": {
+      "box_nm": [
+        4370780,
+        4675110,
+        4370980,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_sd_2_io",
+          "pad": "pad_spih_sd_2",
+          "side": "NORTH",
+          "slot_offset_nm": 4741000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "spih_sd_o[3]": {
+      "box_nm": [
+        4232540,
+        4675110,
+        4232740,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "spih_sd_3_io",
+          "pad": "pad_spih_sd_3",
+          "side": "NORTH",
+          "slot_offset_nm": 4603000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "uart_rx_i": {
+      "box_nm": [
+        5428530,
+        1298540,
+        5429280,
+        1298740
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "uart_rx_i",
+          "pad": "pad_uart_rx",
+          "side": "EAST",
+          "slot_offset_nm": 1670000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "uart_tx_o": {
+      "box_nm": [
+        5428530,
+        1429160,
+        5429280,
+        1429360
+      ],
+      "direction": "output",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "uart_tx_o",
+          "pad": "pad_uart_tx",
+          "side": "EAST",
+          "slot_offset_nm": 1800000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "usb_clk_i": {
+      "box_nm": [
+        5428530,
+        1558520,
+        5429280,
+        1558720
+      ],
+      "direction": "input",
+      "layer": "Metal3",
+      "originals": [
+        {
+          "package_pin": "usb_clk_i",
+          "pad": "pad_usb_clk",
+          "side": "EAST",
+          "slot_offset_nm": 1930000,
+          "terminal": "d_o"
+        }
+      ]
+    },
+    "vga_blue_o[0]": {
+      "box_nm": [
+        782780,
+        4675110,
+        782980,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "vga_blue_0_o",
+          "pad": "pad_vga_blue_0",
+          "side": "NORTH",
+          "slot_offset_nm": 1153000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "vga_blue_o[1]": {
+      "box_nm": [
+        920540,
+        4675110,
+        920740,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "vga_blue_1_o",
+          "pad": "pad_vga_blue_1",
+          "side": "NORTH",
+          "slot_offset_nm": 1291000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "vga_green_o[0]": {
+      "box_nm": [
+        1058780,
+        4675110,
+        1058980,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "vga_green_0_o",
+          "pad": "pad_vga_green_0",
+          "side": "NORTH",
+          "slot_offset_nm": 1429000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "vga_green_o[1]": {
+      "box_nm": [
+        1196540,
+        4675110,
+        1196740,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "vga_green_1_o",
+          "pad": "pad_vga_green_1",
+          "side": "NORTH",
+          "slot_offset_nm": 1567000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "vga_green_o[2]": {
+      "box_nm": [
+        1334780,
+        4675110,
+        1334980,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "vga_green_2_o",
+          "pad": "pad_vga_green_2",
+          "side": "NORTH",
+          "slot_offset_nm": 1705000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "vga_hsync_o": {
+      "box_nm": [
+        3542780,
+        4675110,
+        3542980,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "vga_hsync_o",
+          "pad": "pad_vga_hsync",
+          "side": "NORTH",
+          "slot_offset_nm": 3913000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "vga_red_o[0]": {
+      "box_nm": [
+        1472540,
+        4675110,
+        1472740,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "vga_red_0_o",
+          "pad": "pad_vga_red_0",
+          "side": "NORTH",
+          "slot_offset_nm": 1843000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "vga_red_o[1]": {
+      "box_nm": [
+        1610780,
+        4675110,
+        1610980,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "vga_red_1_o",
+          "pad": "pad_vga_red_1",
+          "side": "NORTH",
+          "slot_offset_nm": 1981000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "vga_red_o[2]": {
+      "box_nm": [
+        1748540,
+        4675110,
+        1748740,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "vga_red_2_o",
+          "pad": "pad_vga_red_2",
+          "side": "NORTH",
+          "slot_offset_nm": 2119000,
+          "terminal": "d_i"
+        }
+      ]
+    },
+    "vga_vsync_o": {
+      "box_nm": [
+        3680540,
+        4675110,
+        3680740,
+        4675860
+      ],
+      "direction": "output",
+      "layer": "Metal2",
+      "originals": [
+        {
+          "package_pin": "vga_vsync_o",
+          "pad": "pad_vga_vsync",
+          "side": "NORTH",
+          "slot_offset_nm": 4051000,
+          "terminal": "d_i"
+        }
+      ]
+    }
+  },
+  "source": {
+    "cells": {
+      "git_blob": "4dd096a420edb5c52575e46f63bb1d2354feae49",
+      "path": "flow/platforms/ihp-sg13g2/lef/sg13g2_stdcell.lef",
+      "revision": "bc334a4aa4093a61080a56f4eb50087bd185dd23",
+      "sha256": "c7575039af0b124e1834c407bfb9ac7a2db576d1e3533d98474dad3fbc2af589",
+      "size": 188966
+    },
+    "chip": {
+      "git_blob": "6cbb5bd0f76c7397fb4d06bff6a560260baf51b1",
+      "path": "hw/iguana_chip.sv",
+      "revision": "560f00f1c14a7f2f22861df6bb4816eacf7f2e7e",
+      "sha256": "e3d4c3eea8c7699684870d1b2a7b78d0e2360929a084d38d1dedbd4233dadbc9",
+      "size": 18238
+    },
+    "core": {
+      "git_blob": "5af730691204bcdff803c1ffa7e6f617d20ad8e1",
+      "path": "hw/iguana_soc.sv",
+      "revision": "560f00f1c14a7f2f22861df6bb4816eacf7f2e7e",
+      "sha256": "f46707b4b39415619f349f881278a4abd5d3990214250ab45a9a1b9b88e2a33e",
+      "size": 10063
+    },
+    "floor": {
+      "git_blob": "3a642698fe6caee484a25563ae778c99ca35fae1",
+      "path": "target/ihp13/openroad/scripts/floorplan_ring_2way.tcl",
+      "revision": "560f00f1c14a7f2f22861df6bb4816eacf7f2e7e",
+      "sha256": "4742a89fe11a1479a7c2e2c220c4ac4e8b949e5461f016e7cf0ab4fc975723fb",
+      "size": 14859
+    },
+    "liberty": {
+      "git_blob": "9654b7cb685cf7d376b9842089ea2903540448e8",
+      "path": "flow/platforms/ihp-sg13g2/lib/sg13g2_stdcell_typ_1p20V_25C.lib",
+      "revision": "bc334a4aa4093a61080a56f4eb50087bd185dd23",
+      "sha256": "968b0cfdcefc49a88d9a5c48874769eaad9aba3509e1240b5e14a821bb07a3c4",
+      "size": 1715351
+    },
+    "ring": {
+      "git_blob": "b4bb8a20796b4fd2e1a6c43db3aca25cacdb8d2c",
+      "path": "target/ihp13/openroad/src/basilisk_io.tcl",
+      "revision": "560f00f1c14a7f2f22861df6bb4816eacf7f2e7e",
+      "sha256": "02af42fd5e56e33dd859686ec3b4de7df541027b176294c59a4d5a58ad388aee",
+      "size": 13155
+    },
+    "tech": {
+      "git_blob": "81557b539e8628994fa254b89b74676a1c717469",
+      "path": "flow/platforms/ihp-sg13g2/lef/sg13g2_tech.lef",
+      "revision": "bc334a4aa4093a61080a56f4eb50087bd185dd23",
+      "sha256": "054f5b7b24d72365b4b1088be1331e04c1c2e3805de9f99c37e71938ed231efc",
+      "size": 28564
+    }
+  },
+  "top": "basilisk_digital_core"
+}

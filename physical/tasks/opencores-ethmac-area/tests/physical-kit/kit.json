@@ -1,0 +1,71 @@
+{
+  "clocks": [
+    "wb_clk_i",
+    "mrx_clk_pad_i",
+    "mtx_clk_pad_i"
+  ],
+  "defines": [],
+  "dream_design": "opencores-ethmac",
+  "dream_platform": "asap7",
+  "geometry_policy": "closure-geometry.json",
+  "ground_nets": [
+    "VSS"
+  ],
+  "includes": [],
+  "layouts": [
+    "layout-100.odb"
+  ],
+  "lefs": [
+    "asap7_tech_1x_201209.lef",
+    "asap7sc7p5t_28_R_1x_220121a.lef"
+  ],
+  "libs": [
+    "lib/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib",
+    "lib/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib",
+    "lib/asap7sc7p5t_OA_RVT_FF_nldm_211120.lib",
+    "lib/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib",
+    "lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407.lib"
+  ],
+  "macro_libs": [],
+  "mapped_netlist": "mapped.v",
+  "movable_macros": [],
+  "objective": "area",
+  "points": [
+    {
+      "clock_periods_ps": {
+        "mrx_clk_pad_i": 40000,
+        "mtx_clk_pad_i": 40000
+      },
+      "period_ps": 2000,
+      "sdc": "constraints/2000ps.sdc"
+    }
+  ],
+  "power_nets": [
+    "VDD"
+  ],
+  "rcx_rules": "rcx_patterns.rules",
+  "resets": {
+    "wb_rst_i": 1
+  },
+  "rtl": [],
+  "schema_version": 2,
+  "simulation_models": [
+    "cells.v"
+  ],
+  "top": "ethmac",
+  "workloads": [
+    {
+      "completion": {
+        "fcs": "004fc970",
+        "unit": "roundtrip_mac_frame_byte"
+      },
+      "cycles": 10000,
+      "driver": "verilog",
+      "expect": [],
+      "program": "workload/packet.sv",
+      "seed": 3,
+      "simulator": "iverilog",
+      "units": 60
+    }
+  ]
+}
