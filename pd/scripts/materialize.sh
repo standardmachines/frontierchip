@@ -1,176 +1,91 @@
 #!/usr/bin/env bash
-# Hydrate content-addressed binary blobs listed in tasks/<task>/blobs.json from
-# HuggingFace Datasets (or a local mirror via --blob-dir / --blob-base-url),
-# verify every SHA-256 digest, and materialize files via copy-on-write clones
-# with zero symlinks so Docker BuildKit contexts build cleanly.
-#
-# Usage:
-#   pd/scripts/materialize.sh [OPTIONS] [<task-id> ...]
-#
-# Relative --blob-dir and --cache-dir paths start at the caller's working directory.
-#
-# Options:
-#   --all                     Select all 120 tasks
-#   --tier <small|medium|large|xl>  Select all tasks in a resource tier
-#   --pdk <pdk>               Select all tasks for one PDK
-#   --block <block-id>        Select all 4 objectives for one block
-#   --blob-dir <path>         Hydrate offline from a local sha256 blob directory
-#   --blob-base-url <url>     Override remote blob base URL (default: HuggingFace)
-#   --cache-dir <path>        Local download cache (default: pd/.blob-cache/sha256)
-#   --mode <auto|clone|copy>  Materialization mode (default: auto)
-#   --dry-run                 Print selected tasks and blob counts without writing
-#   --remove                  Remove materialized blob files from selected tasks
-#   -h, --help                Show this help text
+# Keep the caller's working directory for relative mirror and cache paths.
 set -euo pipefail
 export LC_ALL=C
-
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PD_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 umask 022
 
-DEFAULT_BASE_URL="https://huggingface.co/datasets/standardmachines/frontierchip-physical/resolve/main/blobs/sha256"
-blob_dir=""
-blob_base_url="$DEFAULT_BASE_URL"
-cache_dir="$PD_DIR/.blob-cache/sha256"
-mode="auto"
-remove=false
-dry_run=false
-select_all=false
-filter_tier=""
-filter_pdk=""
-filter_block=""
-explicit_tasks=()
-
-while [ "$#" -gt 0 ]; do
-  case "$1" in
-    --all) select_all=true; shift ;;
-    --tier) filter_tier="${2:?--tier needs a value}"; shift 2 ;;
-    --tier=*) filter_tier="${1#--tier=}"; shift ;;
-    --pdk) filter_pdk="${2:?--pdk needs a value}"; shift 2 ;;
-    --pdk=*) filter_pdk="${1#--pdk=}"; shift ;;
-    --block) filter_block="${2:?--block needs a value}"; shift 2 ;;
-    --block=*) filter_block="${1#--block=}"; shift ;;
-    --blob-dir) blob_dir="${2:?--blob-dir needs a value}"; shift 2 ;;
-    --blob-dir=*) blob_dir="${1#--blob-dir=}"; shift ;;
-    --blob-base-url) blob_base_url="${2:?--blob-base-url needs a value}"; shift 2 ;;
-    --blob-base-url=*) blob_base_url="${1#--blob-base-url=}"; shift ;;
-    --cache-dir) cache_dir="${2:?--cache-dir needs a value}"; shift 2 ;;
-    --cache-dir=*) cache_dir="${1#--cache-dir=}"; shift ;;
-    --mode) mode="${2:?--mode needs a value}"; shift 2 ;;
-    --mode=*) mode="${1#--mode=}"; shift ;;
-    --dry-run) dry_run=true; shift ;;
-    --remove) remove=true; shift ;;
-    -h|--help)
-      sed -n '2,/^[^#]/{s/^# \{0,1\}//p;}' "$0"
-      exit 0
-      ;;
-    -*) echo "error: unknown option: $1" >&2; exit 2 ;;
-    *) explicit_tasks+=("$1"); shift ;;
-  esac
-done
-
-case "$mode" in
-  auto|clone|copy) ;;
-  *) echo "error: unknown mode: $mode (expected auto, clone, or copy)" >&2; exit 2 ;;
-esac
-
-# Resolve task selection via index.json
-selected_tasks=()
-while IFS= read -r tid; do
-  [ -n "$tid" ] && selected_tasks+=("$tid")
-done < <(python3 -B - "$PD_DIR/index.json" "$select_all" "$filter_tier" "$filter_pdk" "$filter_block" ${explicit_tasks[@]+"${explicit_tasks[@]}"} <<'PY'
-import json, sys
-from pathlib import Path
-
-index_path = Path(sys.argv[1])
-select_all = sys.argv[2] == "true"
-f_tier = sys.argv[3]
-f_pdk = sys.argv[4]
-f_block = sys.argv[5]
-explicit = sys.argv[6:]
-
-doc = json.loads(index_path.read_text(encoding="utf-8"))
-blocks = {b["id"]: b for b in doc["blocks"]}
-tasks = doc["tasks"]
-task_ids = [t["task_id"] for t in tasks]
-task_set = set(task_ids)
-
-has_filter = bool(f_tier or f_pdk or f_block)
-if select_all and (explicit or has_filter):
-    sys.stderr.write("error: --all cannot be combined with explicit task IDs or filters\n")
-    sys.exit(2)
-if not select_all and not explicit and not has_filter:
-    sys.stderr.write("error: specify one or more task IDs, --tier, --pdk, --block, or --all\n")
-    sys.exit(2)
-
-if explicit:
-    unknown = sorted(set(explicit) - task_set)
-    if unknown:
-        sys.stderr.write(f"error: unknown task(s): {', '.join(unknown)}\n")
-        sys.exit(1)
-    chosen = explicit
-elif select_all:
-    chosen = task_ids
-else:
-    chosen = []
-    for t in tasks:
-        b = blocks[t["block_id"]]
-        if f_tier and b["tier"] != f_tier:
-            continue
-        if f_pdk and b["pdk"] != f_pdk:
-            continue
-        if f_block and b["id"] != f_block:
-            continue
-        chosen.append(t["task_id"])
-    if not chosen:
-        sys.stderr.write("error: filter matched zero tasks\n")
-        sys.exit(1)
-
-for tid in chosen:
-    print(tid)
-PY
-)
-
-if [ "${#selected_tasks[@]}" -eq 0 ]; then
-  echo "error: no tasks selected" >&2
-  exit 1
-fi
-
-python3 -B - \
-  "$PD_DIR" \
-  "$blob_dir" \
-  "$blob_base_url" \
-  "$cache_dir" \
-  "$mode" \
-  "$remove" \
-  "$dry_run" \
-  "${selected_tasks[@]}" <<'PY'
+PD_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+exec python3 -B - "$PD_DIR" "$@" <<'PY'
+import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
-import urllib.error
 import urllib.request
 from pathlib import Path
 
-pd_dir = Path(sys.argv[1]).resolve()
-blob_dir_arg = sys.argv[2]
-blob_base_url = sys.argv[3].rstrip("/")
-cache_dir = Path(sys.argv[4]).resolve()
-mode = sys.argv[5]
-remove = sys.argv[6] == "true"
-dry_run = sys.argv[7] == "true"
-selected = sys.argv[8:]
+pd_dir = Path(sys.argv[1])
+parser = argparse.ArgumentParser(
+    prog="pd/scripts/materialize.sh",
+    description="Fetch and verify task blobs, using copy-on-write clones where available.",
+    allow_abbrev=False,
+)
+parser.add_argument("tasks", nargs="*", metavar="task-id")
+parser.add_argument("--all", action="store_true", help="select all tasks")
+parser.add_argument("--tier", help="select a resource tier (small, medium, large, xl)")
+parser.add_argument("--pdk", help="select a PDK")
+parser.add_argument("--block", help="select all objectives for one block")
+source = parser.add_mutually_exclusive_group()
+source.add_argument("--revision", metavar="SHA",
+                    help="Hugging Face dataset commit (40 hex digits, default from pd/index.json)")
+source.add_argument("--blob-dir", help="use an offline sha256 blob directory")
+source.add_argument("--blob-base-url", help="use a mirror URL ending at the sha256 directory")
+parser.add_argument("--cache-dir", type=Path, default=pd_dir / ".blob-cache/sha256",
+                    help="download cache (default: pd/.blob-cache/sha256)")
+parser.add_argument("--mode", choices=("auto", "clone", "copy"), default="auto",
+                    help="materialization mode (default: auto)")
+parser.add_argument("--dry-run", action="store_true", help="preview selection and blob counts")
+parser.add_argument("--remove", action="store_true", help="remove materialized files")
+args = parser.parse_intermixed_args(sys.argv[2:])
 
-blob_source_dir = Path(blob_dir_arg).resolve() if blob_dir_arg else None
-if blob_source_dir is not None and not blob_source_dir.is_dir():
-    sys.stderr.write(f"error: --blob-dir not found: {blob_source_dir}\n")
-    sys.exit(1)
+index = json.loads((pd_dir / "index.json").read_text(encoding="utf-8"))
+blocks = {b["id"]: b for b in index["blocks"]}
+tasks = index["tasks"]
+task_ids = [t["task_id"] for t in tasks]
+criteria = {"tier": args.tier, "pdk": args.pdk, "id": args.block}
+filters = {key: value for key, value in criteria.items() if value is not None}
+if sum((args.all, bool(args.tasks), bool(filters))) != 1:
+    parser.error("specify either task IDs, filters (--tier, --pdk, --block), or --all")
+if args.tasks:
+    unknown = sorted(set(args.tasks) - set(task_ids))
+    if unknown:
+        parser.error(f"unknown task(s): {', '.join(unknown)}")
+    selected = args.tasks
+else:
+    selected = [
+        t["task_id"] for t in tasks
+        if all(blocks[t["block_id"]][key] == value for key, value in filters.items())
+    ]
+    if not selected:
+        parser.error("no tasks selected")
 
-# Detect GNU cp (--reflink=always) vs BSD/macOS cp (-c)
-is_gnu_cp = subprocess.run(["cp", "--version"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+cache_dir = args.cache_dir.resolve()
+blob_source_dir = None
+if args.blob_dir is not None:
+    if not args.blob_dir or not Path(args.blob_dir).is_dir():
+        parser.error(f"--blob-dir not found: {args.blob_dir}")
+    blob_source_dir = Path(args.blob_dir).resolve()
+elif args.blob_base_url is not None:
+    blob_base_url = args.blob_base_url.rstrip("/")
+    if not blob_base_url:
+        parser.error("--blob-base-url needs a URL")
+elif not args.remove or args.revision is not None:
+    blob_base_url = index.get("blob_store", {}).get("default_base_url")
+    if not blob_base_url:
+        parser.error("missing blob_store.default_base_url in pd/index.json")
+    if args.revision is not None:
+        if not re.fullmatch(r"[0-9a-fA-F]{40}", args.revision):
+            parser.error("--revision requires a full 40-hex-digit dataset commit")
+        match = re.fullmatch(
+            r"(https://huggingface\.co/datasets/[^/]+/[^/]+)/resolve/[^/]+/blobs/sha256",
+            blob_base_url,
+        )
+        if not match:
+            parser.error("--revision requires a Hugging Face dataset URL in pd/index.json")
+        blob_base_url = f"{match[1]}/resolve/{args.revision.lower()}/blobs/sha256"
 
 
 def sha256_file(path: Path) -> str:
@@ -194,19 +109,19 @@ def load_blobs(task: str) -> list[dict[str, object]]:
     return entries
 
 
-if remove:
+if args.remove:
     removed = 0
     for task in selected:
         tdir = pd_dir / "tasks" / task
         for e in load_blobs(task):
             dst = tdir / str(e["path"])
             if dst.exists() or dst.is_symlink():
-                if not dry_run:
+                if not args.dry_run:
                     dst.unlink()
                 removed += 1
-        if not dry_run:
+        if not args.dry_run:
             print(f"removed materialized blobs for {task}")
-    if dry_run:
+    if args.dry_run:
         print(f"dry-run: would remove {removed} materialized blob file(s) across {len(selected)} task(s)")
     sys.exit(0)
 
@@ -220,7 +135,7 @@ for task in selected:
         unique_blobs[str(e["sha256"])] = int(e["size"])
 
 total_bytes = sum(unique_blobs.values())
-if dry_run:
+if args.dry_run:
     src_desc = str(blob_source_dir) if blob_source_dir else blob_base_url
     print(
         f"dry-run: {len(selected)} task(s), {len(unique_blobs)} unique blob(s), "
@@ -231,6 +146,12 @@ if dry_run:
     if len(selected) > 10:
         print(f"  ... and {len(selected) - 10} more task(s)")
     sys.exit(0)
+
+
+# Detect GNU cp (--reflink=always) vs BSD/macOS cp (-c).
+is_gnu_cp = args.mode != "copy" and subprocess.run(
+    ["cp", "--version"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+).returncode == 0
 
 
 def ensure_blob(sha: str, expected_size: int) -> Path:
@@ -280,7 +201,7 @@ def place_file(src: Path, dst: Path, perm_str: str) -> None:
     staging.unlink(missing_ok=True)
     perms = int(perm_str, 8)
     cloned = False
-    if mode in ("auto", "clone"):
+    if args.mode in ("auto", "clone"):
         cmd = (
             ["cp", "--preserve=timestamps", "--reflink=always", str(src), str(staging)]
             if is_gnu_cp
@@ -291,7 +212,7 @@ def place_file(src: Path, dst: Path, perm_str: str) -> None:
             cloned = True
         else:
             staging.unlink(missing_ok=True)
-            if mode == "clone":
+            if args.mode == "clone":
                 raise RuntimeError(f"copy-on-write clone failed for {dst}; retry with --mode copy")
     if not cloned:
         shutil.copyfile(src, staging)

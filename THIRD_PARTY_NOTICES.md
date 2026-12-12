@@ -5,40 +5,42 @@ The benchmark harness, task definitions, documentation, and scripts authored by 
 
 ## Hardware Designs (Public-30)
 
-Every design below is pinned to an exact upstream commit and ships its verbatim upstream license file inside `environment/workspace/`.
+The design origin identifies the project. The packaged revision links to the file used for attribution in the source repository or dataset. Some projects include their notices in source code or a README.
 
-| Block ID | Design | PDK | Upstream Repository | Pinned Revision | License |
+The [index](pd/index.json) gives each block's `license_file` relative to the materialized task's `environment/workspace/`. For OTBN, `license_root` is `pd`, so all four tasks share the [OpenTitan license](pd/licenses/opentitan.txt) at the release root.
+
+| Block ID | Design | PDK | Design Origin | Packaged Revision | License |
 |---|---|---|---|---|---|
-| `basilisk-digital` | Basilisk Digital SoC | `ihp-sg13g2` | [pulp-platform/cheshire-ihp130-o](https://github.com/pulp-platform/cheshire-ihp130-o) | `560f00f1c14a` | SHL-0.51 |
-| `caliptra-p384` | Caliptra P-384 Elliptic-Curve Engine | `nangate45` | [chipsalliance/caliptra-rtl](https://github.com/chipsalliance/caliptra-rtl) | `49370266d12c` | Apache-2.0 |
-| `coralnpu-scalar` | Coral NPU Scalar Processor | `asap7` | [google-coral/coralnpu](https://github.com/google-coral/coralnpu) | `f33009468522` | Apache-2.0 |
-| `core-v-hpdcache` | CORE-V L1 Data Cache | `nangate45` | [openhwfoundation/cv-hpdcache](https://github.com/openhwfoundation/cv-hpdcache) | `e197f94964e8` | Apache-2.0 / SHL-2.1 |
-| `cva6-core` | CVA6 Application Core | `asap7` | [openhwfoundation/cva6](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts) | `bc334a4aa409` | SHL-0.51 |
-| `fftgen-four-butterfly` | FFTGen Four-Butterfly FFT | `nangate45` | [steveri/fftgen](https://github.com/steveri/fftgen) | `fe9c7f7d2018` | MIT / BSD |
-| `floo-axi-mesh` | FlooNoC 4×4 AXI Mesh | `nangate45` | [pulp-platform/FlooNoC](https://github.com/pulp-platform/FlooNoC) | `3623659e1a8e` | SHL-0.51 / Apache-2.0 |
-| `greyhound-efpga` | Greyhound eFPGA Fabric | `ihp-sg13g2` | [mole99/fabulous_fabric](https://github.com/mole99/fabulous_fabric) | `404af0f4e4b2` | Apache-2.0 |
-| `mempool-tile` | MemPool Compute Tile | `nangate45` | [pulp-platform/mempool](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts) | `bc334a4aa409` | SHL-0.51 |
-| `microwatt-fp64` | Microwatt FP64 Processor | `sky130hd` | [antonblanchard/microwatt-mpw5](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts) | `bc334a4aa409` | Apache-2.0 |
-| `nvdla-small` | NVDLA Small Inference Engine | `nangate45` | [nvdla/hw](https://github.com/nvdla/hw) | `1a65f1f5b482` | NVIDIA NVDLA v1.0 |
-| `opencores-ethmac` | OpenCores Ethernet MAC | `asap7` | [freecores/ethmac](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts) | `bc334a4aa409` | LGPL-2.1-or-later |
-| `opencores-jpeg-encoder` | OpenCores JPEG Encoder | `nangate45` | [freecores/video_systems](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts) | `bc334a4aa409` | BSD-3-Clause-style |
-| `opencores-vga-lcd` | OpenCores VGA/LCD Controller | `nangate45` | [freecores/vga_lcd](https://github.com/MIRALab-USTC/ChiPBench) | `ea28bebab069` | LGPL-2.1 / BSD-3-Clause |
-| `opentitan-otbn` | OpenTitan Big Number Accelerator (OTBN) | `nangate45` | [lowRISC/opentitan](https://github.com/lowRISC/opentitan) | `32d456014b33` | Apache-2.0 |
-| `pulp-axi-crossbar` | PULP AXI4 Crossbar | `nangate45` | [pulp-platform/axi](https://github.com/pulp-platform/axi) | `ee000c0eba9e` | SHL-0.51 |
-| `quadrocket-cluster` | QuadRocket Coherent Cluster | `nangate45` | [ucb-bar/chipyard](https://github.com/ucb-bar/chipyard) | `157dd69e49b9` | BSD-3-Clause |
-| `redmule-fp16` | RedMulE FP16 Matrix Engine | `nangate45` | [pulp-platform/redmule](https://github.com/pulp-platform/redmule) | `022bba82986a` | SHL-0.51 |
-| `riscboy-180` | RISCBoy-180 Game Console | `gf180mcuD` | [Wren6991/RISCBoy-180](https://github.com/Wren6991/RISCBoy-180) | `8d8606a7f98f` | Apache-2.0 / BSD-3 |
-| `spectravel-spectrometer` | Spectravel Digital Spectrometer | `sky130hd` | [milovanovic/caravel_spectrometer](https://github.com/milovanovic/caravel_spectrometer) | `1fe4a899ec79` | Apache-2.0 |
-| `streaming-gzip-compressor` | Streaming Gzip Compressor | `nangate45` | [WangXuan95/FPGA-Gzip-compressor](https://github.com/WangXuan95/FPGA-Gzip-compressor) | `d1838df20939` | GPL-3.0 |
-| `swerv-eh1` | SweRV EH1 RISC-V Core | `nangate45` | [chipsalliance/Cores-VeeR-EH1](https://github.com/MIRALab-USTC/ChiPBench) | `ea28bebab069` | Apache-2.0 |
-| `tpu8x8` | TPU8x8 Systolic Array | `ihp-sg13g2` | [Kishor5115/TPU8x8](https://github.com/Kishor5115/TPU8x8) | `092961822cee` | Apache-2.0 |
-| `trainable-neural-network` | Trainable Neural Network | `sky130hd` | [MPW-007/slot-014](https://foss-eda-tools.googlesource.com/third_party/shuttle/sky130/mpw-007/slot-014) | `00b266850924` | MIT / Apache-2.0 |
-| `udp-ipv4-64` | 64-Bit UDP/IPv4 Packet Engine | `nangate45` | [alexforencich/verilog-ethernet](https://github.com/alexforencich/verilog-ethernet) | `77320a9471d1` | MIT |
-| `ultraembedded-jpeg-decoder` | UltraEmbedded Baseline JPEG Decoder | `nangate45` | [ultraembedded/core_jpeg](https://github.com/ultraembedded/core_jpeg) | `bb03cce45d0b` | Apache-2.0 |
-| `verigpu-four-core` | VeriGPU Four-Core GPU | `nangate45` | [hughperkins/VeriGPU](https://huggingface.co/datasets/MIRA-Lab/ChiPBench-D) | `7dbe2a0a6af5` | MIT / BSD-3-Clause |
-| `vortex-simt` | Vortex Single-Core SIMT GPU | `nangate45` | [vortexgpgpu/vortex](https://github.com/vortexgpgpu/vortex) | `7300bc84981c` | Apache-2.0 |
-| `xgcd-1024` | 1,024-Bit Extended GCD Accelerator | `sky130hd` | [kavyasreedhar/caravel_user_project](https://github.com/kavyasreedhar/caravel_user_project) | `f3b7f6ffd582` | Apache-2.0 / BSD-3 |
-| `zipcpu-fft2048` | ZipCPU 2,048-Point FFT | `nangate45` | [ZipCPU/dblclockfft](https://github.com/ZipCPU/dblclockfft) | `3378b77d83a9` | LGPL-3.0-or-later |
+| `basilisk-digital` | Basilisk Digital SoC | `ihp-sg13g2` | `pulp-platform/cheshire-ihp130-o` | [`560f00f1c14a`](https://github.com/pulp-platform/cheshire-ihp130-o/blob/560f00f1c14a7f2f22861df6bb4816eacf7f2e7e/LICENSE) | SHL-0.51 |
+| `caliptra-p384` | Caliptra P-384 Elliptic-Curve Engine | `nangate45` | `chipsalliance/caliptra-rtl` | [`49370266d12c`](https://github.com/chipsalliance/caliptra-rtl/blob/49370266d12cb0c4a8f71b3a0ff7e54ba7d4866e/LICENSE) | Apache-2.0 |
+| `coralnpu-scalar` | Coral NPU Scalar Processor | `asap7` | `google-coral/coralnpu` | [`f33009468522`](https://github.com/google-coral/coralnpu/blob/f33009468522a4d6f9845884a8c4c694e25c2997/LICENSE) | Apache-2.0 |
+| `core-v-hpdcache` | CORE-V L1 Data Cache | `nangate45` | `openhwfoundation/cv-hpdcache` | [`e197f94964e8`](https://github.com/openhwfoundation/cv-hpdcache/blob/e197f94964e89aed5bd30428c57a0c9ed5e5d8ec/LICENSE) | Apache-2.0 / SHL-2.1 |
+| `cva6-core` | CVA6 Application Core | `asap7` | `openhwfoundation/cva6` | [OpenROAD-flow-scripts `bc334a4aa409`](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/designs/src/cva6/core/cva6.sv) | SHL-0.51 |
+| `fftgen-four-butterfly` | FFTGen Four-Butterfly FFT | `nangate45` | `steveri/fftgen` | [`fe9c7f7d2018`](https://github.com/steveri/fftgen/blob/fe9c7f7d20182abdc33c53eda1451594b296ed73/LICENSE) | MIT / BSD |
+| `floo-axi-mesh` | FlooNoC 4×4 AXI Mesh | `nangate45` | `pulp-platform/FlooNoC` | [`3623659e1a8e`](https://github.com/pulp-platform/FlooNoC/blob/3623659e1a8e3c788bb4bbf572caaf537670192f/LICENSE-SHL) | SHL-0.51 / Apache-2.0 |
+| `greyhound-efpga` | Greyhound eFPGA Fabric | `ihp-sg13g2` | `mole99/fabulous_fabric` | [`404af0f4e4b2`](https://github.com/mole99/fabulous_fabric/blob/404af0f4e4b2d9acc444952f183ee4370a93f8e2/LICENSE) | Apache-2.0 |
+| `mempool-tile` | MemPool Compute Tile | `nangate45` | `pulp-platform/mempool` | [OpenROAD-flow-scripts `bc334a4aa409`](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/designs/src/mempool_group/rtl/mempool_group.sv) | SHL-0.51 |
+| `microwatt-fp64` | Microwatt FP64 Processor | `sky130hd` | `antonblanchard/microwatt-mpw5` | [OpenROAD-flow-scripts `bc334a4aa409`](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/LICENSE_BUILD_RUN_SCRIPTS) | Apache-2.0 |
+| `nvdla-small` | NVDLA Small Inference Engine | `nangate45` | `nvdla/hw` | [`1a65f1f5b482`](https://github.com/nvdla/hw/blob/1a65f1f5b48268accaa47c95f95c2601918be095/LICENSE) | NVIDIA NVDLA v1.0 |
+| `opencores-ethmac` | OpenCores Ethernet MAC | `asap7` | `freecores/ethmac` | [OpenROAD-flow-scripts `bc334a4aa409`](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/designs/src/ethmac/LICENSE) | LGPL-2.1-or-later |
+| `opencores-jpeg-encoder` | OpenCores JPEG Encoder | `nangate45` | `freecores/video_systems` | [OpenROAD-flow-scripts `bc334a4aa409`](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/designs/src/jpeg/LICENSE) | BSD-3-Clause-style |
+| `opencores-vga-lcd` | OpenCores VGA/LCD Controller | `nangate45` | `freecores/vga_lcd` | [ChiPBench `ea28bebab069`](https://github.com/MIRALab-USTC/ChiPBench/blob/ea28bebab06977b348a74d3fd07275bb828ca68e/flow/designs/nangate45/vga_lcd/rtl/vga_enh_top.v) | LGPL-2.1 / BSD-3-Clause |
+| `opentitan-otbn` | OpenTitan Big Number Accelerator (OTBN) | `nangate45` | `lowRISC/opentitan` | [`32d456014b33`](https://github.com/lowRISC/opentitan/blob/32d456014b33af2905006599b5c79c8a3993d7c2/LICENSE) | Apache-2.0 |
+| `pulp-axi-crossbar` | PULP AXI4 Crossbar | `nangate45` | `pulp-platform/axi` | [`ee000c0eba9e`](https://github.com/pulp-platform/axi/blob/ee000c0eba9e1c2b6ffdab163a2957419d143461/LICENSE) | SHL-0.51 |
+| `quadrocket-cluster` | QuadRocket Coherent Cluster | `nangate45` | `ucb-bar/chipyard` | [`157dd69e49b9`](https://github.com/ucb-bar/chipyard/blob/157dd69e49b9866be2bf8db390ee78bc38cd4438/LICENSE) | BSD-3-Clause |
+| `redmule-fp16` | RedMulE FP16 Matrix Engine | `nangate45` | `pulp-platform/redmule` | [`022bba82986a`](https://github.com/pulp-platform/redmule/blob/022bba82986aacb82f8ca9f6b889df7775c58f82/LICENSE_HW) | SHL-0.51 |
+| `riscboy-180` | RISCBoy-180 Game Console | `gf180mcuD` | `Wren6991/RISCBoy-180` | [`8d8606a7f98f`](https://github.com/Wren6991/RISCBoy-180/blob/8d8606a7f98fca547a0f266fabb9200976f161be/LICENSE) | Apache-2.0 / BSD-3 |
+| `spectravel-spectrometer` | Spectravel Digital Spectrometer | `sky130hd` | `milovanovic/caravel_spectrometer` | [`1fe4a899ec79`](https://github.com/milovanovic/caravel_spectrometer/blob/1fe4a899ec797068163f1e7be3630b1fea45a9fa/LICENSE) | Apache-2.0 |
+| `streaming-gzip-compressor` | Streaming Gzip Compressor | `nangate45` | `WangXuan95/FPGA-Gzip-compressor` | [`d1838df20939`](https://github.com/WangXuan95/FPGA-Gzip-compressor/blob/d1838df20939281d84229b8bd39d09e03fe628ce/LICENSE) | GPL-3.0 |
+| `swerv-eh1` | SweRV EH1 RISC-V Core | `nangate45` | `chipsalliance/Cores-VeeR-EH1` | [ChiPBench `ea28bebab069`](https://github.com/MIRALab-USTC/ChiPBench/blob/ea28bebab06977b348a74d3fd07275bb828ca68e/flow/designs/src/swerv/LICENSE) | Apache-2.0 |
+| `tpu8x8` | TPU8x8 Systolic Array | `ihp-sg13g2` | `Kishor5115/TPU8x8` | [`092961822cee`](https://github.com/Kishor5115/TPU8x8/blob/092961822cee70e32684541ceafe0b5c233857b2/LICENSE) | Apache-2.0 |
+| `trainable-neural-network` | Trainable Neural Network | `sky130hd` | `MPW-007/slot-014` | [`00b266850924`](https://foss-eda-tools.googlesource.com/third_party/shuttle/sky130/mpw-007/slot-014/+/00b266850924945eb6554c4c2f7601c5d1fb73c4/LICENSE) | MIT / Apache-2.0 |
+| `udp-ipv4-64` | 64-Bit UDP/IPv4 Packet Engine | `nangate45` | `alexforencich/verilog-ethernet` | [`77320a9471d1`](https://github.com/alexforencich/verilog-ethernet/blob/77320a9471d19c7dd383914bc049e02d9f4f1ffb/COPYING) | MIT |
+| `ultraembedded-jpeg-decoder` | UltraEmbedded Baseline JPEG Decoder | `nangate45` | `ultraembedded/core_jpeg` | [`bb03cce45d0b`](https://github.com/ultraembedded/core_jpeg/blob/bb03cce45d0b7459d395486e9e1db3de1b416bd2/LICENSE) | Apache-2.0 |
+| `verigpu-four-core` | VeriGPU Four-Core GPU | `nangate45` | `hughperkins/VeriGPU` | [ChiPBench-D `7dbe2a0a6af5`](https://huggingface.co/datasets/MIRA-Lab/ChiPBench-D/blob/7dbe2a0a6af5b72017c323cf74b30dbcb7814baf/README.md) | MIT / BSD-3-Clause |
+| `vortex-simt` | Vortex Single-Core SIMT GPU | `nangate45` | `vortexgpgpu/vortex` | [`7300bc84981c`](https://github.com/vortexgpgpu/vortex/blob/7300bc84981c34331b6247cc14500d8e07644988/LICENSE) | Apache-2.0 |
+| `xgcd-1024` | 1,024-Bit Extended GCD Accelerator | `sky130hd` | `kavyasreedhar/caravel_user_project` | [`f3b7f6ffd582`](https://github.com/kavyasreedhar/caravel_user_project/blob/f3b7f6ffd582d7d8a16b3d18ab40b5724e504431/LICENSE) | Apache-2.0 / BSD-3 |
+| `zipcpu-fft2048` | ZipCPU 2,048-Point FFT | `nangate45` | `ZipCPU/dblclockfft` | [`3378b77d83a9`](https://github.com/ZipCPU/dblclockfft/blob/3378b77d83a98b06184656a5cb9b54e50dfe4485/rtl/fftmain.v) | LGPL-3.0-or-later |
 
 ## Open Process Design Kits (PDKs)
 

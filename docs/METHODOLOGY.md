@@ -1,53 +1,74 @@
 # Methodology
 
-FrontierChip PD grades a routed design (`routed.odb`) against physical limits for its block. The four objectives share a mapped netlist and starting floorplan (`seed.odb`).
+FrontierChip PD grades a routed OpenDB design (`routed.odb`). Each block's four tasks share a mapped netlist and starting floorplan. The workspace's `objective.json` lists the DEF or ODB in `inputs.floorplan` and, where present, the initial database in `inputs.seed_database`.
+
+The rules below describe the verifier source declared in the [index](../pd/index.json). Some packaged inputs and instructions conflict with those rules. See the [release limitations](../RELEASES.md) before comparing scores.
 
 ## Objectives
 
-| Objective | Clock & Die Rules | Checkpoint Command | Goal |
-|---|---|---|---|
-| `fmax` | Fixed die & pins, adjustable clock | `make submit PERIOD_PS=N` | Maximize clock frequency `f` (MHz) |
-| `power` | Fixed die, pins & nominal clock | `make submit` | Minimize workload energy `E` (pJ/work) |
-| `area` | Nominal clock, adjustable die | `make submit` | Minimize outer die area `A` (µm²) |
-| `edap` | Adjustable clock & die | `make submit PERIOD_PS=N` | Minimize energy × delay × area (`E * T * A`) |
+| Objective | Clock | Die and pins | Checkpoint | Goal |
+|---|---|---|---|---|
+| `fmax` | Adjustable | Fixed | `make submit PERIOD_PS=N` | Maximize frequency `f` (MHz) |
+| `power` | Fixed | Fixed | `make submit` | Minimize energy `E` (pJ per work unit) |
+| `area` | Fixed | Adjustable | `make submit` | Minimize outer die area `A` (µm²) |
+| `edap` | Adjustable | Adjustable | `make submit PERIOD_PS=N` | Minimize energy × clock period × area |
 
-For `fmax` and `edap`, set `FC_PRIMARY_PERIOD_PS` to the same positive integer period in picoseconds that you submit as `N`. For `area` and `edap`, resize X and Y independently on grid. Keep pins on their original edges in the same order.
+For adjustable dies, resize each axis independently on grid. Keep pins on their original edges in the same order. All tasks allow legal changes to rows, keepouts, blockages, macro placement and orientation, cell sizes and threshold voltages, buffering, cloning, clock trees and power distribution. Preserve logic stages, interfaces, state, clock gates, timing exceptions, external service rates and hard-macro instances and masters.
 
-All objectives allow changes within `closure-geometry.json` to rows, keepouts, blockages, macro placement and legal orientations, cell sizes and VT, buffering, cloning, clock trees and the power distribution network (PDN). Keep the same hard-macro instances and masters.
+## Clocks and energy
+
+`objective.json` gives the fixed `target_period_fs` or adjustable `nominal_period_fs` under `operating_point`. For an adjustable clock, set `FC_PRIMARY_PERIOD_PS` for routing and submit the same period as `N`. Use a positive decimal integer in picoseconds with no leading zeros, at most `2^63 - 1`. Timing uses the submitted period and `f = 1,000,000 / N`.
+
+The verifier keeps workload replay at the task's nominal point. Each index entry gives `target_period_fs` or `default_period_fs` and `nominal_replay_period_fs`. Three blocks need more than one period. The table gives kit settings in ps.
+
+| Block | Area and power timing | Area and power replay | Fmax and EDAP default and replay |
+|---|---:|---:|---:|
+| `quadrocket-cluster` | 10,000 | 10,000 | 2,000 |
+| `verigpu-four-core` | 3,000 | 3,000 | 1,200 |
+| `riscboy-180` | 41,666.667 | 41,667 | 41,667 |
+
+The local `make check` uses 2,000 ps on QuadRocket and 1,700 ps on NVDLA. All NVDLA kits specify 5,000 ps. For grading, see `points` in `tests/physical-kit/kit.json` and the selected driver. Fixed timing uses `period_fs` when present. Replay uses `period_ps`.
+
+The verifier divides total operating energy by the sum of `workloads[].units` in the kit. A window's energy in pJ is power in watts times duration in ps. Dynamic energy (internal and switching) stays at the replay value. For EDAP, leakage scales by `N / nominal_period_ps` on 21 blocks. It stays fixed on the nine with fixed secondary clocks. IR analysis scales activity separately by clock domain.
 
 ## Signoff
 
-The verifier checks only the latest accepted checkpoint. A missing checkpoint or failed check scores zero. An infrastructure failure yields no score.
+Only the latest [accepted checkpoint](RUNNING.md#checkpoints) is graded. An empty submission, a rejected design or a candidate memory-limit failure earns zero. A verifier timeout or infrastructure error yields no reward.
 
-1. `geometry` checks the die outline, manufacturing and placement grids, pin rules, macro identities and PDN structure. Where specified, it also checks pad-ring order and corner slots.
-2. `equivalence` proves the routed and original mapped netlists equivalent, preserving top-level interfaces, sequential state elements and clock gates.
-3. `physical` requires legal, non-overlapping placement, connected signal and supply nets (`check_power_grid`), and zero routing DRC or antenna violations. Occupied rows need continuous M1 followpins and upper-metal power straps must be orthogonal. Bump-anchored IR drop must stay at or below 5% of VDD (`analyze_power_grid`).
-4. `operating_point` extracts parasitics with OpenRCX. OpenSTA checks setup, hold, slew, capacitance and fanout at the nominal or submitted clock period.
-5. `workload` replays the functional workload on the routed netlist. It requires exact completion output and zero X-propagation, and captures switching activity for energy and IR-drop measurements.
+1. `geometry` checks the outline, manufacturing and placement grids, pins, macros and power grid against the starting layout and `closure-geometry.json`. I/O rings have pad-order and corner rules. If the seed contains well taps or the kit requires them, each active core cell must lie within the specified or seed-derived maximum distance of a placed `CORE_WELLTAP`. Distance is the larger of the horizontal and vertical gaps between cell boxes.
+2. `equivalence` checks the routed netlist against the original mapping. It compares ports, state, stages and logic between cutpoints. For cyclic fabrics and certain reference models the solver cannot handle, mapped topology alone can certify equivalence.
+3. `physical` requires legal, non-overlapping placement, connected signal and supply nets, zero routing DRC and antenna violations, and the [power grid](#power-grid) below.
+4. `operating_point` uses OpenRCX parasitics and OpenSTA. Paths must be constrained, with zero setup, hold, slew, capacitance, minimum-period and minimum-pulse-width violations at each required corner. Fanout is diagnostic even where task instructions ask for clean fanout.
+5. `workload` checks declared completion fields, work count, expected output strings, trace duration and defined physical clocks. The driver determines which signals count on which cycles. For example, the JPEG encoder checks 56 valid tokens and Greyhound permits unknowns during seven warmup reads. Verilator's two-state replay cannot rule out X values. Four-state Icarus checks depend on the testbench.
+
+### Power grid
+
+Each power distribution network (PDN) rail needs DC connectivity (`check_power_grid`), continuous M1 followpins across occupied rows, connected macro supplies and orthogonal upper-metal straps.
+
+- The union of horizontal strap projections must span at least 80% of occupied width. Vertical projections must span at least 80% of occupied height. At least two distinct upper layers must each meet 80% in either direction.
+- When the perpendicular dimension exceeds 4 µm, straps intersecting the interior must independently meet the same directional threshold. Exclude 5% at each edge, increasing to 10% for dimensions of 20 µm or more.
+- For new core supply pins, use the rail's top PDN layer or the next lower layer if routed and above the followpins. Pins must be within 5 µm of the perimeter or span at least half the die in one dimension. Limit overhang to 5 µm. Only die-edge stubs up to 1 µm in each dimension are allowed at or below the followpin layer.
+- The worst individual power or ground rail drop (`analyze_power_grid`) must be at most 5% of VDD. Core designs use discrete bump sources. `riscboy-180` uses pad or perimeter sources.
 
 ## Scoring
 
-Passing designs earn up to 100 points. The EDAP score is the geometric mean of the three ratios, capped at 100.
+For a passing design the verifier computes `ticks = floor(1000 * min(1, ratio))`. EDAP applies this cap only after the cube root. The Harbor reward is `ticks / 1000` and public points are `ticks / 10`. A passing design below 0.001 earns zero ticks and still counts as a pass.
 
-| Objective | Score |
+| Objective | Ratio |
 |---|---|
-| `fmax` | `100 * min(1, f / f_max,0)` |
-| `area` | `100 * min(1, A_0 / A)` |
-| `power` | `100 * min(1, E_0 / E)` |
-| `edap` | `100 * min(1, ((A_0 / A) * (E_0 / E) * (f / f_max,0))^(1/3))` |
+| `fmax` | `f / f_max,0` |
+| `area` | `A_0 / A` |
+| `power` | `E_0 / E` |
+| `edap` | `((A_0 / A) * (E_0 / E) * (f / f_max,0))^(1/3)` |
 
-These ideal limits exclude routing space, wire delay and capacitance, clock distribution, hold buffers and PDN resistance. The gap to 100 includes unavoidable costs.
+The verifier uses the task's sealed `calibration` in `tests/frontierchip-physical.json`. The [catalog](../pd/README.md) rounds these references for display.
 
-- `A_0` (µm²) sums minimum standard-cell areas by Liberty NPN Boolean equivalence class and exact LEF macro footprints. Removable buffers, inverters, tie cells and physical-only cells count as zero. For `riscboy-180`, the fixed-order pad ring and core cavity set the bound if larger.
-- `f_max,0` (MHz) is the reciprocal of the minimum certified register-to-register delay in the primary clock domain across eligible Liberty sizes and VT options. It assumes zero wire length and minimum slew and load delay.
-- `E_0` (pJ/work) sums mandatory clock-pin charging for primary-domain sequential and macro clock sinks, minimum leakage across Liberty states over the workload, and data-pin switching from workload VCD simulation. All 30 public blocks have VCD certification.
+- `A_0` sums minimum areas for compatible Liberty cells and exact LEF macro and pad footprints. Removable buffers, inverters, tie cells and physical-only cells contribute zero. The RISCBoy pad ring and core cavity set the bound if larger.
+- `f_max,0` uses the longer of the worst optimized primary-domain register path plus setup uncertainty and the macro minimum period. The path estimate assumes zero wire delay and optimistic Liberty timing.
+- `E_0` uses settled VCD activity (`e0_pj_per_work`). The reference calculation includes clock-pin charging, internal clock energy, minimum clock wiring, leakage and data switching. The separate state estimate (`e0_state_pj_per_work`) does not enter the score.
 
-## Official Evaluation Protocol
+## Official evaluation protocol
 
-Each task gets one 8-hour attempt. Agents can submit checkpoints throughout the run.
+The Public-30 score is the unweighted mean of all 120 task scores from [one attempt per task](SUBMITTING.md). Reports also group scores by objective and PDK. Standard Machines evaluates the 60 held-out tasks separately.
 
-The Public-30 score is the unweighted mean of all 120 tasks. The leaderboard also reports means by objective and PDK. For 95% confidence intervals, the bootstrap samples 30 blocks with replacement, keeping each block's four objectives together because they share a netlist, PDK and topology.
-
-## Held-out designs
-
-Standard Machines uses 60 held-out tasks to test generalization and check for training contamination. The splits share no designs, netlists or seeds. Both use the same Harbor interface, verifier and scoring rules.
+For 95% intervals, the bootstrap samples designs with replacement, keeping each design's objectives together. The full split draws 30 designs per sample. With 2,000 samples and seed 2026, the endpoints are the 51st and 1,950th sorted means. A single-design group such as `gf180mcuD` provides no estimate of variation between designs.

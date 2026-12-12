@@ -1,50 +1,37 @@
 #!/usr/bin/env python3
-"""Compute official FrontierChip PD 0-100 scores from Harbor job outputs.
-
-Zero-dependency standard-library CLI. Reads Harbor trial directories containing
-``verifier/reward.txt``, ``verifier/result.json``, and/or ``result.json``,
-joins task metadata and certified physical bounds from ``pd/index.json``,
-and reports overall, per-objective, and per-PDK means with block-clustered
-95% bootstrap confidence intervals.
-
-Usage:
-    python3 pd/scripts/score.py <job-dir> [<job-dir> ...]
-    python3 pd/scripts/score.py --json <job-dir>
-"""
+"""Report exploratory scores or validate a complete Public-30 run against a manifest."""
 
 from __future__ import annotations
 
 import argparse
 import json
-import math
 import random
-import sys
-from collections import defaultdict
-from dataclasses import asdict, dataclass
+from collections import Counter, defaultdict
+from dataclasses import asdict
+from fractions import Fraction
 from pathlib import Path
-from typing import Any
 
-OBJECTIVES = ("fmax", "power", "area", "edap")
+from score_evidence import (
+    OBJECTIVES,
+    Manifest,
+    Record,
+    TaskResult,
+    decode,
+    digest,
+    discover_trial_dirs,
+    identifier,
+    metric_ticks,
+    parse_trial,
+    read_record,
+    record,
+    require,
+    sha256,
+)
+
 PDKS = ("gf180mcuD", "sky130hd", "ihp-sg13g2", "nangate45", "asap7")
 DEFAULT_INDEX = Path(__file__).resolve().parent.parent / "index.json"
-
-
-@dataclass(frozen=True)
-class TaskResult:
-    """Normalized scoring record for one evaluated Harbor trial."""
-
-    task_id: str
-    block_id: str
-    objective: str
-    pdk: str
-    status: str  # "passed" | "rejected" | "infra_error"
-    score: float | None  # 0.0..100.0 for valid trials; None on infra_error
-    failed_gate: str | None = None
-    trial_dir: str = ""
-
-
-def clamp(value: float, lo: float, hi: float) -> float:
-    return min(hi, max(lo, value))
+RESAMPLES = 2000
+SEED = 2026
 
 
 def score_from_metrics(
@@ -57,432 +44,270 @@ def score_from_metrics(
     energy_per_work_pj: float | None = None,
     fmax_mhz: float | None = None,
 ) -> float:
-    """Compute exact 0-100 FrontierChip PD bound-ratio score from metrics.
-
-    Matches the official physical roofline formula:
-      - fmax:  100 * min(1, f / fmax0)
-      - power: 100 * min(1, e0 / E)
-      - area:  100 * min(1, a0 / A)
-      - edap:  100 * min(1, ((a0 / A) * (e0 / E) * (f / fmax0)) ** (1/3))
-    """
-    if objective == "fmax":
-        if fmax_mhz is None or fmax0_mhz is None or fmax_mhz <= 0 or fmax0_mhz <= 0:
-            raise ValueError("fmax requires positive fmax_mhz and fmax0_mhz")
-        return clamp((fmax_mhz / fmax0_mhz) * 100.0, 0.0, 100.0)
-    if objective == "power":
-        if (
-            energy_per_work_pj is None
-            or e0_pj_per_work is None
-            or energy_per_work_pj <= 0
-            or e0_pj_per_work <= 0
-        ):
-            raise ValueError("power requires positive energy_per_work_pj and e0_pj_per_work")
-        return clamp((e0_pj_per_work / energy_per_work_pj) * 100.0, 0.0, 100.0)
-    if objective == "area":
-        if area_um2 is None or a0_um2 is None or area_um2 <= 0 or a0_um2 <= 0:
-            raise ValueError("area requires positive area_um2 and a0_um2")
-        return clamp((a0_um2 / area_um2) * 100.0, 0.0, 100.0)
-    if objective == "edap":
-        vals = (area_um2, a0_um2, energy_per_work_pj, e0_pj_per_work, fmax_mhz, fmax0_mhz)
-        if any(v is None or v <= 0 for v in vals):
-            raise ValueError("edap requires positive area, energy, fmax, and all three bounds")
-        assert area_um2 and a0_um2 and energy_per_work_pj and e0_pj_per_work and fmax_mhz and fmax0_mhz
-        prod = (a0_um2 / area_um2) * (e0_pj_per_work / energy_per_work_pj) * (fmax_mhz / fmax0_mhz)
-        return clamp((prod ** (1.0 / 3.0)) * 100.0, 0.0, 100.0)
-    raise ValueError(f"unsupported objective: {objective!r}")
+    """Convert the verifier's exact thousandths to public points."""
+    bounds = {"a0": a0_um2, "e0": e0_pj_per_work, "fmax0": fmax0_mhz}
+    metrics = {
+        "footprint_um2": area_um2,
+        "energy_per_work_pj": energy_per_work_pj,
+        "frequency_mhz": fmax_mhz,
+    }
+    return metric_ticks(objective, bounds, metrics) / 10
 
 
-def load_catalog(index_path: Path) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
-    """Load block and task lookup tables from pd/index.json."""
-    doc = json.loads(index_path.read_text(encoding="utf-8"))
-    blocks = {b["id"]: b for b in doc.get("blocks", ())}
-    tasks = {t["task_id"]: t for t in doc.get("tasks", ())}
-    return blocks, tasks
-
-
-def _parse_task_id(raw: str, known_tasks: dict[str, dict[str, Any]]) -> str | None:
-    cleaned = raw.strip()
-    if cleaned.startswith("standardmachines/"):
-        cleaned = cleaned[len("standardmachines/") :]
-    if cleaned in known_tasks:
-        return cleaned
-    # Harbor trial directories are often named "<task_id>__<hash>" or "<task_id>_<timestamp>"
-    for tid in sorted(known_tasks, key=len, reverse=True):
-        if cleaned == tid or cleaned.startswith(f"{tid}__") or cleaned.startswith(f"{tid}_"):
-            return tid
-    return None
-
-
-def _read_json(path: Path) -> dict[str, Any] | None:
-    if not path.is_file():
-        return None
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        return data if isinstance(data, dict) else None
-    except (OSError, json.JSONDecodeError):
-        return None
-
-
-def _read_reward_txt(path: Path) -> float | None:
-    if not path.is_file():
-        return None
-    try:
-        text = path.read_text(encoding="utf-8").strip()
-        if not text:
-            return None
-        val = float(text.splitlines()[0].strip())
-        if not math.isfinite(val):
-            return None
-        return val
-    except (OSError, ValueError):
-        return None
-
-
-def _read_reward_json(path: Path) -> float | None:
-    doc = _read_json(path)
-    if doc is None:
-        return None
-    val = doc.get("reward")
-    if isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val)):
-        return float(val)
-    return None
-
-
-def discover_trial_dirs(roots: list[Path]) -> list[Path]:
-    """Find Harbor trial directories under one or more job or trial paths."""
-    found: list[Path] = []
-    seen: set[Path] = set()
-
-    def is_trial(p: Path) -> bool:
-        return (
-            (p / "verifier" / "reward.json").is_file()
-            or (p / "verifier" / "reward.txt").is_file()
-            or (p / "verifier" / "design-result.json").is_file()
-            or (p / "verifier" / "result.json").is_file()
-            or (
-                (p / "result.json").is_file()
-                and (p / "verifier").is_dir()
-            )
-        )
-
-    for root in roots:
-        resolved = root.resolve()
-        if not resolved.exists():
-            raise FileNotFoundError(f"path not found: {root}")
-        if is_trial(resolved):
-            if resolved not in seen:
-                seen.add(resolved)
-                found.append(resolved)
-            continue
-        for candidate in sorted(resolved.rglob("*")):
-            if candidate.is_dir() and is_trial(candidate):
-                c_res = candidate.resolve()
-                if c_res not in seen:
-                    seen.add(c_res)
-                    found.append(c_res)
-    return found
-
-
-def parse_trial(
-    trial_dir: Path,
-    blocks: dict[str, dict[str, Any]],
-    tasks: dict[str, dict[str, Any]],
-) -> TaskResult | None:
-    """Parse one Harbor trial directory into a normalized TaskResult."""
-    v_res = _read_json(trial_dir / "verifier" / "design-result.json") or _read_json(
-        trial_dir / "verifier" / "result.json"
+def load_catalog(index_path: Path) -> tuple[Record, Record, Record]:
+    """Join the release catalog to the sealed verifier identities."""
+    index_path = index_path.resolve()
+    data = index_path.read_bytes()
+    doc = record(decode(data), "catalog")
+    identity = {
+        "catalog_sha256": sha256(data),
+        "release": doc.get("release"),
+        "environment_commit": doc.get("environment_commit"),
+    }
+    for key, value in identity.items():
+        if value is not None or index_path == DEFAULT_INDEX:
+            identifier(value, key)
+    blocks = {identifier(b["id"], "block"): b for b in doc["blocks"]}
+    tasks = {identifier(t["task_id"], "task"): t for t in doc["tasks"]}
+    require(
+        len(blocks) == len(doc["blocks"]) and len(tasks) == len(doc["tasks"]) > 0,
+        "duplicate or empty catalog",
     )
-    t_res = _read_json(trial_dir / "result.json")
-    t_cfg = _read_json(trial_dir / "config.json")
-
-    candidates: list[str] = []
-    if v_res and isinstance(v_res.get("task_id"), str):
-        candidates.append(v_res["task_id"])
-    if t_res:
-        for key in ("task_name", "task_id"):
-            if isinstance(t_res.get(key), str):
-                candidates.append(t_res[key])
-    if t_cfg:
-        task_node = t_cfg.get("task")
-        if isinstance(task_node, dict) and isinstance(task_node.get("path"), str):
-            candidates.append(Path(task_node["path"]).name)
-        if isinstance(t_cfg.get("task_name"), str):
-            candidates.append(t_cfg["task_name"])
-    candidates.append(trial_dir.name)
-
-    task_id = None
-    for cand in candidates:
-        task_id = _parse_task_id(cand, tasks)
-        if task_id is not None:
-            break
-    if task_id is None:
-        return None
-
-    task_meta = tasks[task_id]
-    block_id = task_meta["block_id"]
-    objective = task_meta["objective"]
-    pdk = blocks[block_id]["pdk"]
-
-    reward_val = _read_reward_json(trial_dir / "verifier" / "reward.json")
-    if reward_val is None:
-        reward_val = _read_reward_txt(trial_dir / "verifier" / "reward.txt")
-    if reward_val is None and t_res:
-        vr = t_res.get("verifier_result")
-        if isinstance(vr, dict):
-            rewards = vr.get("rewards")
-            if isinstance(rewards, dict) and isinstance(rewards.get("reward"), (int, float)):
-                reward_val = float(rewards["reward"])
-
-    failed_gate: str | None = None
-    classification: str | None = None
-    if v_res:
-        raw_cls = v_res.get("classification")
-        if isinstance(raw_cls, str):
-            classification = raw_cls
-        gates = v_res.get("gates")
-        if isinstance(gates, list):
-            for gate in gates:
-                if isinstance(gate, dict) and gate.get("passed") is False:
-                    failed_gate = str(gate.get("reason") or gate.get("name") or "rejected")
-                    break
-        if failed_gate is None and isinstance(v_res.get("terminal_outcome"), str):
-            out_s = v_res["terminal_outcome"]
-            if out_s not in ("passed", "accepted"):
-                failed_gate = out_s
-
-    if classification in ("infrastructure_error", "verifier_fault", "internal_error"):
-        return TaskResult(
-            task_id=task_id,
-            block_id=block_id,
-            objective=objective,
-            pdk=pdk,
-            status="infra_error",
-            score=None,
-            failed_gate=failed_gate or classification,
-            trial_dir=str(trial_dir),
+    released = index_path == DEFAULT_INDEX
+    if released:
+        require(
+            len(blocks) == 30 and tasks.keys() == {f"{b}-{o}" for b in blocks for o in OBJECTIVES},
+            "incomplete Public-30 catalog",
         )
-
-    if reward_val is None:
-        if v_res and classification in ("candidate_rejected", "budget_exhausted_candidate"):
-            return TaskResult(
-                task_id=task_id,
-                block_id=block_id,
-                objective=objective,
-                pdk=pdk,
-                status="rejected",
-                score=0.0,
-                failed_gate=failed_gate or classification,
-                trial_dir=str(trial_dir),
+    for name, task in tasks.items():
+        block = blocks[task["block_id"]]
+        require(task["objective"] in OBJECTIVES and block["pdk"] in PDKS, f"unknown group for {name}")
+        if released:
+            require(
+                name == f"{task['block_id']}-{task['objective']}" and task["pdk"] == block["pdk"],
+                f"inconsistent metadata for {name}",
             )
-        return TaskResult(
-            task_id=task_id,
-            block_id=block_id,
-            objective=objective,
-            pdk=pdk,
-            status="infra_error",
-            score=None,
-            failed_gate="missing_reward",
-            trial_dir=str(trial_dir),
-        )
+            image = doc["images"]["verifier"]
+            task["environment_id"] = digest(image.split("@")[1])
+            config = read_record(
+                index_path.parent / "tasks" / name / "tests/frontierchip-physical.json"
+            )
+            for key in ("task_id", "objective", "package_id", "calibration_id", "calibration"):
+                require(config[key] == task[key], f"inconsistent catalog {key} for {name}")
+            require(
+                config["settings"]["verifier_image"] == image
+                and config["environment_commit"] == doc["environment_commit"],
+                f"inconsistent verifier for {name}",
+            )
+            task["config"] = config
+    return blocks, tasks, identity
 
-    # Harbor rewards are in [0, 1] (verifier writes reward_numerator / 1000).
-    score_100 = clamp(reward_val * 100.0, 0.0, 100.0)
-    status = "passed" if score_100 > 0.0 else "rejected"
-    return TaskResult(
-        task_id=task_id,
-        block_id=block_id,
-        objective=objective,
-        pdk=pdk,
-        status=status,
-        score=round(score_100, 4),
-        failed_gate=None if status == "passed" else (failed_gate or "rejected"),
-        trial_dir=str(trial_dir),
-    )
+
+def _points(total: int, count: int) -> float:
+    return float(round(Fraction(total, 10 * count), 2))
 
 
 def block_clustered_bootstrap_ci(
-    results: list[TaskResult],
-    *,
-    n_boot: int = 2000,
-    seed: int = 2026,
-    alpha: float = 0.05,
+    results: list[TaskResult], *, n_boot: int = RESAMPLES, seed: int = SEED
 ) -> tuple[float | None, float | None]:
-    """Compute a 95% block-clustered bootstrap CI over scored trials.
-
-    Resamples blocks with replacement so the four correlated objectives on each
-    hardware block remain clustered together.
-    """
-    by_block: dict[str, list[float]] = defaultdict(list)
-    for r in results:
-        if r.score is not None:
-            by_block[r.block_id].append(r.score)
-    block_ids = sorted(by_block)
-    n_blocks = len(block_ids)
-    if n_blocks == 0:
+    """Resample whole blocks and weight each included task equally."""
+    require(n_boot >= 2, "at least two bootstrap resamples required")
+    groups = defaultdict(list)
+    for item in results:
+        if item.ticks is not None:
+            groups[item.block_id].append(item.ticks)
+    blocks = [(sum(ticks), len(ticks)) for _, ticks in sorted(groups.items())]
+    n = len(blocks)
+    if n == 0:
         return None, None
-    if n_blocks == 1:
-        vals = by_block[block_ids[0]]
-        m = sum(vals) / len(vals)
-        return round(m, 2), round(m, 2)
+    if n == 1:
+        mean = _points(*blocks[0])
+        return mean, mean
 
     rng = random.Random(seed)
-    means: list[float] = []
+    means = []
     for _ in range(n_boot):
-        total = 0.0
-        count = 0
-        for _ in range(n_blocks):
-            vals = by_block[block_ids[rng.randrange(n_blocks)]]
-            total += sum(vals)
-            count += len(vals)
-        means.append(total / count)
+        total = count = 0
+        for _ in range(n):
+            subtotal, size = blocks[rng.randrange(n)]
+            total += subtotal
+            count += size
+        means.append(_points(total, count))
     means.sort()
-    lo_idx = max(0, int(math.floor((alpha / 2.0) * n_boot)))
-    hi_idx = min(n_boot - 1, int(math.ceil((1.0 - alpha / 2.0) * n_boot)) - 1)
-    return round(means[lo_idx], 2), round(means[hi_idx], 2)
+    return means[n_boot // 40], means[-1 - n_boot // 40]
 
 
 def summarize(
     results: list[TaskResult],
+    tasks: Record,
     *,
-    n_boot: int = 2000,
-    seed: int = 2026,
-    total_catalog_tasks: int = 120,
-) -> dict[str, Any]:
-    """Aggregate overall, per-objective, and per-PDK score summaries."""
-    valid = [r for r in results if r.score is not None]
+    n_boot: int = RESAMPLES,
+    seed: int = SEED,
+    manifest: Manifest | None = None,
+) -> Record:
+    """Reject ambiguous trials before computing any means or intervals."""
+    counts = Counter(item.task_id for item in results if item.task_id in tasks)
+    duplicates = sorted(task for task, count in counts.items() if count > 1)
+    missing = sorted(tasks.keys() - counts.keys())
+    unknown = sorted({r.task_id for r in results if r.task_id and r.task_id not in tasks})
+    unresolved = sum(r.task_id is None for r in results)
+    invalid = sum(r.error is not None for r in results)
     infra = [r for r in results if r.status == "infra_error"]
-    passed = [r for r in valid if r.status == "passed"]
+    complete = bool(results) and not (
+        missing or duplicates or invalid or unresolved or unknown or infra
+    )
+    official = manifest is not None
 
-    def group_stats(items: list[TaskResult]) -> dict[str, Any]:
-        scored = [x for x in items if x.score is not None]
-        n_pass = sum(1 for x in scored if x.status == "passed")
-        n_infra = sum(1 for x in items if x.status == "infra_error")
-        mean_val = round(sum(x.score for x in scored) / len(scored), 2) if scored else None
-        ci_lo, ci_hi = block_clustered_bootstrap_ci(scored, n_boot=n_boot, seed=seed)
+    def group_stats(items: list[TaskResult]) -> Record:
+        valid = [x for x in items if x.ticks is not None and counts[x.task_id] == 1]
+        scored = valid if not official or complete else []
+        blocks = len({x.block_id for x in scored})
+        passed = sum(x.status == "passed" for x in valid)
+        rejected = sum(x.status == "rejected" for x in valid)
+        low, high = block_clustered_bootstrap_ci(scored, n_boot=n_boot, seed=seed)
         return {
-            "mean_score": mean_val,
-            "ci95_low": ci_lo,
-            "ci95_high": ci_hi,
-            "judged": len(scored),
-            "passed": n_pass,
-            "rejected": len(scored) - n_pass,
-            "infra_errors": n_infra,
-            "pass_rate_pct": round(100.0 * n_pass / len(scored), 1) if scored else None,
+            "mean_score": _points(sum(x.ticks for x in scored), len(scored)) if scored else None,
+            "ci95_low": low,
+            "ci95_high": high,
+            "ci95_informative": blocks >= 2,
+            "blocks_covered": blocks,
+            "judged": len(valid),
+            "passed": passed,
+            "rejected": rejected,
+            "unverified": len(valid) - passed - rejected,
+            "infra_errors": sum(x.status == "infra_error" for x in items),
+            "pass_rate_pct": round(100 * passed / len(scored), 1)
+            if scored and passed + rejected == len(scored)
+            else None,
         }
 
-    by_objective = {
-        obj: group_stats([r for r in results if r.objective == obj]) for obj in OBJECTIVES
-    }
-    by_pdk = {pdk: group_stats([r for r in results if r.pdk == pdk]) for pdk in PDKS}
+    def public_record(item: TaskResult) -> Record:
+        data = asdict(item)
+        if official:
+            del data["trial_dir"]
+        return data | {"score": item.score}
 
-    overall = group_stats(results)
-    overall["catalog_tasks"] = total_catalog_tasks
-    overall["blocks_covered"] = len({r.block_id for r in valid})
-
+    run = None
+    if manifest:
+        run = {
+            "run_id": manifest.run_id,
+            "model_config": manifest.model_config,
+            "manifest_sha256": manifest.digest,
+            "environment_id": next(iter(tasks.values()))["environment_id"],
+        }
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "suite": "frontierchip-pd-v1.0",
-        "overall": overall,
-        "by_objective": by_objective,
-        "by_pdk": by_pdk,
-        "infra_error_tasks": [r.task_id for r in infra],
-        "tasks": [asdict(r) for r in sorted(results, key=lambda x: x.task_id)],
+        "run": run,
+        "official": official and complete,
+        "validation_scope": "submission_evidence_only" if official else "exploratory",
+        "bootstrap": {
+            "resamples": n_boot,
+            "seed": seed,
+            "percentile": "sorted zero-based floor(n/40), ceil(39*n/40)-1",
+        },
+        "overall": group_stats(results)
+        | {"catalog_tasks": len(tasks), "unresolved": unresolved, "invalid": invalid},
+        "by_objective": {
+            key: group_stats([r for r in results if r.objective == key]) for key in OBJECTIVES
+        },
+        "by_pdk": {key: group_stats([r for r in results if r.pdk == key]) for key in PDKS},
+        "duplicate_tasks": duplicates,
+        "missing_tasks": missing,
+        "unknown_tasks": unknown,
+        "infra_error_tasks": sorted(r.task_id for r in infra if r.task_id),
+        "tasks": [
+            public_record(r) for r in sorted(results, key=lambda x: (x.task_id or "", x.trial_dir))
+        ],
     }
 
 
-def format_report(summary: dict[str, Any]) -> str:
-    """Render a compact terminal table for human inspection."""
+def format_report(summary: Record) -> str:
+    """Show group coverage and diagnostics even when official aggregation failed."""
     ov = summary["overall"]
-    lines: list[str] = []
-    score_str = f"{ov['mean_score']:.2f}" if ov["mean_score"] is not None else "n/a"
-    ci_str = (
-        f"[{ov['ci95_low']:.2f}, {ov['ci95_high']:.2f}]"
-        if ov["ci95_low"] is not None
-        else "[n/a]"
+    label = (
+        "submission evidence passed"
+        if summary["official"]
+        else "submission evidence failed"
+        if summary["run"]
+        else "exploratory"
     )
-    pass_str = f"{ov['pass_rate_pct']:.1f}%" if ov["pass_rate_pct"] is not None else "n/a"
-    lines.append("FrontierChip PD v1.0 Score Summary")
-    lines.append(
-        f"  Overall: {score_str} / 100  95% block-clustered CI {ci_str}  "
-        f"(judged {ov['judged']}/{ov['catalog_tasks']}, passed {ov['passed']} [{pass_str}], "
-        f"rejected {ov['rejected']}, infra_errors {ov['infra_errors']})"
-    )
-    lines.append("")
-    lines.append("  Objective   Score    95% CI             Passed / Judged")
-    lines.append("  ---------   ------   ----------------   ---------------")
-    for obj in OBJECTIVES:
-        st = summary["by_objective"][obj]
-        sc = f"{st['mean_score']:6.2f}" if st["mean_score"] is not None else "   n/a"
-        ci = (
-            f"[{st['ci95_low']:5.2f}, {st['ci95_high']:5.2f}]"
-            if st["ci95_low"] is not None
-            else "     [n/a]      "
+    lines = [
+        f"FrontierChip PD v1.0 Score Summary ({label})",
+        (
+            f"  judged {ov['judged']}/{ov['catalog_tasks']}, passed {ov['passed']}, rejected {ov['rejected']}, "
+            f"unverified {ov['unverified']}, infra_errors {ov['infra_errors']}, unresolved {ov['unresolved']}, invalid {ov['invalid']}"
+        ),
+        "  Group         Score     95% CI             Blocks   Passed / Judged   Pass rate",
+    ]
+    if summary["run"]:
+        lines.insert(1, f"  Release {summary['release']} | Environment {summary['environment_commit']}")
+        lines.insert(
+            2, "  This local check does not certify release readiness or leaderboard eligibility."
         )
-        lines.append(f"  {obj:<9s}   {sc}   {ci:<16s}   {st['passed']:>3d} / {st['judged']:<3d}")
-    lines.append("")
-    lines.append("  PDK          Score    Passed / Judged")
-    lines.append("  ----------   ------   ---------------")
-    for pdk in PDKS:
-        st = summary["by_pdk"][pdk]
-        if st["judged"] == 0 and st["infra_errors"] == 0:
+    for key, st in {"overall": ov, **summary["by_objective"], **summary["by_pdk"]}.items():
+        if key != "overall" and not (st["judged"] or st["infra_errors"]):
             continue
         sc = f"{st['mean_score']:6.2f}" if st["mean_score"] is not None else "   n/a"
-        lines.append(f"  {pdk:<10s}   {sc}   {st['passed']:>3d} / {st['judged']:<3d}")
-    if summary["infra_error_tasks"]:
-        lines.append("")
+        ci = "uninformative" if st["blocks_covered"] else "n/a"
+        if st["ci95_informative"]:
+            ci = f"[{st['ci95_low']:5.2f}, {st['ci95_high']:5.2f}]"
+        rate = f"{st['pass_rate_pct']:.1f}%" if st["pass_rate_pct"] is not None else "n/a"
         lines.append(
-            f"  WARNING: {len(summary['infra_error_tasks'])} task(s) had infrastructure errors: "
-            + ", ".join(summary["infra_error_tasks"][:10])
+            f"  {key:<11}  {sc}    {ci:<17} {st['blocks_covered']:>5}    "
+            f"{st['passed']:>5} / {st['judged']:<5}   {rate:>8}"
         )
+    for key in ("duplicate_tasks", "unknown_tasks", "missing_tasks"):
+        if summary[key] and (key != "missing_tasks" or summary["run"]):
+            lines.append(f"  {key}: " + ", ".join(summary[key]))
+    for row in summary["tasks"]:
+        if row["error"] or row["status"] == "infra_error":
+            lines.append(f"  {row['task_id'] or 'unresolved'}: {row['error'] or row['failed_gate']}")
     return "\n".join(lines)
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
-        description="Compute official FrontierChip PD 0-100 scores from Harbor job outputs."
-    )
-    parser.add_argument("paths", nargs="+", type=Path, help="Harbor job or trial directory(ies)")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("paths", nargs="+", type=Path, help="Harbor jobs or trials")
+    parser.add_argument("--index", type=Path, default=DEFAULT_INDEX, help="Exploratory catalog")
+    parser.add_argument("--json", action="store_true", help="Emit a JSON report")
     parser.add_argument(
-        "--index",
+        "--bootstrap", type=int, default=RESAMPLES, help="Bootstrap resamples (default 2000)"
+    )
+    parser.add_argument("--seed", type=int, default=SEED, help="Bootstrap seed (default 2026)")
+    parser.add_argument(
+        "--strict", action="store_true", help="Exit 2 for infrastructure errors, including partial runs"
+    )
+    parser.add_argument(
+        "--official",
         type=Path,
-        default=DEFAULT_INDEX,
-        help="Path to pd/index.json (default: sibling ../index.json)",
-    )
-    parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
-    parser.add_argument(
-        "--bootstrap", type=int, default=2000, help="Bootstrap resamples for 95%% CI (default: 2000)"
-    )
-    parser.add_argument("--seed", type=int, default=2026, help="PRNG seed for bootstrap CI")
-    parser.add_argument(
-        "--strict",
-        action="store_true",
-        help="Exit non-zero if any infrastructure errors are detected",
+        metavar="MANIFEST",
+        help="Check submission evidence only for a complete Public-30 run",
     )
     args = parser.parse_args(argv)
-
-    blocks, tasks = load_catalog(args.index)
-    trial_dirs = discover_trial_dirs(args.paths)
-
-    # Deduplicate by task_id keeping the latest discovered trial directory if repeated.
-    by_task: dict[str, TaskResult] = {}
-    for tdir in trial_dirs:
-        parsed = parse_trial(tdir, blocks, tasks)
-        if parsed is not None:
-            by_task[parsed.task_id] = parsed
-
-    summary = summarize(
-        list(by_task.values()),
-        n_boot=args.bootstrap,
-        seed=args.seed,
-        total_catalog_tasks=len(tasks),
+    if args.bootstrap < 2:
+        parser.error("--bootstrap requires at least two resamples")
+    if args.official and (
+        args.index.resolve() != DEFAULT_INDEX or args.bootstrap != RESAMPLES or args.seed != SEED
+    ):
+        parser.error("--official requires the release index, 2000 resamples and seed 2026")
+    try:
+        blocks, tasks, identity = load_catalog(args.index)
+        manifest = Manifest.load(args.official, tasks) if args.official else None
+        trials = discover_trial_dirs(args.paths)
+    except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
+        parser.error(f"invalid input: {error}")
+    results = [parse_trial(path, blocks, tasks, manifest) for path in trials]
+    summary = identity | summarize(
+        results, tasks, n_boot=args.bootstrap, seed=args.seed, manifest=manifest
     )
-
-    if args.json:
-        print(json.dumps(summary, indent=2))
-    else:
-        print(format_report(summary))
-
-    if args.strict and summary["overall"]["infra_errors"] > 0:
+    print(json.dumps(summary, indent=2) if args.json else format_report(summary))
+    overall = summary["overall"]
+    if not results or overall["invalid"] or summary["duplicate_tasks"]:
+        return 2
+    if args.official and not summary["official"]:
+        return 2
+    if args.strict and overall["infra_errors"]:
         return 2
     return 0
 
