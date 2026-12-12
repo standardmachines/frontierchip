@@ -11,23 +11,23 @@ FrontierChip-Physical grades a routed design (`routed.odb`) against physical lim
 | `area` | Nominal clock, adjustable die | `make submit` | Minimize outer die area `A` (µm²) |
 | `edap` | Adjustable clock & die | `make submit PERIOD_PS=N` | Minimize energy × delay × area (`E * T * A`) |
 
-For `fmax` and `edap`, the primary period (`FC_PRIMARY_PERIOD_PS`) must be a positive integer in picoseconds. For `area` and `edap`, resize X and Y independently on grid. Keep pins on their original edges in the same order.
+For `fmax` and `edap`, set `FC_PRIMARY_PERIOD_PS` to the same positive integer period in picoseconds that you submit as `N`. For `area` and `edap`, resize X and Y independently on grid. Keep pins on their original edges in the same order.
 
-All objectives allow changes within `closure-geometry.json` to rows, keepouts, blockages, macro placement and legal orientations, cell sizes and VT, buffering, cloning, clock trees and the power distribution network (PDN). Hard-macro instances and masters stay fixed.
+All objectives allow changes within `closure-geometry.json` to rows, keepouts, blockages, macro placement and legal orientations, cell sizes and VT, buffering, cloning, clock trees and the power distribution network (PDN). Keep the same hard-macro instances and masters.
 
-## Five-Gate Signoff Verifier
+## Signoff
 
-Harbor's root collection hook archives the latest accepted checkpoint. A separate CPU OpenROAD verifier runs five deterministic checks without network access (`network_mode: none`). A rejection scores 0. Infrastructure faults produce no reward.
+The verifier checks only the latest accepted checkpoint. A missing checkpoint or failed check scores zero. An infrastructure failure yields no score.
 
 1. `geometry` checks the die outline, manufacturing and placement grids, pin rules, macro identities and PDN structure. Where specified, it also checks pad-ring order and corner slots.
-2. `equivalence` proves the routed and frozen mapped netlists equivalent, preserving top-level interfaces, sequential state elements and clock gates.
+2. `equivalence` proves the routed and original mapped netlists equivalent, preserving top-level interfaces, sequential state elements and clock gates.
 3. `physical` requires legal, non-overlapping placement, connected signal and supply nets (`check_power_grid`), and zero routing DRC or antenna violations. Occupied rows need continuous M1 followpins and upper-metal power straps must be orthogonal. Bump-anchored IR drop must stay at or below 5% of VDD (`analyze_power_grid`).
 4. `operating_point` extracts parasitics with OpenRCX. OpenSTA checks setup, hold, slew, capacitance and fanout at the nominal or submitted clock period.
 5. `workload` replays the functional workload on the routed netlist. It requires exact completion output and zero X-propagation, and captures switching activity for energy and IR-drop measurements.
 
-## Physical Roofline Bounds
+## Scoring
 
-Passing designs score from 0 to 100 using the block's certified bounds.
+Passing designs earn up to 100 points. The EDAP score is the geometric mean of the three ratios, capped at 100.
 
 | Objective | Score |
 |---|---|
@@ -44,10 +44,10 @@ These ideal limits exclude routing space, wire delay and capacitance, clock dist
 
 ## Official Evaluation Protocol
 
-Each task gets one attempt (`k = 1`) and 8 hours (28,800 s) of wall time in `ghcr.io/standardmachines/frontierchip-physical-agent:v1.0`. Agents may submit intermediate checkpoints. Only the latest accepted one counts.
+Each task gets one 8-hour attempt. Agents can submit checkpoints throughout the run.
 
 The Public-30 score is the unweighted mean of all 120 tasks. The leaderboard also reports means by objective and PDK. For 95% confidence intervals, the bootstrap samples 30 blocks with replacement, keeping each block's four objectives together because they share a netlist, PDK and topology.
 
-## Public-30 and Held-Out Private-15
+## Held-out designs
 
-Public-30 designs are open for inspection, reproduction and controlled experiments. To test for training contamination, Standard Machines also evaluates 60 held-out Private-15 tasks. The splits share no designs, netlists or seeds. Both use the same Harbor interface, verifier and scoring rules.
+Standard Machines uses 60 held-out tasks to test generalization and check for training contamination. The splits share no designs, netlists or seeds. Both use the same Harbor interface, verifier and scoring rules.
