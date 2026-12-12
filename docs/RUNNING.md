@@ -1,43 +1,34 @@
 # Running FrontierChip-Physical
 
-FrontierChip-Physical tasks execute under stock [Harbor](https://harborframework.com) using Docker Engine and pinned `linux/amd64` container images.
+[Harbor](https://harborframework.com) runs each task in pinned `linux/amd64` containers.
 
 ## Prerequisites
 
-- Native Linux `amd64` host (OpenROAD and verifier containers target `linux/amd64`).
-- Docker Engine with Compose v2.17+ (`docker compose version`) and Buildx.
-- Python 3.11+ (`score.py` and `verify.sh` use only the Python standard library).
+- Native Linux `amd64` host.
+- Docker Engine with Buildx and Compose v2.17+ (`docker compose version`).
+- Python 3.11+ for `score.py` and `verify.sh`. Both use the standard library.
 - Stock Harbor CLI (`harbor --version`).
 
 ## Hardware Tiers
 
-Each block's `task.toml` declares container CPU, memory, storage, and verifier timeout limits scaled to its cell and macro count.
+Each `task.toml` sets the limits per container. Cell and macro counts overlap across tiers.
 
-| Tier | Blocks | Scale | CPUs | RAM | Disk | Verifier Timeout |
-|---|--:|---|--:|--:|--:|--:|
-| `small` | 3 | 49k–56k cells, 0–8 macros | 4 | 16 GiB | 64 GiB | 7,200 s (2 h) |
-| `medium` | 13 | 53k–250k cells, 0–62 macros | 8 | 32 GiB | 128 GiB | 10,800 s (3 h) |
-| `large` | 8 | 261k–446k cells, 0–62 macros | 16 | 64 GiB | 192 GiB | 14,400 s (4 h) |
-| `xl` | 6 | 402k–766k cells, up to 261 macros | 16 | 128 GiB | 256 GiB | 18,000 s (5 h) |
+| Tier | Blocks | Standard Cells | Macros | CPUs | RAM | Disk | Verifier Timeout |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| `small` | 3 | 53k–56k | 0–6 | 4 | 16 GiB | 64 GiB | 7,200 s (2 h) |
+| `medium` | 13 | 49k–250k | 0–20 | 8 | 32 GiB | 128 GiB | 10,800 s (3 h) |
+| `large` | 8 | 62k–446k | 0–62 | 16 | 64 GiB | 192 GiB | 14,400 s (4 h) |
+| `xl` | 6 | 402k–766k | 0–261 | 16 | 128 GiB | 256 GiB | 18,000 s (5 h) |
 
-## Hydrating Task Blobs
+## Task Files
 
-Large binary artifacts (`seed.odb`, initial DEF, mapped netlists, PDK LEF/LIB/GDS views) are deduplicated by SHA-256 and hosted in the companion HuggingFace dataset:
+`physical/scripts/materialize.sh` downloads only the selected tasks' `seed.odb`, initial DEF, mapped netlists and PDK views (LEF/LIB/GDS) from [Hugging Face](https://huggingface.co/datasets/standardmachines/frontierchip-physical). It verifies each SHA-256 digest and caches one copy per hash in `physical/.blob-cache/sha256/`.
 
-```text
-https://huggingface.co/datasets/standardmachines/frontierchip-physical
-```
-
-`physical/scripts/materialize.sh` downloads only the blobs required for the requested tasks, verifies every SHA-256 digest, caches them under `physical/.blob-cache/sha256/`, and populates each task directory using copy-on-write clones (`cp --reflink=always` on Linux XFS/Btrfs, `cp -c` on macOS APFS) with automatic copy fallback and zero symlinks.
+Task directories use copy-on-write clones (`cp --reflink=always` on Linux XFS/Btrfs, `cp -c` on macOS APFS) or ordinary copies when cloning fails. The script never creates symlinks.
 
 ```sh
-# Materialize a single task
 ./physical/scripts/materialize.sh opencores-jpeg-encoder-edap
-
-# Materialize multiple tasks
 ./physical/scripts/materialize.sh opencores-jpeg-encoder-edap tpu8x8-area
-
-# Materialize by tier, PDK, block, or the full 120-task suite
 ./physical/scripts/materialize.sh --tier small
 ./physical/scripts/materialize.sh --pdk ihp-sg13g2
 ./physical/scripts/materialize.sh --block tpu8x8
@@ -50,9 +41,9 @@ https://huggingface.co/datasets/standardmachines/frontierchip-physical
 ./physical/scripts/materialize.sh --remove --all
 ```
 
-### Offline and Local Mirrors
+### Mirrors
 
-Pass `--blob-dir <path>` to hydrate from a local directory containing `<64-hex>` blob files (no network access required), or `--blob-base-url <url>` to pull from an internal HTTP mirror:
+`--blob-dir` reads files named by 64-digit hexadecimal hashes offline. `--blob-base-url` selects an HTTP mirror.
 
 ```sh
 ./physical/scripts/materialize.sh --blob-dir /mnt/mirror/blobs/sha256 opencores-jpeg-encoder-edap
@@ -61,12 +52,7 @@ Pass `--blob-dir <path>` to hydrate from a local directory containing `<64-hex>`
 
 ## Container Images
 
-Every task pins immutable `linux/amd64` container digests in `environment/Dockerfile`, `tests/Dockerfile`, and `physical/index.json`:
-
-- Agent image: `ghcr.io/standardmachines/frontierchip-physical-agent:v1.0`
-- Verifier image: `ghcr.io/standardmachines/frontierchip-physical-verifier:v1.0`
-
-Pre-pull both images once on each runner host to avoid per-task pull latency:
+`environment/Dockerfile`, `tests/Dockerfile` and `physical/index.json` pin image digests. Pull both images once per host to reduce startup time.
 
 ```sh
 docker pull ghcr.io/standardmachines/frontierchip-physical-agent:v1.0
@@ -75,13 +61,13 @@ docker pull ghcr.io/standardmachines/frontierchip-physical-verifier:v1.0
 
 ## Running with Harbor
 
-Verify task integrity before running:
+Verify the downloaded task first.
 
 ```sh
 ./physical/scripts/verify.sh opencores-jpeg-encoder-edap
 ```
 
-Smoke-test the container build, checkpoint collection hook, and separate no-network verifier without an API key using Harbor's `nop` agent:
+Harbor's `nop` agent tests the container build, checkpoint collection and offline verifier without an API key.
 
 ```sh
 TASK_DIR="$PWD/physical/tasks/opencores-jpeg-encoder-edap"
@@ -91,7 +77,7 @@ harbor run \
   --agent nop
 ```
 
-Run an agent under the official 8-hour protocol:
+For an 8-hour model run, replace the placeholders with the agent, model, API host and key variable.
 
 ```sh
 harbor run \
@@ -103,15 +89,15 @@ harbor run \
   --ae <API_KEY_VAR>="$<API_KEY_VAR>"
 ```
 
-`job.json` mounts `/logs/verifier` as an anonymous Docker volume so verifier artifacts remain isolated from the agent container. The separate verifier container enforces strict `network_mode: none` in `tests/docker-compose.yaml` on every Linux `amd64` kernel. For official leaderboard runs, restrict agent egress to the model inference endpoint via Harbor's `--allow-agent-host` (on kernels with `CONFIG_NFT_FIB_INET`) or host VM egress policy.
+Official runs allow agent traffic only to the inference endpoint. Use `--allow-agent-host` on kernels with `CONFIG_NFT_FIB_INET` or enforce the restriction on the host VM.
+
+`job.json` isolates verifier files by mounting an anonymous Docker volume at `/logs/verifier` in the agent container. `tests/docker-compose.yaml` disables verifier networking (`network_mode: none`).
 
 ## Scoring Results
 
-Run `physical/scripts/score.py` on a Harbor job directory to compute the overall 0–100 score, pass rate, per-objective breakdown, per-PDK breakdown, and block-clustered 95% confidence interval:
+`score.py` reports the 0–100 mean, pass rate, scores by objective and PDK, and block-clustered 95% confidence interval. It reports infrastructure faults separately, including missing rewards and verifier errors unrelated to the submission.
 
 ```sh
 python3 physical/scripts/score.py jobs/<run-dir>
 python3 physical/scripts/score.py --json jobs/<run-dir> > summary.json
 ```
-
-Infrastructure faults (missing `reward.json`/`reward.txt` or non-candidate verifier errors) are surfaced explicitly rather than silently folded into zero scores.
