@@ -1,11 +1,9 @@
 # Releases
 
-## v1.0.0
+## FrontierChip-Physical v1.0.0
 
-Initial public release of FrontierChip-Physical.
+The first release includes [30 public designs](physical/README.md) and 120 Harbor tasks across five open PDKs.
 
-- 30 open-source hardware designs spanning 5 open PDKs (`gf180mcuD`, `sky130hd`, `ihp-sg13g2`, `nangate45`, `asap7`) and 7 architectural domains, from 48,879 to 766,264 mapped instances and up to 261 hard macros.
-- 120 Harbor tasks (`30` blocks × `4` objectives: `fmax`, `power`, `area`, `edap`) with pinned container images and independent 5-gate CPU OpenROAD signoff verification.
-- Certified physical roofline bounds (`a0`, `e0`, `fmax0`) sealed into every task's verifier configuration (`tests/frontierchip-physical.json`).
-- Content-addressed binary blob store hosted on HuggingFace Datasets (`standardmachines/frontierchip-physical`) hydrated on demand by `physical/scripts/materialize.sh`.
-- Zero-dependency scoring CLI (`physical/scripts/score.py`) implementing official 0–100 ratio-to-bound scoring, per-objective and per-PDK breakdowns, and block-clustered 95% confidence intervals.
+- Each design has four objectives. The [methodology](docs/METHODOLOGY.md) explains the five signoff checks and the physical bounds used for scoring.
+- [Running tasks](docs/RUNNING.md) covers on-demand downloads, pinned container images and scoring with `physical/scripts/score.py`.
+- [Submission requirements](docs/SUBMITTING.md) cover official evaluations.

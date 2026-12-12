@@ -1,21 +1,21 @@
-# Submitting to the FrontierChip Leaderboard
+# Submit to the FrontierChip leaderboard
 
-The [leaderboard](https://standardmachines.com/fc) evaluates one model configuration across 120 public and 60 held-out tasks. Run Public-30 locally before requesting official evaluation. Standard Machines runs Private-15 in isolation and repeats Public-30 when needed.
+Run all 120 public tasks with one model configuration. Standard Machines runs the 60 held-out tasks separately and may repeat the public run.
 
-## Run Requirements
+## Run requirements
 
-- Use OpenROAD in `ghcr.io/standardmachines/frontierchip-physical-agent:v1.0`. Each task gets one attempt (`k = 1`) and 8 hours (28,800 s) of wall time.
-- Limit outbound traffic to the model inference endpoint. Web search and external repositories are off limits.
-- Grade every task with the unmodified `ghcr.io/standardmachines/frontierchip-physical-verifier:v1.0` image.
+- Allow one attempt and 8 hours per task. Use OpenROAD in `ghcr.io/standardmachines/frontierchip-physical-agent:v1.0`.
+- Restrict outbound traffic to the model's inference endpoint. Web search and external repositories are off limits.
+- Grade each task with the unmodified `ghcr.io/standardmachines/frontierchip-physical-verifier:v1.0` image.
 
 ## Submission
 
-Email `frontierchip@standardmachines.com` to schedule an evaluation or report a verification issue. An evaluation request needs three items.
+Email [frontierchip@standardmachines.com](mailto:frontierchip@standardmachines.com) with the following details.
 
-1. Model name, exact version, release date, reasoning settings and API endpoint and access method or container weight specification for open-weight models.
-2. System prompt or scaffold version, scaffold configuration, exact Harbor command and container image digests.
-3. Output of `python3 physical/scripts/score.py --json <job-dir>` for all 120 Public-30 tasks with zero infrastructure faults.
+1. **Model.** Name, version, release date, reasoning settings and either the API endpoint and access method or the open-weight container specification. Never send credentials.
+2. **Run.** System prompt or scaffold version, configuration, Harbor command with secrets removed and container image digests.
+3. **Results.** Attach the [score report](RUNNING.md#scoring-results) as JSON. Check that `overall.judged` is 120 and `overall.infra_errors` is 0.
 
-Optional audit files include each task's `verifier/result.json` and final `routed.odb` checksum.
+For verification questions, include the task ID and, if available, `verifier/design-result.json` and the SHA-256 hash of `routed.odb`.
 
-The leaderboard reports both split scores, scores by objective (`fmax`, `power`, `area`, `edap`) and PDK, block-clustered 95% confidence intervals and the evaluation date.
+The [leaderboard](https://standardmachines.com/fc) reports both splits, scores by objective and PDK, [95% confidence intervals](METHODOLOGY.md#official-evaluation-protocol) and the evaluation date.
