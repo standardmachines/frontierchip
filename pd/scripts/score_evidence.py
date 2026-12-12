@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
@@ -17,6 +18,7 @@ Record = dict[str, Any]
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
 FAILED_GATES = ("geometry", "equivalence", "physical", "operating_point", "workload")
 OBJECTIVES = ("fmax", "power", "area", "edap")
+PRUNED_DIRS = frozenset({"agent", "user-agent", "artifacts", "verifier"})
 
 
 def require(condition: bool, message: str) -> None:
@@ -74,11 +76,41 @@ def decode(data: bytes) -> Any:
         raise ValueError("invalid JSON") from error
 
 
-def read_record(path: Path) -> Record:
+def _check_not_symlink(path: Path, label: str) -> None:
     try:
-        return record(decode(path.read_bytes()), path.name)
+        st = path.lstat()
+    except FileNotFoundError:
+        return
+    require(not stat.S_ISLNK(st.st_mode), f"symlink not allowed: {label}")
+
+
+def _require_regular_file(path: Path, label: str) -> Path:
+    try:
+        st = path.lstat()
+    except FileNotFoundError:
+        raise ValueError(f"missing {label}") from None
+    require(not stat.S_ISLNK(st.st_mode), f"symlink not allowed: {label}")
+    require(stat.S_ISREG(st.st_mode), f"expected regular file: {label}")
+    return path
+
+
+def _require_real_dir(path: Path, label: str) -> Path:
+    try:
+        st = path.lstat()
+    except FileNotFoundError:
+        raise ValueError(f"missing {label}") from None
+    require(not stat.S_ISLNK(st.st_mode), f"symlink not allowed: {label}")
+    require(stat.S_ISDIR(st.st_mode), f"expected directory: {label}")
+    return path
+
+
+def read_record(path: Path, label: str | None = None) -> Record:
+    name = label or path.name
+    _require_regular_file(path, name)
+    try:
+        return record(decode(path.read_bytes()), name)
     except (OSError, ValueError) as error:
-        raise ValueError(f"cannot read {path.name}") from error
+        raise ValueError(f"cannot read {name}") from error
 
 
 def _fraction(value: Any) -> Fraction:
@@ -144,7 +176,7 @@ class TaskResult:
 
 
 def discover_trial_dirs(roots: list[Path]) -> list[Path]:
-    """Resolve aliases and exclude trial log trees from evidence discovery."""
+    """Resolve root aliases and prune candidate/verifier subtrees unconditionally."""
     found: set[Path] = set()
 
     def fail(error: OSError) -> None:
@@ -154,10 +186,15 @@ def discover_trial_dirs(roots: list[Path]) -> list[Path]:
         require(root.is_dir(), f"expected a trial or job directory: {root}")
         for dirname, dirs, files in os.walk(root, onerror=fail):
             path = Path(dirname)
-            if "verifier" in dirs:
+            has_verifier = "verifier" in dirs or "verifier" in files
+            # Unconditionally prune candidate-controlled, artifact, verifier,
+            # and symlinked subtrees in every branch (even when verifier/ is absent).
+            dirs[:] = [
+                d for d in dirs if d not in PRUNED_DIRS and not (path / d).is_symlink()
+            ]
+            if has_verifier:
                 found.add(path)
-                # These trees include candidate-controlled files and private logs.
-                dirs[:] = [d for d in dirs if d not in {"agent", "user-agent", "artifacts", "verifier"}]
+                dirs.clear()
             elif "result.json" in files or "config.json" in files:
                 # Harbor jobs also have a result.json. Only trial records carry
                 # a task identity or verifier result.
@@ -168,9 +205,11 @@ def discover_trial_dirs(roots: list[Path]) -> list[Path]:
                         data = read_record(path / filename)
                     except ValueError:
                         found.add(path)
+                        dirs.clear()
                         break
                     if data.keys() & {"task", "task_name", "task_id", "verifier_result", "trial_name"}:
                         found.add(path)
+                        dirs.clear()
                         break
     return sorted(found)
 
@@ -311,14 +350,19 @@ def _measurement(doc: Record, task: Record, config: Record, ticks: int) -> None:
 
 
 def _validate_design(doc: Record, task: Record, ticks: int, official: bool) -> tuple[str, str | None]:
-    for key in ("scalar_reward", "reward_numerator"):
-        if key in doc or (official and key == "scalar_reward"):
-            require(type(doc.get(key)) is int and doc[key] == ticks, f"conflicting {key}")
-    if "reward_maximum" in doc or official:
+    require(
+        type(doc.get("scalar_reward")) is int and doc["scalar_reward"] == ticks,
+        "conflicting scalar_reward",
+    )
+    if "reward_numerator" in doc:
         require(
-            type(doc.get("reward_maximum")) is int and doc["reward_maximum"] == 1000,
-            "invalid reward_maximum",
+            type(doc.get("reward_numerator")) is int and doc["reward_numerator"] == ticks,
+            "conflicting reward_numerator",
         )
+    require(
+        type(doc.get("reward_maximum")) is int and doc["reward_maximum"] == 1000,
+        "invalid reward_maximum",
+    )
     expected = {
         "domain": "physical_routed",
         "grading_tier": "full",
@@ -367,10 +411,10 @@ def _validate_design(doc: Record, task: Record, ticks: int, official: bool) -> t
         digest(doc.get("submission_digest"))
     if not measured:
         require("terminal_evidence" not in doc and "grade_status" not in doc, "unexpected measurement")
-    if official or "terminal_evidence" in doc or "public_task_id" in doc:
+    if official or "terminal_evidence" in doc or "public_task_id" in doc or (measured and "config" in task):
         config = task["config"]
         require(doc.get("public_task_id") == config["common_input_id"], "mismatched public_task_id")
-        if measured and (official or "terminal_evidence" in doc):
+        if measured:
             require(doc.get("grade_status") == "complete", "incomplete grade")
             _measurement(doc, task, config, ticks)
     return status, failed
@@ -440,15 +484,20 @@ class Manifest:
             require(settings == self.agent, "inconsistent Harbor agent configuration")
 
 
-def _rewards(directory: Path, harbor: Record, official: bool) -> list[int]:
+def _rewards(
+    directory: Path, harbor: Record, official: bool, *, require_reward_json: bool = True
+) -> list[int]:
     values = []
     path = directory / "reward.json"
-    if path.exists() or official:
-        reward = read_record(path)
+    _check_not_symlink(path, "verifier/reward.json")
+    if path.exists() or require_reward_json or official:
+        reward = read_record(path, "verifier/reward.json")
         require(reward.keys() == {"reward"}, "invalid reward.json fields")
         values.append(reward_ticks(reward["reward"]))
     text = directory / "reward.txt"
+    _check_not_symlink(text, "verifier/reward.txt")
     if text.exists():
+        _require_regular_file(text, "verifier/reward.txt")
         values.append(reward_ticks(decode(text.read_bytes())))
     if harbor.get("verifier_result") is not None or official:
         result = record(harbor.get("verifier_result"), "Harbor verifier_result")
@@ -467,49 +516,80 @@ def parse_trial(
     directory = trial_dir / "verifier"
     official = manifest is not None
     try:
+        _check_not_symlink(directory, "verifier")
+        config_path = trial_dir / "config.json"
+        harbor_path = trial_dir / "result.json"
+        _check_not_symlink(config_path, "config.json")
+        _check_not_symlink(harbor_path, "result.json")
+
         infra_path = directory / "infrastructure-error.json"
+        if directory.exists():
+            _require_real_dir(directory, "verifier")
+            _check_not_symlink(infra_path, "verifier/infrastructure-error.json")
+
         if infra_path.exists():
             result.status = "infra_error"
-            infra = read_record(infra_path)
+            infra = read_record(infra_path, "verifier/infrastructure-error.json")
             failure = record(infra.get("terminal_failure", {}), "terminal_failure")
             result.failed_gate = identifier(
                 failure.get("code", infra.get("error_type")), "failure code"
             )
-        config = (
-            read_record(trial_dir / "config.json") if (trial_dir / "config.json").exists() else None
-        )
-        harbor = read_record(trial_dir / "result.json") if (trial_dir / "result.json").exists() else {}
-        if "id" in harbor:
-            result.attempt_id = attempt_id(harbor["id"])
-        embedded = record(harbor.get("config", {}), "Harbor config")
-        designs = [
-            read_record(directory / name)
-            for name in ("design-result.json", "result.json")
-            if (directory / name).exists()
-        ]
-        _identify(result, tasks, blocks, [harbor, config or {}, embedded, *designs])
-        if result.status == "infra_error":
+            config = read_record(config_path, "config.json") if config_path.exists() else None
+            harbor = read_record(harbor_path, "result.json") if harbor_path.exists() else {}
+            if "id" in harbor:
+                result.attempt_id = attempt_id(harbor["id"])
+            embedded = record(harbor.get("config", {}), "Harbor config")
+            _identify(result, tasks, blocks, [harbor, config or {}, embedded])
+            for name in ("design-result.json", "result.json"):
+                verdict_path = directory / name
+                _check_not_symlink(verdict_path, f"verifier/{name}")
+                require(not verdict_path.exists(), "conflicting infrastructure outputs")
             require(
-                not designs and not _rewards(directory, harbor, False),
+                not _rewards(directory, harbor, False, require_reward_json=False),
                 "conflicting infrastructure outputs",
             )
             return result
-        require(len(designs) <= 1, "multiple verifier verdict files")
-        require(not (directory / "judge-fault.json").exists(), "unexpected judge fault")
-        if official:
-            require((directory / "design-result.json").is_file(), "missing design-result.json")
-        values = _rewards(directory, harbor, official)
+
+        # Require a direct Harbor trial root: real verifier/ plus regular
+        # config.json, result.json, and verifier/design-result.json.
+        config = read_record(config_path, "config.json") if config_path.exists() else None
+        harbor = read_record(harbor_path, "result.json") if harbor_path.exists() else None
+        if harbor is not None and "id" in harbor:
+            result.attempt_id = attempt_id(harbor["id"])
+        embedded = record(harbor.get("config", {}), "Harbor config") if harbor is not None else {}
+
+        design = None
+        if directory.exists():
+            legacy_result = directory / "result.json"
+            _check_not_symlink(legacy_result, "verifier/result.json")
+            require(not legacy_result.exists(), "unexpected verifier/result.json")
+
+            judge_fault = directory / "judge-fault.json"
+            _check_not_symlink(judge_fault, "verifier/judge-fault.json")
+            require(not judge_fault.exists(), "unexpected judge fault")
+
+            design_path = directory / "design-result.json"
+            _check_not_symlink(design_path, "verifier/design-result.json")
+            if design_path.exists():
+                design = read_record(design_path, "verifier/design-result.json")
+
+        docs = [harbor or {}, config or {}, embedded]
+        if design is not None:
+            docs.append(design)
+        _identify(result, tasks, blocks, docs)
+
+        _require_real_dir(directory, "verifier")
+        require(config is not None, "missing config.json")
+        require(harbor is not None, "missing result.json")
+        require(design is not None, "missing verifier/design-result.json")
+
+        values = _rewards(directory, harbor, official, require_reward_json=True)
         require(bool(values), "missing reward")
         require(harbor.get("reward_valid", True) is True, "Harbor marked reward invalid")
         ticks = values[0]
-        if designs:
-            doc = designs[0]
-            if "submission_digest" in doc:
-                result.submission_digest = digest(doc["submission_digest"])
-            status, failed = _validate_design(doc, tasks[result.task_id], ticks, official)
-        else:
-            # A scalar alone cannot distinguish an accepted zero from a rejection.
-            status, failed = "unverified", None
+        if "submission_digest" in design:
+            result.submission_digest = digest(design["submission_digest"])
+        status, failed = _validate_design(design, tasks[result.task_id], ticks, official)
         if manifest is not None:
             manifest.check(result, harbor, config)
         result.ticks, result.status, result.failed_gate = ticks, status, failed

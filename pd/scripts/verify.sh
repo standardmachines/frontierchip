@@ -83,22 +83,49 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def check_mode(path: Path, is_dir: bool) -> str | None:
-    st = path.lstat()
-    if stat.S_ISLNK(st.st_mode):
-        return f"symlink not allowed: {path}"
-    mode = stat.S_IMODE(st.st_mode)
-    if is_dir:
-        allowed = (0o755, 0o775, 0o757, 0o777) if tolerant else (0o755,)
-    else:
-        allowed = (
-            (0o644, 0o664, 0o646, 0o666, 0o755, 0o775, 0o757, 0o777)
-            if tolerant
-            else (0o644, 0o755)
-        )
-    if mode not in allowed:
-        return f"noncanonical mode {oct(mode)}: {path}"
-    return None
+def parent_dirs(paths) -> set[str]:
+    return {parent.as_posix() for path in paths for parent in Path(path).parents if parent != Path(".")}
+
+
+def read_root_file(name: str) -> bytes:
+    path = root / name
+    try:
+        if not stat.S_ISREG(path.lstat().st_mode):
+            sys.exit(f"FAIL: expected regular file: {name}")
+        return path.read_bytes()
+    except OSError as exc:
+        sys.exit(f"FAIL: cannot read {name} ({exc})")
+
+
+def inventory(base: Path, *, ignore_junk: bool) -> tuple[dict[str, os.stat_result], set[str]]:
+    """Inspect every entry with lstat before descending or opening any file."""
+    files: dict[str, os.stat_result] = {}
+    directories: set[str] = set()
+    pending = [base]
+    while pending:
+        path = pending.pop()
+        rel = path.relative_to(root).as_posix()
+        st = path.lstat()
+        is_dir = stat.S_ISDIR(st.st_mode)
+        if stat.S_ISLNK(st.st_mode):
+            errors.append(f"symlink not allowed: {rel}")
+            continue
+        if not is_dir and not stat.S_ISREG(st.st_mode):
+            errors.append(f"expected regular file or directory: {rel}")
+            continue
+        if ignore_junk and is_junk(path.relative_to(root)):
+            continue
+        mode = stat.S_IMODE(st.st_mode)
+        if tolerant:
+            mode &= ~0o022
+        if mode != 0o755 and (is_dir or mode != 0o644):
+            errors.append(f"noncanonical mode {oct(stat.S_IMODE(st.st_mode))}: {rel}")
+        if is_dir:
+            directories.add(rel)
+            pending.extend(path.iterdir())
+        else:
+            files[rel] = st
+    return files, directories
 
 
 BOUND_KEYS = {"area": {"a0"}, "power": {"e0"}, "fmax": {"fmax0"}, "edap": {"a0", "e0", "fmax0"}}
@@ -142,7 +169,7 @@ def check_catalog() -> None:
     expected = {f"{block}-{goal}" for block in block_by_id for goal in BOUND_KEYS}
     if set(index_by_tid) != expected:
         raise ValueError("index.json must contain all four objectives per block")
-    check_fields("index.json", index_doc, release=(root / "RELEASE").read_text().strip(),
+    check_fields("index.json", index_doc, release=read_root_file("RELEASE").decode("utf-8").strip(),
                  suite="frontierchip-pd", schema_version=1)
     check_fields("index.json summary", index_doc["summary"],
                  blocks=len(blocks), tasks=len(index_tasks), objectives=len(BOUND_KEYS),
@@ -183,7 +210,11 @@ def check_license(block: dict, files: dict) -> None:
         if not path.startswith("licenses/") or path not in sums:
             raise ValueError(f"license_file absent from pd/licenses or SHA256SUMS: {path}")
         license_path = root / path
-        if not license_path.is_file() or license_path.resolve() != license_path or sha256_file(license_path) != sums[path]:
+        try:
+            st = license_path.lstat()
+        except OSError:
+            st = None
+        if st is None or not stat.S_ISREG(st.st_mode) or sha256_file(license_path) != sums[path]:
             raise ValueError(f"missing or mismatched pd license_file: {path}")
     else:
         raise ValueError(f"unknown license_root {location!r}")
@@ -311,9 +342,20 @@ def check_blobs(task: str, task_dir: Path, files: dict, committed: set[str]) -> 
 errors: list[str] = []
 object_sizes: dict[str, int] = {}
 
+REQUIRED_METADATA = (
+    "blobs.json",
+    "presentation.json",
+    "task.toml",
+    "tests/frontierchip-physical.json",
+    "environment/Dockerfile",
+    "tests/Dockerfile",
+    "environment/workspace/objective.json",
+    "tests/physical-kit/kit.json",
+)
+
 # 1. Load SHA256SUMS
 sums: dict[str, str] = {}
-for lineno, line in enumerate((root / "SHA256SUMS").read_text(encoding="utf-8").splitlines(), start=1):
+for lineno, line in enumerate(read_root_file("SHA256SUMS").decode("utf-8").splitlines(), start=1):
     if not line:
         continue
     if len(line) < 67 or line[64:66] != "  ":
@@ -327,12 +369,27 @@ for lineno, line in enumerate((root / "SHA256SUMS").read_text(encoding="utf-8").
         sys.exit(1)
     sums[rel] = dig
 
+tasks_dir = root / "tasks"
+if tasks_dir.is_symlink() or not tasks_dir.is_dir():
+    sys.exit("FAIL: missing or invalid tasks/ directory")
+
 # 2. Verify index.json consistency
 try:
-    index_doc = json.loads((root / "index.json").read_bytes())
+    index_doc = json.loads(read_root_file("index.json"))
     blocks = index_doc["blocks"]
     index_tasks = index_doc["tasks"]
-    all_tasks_on_disk = sorted(p.name for p in (root / "tasks").iterdir() if not is_junk(p))
+    all_tasks_on_disk: list[str] = []
+    for path in sorted(tasks_dir.iterdir()):
+        st = path.lstat()
+        if stat.S_ISLNK(st.st_mode):
+            errors.append(f"symlink not allowed: tasks/{path.name}")
+            continue
+        if tolerant and is_junk(Path(path.name)) and (stat.S_ISREG(st.st_mode) or stat.S_ISDIR(st.st_mode)):
+            continue
+        if not stat.S_ISDIR(st.st_mode):
+            errors.append(f"unexpected entry: tasks/{path.name}")
+            continue
+        all_tasks_on_disk.append(path.name)
     block_by_id = {b["id"]: b for b in blocks}
     index_by_tid = {t["task_id"]: t for t in index_tasks}
     check_catalog()
@@ -353,60 +410,40 @@ else:
 checked_files = 0
 unmaterialized_tasks = 0
 
-# 3. Verify non-task files in pd/ (README.md, RELEASE, index.json, scripts/*)
+# 3. Verify non-task files in pd/ (README.md, RELEASE, index.json, licenses/*, scripts/*)
 if not selected:
     expected_top = {rel: dig for rel, dig in sums.items() if not rel.startswith("tasks/")}
-    actual_top: set[str] = set()
+    actual_top: dict[str, os.stat_result] = {}
+    actual_top_dirs: set[str] = set()
     for item in sorted(root.iterdir()):
         if item.name in ("tasks", "SHA256SUMS", ".blob-cache", "blobs", "runtimes"):
             continue
-        if is_junk(item):
-            continue
-        if item.is_dir():
-            for dirpath, dirnames, filenames in os.walk(item):
-                dp = Path(dirpath)
-                dirnames[:] = [d for d in dirnames if not is_junk(dp / d)]
-                if msg := check_mode(dp, is_dir=True):
-                    errors.append(msg)
-                for fname in filenames:
-                    fp = dp / fname
-                    if is_junk(fp):
-                        continue
-                    if msg := check_mode(fp, is_dir=False):
-                        errors.append(msg)
-                    rel = fp.relative_to(root).as_posix()
-                    actual_top.add(rel)
-                    exp = expected_top.get(rel)
-                    if exp is None:
-                        errors.append(f"unexpected file not in SHA256SUMS: {rel}")
-                    elif sha256_file(fp) != exp:
-                        errors.append(f"SHA-256 mismatch: {rel}")
-                    else:
-                        checked_files += 1
+        item_files, item_dirs = inventory(item, ignore_junk=True)
+        actual_top.update(item_files)
+        actual_top_dirs.update(item_dirs)
+    for rel in sorted(actual_top_dirs - parent_dirs(expected_top)):
+        errors.append(f"unexpected directory: {rel}")
+    for rel in sorted(actual_top):
+        exp = expected_top.get(rel)
+        if exp is None:
+            errors.append(f"unexpected file not in SHA256SUMS: {rel}")
+        elif sha256_file(root / rel) != exp:
+            errors.append(f"SHA-256 mismatch: {rel}")
         else:
-            if msg := check_mode(item, is_dir=False):
-                errors.append(msg)
-            rel = item.relative_to(root).as_posix()
-            actual_top.add(rel)
-            exp = expected_top.get(rel)
-            if exp is None:
-                errors.append(f"unexpected file not in SHA256SUMS: {rel}")
-            elif sha256_file(item) != exp:
-                errors.append(f"SHA-256 mismatch: {rel}")
-            else:
-                checked_files += 1
-    for missing in sorted(set(expected_top) - actual_top):
+            checked_files += 1
+    for missing in sorted(set(expected_top) - actual_top.keys()):
         errors.append(f"missing file from SHA256SUMS: {missing}")
 
 # 4. Verify each task
 for task in target_tasks:
     task_dir = root / "tasks" / task
     prefix = f"tasks/{task}/"
-    if not task_dir.is_dir() or task_dir.is_symlink():
-        errors.append(f"{prefix}: expected a task directory")
-        continue
     expected_task_sums = {rel: dig for rel, dig in sums.items() if rel.startswith(prefix)}
     committed = {rel[len(prefix):] for rel in expected_task_sums}
+    files, directories = inventory(task_dir, ignore_junk=tolerant)
+    if prefix + "harbor-portable.json" not in files:
+        errors.append(f"{prefix}harbor-portable.json: missing or invalid")
+        continue
     try:
         raw_manifest = (task_dir / "harbor-portable.json").read_bytes()
         manifest = json.loads(raw_manifest)
@@ -417,13 +454,22 @@ for task in target_tasks:
         if raw_manifest != canonical_bytes(manifest) + b"\n":
             raise ValueError("harbor-portable.json: non-canonical JSON encoding")
         manifest_files = files_by_path("harbor-portable.json", manifest["files"])
+        allowed_dirs = parent_dirs(expected_task_sums)
+        if "directories" in manifest:
+            declared = files_by_path("harbor-portable.json directories", manifest["directories"])
+            allowed_dirs.update(prefix + rel for rel in declared)
+        for rel in sorted(directories - allowed_dirs):
+            errors.append(f"unexpected directory: {rel}")
+        for name in REQUIRED_METADATA:
+            if prefix + name not in files:
+                raise ValueError(f"missing or invalid {name}")
         check_task(task, task_dir, manifest, manifest_files)
         blob_map = check_blobs(task, task_dir, manifest_files, committed)
     except (KeyError, IndexError, TypeError, ValueError, OSError, AttributeError, OverflowError) as exc:
         errors.append(f"{prefix}: invalid task metadata: {exc}")
         continue
 
-    present_count = sum(1 for rel in blob_map if (task_dir / rel).exists())
+    present_count = sum(1 for rel in blob_map if prefix + rel in files)
     blobs_all = present_count == len(blob_map)
     blobs_none = present_count == 0
     if not blobs_all and not blobs_none:
@@ -437,21 +483,8 @@ for task in target_tasks:
         unmaterialized_tasks += 1
 
     actual_on_disk: dict[str, tuple[str, int, int]] = {}
-    for dirpath, dirnames, filenames in os.walk(task_dir):
-        dp = Path(dirpath)
-        dirnames[:] = [d for d in dirnames if not (tolerant and is_junk(dp / d))]
-        if msg := check_mode(dp, is_dir=True):
-            errors.append(msg)
-        for fname in filenames:
-            fpath = dp / fname
-            if tolerant and is_junk(fpath):
-                continue
-            if msg := check_mode(fpath, is_dir=False):
-                errors.append(msg)
-                continue
-            rel = fpath.relative_to(root).as_posix()
-            st = fpath.lstat()
-            actual_on_disk[rel] = (sha256_file(fpath), st.st_size, stat.S_IMODE(st.st_mode))
+    for rel, st in files.items():
+        actual_on_disk[rel] = (sha256_file(root / rel), st.st_size, stat.S_IMODE(st.st_mode))
 
     for rel, exp_dig in sorted(expected_task_sums.items()):
         got = actual_on_disk.get(rel)

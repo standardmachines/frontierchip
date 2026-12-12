@@ -31,6 +31,8 @@ Some `bounds.work_unit` labels also describe whole workloads where the counts ma
 
 ### Release evidence
 
-The [index](pd/index.json) records base image digests and declares Environment revision `633b93aaea10b2013eb63d988bc4373cfee98045`. A build record linking the verifier image to that revision is still missing. The [methodology](docs/METHODOLOGY.md) describes the declared source.
+The [index](pd/index.json) pins base image digests and declares Environment revision `633b93aaea10b2013eb63d988bc4373cfee98045`. No build attestation yet links the pinned verifier image digest to that source revision. The [methodology](docs/METHODOLOGY.md) describes the declared source.
 
-Before official evaluation, the release needs a fixed repository and dataset revision, rebuilt packages and native Linux AMD64 results with [runtime records](docs/SUBMITTING.md#run-requirements). Checks include anonymous setup, [offline smoke checks](docs/RUNNING.md#operator-smoke-checks) across objectives and PDKs, a rejected route and an infrastructure failure without reward.
+Scores produced by this release candidate are not directly comparable to previously published leaderboard results (which were graded under earlier verifier images) until rebuilt packages and a unified single-judge regrade land.
+
+Before official evaluation, the release needs a fixed repository and dataset revision, rebuilt packages with verified image provenance, a unified single-judge regrade, and native Linux AMD64 results with [runtime records](docs/SUBMITTING.md#run-requirements). Checks include anonymous setup, [offline smoke checks](docs/RUNNING.md#operator-smoke-checks) across objectives and PDKs, a rejected route and an infrastructure failure without reward.

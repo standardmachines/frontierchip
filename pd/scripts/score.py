@@ -144,6 +144,7 @@ def summarize(
     n_boot: int = RESAMPLES,
     seed: int = SEED,
     manifest: Manifest | None = None,
+    strict: bool = False,
 ) -> Record:
     """Reject ambiguous trials before computing any means or intervals."""
     counts = Counter(item.task_id for item in results if item.task_id in tasks)
@@ -157,27 +158,30 @@ def summarize(
         missing or duplicates or invalid or unresolved or unknown or infra
     )
     official = manifest is not None
+    require_complete = official or strict
 
-    def group_stats(items: list[TaskResult]) -> Record:
+    def group_stats(items: list[TaskResult], catalog_count: int) -> Record:
         valid = [x for x in items if x.ticks is not None and counts[x.task_id] == 1]
-        scored = valid if not official or complete else []
+        scored = valid if not require_complete or complete else []
+        denom = catalog_count if require_complete else len(scored)
         blocks = len({x.block_id for x in scored})
         passed = sum(x.status == "passed" for x in valid)
         rejected = sum(x.status == "rejected" for x in valid)
         low, high = block_clustered_bootstrap_ci(scored, n_boot=n_boot, seed=seed)
         return {
-            "mean_score": _points(sum(x.ticks for x in scored), len(scored)) if scored else None,
+            "mean_score": _points(sum(x.ticks for x in scored), denom) if scored and denom else None,
             "ci95_low": low,
             "ci95_high": high,
             "ci95_informative": blocks >= 2,
             "blocks_covered": blocks,
+            "catalog_tasks": catalog_count,
             "judged": len(valid),
             "passed": passed,
             "rejected": rejected,
             "unverified": len(valid) - passed - rejected,
             "infra_errors": sum(x.status == "infra_error" for x in items),
-            "pass_rate_pct": round(100 * passed / len(scored), 1)
-            if scored and passed + rejected == len(scored)
+            "pass_rate_pct": round(100 * passed / denom, 1)
+            if scored and denom and passed + rejected == len(scored)
             else None,
         }
 
@@ -206,12 +210,22 @@ def summarize(
             "seed": seed,
             "percentile": "sorted zero-based floor(n/40), ceil(39*n/40)-1",
         },
-        "overall": group_stats(results)
-        | {"catalog_tasks": len(tasks), "unresolved": unresolved, "invalid": invalid},
+        "overall": group_stats(results, len(tasks))
+        | {"unresolved": unresolved, "invalid": invalid},
         "by_objective": {
-            key: group_stats([r for r in results if r.objective == key]) for key in OBJECTIVES
+            key: group_stats(
+                [r for r in results if r.objective == key],
+                sum(1 for t in tasks.values() if t["objective"] == key),
+            )
+            for key in OBJECTIVES
         },
-        "by_pdk": {key: group_stats([r for r in results if r.pdk == key]) for key in PDKS},
+        "by_pdk": {
+            key: group_stats(
+                [r for r in results if r.pdk == key],
+                sum(1 for t in tasks.values() if t.get("pdk") == key),
+            )
+            for key in PDKS
+        },
         "duplicate_tasks": duplicates,
         "missing_tasks": missing,
         "unknown_tasks": unknown,
@@ -276,7 +290,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--seed", type=int, default=SEED, help="Bootstrap seed (default 2026)")
     parser.add_argument(
-        "--strict", action="store_true", help="Exit 2 for infrastructure errors, including partial runs"
+        "--strict",
+        action="store_true",
+        help="Exit 2 on any infra_errors, duplicates, unknown_tasks, invalid, unresolved, or missing_tasks",
     )
     parser.add_argument(
         "--official",
@@ -299,15 +315,28 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(f"invalid input: {error}")
     results = [parse_trial(path, blocks, tasks, manifest) for path in trials]
     summary = identity | summarize(
-        results, tasks, n_boot=args.bootstrap, seed=args.seed, manifest=manifest
+        results, tasks, n_boot=args.bootstrap, seed=args.seed, manifest=manifest, strict=args.strict
     )
     print(json.dumps(summary, indent=2) if args.json else format_report(summary))
     overall = summary["overall"]
-    if not results or overall["invalid"] or summary["duplicate_tasks"]:
+    if (
+        not results
+        or overall["invalid"]
+        or overall["unresolved"]
+        or summary["duplicate_tasks"]
+        or summary["unknown_tasks"]
+    ):
         return 2
     if args.official and not summary["official"]:
         return 2
-    if args.strict and overall["infra_errors"]:
+    if args.strict and (
+        overall["infra_errors"]
+        or summary["duplicate_tasks"]
+        or summary["unknown_tasks"]
+        or overall["invalid"]
+        or overall["unresolved"]
+        or summary["missing_tasks"]
+    ):
         return 2
     return 0
 

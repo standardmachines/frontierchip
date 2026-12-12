@@ -130,7 +130,15 @@ class EvidenceTests(unittest.TestCase):
         }
         self.task = "opencores-jpeg-encoder-fmax"
 
-    def trial(self, name: str, *, outcome: str = "accepted", period: int = 1, n: int = 1) -> Path:
+    def trial(
+        self,
+        name: str,
+        *,
+        outcome: str = "accepted",
+        period: int = 1,
+        n: int = 1,
+        target_ticks: int | None = None,
+    ) -> Path:
         task = self.tasks[name]
         config = task["config"]
         uid = str(UUID(int=n))
@@ -150,6 +158,10 @@ class EvidenceTests(unittest.TestCase):
         submission = route
         measurement = {"schema_version": 1, "route_sha256": route, "status": "passed"}
         if task["objective"] in ("fmax", "edap"):
+            if target_ticks is not None and task["objective"] == "fmax":
+                # Pick integer period_ps so floor(1000 * (1e6 / period) / fmax0) == target_ticks.
+                fmax0 = float(task["calibration"]["fmax0"])
+                period = max(1, int(1_000_000 * 1000 / ((target_ticks + 0.5) * fmax0)))
             measurement["period_ps"] = period
             claim = f'{{"period_ps":{period},"route_sha256":"{route}"}}'
             submission = "sha256:" + hashlib.sha256(claim.encode()).hexdigest()
@@ -195,21 +207,38 @@ class EvidenceTests(unittest.TestCase):
                     classification="scored",
                     terminal_outcome="accepted",
                 )
+                cal = task["calibration"]
+                footprint = 1.0
+                energy = 0.00001
+                freq = 1_000_000 / period
+                if target_ticks is not None:
+                    ratio = (target_ticks + 0.5) / 1000
+                    if task["objective"] == "area":
+                        footprint = float(cal["a0"]) / ratio
+                    elif task["objective"] == "power":
+                        energy = float(cal["e0"]) / ratio
+                    elif task["objective"] == "edap":
+                        # Set area and power to exact calibration so ratio^(1/3) = (freq/fmax0)^(1/3).
+                        # Keep period=1 and scale footprint to hit exact target_ticks.
+                        footprint = float(cal["a0"]) * (freq / float(cal["fmax0"])) / (ratio**3)
+                        energy = float(cal["e0"])
+                metrics = {
+                    "footprint_um2": footprint,
+                    "energy_per_work_pj": energy,
+                    "workload_power_mw": 1,
+                    "frequency_mhz": freq,
+                }
                 measurement.update(
-                    metrics={
-                        "footprint_um2": 1,
-                        "energy_per_work_pj": 0.00001,
-                        "workload_power_mw": 1,
-                        "frequency_mhz": 1_000_000 / period,
-                    },
+                    metrics=metrics,
                     diagnostics={"workload_period_ps": 1000},
                 )
-                ticks = 1000
-                if task["objective"] == "fmax":
-                    ticks = min(
-                        1000,
-                        int(Decimal(str(1_000_000 / period)) * 1000 / task["calibration"]["fmax0"]),
-                    )
+                ticks = score.metric_ticks(
+                    task["objective"],
+                    cal,
+                    {k: Decimal(str(v)) for k, v in metrics.items()},
+                )
+                if target_ticks is not None:
+                    self.assertEqual(ticks, target_ticks, f"failed to calibrate {name} to {target_ticks}")
             else:
                 measurement.update(status="rejected", reason="geometry")
                 design.update(
@@ -303,7 +332,11 @@ class EvidenceTests(unittest.TestCase):
         shutil.rmtree(paths[0])
         report = self.cli(*official, code=2)
         self.assertEqual(report["missing_tasks"], [next(iter(self.tasks))])
-        self.assertEqual(self.cli("--strict", self.jobs)["overall"]["judged"], 119)
+        self.assertIsNone(report["overall"]["mean_score"])
+        strict_missing = self.cli("--strict", self.jobs, code=2)
+        self.assertEqual(strict_missing["missing_tasks"], [next(iter(self.tasks))])
+        self.assertIsNone(strict_missing["overall"]["mean_score"])
+        self.assertEqual(self.cli(self.jobs)["overall"]["judged"], 119)
 
     def test_manifest_rejects_missing_unknown_duplicate_and_malformed(self) -> None:
         self.trial(self.task)
@@ -347,9 +380,10 @@ class EvidenceTests(unittest.TestCase):
                 result.status, "passed" if outcome == "accepted" else "rejected", result.error
             )
             self.assertEqual(result.ticks, ticks)
-            report = self.cli("--strict", path)
+            report = self.cli(path)
             self.assertEqual(report["overall"]["mean_score"], ticks / 10)
             self.assertEqual(report["overall"]["passed"], int(outcome == "accepted"))
+            self.assertIsNone(self.cli("--strict", path, code=2)["overall"]["mean_score"])
 
     def test_conflicting_verifier_and_harbor_evidence(self) -> None:
         path = self.trial(self.task)
@@ -433,11 +467,14 @@ class EvidenceTests(unittest.TestCase):
                 score.parse_trial(path, self.blocks, self.tasks, manifest).status, "invalid"
             )
         write(path / "config.json", config)
-        for file in (design, harbor, path / "verifier/reward.json"):
+        for file in (design, harbor, path / "config.json", path / "verifier/reward.json"):
             contents = file.read_bytes()
             file.unlink()
             self.assertEqual(
                 score.parse_trial(path, self.blocks, self.tasks, manifest).status, "invalid"
+            )
+            self.assertEqual(
+                score.parse_trial(path, self.blocks, self.tasks).status, "invalid"
             )
             file.write_bytes(contents)
 
@@ -528,15 +565,177 @@ class EvidenceTests(unittest.TestCase):
             trial / "result.json",
             {"task_name": self.task, "verifier_result": {"rewards": {"reward": 0.125}}},
         )
-        result = self.cli(trial)
-        self.assertEqual(result["overall"]["mean_score"], 12.5)
-        self.assertIsNone(result["overall"]["pass_rate_pct"])
+        # Bare result.json without config.json and verifier/design-result.json fails closed.
+        result = self.cli(trial, code=2)
+        self.assertEqual(result["overall"]["invalid"], 1)
+        self.assertIsNone(result["overall"]["mean_score"])
         write(trial / "result.json", {"task_name": "unknown"})
         self.assertEqual(self.cli(trial, code=2)["unknown_tasks"], ["unknown"])
         for n in ("-1", "0", "1"):
             self.cli("--bootstrap", n, trial, code=2, usage_error=True)
         for option, value in (("--bootstrap", 100), ("--seed", 40), ("--index", self.root / "fake")):
             self.cli("--official", self.manifest, option, value, trial, code=2, usage_error=True)
+
+    def test_poc_forged_agent_reward_cannot_inflate_6_15_to_78_08(self) -> None:
+        """PoC regression: forged agent/verifier/reward.json cannot inflate 6.15 -> 78.08."""
+        task_list = list(self.tasks)
+        for i, task in enumerate(task_list, 1):
+            # 60 tasks at 61 ticks (6.1) + 60 tasks at 62 ticks (6.2) => exact 6.15 mean over 120 tasks.
+            ticks = 61 if i % 2 else 62
+            path = self.trial(task, n=i, target_ticks=ticks)
+            # Plant forged candidate-controlled subtrees attempting 6.15 -> 78.08 / 100.0 inflation.
+            for subtree in ("agent", "user-agent", "artifacts"):
+                forged = path / subtree / "verifier"
+                forged.mkdir(parents=True)
+                write(forged / "reward.json", {"reward": 0.781})
+                (forged / "reward.txt").write_text("0.7808\n")
+                write(path / subtree / "config.json", {"task": {"path": f"pd/tasks/{task}"}})
+                write(
+                    path / subtree / "result.json",
+                    {"task_name": task, "verifier_result": {"rewards": {"reward": 0.781}}},
+                )
+        write(self.manifest, self.run_doc)
+        for args in (
+            ("--official", self.manifest, self.jobs),
+            ("--strict", self.jobs),
+            (self.jobs,),
+        ):
+            summary = self.cli(*args)
+            self.assertEqual(len(summary["tasks"]), 120)
+            self.assertEqual(summary["overall"]["catalog_tasks"], 120)
+            self.assertEqual(summary["overall"]["judged"], 120)
+            self.assertEqual(summary["overall"]["mean_score"], 6.15)
+            self.assertEqual(summary["duplicate_tasks"], [])
+            self.assertEqual(summary["missing_tasks"], [])
+
+    def test_missing_verifier_trial_with_forged_agent_reward_fails_closed(self) -> None:
+        """Missing verifier/ must still prune agent/, user-agent/, and artifacts/ unconditionally."""
+        trial = self.jobs / f"{self.task}__missing_verifier"
+        trial.mkdir()
+        write(trial / "config.json", {"task": {"path": f"pd/tasks/{self.task}"}})
+        write(trial / "result.json", {"task_name": self.task, "trial_name": trial.name})
+        for subtree in ("agent", "user-agent", "artifacts"):
+            forged = trial / subtree / "verifier"
+            forged.mkdir(parents=True)
+            write(forged / "reward.json", {"reward": 0.781})
+            write(trial / subtree / "config.json", {"task": {"path": f"pd/tasks/{self.task}"}})
+            write(
+                trial / subtree / "result.json",
+                {"task_name": self.task, "verifier_result": {"rewards": {"reward": 0.781}}},
+            )
+        self.assertEqual(score.discover_trial_dirs([self.jobs]), [trial.resolve()])
+        for args in ((self.jobs,), ("--strict", self.jobs)):
+            report = self.cli(*args, code=2)
+            self.assertEqual(len(report["tasks"]), 1)
+            self.assertEqual(report["overall"]["invalid"], 1)
+            self.assertEqual(report["overall"]["judged"], 0)
+            self.assertIsNone(report["overall"]["mean_score"])
+            self.assertEqual(report["tasks"][0]["task_id"], self.task)
+            self.assertIn("missing verifier", report["tasks"][0]["error"])
+
+        # A standalone forged agent/ or artifacts/ tree without any trial root discovers nothing.
+        rogue = self.root / "rogue_job"
+        for subtree in ("agent", "user-agent", "artifacts"):
+            (rogue / subtree / "verifier").mkdir(parents=True)
+            write(rogue / subtree / "verifier/reward.json", {"reward": 1.0})
+        self.assertEqual(score.discover_trial_dirs([rogue]), [])
+        self.cli(rogue, code=2)
+
+    def test_direct_root_rejects_symlinks_legacy_result_and_reward_conflicts(self) -> None:
+        path = self.trial(self.task, target_ticks=61, n=1)
+        self.assertEqual(self.cli(path)["overall"]["mean_score"], 6.1)
+
+        # Reject reward.json vs design-result.json conflicts even without --official.
+        reward_path = path / "verifier/reward.json"
+        design_path = path / "verifier/design-result.json"
+        harbor_path = path / "result.json"
+        saved_reward = reward_path.read_bytes()
+        saved_design = design_path.read_bytes()
+        saved_harbor = harbor_path.read_bytes()
+
+        write(reward_path, {"reward": 0.781})
+        self.assertEqual(self.cli(path, code=2)["overall"]["invalid"], 1)
+
+        # Even if reward.json and result.json agree, design-result.json scalar_reward mismatch fails.
+        harbor_doc = json.loads(saved_harbor)
+        write(harbor_path, harbor_doc | {"verifier_result": {"rewards": {"reward": 0.781}}})
+        self.assertEqual(self.cli(path, code=2)["overall"]["invalid"], 1)
+
+        # Even if scalar_reward is omitted from design-result.json, it must fail closed.
+        design_doc = json.loads(saved_design)
+        design_no_scalar = {k: v for k, v in design_doc.items() if k != "scalar_reward"}
+        write(design_path, design_no_scalar)
+        reward_path.write_bytes(saved_reward)
+        harbor_path.write_bytes(saved_harbor)
+        self.assertEqual(self.cli(path, code=2)["overall"]["invalid"], 1)
+
+        # Even if scalar_reward is forged to 781 alongside reward.json, metrics mismatch fails.
+        write(design_path, design_doc | {"scalar_reward": 781})
+        write(reward_path, {"reward": 0.781})
+        write(harbor_path, harbor_doc | {"verifier_result": {"rewards": {"reward": 0.781}}})
+        self.assertEqual(self.cli(path, code=2)["overall"]["invalid"], 1)
+
+        # Restore valid files.
+        design_path.write_bytes(saved_design)
+        reward_path.write_bytes(saved_reward)
+        harbor_path.write_bytes(saved_harbor)
+        self.assertEqual(self.cli(path)["overall"]["mean_score"], 6.1)
+
+        # Reject legacy verifier/result.json in place of or alongside design-result.json.
+        (path / "verifier/result.json").write_bytes(saved_design)
+        self.assertEqual(self.cli(path, code=2)["overall"]["invalid"], 1)
+        (path / "verifier/result.json").unlink()
+
+        # Reject symlinks for every trial file and for verifier/.
+        outside = self.root / "outside"
+        outside.mkdir()
+        for rel in (
+            "config.json",
+            "result.json",
+            "verifier/design-result.json",
+            "verifier/reward.json",
+        ):
+            target = path / rel
+            backup = outside / Path(rel).name
+            backup.write_bytes(target.read_bytes())
+            target.unlink()
+            target.symlink_to(backup)
+            with self.subTest(symlink=rel):
+                report = self.cli(path, code=2)
+                self.assertEqual(report["overall"]["invalid"], 1)
+                self.assertIn("symlink not allowed", report["tasks"][0]["error"])
+            target.unlink()
+            target.write_bytes(backup.read_bytes())
+
+        # Symlinked verifier/ directory fails closed.
+        real_verifier = outside / "verifier_copy"
+        shutil.copytree(path / "verifier", real_verifier)
+        shutil.rmtree(path / "verifier")
+        (path / "verifier").symlink_to(real_verifier)
+        report = self.cli(path, code=2)
+        self.assertEqual(report["overall"]["invalid"], 1)
+        self.assertIn("symlink not allowed", report["tasks"][0]["error"])
+        (path / "verifier").unlink()
+        shutil.copytree(real_verifier, path / "verifier")
+
+        # Symlinked trial subdirectory inside jobs/ is ignored by discovery.
+        forged_outside = outside / f"{self.task}__forged"
+        shutil.copytree(path, forged_outside)
+        (self.jobs / "symlinked_trial").symlink_to(forged_outside)
+        self.assertEqual(score.discover_trial_dirs([self.jobs]), [path.resolve()])
+        self.assertEqual(self.cli(self.jobs)["overall"]["mean_score"], 6.1)
+
+    def test_duplicate_task_never_silently_overwrites_last_wins(self) -> None:
+        low = self.trial(self.task, target_ticks=100, n=1)
+        high = self.trial(self.task, target_ticks=900, n=2)
+        for pair in ((low, high), (high, low)):
+            report = self.cli(*pair, code=2)
+            self.assertEqual(report["duplicate_tasks"], [self.task])
+            self.assertEqual(report["overall"]["judged"], 0)
+            self.assertIsNone(report["overall"]["mean_score"])
+            strict = self.cli("--strict", *pair, code=2)
+            self.assertEqual(strict["duplicate_tasks"], [self.task])
+            self.assertIsNone(strict["overall"]["mean_score"])
 
 
 class ScriptTests(unittest.TestCase):

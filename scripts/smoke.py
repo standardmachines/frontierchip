@@ -223,13 +223,17 @@ def check_result(trial, config, route_digest, period):
     design = read(logs / "design-result.json")
     # Delegate verdict, submitted period digest, judge and metric checks to the release scorer.
     score = subprocess.run(
-        [sys.executable, "-B", PD / "scripts/score.py", "--strict", "--json", trial],
+        [sys.executable, "-B", PD / "scripts/score.py", "--json", trial],
         stdout=subprocess.PIPE,
         check=False,
         timeout=30,
     )
-    (row,) = json.loads(score.stdout)["tasks"]
-    require(score.returncode == 0, row["error"] or "verifier evidence failed scoring")
+    report = json.loads(score.stdout)
+    (row,) = report["tasks"]
+    require(
+        score.returncode == 0 and report["overall"]["infra_errors"] == 0,
+        row["error"] or "verifier evidence failed scoring",
+    )
     reward = read(logs / "reward.json")["reward"]
     require(
         row["task_id"] == config["task_id"]

@@ -152,6 +152,62 @@ class VerifyTests(unittest.TestCase):
         self.replace("index.json", json.dumps(doc).encode())
         self.assertIn("30 unique blocks", self.failures(FIXED))
 
+    def test_rejects_added_directory_and_file_symlinks_in_task(self) -> None:
+        external = tempfile.TemporaryDirectory()
+        self.addCleanup(external.cleanup)
+        ext_dir = Path(external.name)
+        ext_file = ext_dir / "payload.txt"
+        ext_file.write_text("outside")
+
+        dir_link = self.root / "tasks" / FIXED / "evil_dir_link"
+        dir_link.symlink_to(ext_dir)
+        self.addCleanup(lambda: dir_link.unlink(missing_ok=True))
+        self.assertIn(f"symlink not allowed: tasks/{FIXED}/evil_dir_link", self.failures(FIXED))
+        dir_link.unlink()
+
+        file_link = self.root / "tasks" / FIXED / "evil_file_link"
+        file_link.symlink_to(ext_file)
+        self.addCleanup(lambda: file_link.unlink(missing_ok=True))
+        self.assertIn(f"symlink not allowed: tasks/{FIXED}/evil_file_link", self.failures(FIXED))
+        file_link.unlink()
+
+        manifest = self.root / "tasks" / FIXED / "harbor-portable.json"
+        saved = manifest.read_bytes()
+        copy = ext_dir / "harbor-portable.json"
+        copy.write_bytes(saved)
+        manifest.unlink()
+        manifest.symlink_to(copy)
+        try:
+            err = self.failures(FIXED)
+            self.assertIn(f"symlink not allowed: tasks/{FIXED}/harbor-portable.json", err)
+        finally:
+            manifest.unlink(missing_ok=True)
+            manifest.write_bytes(saved)
+
+    def test_rejects_unexpected_empty_directories_in_task_and_root(self) -> None:
+        for rel in (
+            f"tasks/{FIXED}/unexpected_empty",
+            f"tasks/{FIXED}/environment/unexpected_nested_empty",
+        ):
+            extra_dir = self.root / rel
+            extra_dir.mkdir(mode=0o755)
+            try:
+                self.assertIn(f"unexpected directory: {rel}", self.failures(FIXED))
+            finally:
+                extra_dir.rmdir()
+
+        top_empty = self.root / "unexpected_top_empty"
+        top_empty.mkdir(mode=0o755)
+        top_link = self.root / "scripts" / "evil_dir_link"
+        top_link.symlink_to(self.root / "licenses")
+        try:
+            err = self.failures("--all")
+            self.assertIn("unexpected directory: unexpected_top_empty", err)
+            self.assertIn("symlink not allowed: scripts/evil_dir_link", err)
+        finally:
+            top_link.unlink(missing_ok=True)
+            top_empty.rmdir()
+
 
 if __name__ == "__main__":
     unittest.main()

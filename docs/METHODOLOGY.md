@@ -2,7 +2,7 @@
 
 FrontierChip PD grades a routed OpenDB design (`routed.odb`). Each block's four tasks share a mapped netlist and starting floorplan. The workspace's `objective.json` lists the DEF or ODB in `inputs.floorplan` and, where present, the initial database in `inputs.seed_database`.
 
-The rules below describe the verifier source declared in the [index](../pd/index.json). Some packaged inputs and instructions conflict with those rules. See the [release limitations](../RELEASES.md) before comparing scores.
+The rules below describe the verifier source declared in the [index](../pd/index.json). That index pins the verifier image by digest without a build record linking it to the declared Environment revision, and some packaged inputs and instructions conflict with those rules. Scores from this release candidate are not directly comparable to previously published leaderboard results until a unified single-judge regrade lands. See the [release limitations](../RELEASES.md) before comparing scores.
 
 ## Objectives
 
@@ -69,6 +69,6 @@ The verifier uses the task's sealed `calibration` in `tests/frontierchip-physica
 
 ## Official evaluation protocol
 
-The Public-30 score is the unweighted mean of all 120 task scores from [one attempt per task](SUBMITTING.md). Reports also group scores by objective and PDK. Standard Machines evaluates the 60 held-out tasks separately.
+The Public-30 score is the unweighted mean of all 120 catalog tasks from [one attempt per task](SUBMITTING.md); missing tasks are never dropped from the official denominator. Reports also group scores by objective and PDK. Standard Machines evaluates the 60 held-out tasks separately. Cross-run and leaderboard comparisons require all runs to be graded by the same verified single-judge release (pending the unified single-judge regrade noted in [RELEASES.md](../RELEASES.md)).
 
 For 95% intervals, the bootstrap samples designs with replacement, keeping each design's objectives together. The full split draws 30 designs per sample. With 2,000 samples and seed 2026, the endpoints are the 51st and 1,950th sorted means. A single-design group such as `gf180mcuD` provides no estimate of variation between designs.

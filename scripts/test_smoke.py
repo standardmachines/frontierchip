@@ -273,6 +273,14 @@ class Smoke(unittest.IsolatedAsyncioTestCase):
             "exception_info": None,
             "verifier_result": {"rewards": rewards},
         }
+        (self.root / "config.json").write_text(
+            json.dumps(
+                {
+                    "task": {"path": str(TASK)},
+                    "agent": {"name": "oracle" if routed else "nop"},
+                }
+            )
+        )
         (self.root / "result.json").write_text(json.dumps(harbor))
         (self.logs / "design-result.json").write_text(json.dumps(design))
         (self.logs / "reward.json").write_text(json.dumps(rewards))
