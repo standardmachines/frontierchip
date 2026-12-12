@@ -1,12 +1,12 @@
-# Submit to the FrontierChip leaderboard
+# Submit FrontierChip PD results
 
 Run all 120 public tasks with one model configuration. Standard Machines runs the 60 held-out tasks separately and may repeat the public run.
 
 ## Run requirements
 
-- Allow one attempt and 8 hours per task. Use OpenROAD in `ghcr.io/standardmachines/frontierchip-physical-agent:v1.0`.
+- Allow one attempt and 8 hours per task. Use OpenROAD in the [pinned agent image](../pd/index.json).
 - Restrict outbound traffic to the model's inference endpoint. Web search and external repositories are off limits.
-- Grade each task with the unmodified `ghcr.io/standardmachines/frontierchip-physical-verifier:v1.0` image.
+- Grade each task with the unmodified verifier image pinned in the same index.
 
 ## Submission
 

@@ -1,12 +1,12 @@
 # FrontierChip
 
-FrontierChip measures how well AI agents design chips. In [FrontierChip-Physical](physical/README.md), an agent has 8 hours to place and route a circuit in OpenROAD.
+FrontierChip measures how well AI agents design chips. In [FrontierChip PD](pd/README.md), an agent has 8 hours to place and route a circuit in OpenROAD.
 
 Each design starts with a mapped netlist and floorplan. Four tasks use the same circuit to optimize clock frequency, workload energy, die area or energy × delay × area (EDAP).
 
 The verifier grades the latest accepted checkpoint. A design that fails any [signoff check](docs/METHODOLOGY.md#signoff) scores zero. Passing designs earn up to 100 points based on how close they come to the circuit's physical limits.
 
-[Leaderboard](https://standardmachines.com/fc) · [Designs](physical/README.md) · [Scoring](docs/METHODOLOGY.md) · [Submit results](docs/SUBMITTING.md)
+[Leaderboard](https://standardmachines.com/fc) · [Designs](pd/README.md) · [Scoring](docs/METHODOLOGY.md) · [Submit results](docs/SUBMITTING.md)
 
 ## Try one task
 
@@ -16,9 +16,9 @@ Run the JPEG encoder with Harbor's `nop` agent to check your setup without a mod
 git clone https://github.com/standardmachines/frontierchip.git
 cd frontierchip
 task=opencores-jpeg-encoder-edap
-./physical/scripts/materialize.sh "$task"
-./physical/scripts/verify.sh "$task"
-harbor run --config "physical/tasks/$task/job.json" --path "physical/tasks/$task" --agent nop
+./pd/scripts/materialize.sh "$task"
+./pd/scripts/verify.sh "$task"
+harbor run --config "pd/tasks/$task/job.json" --path "pd/tasks/$task" --agent nop
 ```
 
 The script downloads 55 MB of design files. Docker pulls the images separately. Expect a score of zero because `nop` submits no design. An infrastructure error means the run failed.
@@ -32,7 +32,7 @@ The script downloads 55 MB of design files. Docker pulls the images separately. 
 | Public-30 | 30 | 120 | Included in this repository |
 | Private-15 | 15 | 60 | Held out by Standard Machines for evaluation on unseen designs |
 
-The public designs span seven domains and five open process design kits (PDKs). They range from 49k to 766k cells and include up to 261 hard macros. The [catalog](physical/README.md) lists each design's source, license and scoring bounds.
+The public designs span seven domains and five open process design kits (PDKs). They range from 49k to 766k cells and include up to 261 hard macros. The [catalog](pd/README.md) lists each design's source, license and scoring bounds.
 
 ## Citation
 
@@ -42,7 +42,7 @@ The public designs span seven domains and five open process design kits (PDKs). 
   author = {{Standard Machines}},
   year   = {2026},
   url    = {https://github.com/standardmachines/frontierchip},
-  note   = {FrontierChip-Physical v1.0, live leaderboard at https://standardmachines.com/fc}
+  note   = {FrontierChip PD v1.0, live leaderboard at https://standardmachines.com/fc}
 }
 ```
 

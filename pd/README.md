@@ -1,12 +1,12 @@
-# FrontierChip-Physical v1.0
+# FrontierChip PD v1.0
 
-FrontierChip-Physical v1.0 contains 30 real open-source hardware designs paired with 4 physical-design objectives (`fmax`, `power`, `area`, `edap`) for 120 Harbor tasks across 5 open PDKs (`gf180mcuD`, `sky130hd`, `ihp-sg13g2`, `nangate45`, `asap7`).
+FrontierChip PD v1.0 contains 30 open-source hardware designs and four objectives (`fmax`, `power`, `area`, `edap`) for 120 Harbor tasks across 5 open PDKs (`gf180mcuD`, `sky130hd`, `ihp-sg13g2`, `nangate45`, `asap7`).
 
-See [Methodology](../docs/METHODOLOGY.md) for the 5-gate signoff verifier and physical roofline bounds, and [Running Tasks](../docs/RUNNING.md) for Harbor execution and blob hydration.
+[Scoring](../docs/METHODOLOGY.md) · [Download and run tasks](../docs/RUNNING.md) · [Submit results](../docs/SUBMITTING.md)
 
-## Public-30 Block Catalog
+## Designs
 
-Blocks are ordered by mapped instance count (standard cells plus hard macros). Bounds record the certified zero-whitespace area limit `A_0`, intrinsic-state workload energy limit `E_0` (per work unit, 30/30 VCD-certified), and zero-wireload frequency limit `f_max,0`.
+Designs are sorted by cell and macro count. The last three columns give the reference bounds for area, energy per work unit and clock frequency.
 
 | Block | Domain | PDK | Tier | Std Cells | Macros | IO Pads | Upstream Repo | License | `A_0` | `E_0` / work | `f_max,0` |
 |---|---|---|---|--:|--:|--:|---|---|--:|--:|--:|
@@ -44,7 +44,7 @@ Blocks are ordered by mapped instance count (standard cells plus hard macros). B
 ## Layout
 
 ```text
-physical/
+pd/
 ├── README.md              block catalog and certified bounds summary
 ├── RELEASE                semantic release version (1.0.0)
 ├── index.json             machine-readable catalog for all 30 blocks and 120 tasks
@@ -60,7 +60,7 @@ physical/
 ## Quick Verification
 
 ```sh
-./physical/scripts/verify.sh
-python3 -m unittest physical/scripts/test_score.py
-./physical/scripts/materialize.sh --dry-run --tier small
+./pd/scripts/verify.sh
+python3 -m unittest pd/scripts/test_score.py
+./pd/scripts/materialize.sh --dry-run --tier small
 ```

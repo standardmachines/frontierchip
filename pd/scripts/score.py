@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Compute official FrontierChip-Physical 0-100 scores from Harbor job outputs.
+"""Compute official FrontierChip PD 0-100 scores from Harbor job outputs.
 
 Zero-dependency standard-library CLI. Reads Harbor trial directories containing
 ``verifier/reward.txt``, ``verifier/result.json``, and/or ``result.json``,
-joins task metadata and certified physical bounds from ``physical/index.json``,
+joins task metadata and certified physical bounds from ``pd/index.json``,
 and reports overall, per-objective, and per-PDK means with block-clustered
 95% bootstrap confidence intervals.
 
 Usage:
-    python3 physical/scripts/score.py <job-dir> [<job-dir> ...]
-    python3 physical/scripts/score.py --json <job-dir>
+    python3 pd/scripts/score.py <job-dir> [<job-dir> ...]
+    python3 pd/scripts/score.py --json <job-dir>
 """
 
 from __future__ import annotations
@@ -57,7 +57,7 @@ def score_from_metrics(
     energy_per_work_pj: float | None = None,
     fmax_mhz: float | None = None,
 ) -> float:
-    """Compute exact 0-100 FrontierChip-Physical bound-ratio score from metrics.
+    """Compute exact 0-100 FrontierChip PD bound-ratio score from metrics.
 
     Matches the official physical roofline formula:
       - fmax:  100 * min(1, f / fmax0)
@@ -93,7 +93,7 @@ def score_from_metrics(
 
 
 def load_catalog(index_path: Path) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
-    """Load block and task lookup tables from physical/index.json."""
+    """Load block and task lookup tables from pd/index.json."""
     doc = json.loads(index_path.read_text(encoding="utf-8"))
     blocks = {b["id"]: b for b in doc.get("blocks", ())}
     tasks = {t["task_id"]: t for t in doc.get("tasks", ())}
@@ -381,7 +381,7 @@ def summarize(
 
     return {
         "schema_version": 1,
-        "suite": "frontierchip-physical-v1.0",
+        "suite": "frontierchip-pd-v1.0",
         "overall": overall,
         "by_objective": by_objective,
         "by_pdk": by_pdk,
@@ -401,7 +401,7 @@ def format_report(summary: dict[str, Any]) -> str:
         else "[n/a]"
     )
     pass_str = f"{ov['pass_rate_pct']:.1f}%" if ov["pass_rate_pct"] is not None else "n/a"
-    lines.append("FrontierChip-Physical v1.0 Score Summary")
+    lines.append("FrontierChip PD v1.0 Score Summary")
     lines.append(
         f"  Overall: {score_str} / 100  95% block-clustered CI {ci_str}  "
         f"(judged {ov['judged']}/{ov['catalog_tasks']}, passed {ov['passed']} [{pass_str}], "
@@ -439,14 +439,14 @@ def format_report(summary: dict[str, Any]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Compute official FrontierChip-Physical 0-100 scores from Harbor job outputs."
+        description="Compute official FrontierChip PD 0-100 scores from Harbor job outputs."
     )
     parser.add_argument("paths", nargs="+", type=Path, help="Harbor job or trial directory(ies)")
     parser.add_argument(
         "--index",
         type=Path,
         default=DEFAULT_INDEX,
-        help="Path to physical/index.json (default: sibling ../index.json)",
+        help="Path to pd/index.json (default: sibling ../index.json)",
     )
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
     parser.add_argument(

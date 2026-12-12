@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for physical/scripts/score.py and physical/scripts/materialize.sh."""
+"""Exercise FrontierChip PD scoring and command-line paths offline."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
-PHYSICAL_DIR = SCRIPTS_DIR.parent
+PD_DIR = SCRIPTS_DIR.parent
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 import score  # noqa: E402
@@ -118,6 +118,7 @@ class ScoreCliAndBootstrapTests(unittest.TestCase):
                 check=True,
             )
             summary = json.loads(proc.stdout)
+            self.assertEqual(summary["suite"], "frontierchip-pd-v1.0")
             ov = summary["overall"]
             self.assertEqual(ov["judged"], 2)
             self.assertEqual(ov["passed"], 1)
@@ -136,14 +137,24 @@ class ScoreCliAndBootstrapTests(unittest.TestCase):
                 text=True,
             )
             self.assertEqual(strict_proc.returncode, 2)
+            self.assertIn("FrontierChip PD v1.0 Score Summary", strict_proc.stdout)
 
 
-class MaterializeTests(unittest.TestCase):
-    """Verify materialize.sh --dry-run and fail-closed SHA-256 verification."""
+class ScriptTests(unittest.TestCase):
+    """Check repository-relative invocations and local blob verification."""
+
+    def test_help_from_repository_root(self) -> None:
+        for script in ("pd/scripts/materialize.sh", "pd/scripts/verify.sh"):
+            with self.subTest(script=script):
+                help_text = subprocess.check_output(
+                    [script, "--help"], cwd=PD_DIR.parent, text=True
+                )
+                self.assertIn(script, help_text)
+                self.assertNotIn("set -euo", help_text)
 
     def test_dry_run_on_real_catalog(self) -> None:
-        if not (PHYSICAL_DIR / "index.json").is_file():
-            self.skipTest("physical/index.json not generated yet")
+        if not (PD_DIR / "index.json").is_file():
+            self.skipTest("pd/index.json not generated yet")
         proc = subprocess.run(
             [str(SCRIPTS_DIR / "materialize.sh"), "--dry-run", "opencores-jpeg-encoder-edap", "tpu8x8-area"],
             capture_output=True,
@@ -156,10 +167,9 @@ class MaterializeTests(unittest.TestCase):
 
     def test_materialize_local_blob_dir_and_sha_mismatch(self) -> None:
         with tempfile.TemporaryDirectory() as td:
-            root = Path(td)
-            # Build a minimal synthetic physical/ layout to test materialize.sh end-to-end
+            root = Path(td) / "pd"
             scripts_dst = root / "scripts"
-            scripts_dst.mkdir()
+            scripts_dst.mkdir(parents=True)
             mat = scripts_dst / "materialize.sh"
             mat.write_bytes((SCRIPTS_DIR / "materialize.sh").read_bytes())
             mat.chmod(0o755)
@@ -180,18 +190,29 @@ class MaterializeTests(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            blobs = root / "mirror"
+            blobs = Path(td) / "local mirror"
             blobs.mkdir()
             (blobs / sha).write_bytes(payload)
 
-            subprocess.run([str(mat), "--blob-dir", str(blobs), "demo-area"], check=True, capture_output=True)
+            subprocess.run(
+                [mat, "--blob-dir", blobs.name, "demo-area"], cwd=td, check=True, capture_output=True
+            )
             out_file = tdir / "environment" / "workspace" / "seed.odb"
             self.assertTrue(out_file.is_file() and not out_file.is_symlink())
             self.assertEqual(out_file.read_bytes(), payload)
 
-            # Corrupt blob must fail closed
             subprocess.run([str(mat), "--remove", "demo-area"], check=True, capture_output=True)
             self.assertFalse(out_file.exists())
+
+            subprocess.run(
+                [mat, "--cache-dir=local cache", "--blob-base-url", blobs.as_uri(), "--all"],
+                cwd=td, check=True, capture_output=True,
+            )
+            self.assertEqual((Path(td) / "local cache" / sha).read_bytes(), payload)
+            self.assertEqual(out_file.read_bytes(), payload)
+
+            # Corrupt blob must fail closed
+            out_file.unlink()
             (blobs / sha).write_bytes(b"corrupted-odb-payload-xx\n")
             bad = subprocess.run([str(mat), "--blob-dir", str(blobs), "demo-area"], capture_output=True, text=True)
             self.assertNotEqual(bad.returncode, 0)

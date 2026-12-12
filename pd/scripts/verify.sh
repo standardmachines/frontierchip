@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Verify FrontierChip-Physical integrity against SHA256SUMS, index.json,
+# Verify FrontierChip PD integrity against SHA256SUMS, index.json,
 # per-task blobs.json, canonical file/dir modes (zero symlinks), and every
 # task's self-addressed harbor-portable.json and frontierchip-physical.json seals.
 #
 # Usage:
-#   physical/scripts/verify.sh [--tolerant] [--all | <task-id> ...]
+#   pd/scripts/verify.sh [--tolerant] [--all | <task-id> ...]
 #
 # When explicit task IDs are passed, every named task must be materialized
-# (via physical/scripts/materialize.sh) and every file is strictly verified.
+# (via pd/scripts/materialize.sh) and every file is strictly verified.
 # Without task IDs (or with --all), all committed files and index.json are
 # verified; unmaterialized blobs are noted rather than failed, while partially
 # materialized tasks fail closed.
@@ -15,8 +15,7 @@ set -euo pipefail
 export LC_ALL=C
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PHYSICAL_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-cd "$PHYSICAL_DIR"
+PD_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 tolerant=false
 select_all=false
@@ -27,7 +26,7 @@ while [ "$#" -gt 0 ]; do
     --tolerant) tolerant=true; shift ;;
     --all) select_all=true; shift ;;
     -h|--help)
-      sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'
+      sed -n '2,/^[^#]/{s/^# \{0,1\}//p;}' "$0"
       exit 0
       ;;
     -*) echo "error: unknown option: $1" >&2; exit 2 ;;
@@ -40,10 +39,11 @@ if "$select_all" && [ "${#tasks[@]}" -gt 0 ]; then
   exit 2
 fi
 
-[ -f SHA256SUMS ] || { echo "error: physical/SHA256SUMS not found" >&2; exit 1; }
-[ -f index.json ] || { echo "error: physical/index.json not found" >&2; exit 1; }
+cd "$PD_DIR"
+[ -f SHA256SUMS ] || { echo "error: pd/SHA256SUMS not found" >&2; exit 1; }
+[ -f index.json ] || { echo "error: pd/index.json not found" >&2; exit 1; }
 
-python3 -B - "$tolerant" "${tasks[@]}" <<'PY'
+python3 -B - "$tolerant" ${tasks[@]+"${tasks[@]}"} <<'PY'
 import hashlib
 import json
 import os
@@ -146,7 +146,7 @@ else:
 checked_files = 0
 unmaterialized_tasks = 0
 
-# 3. Verify non-task files in physical/ (README.md, RELEASE, index.json, scripts/*)
+# 3. Verify non-task files in pd/ (README.md, RELEASE, index.json, scripts/*)
 if not selected:
     expected_top = {rel: dig for rel, dig in sums.items() if not rel.startswith("tasks/")}
     actual_top: set[str] = set()
@@ -241,10 +241,10 @@ for task in target_tasks:
     if not blobs_all and not blobs_none:
         errors.append(
             f"{prefix}: partially materialized blobs ({present_count}/{len(blob_map)}); "
-            f"run physical/scripts/materialize.sh {task}"
+            f"run pd/scripts/materialize.sh {task}"
         )
     if require_materialized and blob_map and not blobs_all:
-        errors.append(f"{prefix}: blobs not materialized; run physical/scripts/materialize.sh {task}")
+        errors.append(f"{prefix}: blobs not materialized; run pd/scripts/materialize.sh {task}")
     elif not require_materialized and blob_map and not blobs_all:
         unmaterialized_tasks += 1
 
@@ -314,7 +314,7 @@ for task in target_tasks:
 if unmaterialized_tasks:
     sys.stderr.write(
         f"note: {unmaterialized_tasks} task(s) are not yet materialized; "
-        f"run physical/scripts/materialize.sh <task-id> to fetch blobs\n"
+        f"run pd/scripts/materialize.sh <task-id> to fetch blobs\n"
     )
 
 if errors:

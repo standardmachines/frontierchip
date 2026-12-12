@@ -1306,7 +1306,7 @@
   },
   "release": "1.0.0",
   "schema_version": 1,
-  "suite": "frontierchip-physical",
+  "suite": "frontierchip-pd",
   "summary": {
     "blocks": 30,
     "objectives": 4,

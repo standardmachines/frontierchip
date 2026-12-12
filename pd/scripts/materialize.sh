@@ -5,7 +5,9 @@
 # with zero symlinks so Docker BuildKit contexts build cleanly.
 #
 # Usage:
-#   physical/scripts/materialize.sh [OPTIONS] [<task-id> ...]
+#   pd/scripts/materialize.sh [OPTIONS] [<task-id> ...]
+#
+# Relative --blob-dir and --cache-dir paths start at the caller's working directory.
 #
 # Options:
 #   --all                     Select all 120 tasks
@@ -14,7 +16,7 @@
 #   --block <block-id>        Select all 4 objectives for one block
 #   --blob-dir <path>         Hydrate offline from a local sha256 blob directory
 #   --blob-base-url <url>     Override remote blob base URL (default: HuggingFace)
-#   --cache-dir <path>        Local download cache (default: physical/.blob-cache/sha256)
+#   --cache-dir <path>        Local download cache (default: pd/.blob-cache/sha256)
 #   --mode <auto|clone|copy>  Materialization mode (default: auto)
 #   --dry-run                 Print selected tasks and blob counts without writing
 #   --remove                  Remove materialized blob files from selected tasks
@@ -23,14 +25,13 @@ set -euo pipefail
 export LC_ALL=C
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PHYSICAL_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-cd "$PHYSICAL_DIR"
+PD_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 umask 022
 
 DEFAULT_BASE_URL="https://huggingface.co/datasets/standardmachines/frontierchip-physical/resolve/main/blobs/sha256"
 blob_dir=""
 blob_base_url="$DEFAULT_BASE_URL"
-cache_dir="$PHYSICAL_DIR/.blob-cache/sha256"
+cache_dir="$PD_DIR/.blob-cache/sha256"
 mode="auto"
 remove=false
 dry_run=false
@@ -60,7 +61,7 @@ while [ "$#" -gt 0 ]; do
     --dry-run) dry_run=true; shift ;;
     --remove) remove=true; shift ;;
     -h|--help)
-      sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'
+      sed -n '2,/^[^#]/{s/^# \{0,1\}//p;}' "$0"
       exit 0
       ;;
     -*) echo "error: unknown option: $1" >&2; exit 2 ;;
@@ -77,7 +78,7 @@ esac
 selected_tasks=()
 while IFS= read -r tid; do
   [ -n "$tid" ] && selected_tasks+=("$tid")
-done < <(python3 -B - "$PHYSICAL_DIR/index.json" "$select_all" "$filter_tier" "$filter_pdk" "$filter_block" "${explicit_tasks[@]}" <<'PY'
+done < <(python3 -B - "$PD_DIR/index.json" "$select_all" "$filter_tier" "$filter_pdk" "$filter_block" ${explicit_tasks[@]+"${explicit_tasks[@]}"} <<'PY'
 import json, sys
 from pathlib import Path
 
@@ -136,7 +137,7 @@ if [ "${#selected_tasks[@]}" -eq 0 ]; then
 fi
 
 python3 -B - \
-  "$PHYSICAL_DIR" \
+  "$PD_DIR" \
   "$blob_dir" \
   "$blob_base_url" \
   "$cache_dir" \
@@ -154,7 +155,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-physical_dir = Path(sys.argv[1]).resolve()
+pd_dir = Path(sys.argv[1]).resolve()
 blob_dir_arg = sys.argv[2]
 blob_base_url = sys.argv[3].rstrip("/")
 cache_dir = Path(sys.argv[4]).resolve()
@@ -181,7 +182,7 @@ def sha256_file(path: Path) -> str:
 
 
 def load_blobs(task: str) -> list[dict[str, object]]:
-    bpath = physical_dir / "tasks" / task / "blobs.json"
+    bpath = pd_dir / "tasks" / task / "blobs.json"
     if not bpath.is_file():
         return []
     doc = json.loads(bpath.read_text(encoding="utf-8"))
@@ -196,7 +197,7 @@ def load_blobs(task: str) -> list[dict[str, object]]:
 if remove:
     removed = 0
     for task in selected:
-        tdir = physical_dir / "tasks" / task
+        tdir = pd_dir / "tasks" / task
         for e in load_blobs(task):
             dst = tdir / str(e["path"])
             if dst.exists() or dst.is_symlink():
@@ -305,7 +306,7 @@ for idx, (sha, size) in enumerate(sorted(unique_blobs.items()), 1):
         print(f"verified {idx}/{len(unique_blobs)} unique blob(s)", flush=True)
 
 for task in selected:
-    tdir = physical_dir / "tasks" / task
+    tdir = pd_dir / "tasks" / task
     entries = task_entries[task]
     for e in entries:
         sha = str(e["sha256"])

@@ -1,7 +1,7 @@
 # Third-Party Notices
 
-FrontierChip-Physical incorporates open-source hardware designs, open process design kits (PDKs), and open-source EDA toolchains.
-The benchmark harness, task definitions, documentation, and scripts authored by Standard Machines are licensed under Apache-2.0 (`LICENSE`); each third-party component below remains under its own upstream license.
+FrontierChip PD incorporates open-source hardware designs, open process design kits (PDKs), and open-source EDA toolchains.
+The benchmark harness, task definitions, documentation, and scripts authored by Standard Machines are licensed under Apache-2.0 (`LICENSE`). Each third-party component below remains under its own upstream license.
 
 ## Hardware Designs (Public-30)
 
@@ -52,11 +52,11 @@ Every design below is pinned to an exact upstream commit and ships its verbatim 
 
 ## Open-Source EDA Toolchains (Container Images)
 
-The pinned `v1.0` agent and verifier container images bundle standard open-source EDA and verification tools distributed under their respective upstream licenses:
+The pinned `v1.0` agent and verifier container images bundle standard open-source EDA and verification tools distributed under their respective upstream licenses.
 
-- **OpenROAD** (`The-OpenROAD-Project/OpenROAD`) — BSD-3-Clause (floorplanning, placement, CTS, routing, OpenRCX parasitic extraction, OpenSTA timing/power/IR-drop).
-- **OpenROAD-flow-scripts** (`The-OpenROAD-Project/OpenROAD-flow-scripts`) — BSD-3-Clause (reference PDK scripts and technology views).
-- **Yosys / ABC** (`YosysHQ/yosys`, `berkeley-abc/abc`) — ISC / MIT (netlist inspection and formal logical equivalence verification).
-- **Icarus Verilog** (`steveicarus/iverilog`) and **Verilator** (`verilator/verilator`) — GPL-2.0 / LGPL-3.0 / Artistic-2.0 (post-route functional workload replay and VCD generation).
-- **KLayout** (`KLayout/klayout`) and **Netgen** (`RTimothyEdwards/netgen`) — GPL-3.0 / MIT (layout and LVS utilities).
-- **OSS CAD Suite** (`YosysHQ/oss-cad-suite-build`) — collection of open-source HDL tools under their respective licenses.
+- **OpenROAD** (`The-OpenROAD-Project/OpenROAD`) · BSD-3-Clause (floorplanning, placement, CTS, routing, OpenRCX parasitic extraction, OpenSTA timing/power/IR-drop).
+- **OpenROAD-flow-scripts** (`The-OpenROAD-Project/OpenROAD-flow-scripts`) · BSD-3-Clause (reference PDK scripts and technology views).
+- **Yosys / ABC** (`YosysHQ/yosys`, `berkeley-abc/abc`) · ISC / MIT (netlist inspection and formal logical equivalence verification).
+- **Icarus Verilog** (`steveicarus/iverilog`) and **Verilator** (`verilator/verilator`) · GPL-2.0 / LGPL-3.0 / Artistic-2.0 (post-route functional workload replay and VCD generation).
+- **KLayout** (`KLayout/klayout`) and **Netgen** (`RTimothyEdwards/netgen`) · GPL-3.0 / MIT (layout and LVS utilities).
+- **OSS CAD Suite** (`YosysHQ/oss-cad-suite-build`) · collection of open-source HDL tools under their respective licenses.

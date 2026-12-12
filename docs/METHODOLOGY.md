@@ -1,6 +1,6 @@
 # Methodology
 
-FrontierChip-Physical grades a routed design (`routed.odb`) against physical limits for its block. The four objectives share a mapped netlist and starting floorplan (`seed.odb`).
+FrontierChip PD grades a routed design (`routed.odb`) against physical limits for its block. The four objectives share a mapped netlist and starting floorplan (`seed.odb`).
 
 ## Objectives
 
