@@ -1,0 +1,41 @@
+{
+  "die_dbu": [
+    0,
+    0,
+    2200000,
+    2000000
+  ],
+  "geometry_def": "mapped/macro_placed.def",
+  "grid": "manufacturing_and_placement_site",
+  "hard_macros": "movable_and_reorientable_immutable_masters",
+  "keepouts": "tunable",
+  "outline": "independently_resizable_width_and_height",
+  "pdn_policy": {
+    "dc_connectivity": "check_power_grid",
+    "followpins": "continuous_m1_on_occupied_rows",
+    "ir_drop_signoff": "analyze_power_grid",
+    "macro_pg_connection": "upper_metal_grid",
+    "max_ir_drop_vdd_pct": 5,
+    "min_upper_metal_strap_layers": 2,
+    "strap_orientation": "orthogonal_pdk_pdn_layers",
+    "zero_drc": true
+  },
+  "pins": "preserve_edge_and_order",
+  "routing_layers": {
+    "clock": [
+      "metal2",
+      "metal10"
+    ],
+    "clock_pin_access": "bounded_pin_connected_only",
+    "clock_stub_pitch_multiplier": 16,
+    "signal": [
+      "metal2",
+      "metal10"
+    ]
+  },
+  "rows_and_power_grid": "tunable_legal_rows_and_pdn",
+  "seed": "mapped/macro_placed.def",
+  "source_port_id": "sha256:694acad95f8fe165d624119e782ff5282ce3286220cc3f9ce422b841a9da9b07",
+  "units_per_micron": 2000,
+  "work_unit": "one completed 64-word memory signature"
+}

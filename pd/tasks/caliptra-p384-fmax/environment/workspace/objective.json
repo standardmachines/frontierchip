@@ -1,0 +1,40 @@
+{
+  "design_id": "caliptra-p384",
+  "inputs": {
+    "floorplan": [
+      "floorplans/initial.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "technology": [
+      "cells.lef",
+      "cells.lib",
+      "make_tracks.tcl",
+      "pdn.tcl",
+      "rcx_patterns.rules",
+      "setRC.tcl",
+      "tech.lef"
+    ],
+    "timing_constraints": [
+      "constraints.sdc"
+    ]
+  },
+  "objective": "fmax",
+  "operating_point": {
+    "nominal_period_fs": 10000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clk",
+  "schema_version": 2,
+  "top": "ecc_top"
+}

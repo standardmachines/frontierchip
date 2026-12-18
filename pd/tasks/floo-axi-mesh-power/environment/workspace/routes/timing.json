@@ -1,0 +1,10 @@
+{
+  "libraries": [
+    "technology/cells.lib"
+  ],
+  "netlists": [
+    "mapped/mesh.v"
+  ],
+  "sdc_env": {},
+  "top": "floo_axi_mesh_noc"
+}

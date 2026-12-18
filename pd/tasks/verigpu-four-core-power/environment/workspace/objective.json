@@ -1,0 +1,48 @@
+{
+  "design_id": "verigpu-four-core",
+  "inputs": {
+    "floorplan": [
+      "geometry/fixed.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped/netlist.v"
+    ],
+    "route_constraints": [
+      "closure-clocks/3000000fs.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "technology": [
+      "technology/NangateOpenCellLibrary.macro.mod.lef",
+      "technology/NangateOpenCellLibrary.tech.lef",
+      "technology/NangateOpenCellLibrary_typical.lib",
+      "technology/fastroute.tcl",
+      "technology/grid_strategy-M1-M4-M7.tcl",
+      "technology/make_tracks.tcl",
+      "technology/rcx_patterns.rules",
+      "technology/setRC.tcl",
+      "technology/small_mem.lef",
+      "technology/small_mem.lib",
+      "technology/small_mem.sv",
+      "technology/tapcell.tcl"
+    ],
+    "timing_constraints": [
+      "closure-clocks/3000000fs.sdc"
+    ]
+  },
+  "objective": "power",
+  "operating_point": {
+    "target_period_fs": 3000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clk",
+  "schema_version": 2,
+  "top": "gpu_card"
+}

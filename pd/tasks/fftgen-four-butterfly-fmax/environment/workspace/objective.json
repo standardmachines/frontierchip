@@ -1,0 +1,44 @@
+{
+  "design_id": "fftgen-four-butterfly",
+  "inputs": {
+    "floorplan": [
+      "fixed.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "route_constraints": [
+      "closure-clocks/nominal.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "technology": [
+      "cells.lib",
+      "cells.lef",
+      "tech.lef",
+      "make_tracks.tcl",
+      "setRC.tcl",
+      "tapcell.tcl",
+      "pdn.tcl",
+      "rcx_patterns.rules"
+    ],
+    "timing_constraints": [
+      "closure-clocks/nominal.sdc"
+    ]
+  },
+  "objective": "fmax",
+  "operating_point": {
+    "nominal_period_fs": 25000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clk",
+  "schema_version": 2,
+  "top": "top_fft"
+}

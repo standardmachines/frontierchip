@@ -1,0 +1,959 @@
+{
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "c1e7ba17826d54145446cb530d7e491ec7bd668a8a7b6969a997f70254affc62",
+      "size": 337581791
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/geometry/fixed.def",
+      "sha256": "88cb607c25d65742228d7216d5a3ad83738569a82158c445d95bdf73ce126788",
+      "size": 12604310
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped.v",
+      "sha256": "d01faba8d98dcb46c02e02056c65fa289be1f8127b29dcc5a7d6e5b9a775b671",
+      "size": 98318547
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/apb/LICENSE",
+      "sha256": "8632e4ec6001a712686e34f7955879a65d249b43b95b253f29a348f32804487a",
+      "size": 10328
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/axi/LICENSE",
+      "sha256": "6527a46225891b976fa94f634f6ee0cd22e1c7129d6f11c5c98c997627625fc7",
+      "size": 10329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/axi_llc/LICENSE",
+      "sha256": "6527a46225891b976fa94f634f6ee0cd22e1c7129d6f11c5c98c997627625fc7",
+      "size": 10329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/axi_riscv_atomics/LICENSE",
+      "sha256": "b41106a9d0de1cf6ab4ea56bedf677503085c0570248f37fe2cdf657a5e72601",
+      "size": 10397
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/axi_rt/LICENSE",
+      "sha256": "6527a46225891b976fa94f634f6ee0cd22e1c7129d6f11c5c98c997627625fc7",
+      "size": 10329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/axi_vga/LICENSE",
+      "sha256": "6eb5d0abfab99768d64d62beae98f175e2352ef9ef2f4cdebbd8e54a106fc93d",
+      "size": 9665
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/cheshire/LICENSE",
+      "sha256": "6527a46225891b976fa94f634f6ee0cd22e1c7129d6f11c5c98c997627625fc7",
+      "size": 10329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/clic/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/clint/LICENSE",
+      "sha256": "b41106a9d0de1cf6ab4ea56bedf677503085c0570248f37fe2cdf657a5e72601",
+      "size": 10397
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/common_cells/LICENSE",
+      "sha256": "6527a46225891b976fa94f634f6ee0cd22e1c7129d6f11c5c98c997627625fc7",
+      "size": 10329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/common_verification/LICENSE",
+      "sha256": "6527a46225891b976fa94f634f6ee0cd22e1c7129d6f11c5c98c997627625fc7",
+      "size": 10329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/cva6/LICENSE",
+      "sha256": "b41106a9d0de1cf6ab4ea56bedf677503085c0570248f37fe2cdf657a5e72601",
+      "size": 10397
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/cva6/LICENSE.Berkeley",
+      "sha256": "54c5a8c0be80052cb17867634ec02ec06700b7bb4517ae189cc780aba2cc7c9c",
+      "size": 1567
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/cva6/LICENSE.SiFive",
+      "sha256": "63b453c2c3f5e5d31007f55eaacc2b72e8b7a40e6ab33eae6972ba010fa7acc4",
+      "size": 11348
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/fpnew/LICENSE.apache",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/fpnew/LICENSE.solderpad",
+      "sha256": "93b73d82e2a9049adbee0a6c4c3327fdcaa5acdb2217e669e196bb3c60c2b0e1",
+      "size": 10396
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/fpnew/vendor/opene906/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/fpu_div_sqrt_mvp/LICENSE",
+      "sha256": "6527a46225891b976fa94f634f6ee0cd22e1c7129d6f11c5c98c997627625fc7",
+      "size": 10329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/hyperbus/LICENSE",
+      "sha256": "8632e4ec6001a712686e34f7955879a65d249b43b95b253f29a348f32804487a",
+      "size": 10328
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/idma/LICENSE",
+      "sha256": "6527a46225891b976fa94f634f6ee0cd22e1c7129d6f11c5c98c997627625fc7",
+      "size": 10329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/iguana/LICENSE",
+      "sha256": "6527a46225891b976fa94f634f6ee0cd22e1c7129d6f11c5c98c997627625fc7",
+      "size": 10329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/irq_router/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/Bender.yml",
+      "sha256": "056c401e2b8354d6299eab65187aa9b18928c457f13be0b3de9f9e6093b5274b",
+      "size": 6742
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/LICENSE",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "size": 11357
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/gpio/data/gpio.hjson",
+      "sha256": "de8595de51f12316df464fba5a236061427fb81fb5055407cc840dbdf24f0103",
+      "size": 8622
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/gpio/rtl/gpio.sv",
+      "sha256": "978072a85fdaeeb72bd6112bb1f3b2d7555c342d72033b3e1cc3e6d85dd24129",
+      "size": 5159
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/gpio/rtl/gpio_reg_pkg.sv",
+      "sha256": "0377ad543658f8f13e5f0db78514f2d932c07d3cab5a589ab5fc7926d72c1dff",
+      "size": 8182
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/gpio/rtl/gpio_reg_top.sv",
+      "sha256": "97517c1c1a57377fd68e5fba66387a529321335e509a81819910bdb2becde214",
+      "size": 20965
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/i2c/data/i2c.hjson",
+      "sha256": "c3eeb83fd733f4f905df48089e1bd6d3742013525e8272d6013e013ee0015891",
+      "size": 15622
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/i2c/rtl/i2c.sv",
+      "sha256": "187c5c4f143cc0beebf95b8dd27e10de44f3c85a1ceb869841e8634e41380ede",
+      "size": 3765
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/i2c/rtl/i2c_core.sv",
+      "sha256": "12a5e6e4585ad82c5b86f4475719c781ed4632ffa2556eea67a548be4e8c4adb",
+      "size": 24598
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/i2c/rtl/i2c_fsm.sv",
+      "sha256": "acbb23ec8bb7983fb47332342e4bc9bad15b68bd513e800a6ce034b9164f39aa",
+      "size": 47652
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/i2c/rtl/i2c_pkg.sv",
+      "sha256": "bc9a02cb51a2d1ef2dfbe8ab83f5387f796e657c88d8b0572d6dfe5e4e96ca16",
+      "size": 349
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/i2c/rtl/i2c_reg_pkg.sv",
+      "sha256": "8cbb6226047f77bbbd3deb3d44354498db256267c7f27ea038e25f645293acf7",
+      "size": 15941
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/i2c/rtl/i2c_reg_top.sv",
+      "sha256": "6559fb77901a64c713608d6130b35202ec3f26c7de83303f43a13a95070049d3",
+      "size": 77773
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/prim/prim_pulp_platform/prim_flop_2sync.sv",
+      "sha256": "8599babd479ad54b1afede6858ba7dbe8736937b4fe4ee7cfc26fd4f4f5991ba",
+      "size": 941
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/prim/prim_pulp_platform/prim_flop_en.sv",
+      "sha256": "d145fb30c5f3c9f8aa33d8e63415e1db610d959aa191c468cbbb247a6a881da9",
+      "size": 1187
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/prim/rtl/prim_fifo_async.sv",
+      "sha256": "c4ab9a3a2d24bb67df3876315c1c7e11397925d337c5931c9f87356e693868f1",
+      "size": 9859
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/prim/rtl/prim_fifo_sync.sv",
+      "sha256": "7dc7b04fb9fee8c608f0b5af7e2fef82422693ba112509d8fca4f2637f425f55",
+      "size": 6374
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/prim/rtl/prim_fifo_sync_cnt.sv",
+      "sha256": "0fb5a3e321091b4c8dedbf43b330dc5cc9d7a98d868d405d0fa49adf7210de65",
+      "size": 2539
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/prim/rtl/prim_filter_ctr.sv",
+      "sha256": "9ee08314ca37b1b3c17d42f220ef6feb1ea3071a7dcca69cd01c5246d45eda1f",
+      "size": 2370
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/prim/rtl/prim_intr_hw.sv",
+      "sha256": "87a8b62373aa27e70490cdf165d2ced13659578ad92ee1a46c451837cf93d404",
+      "size": 3526
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/prim/rtl/prim_max_tree.sv",
+      "sha256": "ef0bc1d7e8f9ad2b410570cc4a13f98e504474eff281ca1946f5c5ab2a4accc1",
+      "size": 6197
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/prim/rtl/prim_packer_fifo.sv",
+      "sha256": "d95549a3bc6e86dc5b2071edd4709ab50ce931d58505ce73cdd0ed2c271b1afd",
+      "size": 6302
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/prim/rtl/prim_pulse_sync.sv",
+      "sha256": "c28f37f796c07646b3950bb5d29e405334adf558a53e68c1bd3765950621155f",
+      "size": 3127
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/prim/rtl/prim_sync_reqack.sv",
+      "sha256": "2ad21119507f3d1752f534cf335a02401b37662899a008845571363fcd8511db",
+      "size": 11846
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/prim/rtl/prim_sync_reqack_data.sv",
+      "sha256": "a8029a61db1edcd018a12c9117af6ed1611510350d395200298d7acc2c536ae4",
+      "size": 7444
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/prim/rtl/prim_util_pkg.sv",
+      "sha256": "352542203218a11c12ff29e00075193190ad35c7ce82748571b998c7bb3d739d",
+      "size": 3482
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/rv_plic/rtl/rv_plic.sv",
+      "sha256": "14191f0bf3fc3ed8d9f439c614c43e84572b13699902bc361317122b5b52a25b",
+      "size": 7899
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/rv_plic/rtl/rv_plic_gateway.sv",
+      "sha256": "c9d86f32bd218d3641cdac73656e6ac776b01e72041b98b5f509d3c4956078ff",
+      "size": 1898
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/rv_plic/rtl/rv_plic_reg_pkg.sv",
+      "sha256": "fea5a6f73c65d34308c2e965ca2578e4bf8d2fd940e261c2c19bb7239f4a53fe",
+      "size": 19250
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/rv_plic/rtl/rv_plic_reg_top.sv",
+      "sha256": "2206b6adffe19782cf786bd1604a64fee934c541b66cda8742860901ff19ac70",
+      "size": 166464
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/rv_plic/rtl/rv_plic_target.sv",
+      "sha256": "b108ec9304c49e966e7de30e6fada6035cf6e498860157f2428b77b0a1c69153",
+      "size": 2006
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/rv_plic/tpl/rv_plic/data/rv_plic.hjson.tpl",
+      "sha256": "bd3c5b6641bca5d030d8ad044a2aa99995976fc96afe94f99211b17e21a8bef7",
+      "size": 4606
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/rv_plic/tpl/rv_plic/data/rv_plic.tpldesc.hjson",
+      "sha256": "8654d6af8a4ffaf287b48f77e24b2b72a73b240ebc94585d9d759dad1e4d0cd0",
+      "size": 915
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/rv_plic/tpl/rv_plic/rtl/rv_plic.sv.tpl",
+      "sha256": "fb759a7b69af346104bb64e0e6e338526c9ea64023701afdf52027d8fe329631",
+      "size": 5977
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/rv_plic/tpl/rv_plic/rtl/rv_plic_gateway.sv.tpl",
+      "sha256": "0cd7123e0f8e6375b3d2fe41798ee9c7fc10fc1b6cf76840b75659410d88c879",
+      "size": 1914
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/rv_plic/tpl/rv_plic/rtl/rv_plic_target.sv.tpl",
+      "sha256": "081364e032f68c72308581027648de6df46cbb15f60900dcb80fb955a34f7ec1",
+      "size": 2022
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/spi_host/data/spi_host.hjson",
+      "sha256": "1d005bfbe0d2d39097f092532d0ef754f98a652717334cce1862213ebffbba0b",
+      "size": 21948
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/spi_host/rtl/spi_host.sv",
+      "sha256": "ffd2ebecc5c53acdc409f1daa2f7c683bbc9028cce8da1d4bcf7b2b5e50518c9",
+      "size": 15814
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/spi_host/rtl/spi_host_byte_merge.sv",
+      "sha256": "96bb589eee80f18559de063438dc424ae55365ced336310d4b65ec3cf0deb521",
+      "size": 1784
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/spi_host/rtl/spi_host_byte_select.sv",
+      "sha256": "f82438e32271603545a821d2a8bd6b37020408b88e0c9395e598b3040ae4fe2f",
+      "size": 1497
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/spi_host/rtl/spi_host_cmd_pkg.sv",
+      "sha256": "7b347b675f82a8d8174d294e1c3e52a4f790919866488f81dbe7fb9628f0a9d9",
+      "size": 1217
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/spi_host/rtl/spi_host_command_queue.sv",
+      "sha256": "d48d46787273f066961b7bd3ee01b566f97b4ea6afa41313f96f38800d6b7786",
+      "size": 1539
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/spi_host/rtl/spi_host_core.sv",
+      "sha256": "84a626b971ab587b8b911fa52c866a60bbf5ff09b5b6dab6effbe49bac836fa8",
+      "size": 3745
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/spi_host/rtl/spi_host_data_fifos.sv",
+      "sha256": "1d93e7e97ff59a78a54480eaead897303f74b9e28f091841f8ec891f06f8304f",
+      "size": 3303
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/spi_host/rtl/spi_host_fsm.sv",
+      "sha256": "27f2252ded2981ab9d0adf9fa5127978d42c8d197e9f50ad9a0e777511df9b22",
+      "size": 22073
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/spi_host/rtl/spi_host_reg_pkg.sv",
+      "sha256": "3bc59a1ea181e0a237b67420de900c0bfbc7f2f313520db3267d77103c0dc76f",
+      "size": 9819
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/spi_host/rtl/spi_host_reg_top.sv",
+      "sha256": "df15f26a3391491bea81c840c2addefae7f305c05cb551a2978c6e6e84ae253e",
+      "size": 58498
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/spi_host/rtl/spi_host_shift_register.sv",
+      "sha256": "5c472b260e3a90a716120e1185a5325b004bd96f80b82cef482de421b782159b",
+      "size": 3767
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/src/spi_host/rtl/spi_host_window.sv",
+      "sha256": "5847a927a7d7c7d285f36a480de5852541e966f23160e7119bb6380553fa2a62",
+      "size": 2058
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/util/ipgen.py",
+      "sha256": "10f2da7ad094bcb6bc712a19f69129c8fae57987e3d4f240a3742c270744799b",
+      "size": 4633
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/util/ipgen/__init__.py",
+      "sha256": "86f856560d0e4be2e5735e012dc4d85e8d71896cc5b59d809d54b78f1214ba20",
+      "size": 345
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/util/ipgen/lib.py",
+      "sha256": "8683e31e129708c6e2ad9c4cd0345dfff8dff7cb438f2885f8fedb062574f09f",
+      "size": 10751
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/opentitan_peripherals/util/ipgen/renderer.py",
+      "sha256": "88e69cb7d2687a76ca2c6906503453fba3fca1e687ff3143f62afeabcbb95a84",
+      "size": 14281
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/pdk/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/LICENSE",
+      "sha256": "8632e4ec6001a712686e34f7955879a65d249b43b95b253f29a348f32804487a",
+      "size": 10328
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/src/prim_subreg.sv",
+      "sha256": "307ac44d6b36f09525a3b4bdf6d07086b668ca0e0343c7e83ae857b245dfd2d6",
+      "size": 1339
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/src/prim_subreg_arb.sv",
+      "sha256": "4b8b6dc42d7c554e192f06b0f81b18a22ef101fa53a26931716997cbb1a6da08",
+      "size": 2764
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/src/prim_subreg_ext.sv",
+      "sha256": "852fef59bc568250360e3866a24a98e1d9884421bbbea57b74d52234c53f772e",
+      "size": 584
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/src/prim_subreg_shadow.sv",
+      "sha256": "a26b9981d94ba1b95a5bd5de10f810300e0a305288417d32b034229fdd4cfe5b",
+      "size": 4453
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/access.py",
+      "sha256": "4df978112683e1145a9650c7d66e0b448b18936800cfe0f5c661f9759eb31535",
+      "size": 3983
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/alert.py",
+      "sha256": "dbca025bc3400e6b82b9a1e9da684a99332bf53549f2cf6068bad446755ac94f",
+      "size": 1752
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/bits.py",
+      "sha256": "e0596267d880d0d2a61a722cbc9b958edf8d8aa23c880b89164a021a40d28c51",
+      "size": 2914
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/bus_interfaces.py",
+      "sha256": "88cbaa046af30bc0dd1d247b6fa5e5c4d39ee26b92f05bf76f35ad793dc4de99",
+      "size": 7142
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/enum_entry.py",
+      "sha256": "a862f37c2f663a13dfb0cfd65df80910d5b0c7d3709a069b1d2bd8b25f6987cb",
+      "size": 1282
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/field.py",
+      "sha256": "383e9fbcb39b1c3d64368e891fe296cd469f63b4ee949255bed8befe31f91ff8",
+      "size": 11536
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/fpv_csr.sv.tpl",
+      "sha256": "de035c780b8b1ea942833a381bb650e39fc7f823081e78ae03f630842143646a",
+      "size": 5581
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/gen_cfg_html.py",
+      "sha256": "1a701443439ba0c8be910834ada85d4c6ee495fbc39f609a87480846ea553f9d",
+      "size": 4036
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/gen_cfg_md.py",
+      "sha256": "d785d292962e5a082abbe4812aec8f54730a1cc1e7ad7c73839ef08c50d5b880",
+      "size": 4679
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/gen_cheader.py",
+      "sha256": "9cfa621ca9f699853497ca14e6e8911bf2bd2571c286a58272ec46e1266fcb97",
+      "size": 15751
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/gen_dv.py",
+      "sha256": "6a3dc206104b964eaa2adbca51e0be2758707d851f9732ce42f1c8ee9c8a236e",
+      "size": 3778
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/gen_fpv.py",
+      "sha256": "21e26ec598f9f61893a638d7ad5494415f4cde068eb486faf59b3497a1a2cfb3",
+      "size": 2631
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/gen_html.py",
+      "sha256": "3aaa23fa566e3a45a1aa74ab2f034bee85a87a8db606c273978225c831099fc7",
+      "size": 11291
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/gen_json.py",
+      "sha256": "416efb6f714c3987daa360f4468980d34106d6421bf46260bfc854d95398ed46",
+      "size": 1036
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/gen_md.py",
+      "sha256": "d17e28c8dd67dc30cccaa920e752e8c0c96e1e0afbe11dcabb9b9ae6ff8e6aee",
+      "size": 11811
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/gen_rtl.py",
+      "sha256": "8c588c84be73dc249a3bb37b0ac47a3c6214be4ed3e6058c52c9d78e4f6396f3",
+      "size": 4861
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/gen_selfdoc.py",
+      "sha256": "e18cad82bd81ff2804693384f222f01b47d819efb05e519f52cf004d8d71b35c",
+      "size": 9376
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/html_helpers.py",
+      "sha256": "9d0b0cf46377f933e6b855fc55b41fbaef373a9fad7cdf421447e886abe1f8cf",
+      "size": 3188
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/inter_signal.py",
+      "sha256": "fb941b3707318d0ba191128cc503c94a5c548065be215a380043874097748cc7",
+      "size": 2699
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/ip_block.py",
+      "sha256": "624c352e41a06926e6287670d7e11d953e907e42f4bbb35c6920e8fe5e5d018e",
+      "size": 15309
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/lib.py",
+      "sha256": "f4aa87aee0044793803401f83ba9d5fa31e36b3bef2327c7ae07b81ed9da603d",
+      "size": 9552
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/md_helpers.py",
+      "sha256": "f1d461c09d5df232a81f2f535315151b0c4a522cfcff77286fc2dc6b685e3c12",
+      "size": 3851
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/multi_register.py",
+      "sha256": "8080f91bcd6480ed753fdb138c0abd12d276534c25753445eac6971b192d5b79",
+      "size": 5446
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/params.py",
+      "sha256": "f43f74f133051f72e5df64520d6f90e2d192ab3df4201a12a7ec93b2739c5769",
+      "size": 12747
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/reg_base.py",
+      "sha256": "4c13b34effa14c5c33628c7930664bd922f7243eaddfbfc2f784f49ec3ff61b1",
+      "size": 1384
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/reg_block.py",
+      "sha256": "97debb90549c6261b2d53d11a2712eff0bf36f27adecfeaba3807c256628a459",
+      "size": 18604
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/reg_pkg.sv.tpl",
+      "sha256": "a91aa69ab577492cc271f66464bcb12a094b6c05131a6ed58b9b637e2c591456",
+      "size": 9446
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/reg_top.sv.tpl",
+      "sha256": "cb312666e81cdb065507b04260d28a3e4565a3b3269d9f7d1a2ebf8ded42cfbd",
+      "size": 21792
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/register.py",
+      "sha256": "27a14aa5dd261e6b6f9b004a4051251695d0258663f188b01b1d670a5b755702",
+      "size": 14277
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/signal.py",
+      "sha256": "f6f48ae9bb26e4dbbd84b5dd1609b2cc33ac66beb78d0c632bf4f97b4bd61a60",
+      "size": 2110
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/uvm_reg.sv.tpl",
+      "sha256": "60ab519f3ba2eca414bec0c0b6afb18cac176bf1b1b5491e148cca3e2da2c842",
+      "size": 455
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/uvm_reg_base.sv.tpl",
+      "sha256": "cdbe9220422eb285ab34fa2909f979d140f1f7911cae0b316ca5e115af74e230",
+      "size": 13066
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/validate.py",
+      "sha256": "e183bef1c77cbe7b452d1d6fec5768673c6b2b7ccbf8592f63fa592f803e4317",
+      "size": 5154
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/version.py",
+      "sha256": "89628574495b9672e2d3c59a4b83d90644e7b42350dcd8355c320b86ff4e250c",
+      "size": 786
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/reggen/window.py",
+      "sha256": "ed069ff894d0f78f2de4e9408b5655e36daabd71bf5a94f82dbf9d33b82b5df5",
+      "size": 6534
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/regtool.py",
+      "sha256": "7f19ec98494ec7d47546752d8527701544071776de956084f6bf307ab8ec8155",
+      "size": 9114
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/__init__.py",
+      "sha256": "6c5dd27937c98f00e53ad0b5a8db351b31edb5c2bd60a2ed607d23322a54bd69",
+      "size": 380
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/c.py",
+      "sha256": "b58a89e7b7e8c79ee3bfdf1ef753ba16be8def94e7cef08cf08c9d384c028649",
+      "size": 17926
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/gen_dv.py",
+      "sha256": "d2374d0c3c0a598ef5f1eb6899a9d8ab83e1b7c92be9a795315e441ac3c4f5f3",
+      "size": 1462
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/intermodule.py",
+      "sha256": "762a8818cd940eafbcd2d7b2cb44e4585ca1093c7a5a994507758fc17b5a6957",
+      "size": 38075
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/lib.py",
+      "sha256": "754d760481ed46d2d1b3f2a49dc933e4d0a2896dd58599fc1aaec04d79541b1e",
+      "size": 14316
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/merge.py",
+      "sha256": "6097ad1ab6b3ae5e16c40bb9bfa7534fe6cee17a85e1fe6658fa10e0eb761e3c",
+      "size": 39395
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/templates/chip_env_pkg__params.sv.tpl",
+      "sha256": "3b13e8125b83f311220927e3b52a2898d78a90b5740626cad0beb25f337df035",
+      "size": 389
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/templates/chiplevel.sv.tpl",
+      "sha256": "4a859d9e87b8e03ecf47e64175da07128216119729f765a21081004e2599eee4",
+      "size": 43611
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/templates/tb__alert_handler_connect.sv.tpl",
+      "sha256": "46f453eb89873f05f92d8bd3cc994b99aebefded9bc4baa65816d5bd9cdf4962",
+      "size": 537
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/templates/tb__xbar_connect.sv.tpl",
+      "sha256": "f9104dd34e03c56cb1a82c0155238e846913d2d21899c2d6633e4af0521ec7b9",
+      "size": 4305
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/templates/toplevel.c.tpl",
+      "sha256": "44f6f6c34096f856d285b40c48cd5d1ac89daa47c52e9c1286629c9a72f1c36f",
+      "size": 636
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/templates/toplevel.h.tpl",
+      "sha256": "26efb40ae70dd307912bfd5d6ec95383639f5f9edecd587fcd8700e8ed844318",
+      "size": 5226
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/templates/toplevel.sv.tpl",
+      "sha256": "04ef7dc7eab13ede04dc45b614a636a969a960c23ea4f127403def2d8fc6266b",
+      "size": 27605
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/templates/toplevel_memory.h.tpl",
+      "sha256": "063439d48a07b93d5074bdc4c4bb996d1239898cabdc2177d61470e8676670ac",
+      "size": 1896
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/templates/toplevel_memory.ld.tpl",
+      "sha256": "2070f07b29c9ff729d25b60d6fa69ea72d73b24a4fb190b9cc82dd84c0a3cf91",
+      "size": 769
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/templates/toplevel_pkg.sv.tpl",
+      "sha256": "167055a8f051194a921cf30595eb18dbb1ab376bf3101605e11d9f3633e49051",
+      "size": 3989
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/templates/toplevel_rnd_cnst_pkg.sv.tpl",
+      "sha256": "10176f1220b8f051ad363d539b58072d61ac0a7fb051afa7ee45514620eff16e",
+      "size": 1386
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/templates/xbar_env_pkg__params.sv.tpl",
+      "sha256": "923036ae1c8bb538ad2199e84c5066ddd81de7fef48e6e68ad33a9e455cb4804",
+      "size": 2471
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/top.py",
+      "sha256": "760a1c3d22c146759df2cf309be3d6b363783f37f635bf484251fa4f0b6b0701",
+      "size": 4821
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/top_uvm_reg.sv.tpl",
+      "sha256": "cf2e8da3dc0126e4693de3157f55d2dc12026bce2052e46cc062ebea4deaeef0",
+      "size": 5440
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/register_interface/vendor/lowrisc_opentitan/util/topgen/validate.py",
+      "sha256": "d20072d7a6ad80ce9b0388ed000737488dbef06ca0c5a33ee1df791ff49a3757",
+      "size": 30605
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/riscv-dbg/LICENSE",
+      "sha256": "93b73d82e2a9049adbee0a6c4c3327fdcaa5acdb2217e669e196bb3c60c2b0e1",
+      "size": 10396
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/riscv-dbg/LICENSE.SiFive",
+      "sha256": "63b453c2c3f5e5d31007f55eaacc2b72e8b7a40e6ab33eae6972ba010fa7acc4",
+      "size": 11348
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/serial_link/LICENSE",
+      "sha256": "8632e4ec6001a712686e34f7955879a65d249b43b95b253f29a348f32804487a",
+      "size": 10328
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/tech_cells_generic/LICENSE",
+      "sha256": "6527a46225891b976fa94f634f6ee0cd22e1c7129d6f11c5c98c997627625fc7",
+      "size": 10329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/source/unbent/LICENSE",
+      "sha256": "b8c7c1f303fd357d83b6572a0b03157e4e4ab20dade3628146baaeffaed7519e",
+      "size": 10243
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/IHP_rcx_patterns.rules",
+      "sha256": "ffda02d57a6ecb39b02268be9511d89ef072911f17bd2dcd095f3f3cbeb5a905",
+      "size": 50282
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/RM_IHPSG13_1P_2048x64_c2_bm_bist.lef",
+      "sha256": "630e1f2efcf0c4c512fa53760bb7451f4fcf7155e6265d887c936dcf65be4bea",
+      "size": 248019
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/RM_IHPSG13_1P_2048x64_c2_bm_bist.lib",
+      "sha256": "9aefb0cb245b15ced86b10401e71bf2002da31c4e1356b23bf6f4c789bee254f",
+      "size": 49363
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/RM_IHPSG13_1P_256x48_c2_bm_bist.lef",
+      "sha256": "5d6da80c6cb9266cdc2810695899a068f93bdfcd819f7cb4bef5320ed0eb2598",
+      "size": 187876
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/RM_IHPSG13_1P_256x48_c2_bm_bist.lib",
+      "sha256": "59039d282bd8120b718877303c6dd4db6e37dd3199f647349862f04269b7a5cc",
+      "size": 48967
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/RM_IHPSG13_1P_512x64_c2_bm_bist.lef",
+      "sha256": "93aced65c204c35cc3a9e0315048346df149b6957fd95787df1a2ee0b1bb274b",
+      "size": 247133
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/RM_IHPSG13_1P_512x64_c2_bm_bist.lib",
+      "sha256": "1fb769565599938fa7179d4d62f1d49ffd356ef0fdf7277d705ca19486b27b0e",
+      "size": 49095
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/cells.lef",
+      "sha256": "c7575039af0b124e1834c407bfb9ac7a2db576d1e3533d98474dad3fbc2af589",
+      "size": 188966
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/cells.lib",
+      "sha256": "968b0cfdcefc49a88d9a5c48874769eaad9aba3509e1240b5e14a821bb07a3c4",
+      "size": 1715351
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/delay.lef",
+      "sha256": "29cea6151c6d2b107fa3c58030de52e6497d6681c5577c3148442699edcb222c",
+      "size": 3845
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/delay.lib",
+      "sha256": "e81c3b49c7e00eb4ff285afb98de81c1a9545c406a416eb2960b268a7cbf31ec",
+      "size": 6116
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/tech.lef",
+      "sha256": "054f5b7b24d72365b4b1088be1331e04c1c2e3805de9f99c37e71938ed231efc",
+      "size": 28564
+    }
+  ],
+  "schema_version": 1
+}

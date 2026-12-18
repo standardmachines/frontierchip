@@ -1,0 +1,754 @@
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+from frontierchip import __version__
+from frontierchip.api import ApiError, HostedGradingClient
+from frontierchip.artifacts import (
+    ArtifactDiscoveryError,
+    SubmissionCandidate,
+    discover_submissions,
+    hash_file_streaming,
+    parse_positive_int,
+    write_harbor_rewards,
+    write_json_atomic,
+)
+from frontierchip.contract import RUN_ID_RE, SUBMISSION_TERMINAL_STATUSES
+from frontierchip.crypto import (
+    PINNED_VERIFYING_KEYS,
+    ReceiptVerificationError,
+    VerifyingKeyEntry,
+    strict_json_loads,
+    verify_signed_document,
+    verify_submission_receipt,
+)
+from frontierchip.doctor import format_doctor_report, run_doctor
+
+DEFAULT_POLL_INTERVAL_SEC = 5.0
+DEFAULT_INFRA_RETRIES = 2
+
+
+def _emit_json(data: Any) -> None:
+    print(json.dumps(data, indent=2, sort_keys=True))
+
+
+def _state_file_for_candidate(candidate: SubmissionCandidate) -> Path:
+    return candidate.receipt_path.parent / f".{candidate.task_id}.submission_state.json"
+
+
+def _try_reuse_existing_receipt(
+    candidate: SubmissionCandidate,
+    expected_sha256: str,
+    *,
+    verifying_keys: list[VerifyingKeyEntry] | None = None,
+    run_id: str | None = None,
+    expected_org_id: str | None = None,
+    expected_verifier_digest: str | None = None,
+) -> dict[str, Any] | None:
+    if not verifying_keys:
+        return None
+    path = candidate.receipt_path
+    if path.is_symlink() or not path.is_file():
+        return None
+    try:
+        doc = strict_json_loads(path.read_text(encoding="utf-8"))
+        verified = verify_signed_document(
+            doc,
+            verifying_keys,
+            expected_kind="receipt",
+            trust_source="cache",
+        )
+    except (OSError, ValueError, ReceiptVerificationError):
+        return None
+    payload = verified.payload
+    if expected_org_id is not None and payload.get("org_id") != expected_org_id:
+        return None
+    if (
+        expected_verifier_digest is not None
+        and payload.get("verifier_digest") != expected_verifier_digest
+    ):
+        return None
+    if (
+        payload.get("task_id") == candidate.task_id
+        and payload.get("artifact_sha256") == expected_sha256
+        and payload.get("clock_period_ps") == candidate.clock_period_ps
+        and payload.get("run_id") == run_id
+    ):
+        return {
+            "submission_id": payload.get("submission_id"),
+            "task_id": payload.get("task_id"),
+            "status": "completed",
+            "passed": payload.get("passed"),
+            "failed_gate": payload.get("failed_gate"),
+            "score_ticks": payload.get("score_ticks"),
+            "score": payload.get("score"),
+            "points": payload.get("points"),
+            "metrics": payload.get("metrics"),
+            "verifier_digest": payload.get("verifier_digest"),
+            "receipt": doc,
+            "resumed_from_receipt": True,
+        }
+    return None
+
+
+def _try_load_pending_submission_id(
+    candidate: SubmissionCandidate,
+    expected_sha256: str,
+    *,
+    run_id: str | None = None,
+) -> str | None:
+    state_path = _state_file_for_candidate(candidate)
+    if state_path.is_symlink() or not state_path.is_file():
+        return None
+    try:
+        state = strict_json_loads(state_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, ReceiptVerificationError):
+        return None
+    if (
+        isinstance(state, dict)
+        and state.get("task_id") == candidate.task_id
+        and state.get("artifact_sha256") == expected_sha256
+        and state.get("clock_period_ps") == candidate.clock_period_ps
+        and state.get("run_id") == run_id
+        and isinstance(state.get("submission_id"), str)
+    ):
+        return state["submission_id"]
+    return None
+
+
+def _verified_submission_view(
+    submission: dict[str, Any],
+    verifying_keys: list[VerifyingKeyEntry],
+    *,
+    pinned: bool,
+    allow_sealed_private: bool = False,
+    expected_task_id: str | None = None,
+    expected_artifact_sha256: str | None = None,
+    expected_clock_period_ps: int | None = None,
+    expected_run_id: str | None = None,
+) -> dict[str, Any]:
+    if submission.get("status") != "completed":
+        if submission.get("receipt") is not None:
+            raise ReceiptVerificationError(
+                f"non-completed submission ({submission.get('status')!r}) "
+                "unexpectedly carried a receipt"
+            )
+        return submission
+    if (
+        allow_sealed_private
+        and submission.get("receipt") is None
+        and submission.get("score") is None
+        and submission.get("score_ticks") is None
+        and submission.get("points") is None
+        and submission.get("metrics") is None
+    ):
+        return submission
+    if not verifying_keys:
+        raise ReceiptVerificationError(
+            "cannot verify server receipt: no verifying keys available from pinned keys or /v1/meta"
+        )
+    verified = verify_submission_receipt(
+        submission,
+        verifying_keys,
+        expected_task_id=expected_task_id,
+        expected_artifact_sha256=expected_artifact_sha256,
+        expected_clock_period_ps=expected_clock_period_ps,
+        expected_run_id=expected_run_id,
+        trust_source="pinned" if pinned else "server-meta",
+        pinned=pinned,
+    )
+    payload = verified.payload
+    bound = dict(submission)
+    for key in (
+        "passed",
+        "failed_gate",
+        "score_ticks",
+        "score",
+        "points",
+        "metrics",
+        "verifier_digest",
+    ):
+        bound[key] = payload[key]
+    return bound
+
+
+def _submit_one(
+    client: HostedGradingClient,
+    candidate: SubmissionCandidate,
+    *,
+    run_id: str | None,
+    verifying_keys: list[VerifyingKeyEntry],
+    keys_pinned: bool,
+    expected_org_id: str | None,
+    expected_verifier_digest: str | None,
+    poll_interval_sec: float,
+    timeout_sec: float,
+    wait: bool,
+    force: bool,
+    infra_retries: int,
+    harbor_reward_dir: Path | None,
+    allow_sealed_private: bool = False,
+) -> dict[str, Any]:
+    try:
+        digest = hash_file_streaming(candidate.artifact_path)
+        if candidate.expected_bytes is not None and digest.size_bytes != candidate.expected_bytes:
+            raise ArtifactDiscoveryError(
+                f"{candidate.task_id}: byte size {digest.size_bytes} "
+                f"!= manifest {candidate.expected_bytes}"
+            )
+        if (
+            candidate.expected_sha256 is not None
+            and digest.sha256_prefixed != candidate.expected_sha256
+        ):
+            raise ArtifactDiscoveryError(
+                f"{candidate.task_id}: sha256 {digest.sha256_prefixed} "
+                f"!= manifest {candidate.expected_sha256}"
+            )
+
+        effective_reward_dir = (
+            harbor_reward_dir if harbor_reward_dir is not None else candidate.harbor_verifier_dir
+        )
+
+        if not force:
+            reused = _try_reuse_existing_receipt(
+                candidate,
+                digest.sha256_prefixed,
+                verifying_keys=verifying_keys,
+                run_id=run_id,
+                expected_org_id=expected_org_id,
+                expected_verifier_digest=expected_verifier_digest,
+            )
+            if reused is not None:
+                if effective_reward_dir is not None:
+                    write_harbor_rewards(effective_reward_dir, reused)
+                return reused
+
+        state_path = _state_file_for_candidate(candidate)
+        submission: dict[str, Any] | None = None
+        for infra_attempt in range(max(0, infra_retries) + 1):
+            submission = None
+            if not force and infra_attempt == 0:
+                existing_sub_id = _try_load_pending_submission_id(
+                    candidate,
+                    digest.sha256_prefixed,
+                    run_id=run_id,
+                )
+                if existing_sub_id:
+                    try:
+                        existing = client.get_submission(existing_sub_id)
+                        if existing.get("status") in ("queued", "running", "completed"):
+                            submission = existing
+                    except ApiError:
+                        submission = None
+
+            if submission is None:
+                init_resp = client.init_submission(
+                    task_id=candidate.task_id,
+                    artifact_sha256=digest.sha256_prefixed,
+                    artifact_bytes=digest.size_bytes,
+                    clock_period_ps=candidate.clock_period_ps,
+                    run_id=run_id,
+                    attempt_id=candidate.attempt_id,
+                    model_label=candidate.model_label,
+                )
+                submission_id = str(init_resp["submission_id"])
+                write_json_atomic(
+                    state_path,
+                    {
+                        "task_id": candidate.task_id,
+                        "submission_id": submission_id,
+                        "run_id": run_id,
+                        "artifact_sha256": digest.sha256_prefixed,
+                        "clock_period_ps": candidate.clock_period_ps,
+                    },
+                )
+                upload_spec = init_resp["upload"]
+                client.upload_artifact(upload_spec, candidate.artifact_path, digest)
+                try:
+                    submission = client.finalize_submission(submission_id)
+                except ApiError:
+                    try:
+                        reconciled = client.get_submission(submission_id)
+                    except ApiError:
+                        reconciled = None
+                    if reconciled is not None and reconciled.get("status") in (
+                        "queued",
+                        "running",
+                        "completed",
+                    ):
+                        submission = reconciled
+                    else:
+                        raise
+
+            if wait and submission.get("status") not in SUBMISSION_TERMINAL_STATUSES:
+                submission = client.poll_submission(
+                    str(submission["submission_id"]),
+                    poll_interval_sec=poll_interval_sec,
+                    timeout_sec=timeout_sec,
+                )
+
+            is_infra = (
+                submission.get("status") == "failed"
+                and submission.get("failed_gate") == "infra_error"
+            )
+            if is_infra and infra_attempt < infra_retries:
+                state_path.unlink(missing_ok=True)
+                time.sleep(min(2.0 * (2**infra_attempt), 15.0))
+                continue
+            break
+
+        assert submission is not None
+        submission = _verified_submission_view(
+            submission,
+            verifying_keys,
+            pinned=keys_pinned,
+            allow_sealed_private=allow_sealed_private,
+            expected_task_id=candidate.task_id,
+            expected_artifact_sha256=digest.sha256_prefixed,
+            expected_clock_period_ps=candidate.clock_period_ps,
+            expected_run_id=run_id,
+        )
+
+        receipt = submission.get("receipt")
+        if submission.get("status") == "completed" and isinstance(receipt, dict):
+            write_json_atomic(candidate.receipt_path, receipt)
+            state_path.unlink(missing_ok=True)
+        elif submission.get("status") == "completed":
+            write_json_atomic(
+                state_path,
+                {
+                    "task_id": candidate.task_id,
+                    "submission_id": str(submission["submission_id"]),
+                    "run_id": run_id,
+                    "artifact_sha256": digest.sha256_prefixed,
+                    "clock_period_ps": candidate.clock_period_ps,
+                    "status": "completed",
+                    "sealed_private": True,
+                },
+            )
+
+        if (
+            effective_reward_dir is not None
+            and submission.get("status") in SUBMISSION_TERMINAL_STATUSES
+        ):
+            write_harbor_rewards(effective_reward_dir, submission)
+
+        return submission
+    finally:
+        if candidate.temp_artifact:
+            candidate.artifact_path.unlink(missing_ok=True)
+
+
+def _resolve_server_trust_context(
+    client: HostedGradingClient,
+) -> tuple[list[VerifyingKeyEntry], bool, str | None, str | None]:
+    if not PINNED_VERIFYING_KEYS:
+        raise ReceiptVerificationError("no pinned verifying keys configured")
+    keys = list(PINNED_VERIFYING_KEYS)
+
+    verifier_digest: str | None = None
+    org_id: str | None = None
+    try:
+        meta = client.meta()
+        if isinstance(meta.get("certified_verifier_digest"), str):
+            verifier_digest = meta["certified_verifier_digest"]
+    except ApiError:
+        pass
+
+    try:
+        who = client.whoami()
+        if isinstance(who.get("org_id"), str):
+            org_id = who["org_id"]
+        if verifier_digest is None and isinstance(who.get("certified_verifier_digest"), str):
+            verifier_digest = who["certified_verifier_digest"]
+    except ApiError:
+        pass
+    return keys, True, org_id, verifier_digest
+
+
+def _cmd_run(
+    args: argparse.Namespace,
+    *,
+    transport: httpx.BaseTransport | None = None,
+) -> int:
+    with HostedGradingClient(
+        base_url=args.api_url,
+        api_key=args.api_key,
+        transport=transport,
+    ) as client:
+        if args.run_command == "create":
+            run_doc = client.create_run(
+                model_label=args.model_label,
+                split="public",
+                single_attempt_policy=True,
+            )
+            if args.json:
+                _emit_json(run_doc)
+            else:
+                print(f"Run ID:      {run_doc['run_id']}")
+                print(f"Model:       {run_doc['model_label']}")
+                print(
+                    f"Split:       {run_doc['split']} "
+                    f"(expected {run_doc['expected_task_count']} tasks)"
+                )
+                print(f"Policy:      single_attempt={run_doc['single_attempt_policy']}")
+            return 0
+
+        if args.run_command == "show":
+            data = client.get_run(args.run_id.strip())
+            if args.json:
+                _emit_json(data)
+            else:
+                _print_run_status(data)
+            return 0
+
+        if args.run_command == "certify":
+            verifying_keys, keys_pinned, _org, _dig = _resolve_server_trust_context(client)
+            cert = client.issue_run_certificate(args.run_id.strip())
+            verify_signed_document(
+                cert,
+                verifying_keys,
+                expected_kind="run_certificate",
+                trust_source="pinned",
+                pinned=keys_pinned,
+            )
+            if args.out:
+                write_json_atomic(Path(args.out), cert)
+            if args.json:
+                _emit_json(cert)
+            else:
+                cp = cert["payload"]
+                print(f"Certificate: {cp['certificate_id']} ({cp['certification_class']})")
+                print(f"Run ID:      {cp['run_id']}")
+                print(f"Public-30:   {cp['public_30_mean_points']:.2f} pts")
+            return 0
+
+    return 2
+
+
+def _cmd_submit(
+    args: argparse.Namespace,
+    *,
+    transport: httpx.BaseTransport | None = None,
+    upload_transport: httpx.BaseTransport | None = None,
+) -> int:
+    clock_ps = (
+        parse_positive_int(args.clock_period_ps, "--clock-period-ps")
+        if args.clock_period_ps is not None
+        else None
+    )
+    target = Path(args.path)
+    out_dir = Path(args.out_dir) if args.out_dir else None
+
+    candidates = discover_submissions(
+        target,
+        task_id=args.task,
+        clock_period_ps=clock_ps,
+        out_dir=out_dir,
+    )
+    if args.concurrency < 1:
+        raise ArtifactDiscoveryError("--concurrency must be >= 1")
+
+    run_id = args.run_id
+
+    with HostedGradingClient(
+        base_url=args.api_url,
+        api_key=args.api_key,
+        transport=transport,
+        upload_transport=upload_transport,
+    ) as client:
+        verifying_keys, keys_pinned, expected_org_id, expected_verifier_digest = (
+            _resolve_server_trust_context(client)
+        )
+
+        results: list[dict[str, Any]] = []
+        errors: list[dict[str, str]] = []
+        max_workers = min(args.concurrency, len(candidates))
+
+        if max_workers == 1:
+            for candidate in candidates:
+                try:
+                    results.append(
+                        _submit_one(
+                            client,
+                            candidate,
+                            run_id=run_id,
+                            verifying_keys=verifying_keys,
+                            keys_pinned=keys_pinned,
+                            expected_org_id=expected_org_id,
+                            expected_verifier_digest=expected_verifier_digest,
+                            poll_interval_sec=DEFAULT_POLL_INTERVAL_SEC,
+                            timeout_sec=args.timeout,
+                            wait=not args.no_wait,
+                            force=False,
+                            infra_retries=DEFAULT_INFRA_RETRIES,
+                            harbor_reward_dir=None,
+                            allow_sealed_private=False,
+                        )
+                    )
+                except (ApiError, ArtifactDiscoveryError, ReceiptVerificationError, OSError) as exc:
+                    errors.append({"task_id": candidate.task_id, "error": str(exc)})
+        else:
+            with ThreadPoolExecutor(max_workers=max_workers) as pool:
+                future_map = {
+                    pool.submit(
+                        _submit_one,
+                        client,
+                        candidate,
+                        run_id=run_id,
+                        verifying_keys=verifying_keys,
+                        keys_pinned=keys_pinned,
+                        expected_org_id=expected_org_id,
+                        expected_verifier_digest=expected_verifier_digest,
+                        poll_interval_sec=DEFAULT_POLL_INTERVAL_SEC,
+                        timeout_sec=args.timeout,
+                        wait=not args.no_wait,
+                        force=False,
+                        infra_retries=DEFAULT_INFRA_RETRIES,
+                        harbor_reward_dir=None,
+                        allow_sealed_private=False,
+                    ): candidate
+                    for candidate in candidates
+                }
+                for future in as_completed(future_map):
+                    candidate = future_map[future]
+                    try:
+                        results.append(future.result())
+                    except (
+                        ApiError,
+                        ArtifactDiscoveryError,
+                        ReceiptVerificationError,
+                        OSError,
+                    ) as exc:
+                        errors.append({"task_id": candidate.task_id, "error": str(exc)})
+
+        results.sort(key=lambda r: str(r.get("task_id", "")))
+        errors.sort(key=lambda e: e["task_id"])
+
+    output = {
+        "run_id": run_id,
+        "submitted_count": len(results),
+        "error_count": len(errors),
+        "submissions": results,
+        "errors": errors,
+    }
+    if args.json:
+        _emit_json(output)
+    else:
+        if run_id:
+            print(f"Run ID: {run_id}")
+        for sub in results:
+            status = sub.get("status")
+            score = sub.get("score")
+            gate = sub.get("failed_gate")
+            passed = sub.get("passed")
+            score_str = f"{float(score) * 100.0:.2f} pts ({score})" if score is not None else "n/a"
+            verdict = (
+                "PASS"
+                if passed
+                else (f"FAIL ({gate})" if status in SUBMISSION_TERMINAL_STATUSES else str(status))
+            )
+            resumed = " [cached]" if sub.get("resumed_from_receipt") else ""
+            tid = sub.get("task_id")
+            sid = sub.get("submission_id")
+            print(f"  {tid}: {verdict} | score={score_str} | id={sid}{resumed}")
+        for err in errors:
+            print(f"  {err['task_id']}: ERROR {err['error']}", file=sys.stderr)
+    has_infra_failure = any(
+        sub.get("status") == "failed" or sub.get("failed_gate") == "infra_error" for sub in results
+    )
+    return 1 if (errors or has_infra_failure) else 0
+
+
+def _print_run_status(data: dict[str, Any]) -> None:
+    print(f"Run ID:      {data.get('run_id')}")
+    print(f"Model:       {data.get('model_label')}")
+    print(f"Split:       {data.get('split')} (expected {data.get('expected_task_count')} tasks)")
+    print(f"Status:      {data.get('status')}")
+    done = data.get("completed_count")
+    exp = data.get("expected_task_count")
+    print(f"Progress:    {done}/{exp} completed, {data.get('passed_count')} passed")
+    if isinstance(data.get("certificate"), dict):
+        cp = data["certificate"]["payload"]
+        print(
+            f"Certificate: {cp.get('certificate_id')} ({cp.get('certification_class')}) "
+            f"public_30={cp.get('public_30_mean_points')} pts"
+        )
+
+
+def _cmd_status(
+    args: argparse.Namespace,
+    *,
+    transport: httpx.BaseTransport | None = None,
+) -> int:
+    target_id = args.id.strip()
+    kind = "run" if target_id.startswith("run_") or RUN_ID_RE.match(target_id) else "submission"
+    with HostedGradingClient(
+        base_url=args.api_url,
+        api_key=args.api_key,
+        transport=transport,
+    ) as client:
+        data = client.get_run(target_id) if kind == "run" else client.get_submission(target_id)
+    if args.json:
+        _emit_json(data)
+        return 0
+    if kind == "run":
+        _print_run_status(data)
+        return 0
+    print(f"Submission:  {data.get('submission_id')}")
+    print(f"Task:        {data.get('task_id')}")
+    print(f"Status:      {data.get('status')}")
+    print(f"Passed:      {data.get('passed')}")
+    if data.get("failed_gate"):
+        print(f"Failed gate: {data.get('failed_gate')}")
+    if data.get("score") is not None:
+        print(f"Score:       {float(data['score']) * 100.0:.2f} pts (reward={data['score']})")
+    if isinstance(data.get("metrics"), dict):
+        m = data["metrics"]
+        print(
+            f"Metrics:     die_area_um2={m.get('die_area_um2')} | "
+            f"fmax_mhz={m.get('fmax_mhz')} | power_mw={m.get('power_mw')}"
+        )
+    print(f"Verifier:    {data.get('verifier_digest')}")
+    return 0
+
+
+def _cmd_doctor(
+    args: argparse.Namespace,
+    *,
+    transport: httpx.BaseTransport | None = None,
+) -> int:
+    report = run_doctor(
+        task_id=args.task,
+        api_url=args.api_url,
+        api_key=args.api_key,
+        transport=transport,
+    )
+    if args.json:
+        _emit_json(report)
+    else:
+        print(format_doctor_report(report))
+    return 0 if report["ok"] else 1
+
+
+def _add_common_args(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--api-key", default=None, help="API key (env: FC_API_KEY)")
+    parser.add_argument("--api-url", default=None, help="API URL (env: FC_API_URL)")
+    parser.add_argument("--json", action="store_true", help="Output JSON")
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="frontierchip",
+        description="FrontierChip API.",
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_submit = sub.add_parser(
+        "submit",
+        help="Submit a Harbor Episode for grading",
+        description="Submit a Harbor Episode for grading.",
+    )
+    p_submit.add_argument("path", help="Harbor trial directory")
+    p_submit.add_argument("--run-id", default=None, help="Attach to an evaluation run")
+    p_submit.add_argument("--task", default=None, help="Task ID (single-file mode)")
+    p_submit.add_argument(
+        "--clock-period-ps", default=None, help="Clock period in ps (single-file mode)"
+    )
+    p_submit.add_argument(
+        "--concurrency", type=int, default=4, help="Concurrent uploads (default: 4)"
+    )
+    p_submit.add_argument(
+        "--timeout", type=float, default=18_000.0, help="Grading timeout in seconds"
+    )
+    p_submit.add_argument("--out-dir", default=None, help="Directory for saved receipts")
+    p_submit.add_argument(
+        "--no-wait", action="store_true", help="Return without waiting for results"
+    )
+    _add_common_args(p_submit)
+
+    p_status = sub.add_parser(
+        "status",
+        help="Check status of a submission",
+        description="Check status of a submission.",
+    )
+    p_status.add_argument("id", help="Submission ID")
+    _add_common_args(p_status)
+
+    p_run = sub.add_parser(
+        "run",
+        help="Manage evaluation runs",
+        description="Manage evaluation runs.",
+    )
+    run_sub = p_run.add_subparsers(dest="run_command", required=True)
+
+    p_run_create = run_sub.add_parser("create", help="Create a run", description="Create a run.")
+    p_run_create.add_argument("--model-label", required=True, help="Model identifier")
+    _add_common_args(p_run_create)
+
+    p_run_show = run_sub.add_parser("show", help="Show run status", description="Show run status.")
+    p_run_show.add_argument("run_id", help="Run ID")
+    _add_common_args(p_run_show)
+
+    p_run_cert = run_sub.add_parser(
+        "certify",
+        help="Issue a signed Run Certificate",
+        description="Issue a signed Run Certificate.",
+    )
+    p_run_cert.add_argument("run_id", help="Run ID")
+    p_run_cert.add_argument("--out", default=None, help="Certificate output path")
+    _add_common_args(p_run_cert)
+
+    p_doctor = sub.add_parser(
+        "doctor",
+        help="Check local setup and API connectivity",
+        description="Check local setup and API connectivity.",
+    )
+    p_doctor.add_argument("--task", default=None, help="Task ID to check materialized blobs")
+    _add_common_args(p_doctor)
+
+    return parser
+
+
+def main(
+    argv: list[str] | None = None,
+    *,
+    transport: httpx.BaseTransport | None = None,
+    upload_transport: httpx.BaseTransport | None = None,
+) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "submit":
+            return _cmd_submit(args, transport=transport, upload_transport=upload_transport)
+        if args.command == "status":
+            return _cmd_status(args, transport=transport)
+        if args.command == "run":
+            return _cmd_run(args, transport=transport)
+        if args.command == "doctor":
+            return _cmd_doctor(args, transport=transport)
+        parser.error(f"unknown command: {args.command}")
+    except (ApiError, ArtifactDiscoveryError, ReceiptVerificationError) as exc:
+        if getattr(args, "json", False):
+            err_payload: dict[str, Any] = {"ok": False, "error": str(exc)}
+            if isinstance(exc, ApiError):
+                err_payload["code"] = exc.code
+                err_payload["status_code"] = exc.status_code
+            _emit_json(err_payload)
+        else:
+            print(f"error: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

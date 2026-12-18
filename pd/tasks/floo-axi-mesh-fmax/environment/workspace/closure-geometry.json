@@ -1,0 +1,41 @@
+{
+  "die_dbu": [
+    0,
+    0,
+    3800000,
+    3800000
+  ],
+  "geometry_def": "geometry/fixed.def",
+  "grid": "manufacturing_and_placement_site",
+  "hard_macros": "movable_and_reorientable_immutable_masters",
+  "keepouts": "tunable",
+  "outline": "exact",
+  "pdn_policy": {
+    "dc_connectivity": "check_power_grid",
+    "followpins": "continuous_m1_on_occupied_rows",
+    "ir_drop_signoff": "analyze_power_grid",
+    "macro_pg_connection": "upper_metal_grid",
+    "max_ir_drop_vdd_pct": 5,
+    "min_upper_metal_strap_layers": 2,
+    "strap_orientation": "orthogonal_pdk_pdn_layers",
+    "zero_drc": true
+  },
+  "pins": "exact",
+  "routing_layers": {
+    "clock": [
+      "metal2",
+      "metal10"
+    ],
+    "clock_pin_access": "bounded_pin_connected_only",
+    "clock_stub_pitch_multiplier": 16,
+    "signal": [
+      "metal2",
+      "metal10"
+    ]
+  },
+  "rows_and_power_grid": "tunable_legal_rows_and_pdn",
+  "seed": "geometry/fixed.def",
+  "source_port_id": "sha256:6c8f9462b73dda9b0416d7e2e202963a260acfdd472dd80454f8a7fe1fc628f6",
+  "units_per_micron": 2000,
+  "work_unit": "one AXI write and checked read pair"
+}

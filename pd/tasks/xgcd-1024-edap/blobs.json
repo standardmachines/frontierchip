@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "812db1cf0cf7408cc276f3abce2f8027f9ea1a46f23356935655d304a6a56262",
+      "size": 380279769
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/geometry/initial.def",
+      "sha256": "874bfc30053beef5c1c797fcbcc0266746b4a91d960e59751189112ad71c12f3",
+      "size": 83183
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped/netlist.v",
+      "sha256": "c86aaad3518db2c3838763110fe06b6e0315879d86b4e7c61fa75c3afc06a20f",
+      "size": 195209679
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/rcx_patterns.rules",
+      "sha256": "d5bd9b1077ceac9929416abca272a6d52e51cd9a575453a31d129817bb286476",
+      "size": 44745
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+      "size": 12800135
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sky130_fd_sc_hd_merged.lef",
+      "sha256": "44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5",
+      "size": 2258431
+    }
+  ],
+  "schema_version": 1
+}

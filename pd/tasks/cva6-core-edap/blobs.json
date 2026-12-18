@@ -1,0 +1,215 @@
+{
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/design/mapped.v",
+      "sha256": "2e524fc0945cfc4cb412b6b9704f54ade6754bcc1f58a68e3102984581b8e7dc",
+      "size": 15417217
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/floorplans/standard.def",
+      "sha256": "e8dc9fc88631aa5812d71eb39a99a9e5b76a08546d2ab91f666c6310fa0c3449",
+      "size": 23115683
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/floorplans/standard.odb",
+      "sha256": "20e1acfdad25a2ca4a78a77fd03643b2d3c49cc163ccfbe79febd23e18db664d",
+      "size": 69728887
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/core/cva6.sv",
+      "sha256": "e5acbdcd644eb08bd96f3a89fcbc2b8d9fe450170cc882fa3106984a440abc6e",
+      "size": 72026
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/gds/asap7sc7p5t_28_L_220121a.gds",
+      "sha256": "e2f993d16e5c7249982dc334315c7247ffe38575562d441affc198ec833f3f24",
+      "size": 2058240
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/gds/asap7sc7p5t_28_R_220121a.gds",
+      "sha256": "f43d5b33df635cf9e66cbca66b6bdd05364f824d8040cd21528b9e12808b9263",
+      "size": 2041856
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/gds/asap7sc7p5t_28_SL_220121a.gds",
+      "sha256": "f4f46782dae2c037b242fac2cfc2a226b991993933af0ccf182891c0f87aa27a",
+      "size": 2058240
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lef/asap7_tech_1x_201209.lef",
+      "sha256": "7694bf4f8ef2f9745e4579f454788a0cf048e8605320f32d1d83ec540ed4ca41",
+      "size": 20141
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lef/asap7sc7p5t_28_L_1x_220121a.lef",
+      "sha256": "e67875d5e9962de35080924af6601d7efda8f4f87008cb5f4e656b774c87d62d",
+      "size": 391403
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lef/asap7sc7p5t_28_R_1x_220121a.lef",
+      "sha256": "4eb73f825720d95eba4da455c7b2e7a28e444e88e9d8595d13492cf5eecfc0d1",
+      "size": 391403
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lef/asap7sc7p5t_28_SL_1x_220121a.lef",
+      "sha256": "ffbbaf0fb519f8e01f7c79c2786b803bc1a3d206ee1cac12991095a705b392ad",
+      "size": 392463
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lef/fakeram7_128x64.lef",
+      "sha256": "c0eb0741b9e8587012fda3218d41489082556ae1766d6077da05bf05448d6abe",
+      "size": 25728
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lef/fakeram7_64x25.lef",
+      "sha256": "bab23ea1418064aa1c30a83dde214f0ee5d1cd6d7a1e5e867ea5bc2f83d15d27",
+      "size": 11000
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lef/fakeram7_64x256.lef",
+      "sha256": "4bf9c3c42db578f3c2477d962b0684378d929f3795ef026adf10ec3f9496e11a",
+      "size": 92478
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lef/fakeram7_64x28.lef",
+      "sha256": "0b55a3fffbdc290227731ee1f3757cec160fdeb993d978720842a682da322c66",
+      "size": 11987
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/asap7sc7p5t_AO_LVT_FF_nldm_211120.lib.gz",
+      "sha256": "c655c7f485a5770126d48a3fe4b15a1804283e360209bb83ab77336374a83add",
+      "size": 4317540
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib.gz",
+      "sha256": "9e3848d247f9bbc8d405ee55617af98797b6d5be9a1af02988ec5d59ca9dad99",
+      "size": 4256548
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/asap7sc7p5t_AO_SLVT_FF_nldm_211120.lib.gz",
+      "sha256": "b727d53f05f7e72054c3acf2b59a01677f54748e5455986183ddf8091c1efb0a",
+      "size": 4358007
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/asap7sc7p5t_INVBUF_LVT_FF_nldm_220122.lib.gz",
+      "sha256": "54e0f96f89eacf8e269e181379e65a1e703d22d41e7a92f59eaa8262c4b888bd",
+      "size": 69812
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib.gz",
+      "sha256": "e0c65688e6067ee485b0693651298636ae9ef5a0512154bcd4b7c4914d1a0ac6",
+      "size": 69351
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/asap7sc7p5t_INVBUF_SLVT_FF_nldm_220122.lib.gz",
+      "sha256": "db75b8a2d4ddd077b6d086dcaf21913af081de8bceece3ec293529bea9e8bcfe",
+      "size": 69753
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/asap7sc7p5t_OA_LVT_FF_nldm_211120.lib.gz",
+      "sha256": "1466a32fa908661db91b8931cc14ab6655acfad825102bd821c6d810db1ca876",
+      "size": 3894559
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/asap7sc7p5t_OA_RVT_FF_nldm_211120.lib.gz",
+      "sha256": "cc9651e9235bcd29bba0737b7ba7a8afddde7462df3ff48d3870c22d05c86fb3",
+      "size": 3829689
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/asap7sc7p5t_OA_SLVT_FF_nldm_211120.lib.gz",
+      "sha256": "b7ae4d03f68ff709c92744b6a2f51f446b18f962b38b7d77266c5040f770159f",
+      "size": 3936499
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/asap7sc7p5t_SEQ_LVT_FF_nldm_220123.lib",
+      "sha256": "be29672800f8c52ee190f337f813895c8cf60cc111ec18b1578257483da2518e",
+      "size": 1506997
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib",
+      "sha256": "d9b6e75c8720cdd450cff15178528502cc8df34c5ab6b0ffb53fc99d664b5302",
+      "size": 1510915
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/asap7sc7p5t_SEQ_SLVT_FF_nldm_220123.lib",
+      "sha256": "b8fb1bbca410046a9303723c9292ea9496e3294eccf46352fc725e4d5ec0a864",
+      "size": 1502161
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/asap7sc7p5t_SIMPLE_LVT_FF_nldm_211120.lib.gz",
+      "sha256": "9c5ca64f6bf6a1cd95669c9f8d0d1685b0729c74d4bc46b755c6ddb606721c0a",
+      "size": 454251
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz",
+      "sha256": "0c93d44fcc6a30182d71031997771ea3fc0d09235201e9252f71daf48a1c7a38",
+      "size": 317193
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/asap7sc7p5t_SIMPLE_SLVT_FF_nldm_211120.lib.gz",
+      "sha256": "d34b330c236d700b6849a47755b20c473c72c362bb13c891df8db0e87ddad698",
+      "size": 457521
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/fakeram7_128x64.lib",
+      "sha256": "32afa304b1ba298c3efbd2eee8ad1ca9f5191a899450314de9cdb826635188ef",
+      "size": 12277
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/fakeram7_64x25.lib",
+      "sha256": "df53838484f394e7e4a2d372d8c9bece17ca38bf6e4ef79d254c3cfbccf35327",
+      "size": 12232
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/fakeram7_64x256.lib",
+      "sha256": "68e34a7ca31a9f3b81f9950365f172c42e10e58508e9c6514c488bd22eedf20f",
+      "size": 12281
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/lib/NLDM/fakeram7_64x28.lib",
+      "sha256": "1cc34f47ea4c63af153ffaeb3c3be81efd7c722d14fac21a130aa741765e0052",
+      "size": 12232
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/rcx_patterns.rules",
+      "sha256": "32a117e5e866d3de1406e8f18d65b6f1857781f156638941a4769e25ef5252cc",
+      "size": 117122
+    }
+  ],
+  "schema_version": 1
+}

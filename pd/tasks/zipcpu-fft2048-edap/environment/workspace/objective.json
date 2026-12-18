@@ -1,0 +1,60 @@
+{
+  "design_id": "zipcpu-fft2048",
+  "inputs": {
+    "def_exports": [
+      "def-exports.json"
+    ],
+    "floorplan": [
+      "seed.odb"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "reference_rtl": [
+      "rtl/bimpy.v",
+      "rtl/bitreverse.v",
+      "rtl/butterfly.v",
+      "rtl/convround.v",
+      "rtl/fftmain.v",
+      "rtl/fftstage.v",
+      "rtl/hwbfly.v",
+      "rtl/laststage.v",
+      "rtl/longbimpy.v",
+      "rtl/permutation_ram.v",
+      "rtl/qtrstage.v"
+    ],
+    "route_constraints": [
+      "constraints.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "technology": [
+      "tech.lef",
+      "cells.lef",
+      "permutation.lef",
+      "cells.lib",
+      "permutation.lib",
+      "setRC.tcl",
+      "rcx_patterns.rules",
+      "make_tracks.tcl",
+      "pdn.tcl",
+      "tapcell.tcl",
+      "sram-semantics.json"
+    ],
+    "timing_constraints": [
+      "constraints.sdc"
+    ]
+  },
+  "objective": "edap",
+  "operating_point": {
+    "nominal_period_fs": 10000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "i_clk",
+  "schema_version": 2,
+  "top": "fftmain"
+}

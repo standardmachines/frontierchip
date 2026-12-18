@@ -1,0 +1,11 @@
+{
+  "ports": {
+    "hyper_rwds_i": {
+      "high_ps": 12500,
+      "idle_level": 0,
+      "issue_to_edge_ps": 1000,
+      "kind": "source_synchronous_ddr_input"
+    }
+  },
+  "schema_version": 1
+}

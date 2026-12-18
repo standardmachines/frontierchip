@@ -1,0 +1,57 @@
+{
+  "design_id": "opencores-ethmac",
+  "inputs": {
+    "def_exports": [
+      "seed-def-export.json"
+    ],
+    "example_routes": [
+      "example-routes/asap7/README.md",
+      "example-routes/asap7/asap7_geometry.py",
+      "example-routes/asap7/asap7_inputs.py",
+      "example-routes/asap7/asap7_macros.py",
+      "example-routes/asap7/openroad.sh",
+      "example-routes/asap7/route.py",
+      "example-routes/asap7/participant_clock.py"
+    ],
+    "floorplan": [
+      "layout-100.odb"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "route_constraints": [
+      "constraints/2000ps.sdc"
+    ],
+    "technology": [
+      "asap7_tech_1x_201209.lef",
+      "asap7sc7p5t_28_R_1x_220121a.lef",
+      "lib/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib",
+      "lib/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib",
+      "lib/asap7sc7p5t_OA_RVT_FF_nldm_211120.lib",
+      "lib/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib",
+      "lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407.lib",
+      "licenses/ASAP7-LICENSE",
+      "licenses/ASAP7-ORFS-README",
+      "licenses/ASAP7-SOURCES.json",
+      "licenses/OpenROAD-LICENSE",
+      "licenses/OpenROAD-flow-scripts-LICENSE",
+      "rcx_patterns.rules",
+      "setRC.tcl",
+      "verify_platform_rc.tcl"
+    ],
+    "timing_constraints": [
+      "constraints/2000ps.sdc"
+    ]
+  },
+  "objective": "fmax",
+  "operating_point": {
+    "nominal_period_fs": 2000000
+  },
+  "platform": "asap7",
+  "primary_clock": "wb_clk_i",
+  "schema_version": 2,
+  "top": "ethmac"
+}

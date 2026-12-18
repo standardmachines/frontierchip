@@ -1,0 +1,44 @@
+{
+  "design_id": "redmule-fp16",
+  "inputs": {
+    "def_exports": [
+      "def-exports.json"
+    ],
+    "floorplan": [
+      "seed.odb"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "route_constraints": [
+      "constraints.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "technology": [
+      "tech.lef",
+      "cells.lef",
+      "cells.lib",
+      "setRC.tcl",
+      "rcx_patterns.rules",
+      "make_tracks.tcl",
+      "pdn.tcl",
+      "tapcell.tcl"
+    ],
+    "timing_constraints": [
+      "constraints.sdc"
+    ]
+  },
+  "objective": "edap",
+  "operating_point": {
+    "nominal_period_fs": 10000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clk_i",
+  "schema_version": 2,
+  "top": "redmule_engine"
+}

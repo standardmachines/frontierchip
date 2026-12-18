@@ -1,0 +1,41 @@
+{
+  "design_id": "spectravel-spectrometer",
+  "inputs": {
+    "floorplan": [
+      "geometry/initial.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped/netlist.v"
+    ],
+    "route_constraints": [
+      "closure-clocks/nominal.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "technology": [
+      "technology/functional.v",
+      "technology/rcx_patterns.rules",
+      "technology/sky130_fd_sc_hd.tlef",
+      "technology/sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "technology/sky130_fd_sc_hd_merged.lef"
+    ],
+    "timing_constraints": [
+      "closure-clocks/nominal.sdc"
+    ]
+  },
+  "objective": "fmax",
+  "operating_point": {
+    "nominal_period_fs": 50000000
+  },
+  "platform": "sky130hd",
+  "primary_clock": "wb_clk_i",
+  "schema_version": 2,
+  "top": "user_project_wrapper"
+}

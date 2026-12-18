@@ -1,0 +1,75 @@
+{
+  "design_id": "microwatt-fp64",
+  "inputs": {
+    "floorplan": [
+      "geometry/fixed.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped/microwatt.v"
+    ],
+    "reference_rtl": [
+      "reference/orfs/flow/designs/src/microwatt/IPs/Microwatt_FP_DFFRFile.v",
+      "reference/orfs/flow/designs/src/microwatt/IPs/RAM32_1RW1R.v",
+      "reference/orfs/flow/designs/src/microwatt/IPs/RAM512.v",
+      "reference/orfs/flow/designs/src/microwatt/IPs/multiply_add_64x64.v",
+      "reference/orfs/flow/designs/src/microwatt/microwatt.v",
+      "reference/orfs/flow/designs/src/microwatt/raminfr.v",
+      "reference/orfs/flow/designs/src/microwatt/simplebus_host.v",
+      "reference/orfs/flow/designs/src/microwatt/tap_top.v",
+      "reference/orfs/flow/designs/src/microwatt/uart_defines.v",
+      "reference/orfs/flow/designs/src/microwatt/uart_receiver.v",
+      "reference/orfs/flow/designs/src/microwatt/uart_regs.v",
+      "reference/orfs/flow/designs/src/microwatt/uart_rfifo.v",
+      "reference/orfs/flow/designs/src/microwatt/uart_sync_flops.v",
+      "reference/orfs/flow/designs/src/microwatt/uart_tfifo.v",
+      "reference/orfs/flow/designs/src/microwatt/uart_top.v",
+      "reference/orfs/flow/designs/src/microwatt/uart_transmitter.v",
+      "reference/orfs/flow/designs/src/microwatt/uart_wb.v",
+      "reference/microwatt/verilog/rtl/RAM32_1RW1R.v",
+      "reference/microwatt/verilog/rtl/RAM512.v",
+      "reference/microwatt/verilog/rtl/Microwatt_FP_DFFRFile.v",
+      "reference/microwatt/verilog/rtl/multiply_add_64x64.v"
+    ],
+    "route_constraints": [
+      "closure-clocks/nominal.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "technology": [
+      "technology/cells.lib",
+      "technology/cells.lef",
+      "technology/tech.lef",
+      "technology/tracks.tcl",
+      "technology/pdn.tcl",
+      "technology/tapcell.tcl",
+      "technology/Microwatt_FP_DFFRFile.lef",
+      "technology/RAM32_1RW1R.lef",
+      "technology/RAM512.lef",
+      "technology/Microwatt_FP_DFFRFile.lib",
+      "technology/RAM32_1RW1R.lib",
+      "technology/RAM512.lib",
+      "technology/multiply_add_64x64.lef",
+      "technology/multiply_add_64x64.lib",
+      "technology/rcx_patterns.rules",
+      "technology/setRC.tcl"
+    ],
+    "timing_constraints": [
+      "closure-clocks/nominal.sdc"
+    ]
+  },
+  "objective": "edap",
+  "operating_point": {
+    "nominal_period_fs": 15000000
+  },
+  "platform": "sky130hd",
+  "primary_clock": "ext_clk",
+  "schema_version": 2,
+  "top": "microwatt"
+}

@@ -1,0 +1,9 @@
+{
+  "def_exports": {
+    "seed.odb": {
+      "def": "seed.def",
+      "def_sha256": "42aeb3ac2e715046506bbaf635bb5857753e4c3ca0d15ded6ccb09cbee180352",
+      "odb_sha256": "73485de2e232426eb252ab8dbddc89ed3c0c857c3dd7bb1e8c9259331e458208"
+    }
+  }
+}

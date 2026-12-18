@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "496efff901e0a06a90901d3dfe1e380f442be78f3a08d4c426cf4a0af7d77f00",
+      "size": 133842865
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/geometry/seed.def",
+      "sha256": "30bc091c213e1863881c02b044c7f0d79c929a538dc2518e4708e60e4b610567",
+      "size": 393080
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped/eFPGA.v",
+      "sha256": "c1e434c924bb7cf669c92fac4b352439333f5e61bef4877a3605383d5754b80b",
+      "size": 5307797
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/IHP_rcx_patterns.rules",
+      "sha256": "ffda02d57a6ecb39b02268be9511d89ef072911f17bd2dcd095f3f3cbeb5a905",
+      "size": 50282
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sg13g2_stdcell.lef",
+      "sha256": "c7575039af0b124e1834c407bfb9ac7a2db576d1e3533d98474dad3fbc2af589",
+      "size": 188966
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sg13g2_stdcell_typ_1p20V_25C.lib",
+      "sha256": "968b0cfdcefc49a88d9a5c48874769eaad9aba3509e1240b5e14a821bb07a3c4",
+      "size": 1715351
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sg13g2_tech.lef",
+      "sha256": "e3470344dfac5347b176fb3f8e0f0548d17a66b8f433626a8987dcb2ae4828b6",
+      "size": 28396
+    }
+  ],
+  "schema_version": 1
+}

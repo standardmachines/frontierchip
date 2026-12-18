@@ -1,0 +1,251 @@
+{
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "446cdd3d0eb8166759620ae28ac827dbbf5d5896f92fdd8015efaf12820f7536",
+      "size": 33436073
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/geometry/fixed.def",
+      "sha256": "789f4b0505f2e82496f57f66f40c5d2a9afcc482670ca04f1db289b66128841c",
+      "size": 126808
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped/microwatt.v",
+      "sha256": "187dfba15121a90274bc18c20ddee4b16485ad737502557ff5efbb2ee60fb52c",
+      "size": 8833348
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/microwatt/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/microwatt/README.md",
+      "sha256": "588f7b6c6b37d588905b804dea557493206ad562082e9a1c2fd9c104592f4460",
+      "size": 743
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/microwatt/verilog/rtl/Microwatt_FP_DFFRFile.v",
+      "sha256": "6a7713683377411afaab5a16a74e0a3fff7b12e194490495552170ad23c0ece0",
+      "size": 437
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/microwatt/verilog/rtl/RAM32_1RW1R.v",
+      "sha256": "36ab9f58c95fa3467ed3524b7bf9191d18598a4c014421028d7bfd1b92b238e0",
+      "size": 738
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/microwatt/verilog/rtl/RAM512.v",
+      "sha256": "f421bfaca98d57eda73e95089124279f79e25776519bfbf079f1e8d9651420f6",
+      "size": 797
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/microwatt/verilog/rtl/multiply_add_64x64.v",
+      "sha256": "34ebf1670ada01ed24cd25ba1f492a92152fe9647cdb981294a68a0d71e6ac87",
+      "size": 427
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/LICENSE_BUILD_RUN_SCRIPTS",
+      "sha256": "fae0db7a4c00c3125f037e5818e8cd0c8aa5c67fff2e8c558312068e9f2d1592",
+      "size": 2030
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/sky130hd/microwatt/config.mk",
+      "sha256": "9019505f56b7524e38e7d4d91770e2a0b76a2d5848f688823542978c8c5bd0b2",
+      "size": 1590
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/sky130hd/microwatt/constraint.sdc",
+      "sha256": "3c3b82c291268772724e3292c2f919d3ac310ecc73c5e7baa8416c0af40d21a2",
+      "size": 3848
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/IPs/Microwatt_FP_DFFRFile.v",
+      "sha256": "d4baff89ee5c5cd8c8a5f3a0af904d53667906fa89b38e923174ad14477967ab",
+      "size": 220
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/IPs/RAM32_1RW1R.v",
+      "sha256": "7671cc7860ebbd3e66903c664f35816fc07aed108271bc3fd6bcb7da0ab8cc05",
+      "size": 315
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/IPs/RAM512.v",
+      "sha256": "50fdf9f93771747a733194fcaee1cee58898f3765028e898c8ca27d5939a0987",
+      "size": 242
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/IPs/multiply_add_64x64.v",
+      "sha256": "e5b7e0c688cead7003747e0b174c7da826cdfdd989991901fa9a9479e9f4308c",
+      "size": 245
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/microwatt.v",
+      "sha256": "3a9c4806ccf970bfcac551b115c0c387687758923f968e9338970fa79f523470",
+      "size": 2454213
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/raminfr.v",
+      "sha256": "543c6e345a8c6ca5aa28ab8bc845c94fd4762c49a5143c0411c4f315a90a22d1",
+      "size": 5764
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/simplebus_host.v",
+      "sha256": "0e5ff9ba25f69bb20e8557793ccc4551f4bbc2849dd9db8fe81598f45ff97901",
+      "size": 34170
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/tap_top.v",
+      "sha256": "1cc948dd06eec42d6e5de1a2f4e921587ba67b7f45c8031626fc155c5086ae1d",
+      "size": 20582
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/uart_defines.v",
+      "sha256": "ef24f4a1e770bb642706331e8d2396e72539d7f63523f6c375e3e780116a7851",
+      "size": 10112
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/uart_receiver.v",
+      "sha256": "e4b978015160990148b05e058af8e38202b8488639e8231e54cb86b8a4f12c82",
+      "size": 17259
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/uart_regs.v",
+      "sha256": "5873a70ad5d5e684396989bd2a57eb2573016c4f6dbace5794ad35d2af55bd39",
+      "size": 28480
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/uart_rfifo.v",
+      "sha256": "43f19c1f5a6e0b8b00823f26e33d6adbb65f045ad0a9922533c9643f70007ed3",
+      "size": 10950
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/uart_sync_flops.v",
+      "sha256": "ba118bd7a7c44075c65b4585c7c7f13d7fe87ef8e73c25049153f5347693085d",
+      "size": 5591
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/uart_tfifo.v",
+      "sha256": "0f7b90001b2a219d043631c6ff60e3fa49ccfd86cca40a36072ca318dd2047a9",
+      "size": 8813
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/uart_top.v",
+      "sha256": "6544ef07cbe3ce2518bb797a44220a774b3f13998bf7f46013dbcf8198a7f00a",
+      "size": 9643
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/uart_transmitter.v",
+      "sha256": "ab50f1813c8de0dd6969e59cf33dac49bfdc37ad9d8c7e6c734cfa3fbe9fe369",
+      "size": 12341
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/reference/orfs/flow/designs/src/microwatt/uart_wb.v",
+      "sha256": "67dc2b781488eefde2c0cb20b2ead7a1bd9d655c9f10648bc32a29d9cd9d7923",
+      "size": 9369
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/Microwatt_FP_DFFRFile.lef",
+      "sha256": "ec88b78151ef6fe422bdd1bef61ed83cc90a5c6b8146840d97ba6b67cf3f436a",
+      "size": 64288
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/Microwatt_FP_DFFRFile.lib",
+      "sha256": "fb5fcd4940a69df6d8de3d7466e06e7a756e3605c940b90a924d92a3c7acf772",
+      "size": 1558703
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/RAM32_1RW1R.lef",
+      "sha256": "0a4a6bdf2aa8c6078c4bf832ba3154d7c8dc8b54545814d406c96a4ce546c8ab",
+      "size": 45835
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/RAM32_1RW1R.lib",
+      "sha256": "e84e99a29fe1fbea30205af01f451fe6fb88c89fc7e7f11c1a3e221b233b2468",
+      "size": 222604
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/RAM512.lef",
+      "sha256": "cc77c987ab1ca5dfab43544cb57201d4af69b15afc927b76d1b5035d8e1cc26a",
+      "size": 33173
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/RAM512.lib",
+      "sha256": "d3f4650d790a5fea34df77e0376a9e85c2558e2d215cc738d160f12663c865f6",
+      "size": 386245
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/cells.lef",
+      "sha256": "44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5",
+      "size": 2258431
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/cells.lib",
+      "sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+      "size": 12800135
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/multiply_add_64x64.lef",
+      "sha256": "14c57afabdd88e2c8b3656bc97bc99987d2de56f40b81d1eceebf7519d9dbdfc",
+      "size": 81314
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/multiply_add_64x64.lib",
+      "sha256": "06aded8a0615777702eec7b4081a8ccd0033dcaf69d369587bbaec2c98781f49",
+      "size": 341760
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/rcx_patterns.rules",
+      "sha256": "d5bd9b1077ceac9929416abca272a6d52e51cd9a575453a31d129817bb286476",
+      "size": 44745
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/tech.lef",
+      "sha256": "8e99b4e8b016db0713029ebcae6b2cc2aedd9c2c49682e2f23521dd0b1a2085e",
+      "size": 18031
+    }
+  ],
+  "schema_version": 1
+}

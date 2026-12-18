@@ -1,0 +1,11 @@
+{
+  "libraries": [
+    "cells.lib",
+    "permutation.lib"
+  ],
+  "netlists": [
+    "mapped.v"
+  ],
+  "sdc_env": {},
+  "top": "fftmain"
+}

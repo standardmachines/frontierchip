@@ -1,0 +1,29 @@
+{
+  "die_dbu": [
+    0,
+    0,
+    2400000,
+    2400000
+  ],
+  "geometry_def": "seed.def",
+  "grid": "manufacturing_and_placement_site",
+  "hard_macros": "movable_and_reorientable_immutable_masters",
+  "keepouts": "tunable",
+  "outline": "exact",
+  "pdn_policy": {
+    "dc_connectivity": "check_power_grid",
+    "followpins": "continuous_m1_on_occupied_rows",
+    "ir_drop_signoff": "analyze_power_grid",
+    "macro_pg_connection": "upper_metal_grid",
+    "max_ir_drop_vdd_pct": 5,
+    "min_upper_metal_strap_layers": 2,
+    "strap_orientation": "orthogonal_pdk_pdn_layers",
+    "zero_drc": true
+  },
+  "pins": "exact",
+  "rows_and_power_grid": "tunable_legal_rows_and_pdn",
+  "seed": "seed.odb",
+  "source_port_id": "sha256:b9134237474a05f6000ba49c348d1c89466171cd9f02bb608e28c5eadf1628ee",
+  "units_per_micron": 1000,
+  "work_unit": "one checked matrix element"
+}

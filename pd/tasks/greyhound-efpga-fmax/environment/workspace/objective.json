@@ -1,0 +1,42 @@
+{
+  "design_id": "greyhound-efpga",
+  "inputs": {
+    "floorplan": [
+      "geometry/seed.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped/eFPGA.v"
+    ],
+    "route_constraints": [
+      "closure-clocks/nominal.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh",
+      "routes/pdn.tcl"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "technology": [
+      "technology/IHP_rcx_patterns.rules",
+      "technology/sg13g2_stdcell.lef",
+      "technology/sg13g2_stdcell.v",
+      "technology/sg13g2_stdcell_typ_1p20V_25C.lib",
+      "technology/sg13g2_tech.lef"
+    ],
+    "timing_constraints": [
+      "closure-clocks/nominal.sdc"
+    ]
+  },
+  "objective": "fmax",
+  "operating_point": {
+    "nominal_period_fs": 20000000
+  },
+  "platform": "ihp-sg13g2",
+  "primary_clock": "UserCLK",
+  "schema_version": 2,
+  "top": "eFPGA"
+}

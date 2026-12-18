@@ -1,0 +1,53 @@
+{
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/closure-clocks/200000000fs.sdc",
+      "sha256": "434096aaef5fa4982a71e62ee9a3a43b3e672abb2325652b134689195470639e",
+      "size": 124617
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "07ae14844577ee99c9aeac37005d821bc93624dad559c92f16da9c1a77672cbf",
+      "size": 59937148
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/geometry/fixed.def",
+      "sha256": "61dadfdf7f63ebab67726be1384dfd57b41c8b3e44d9e9b8927294594cce5d1d",
+      "size": 146007
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped/netlist.v",
+      "sha256": "864aa3d53fe6f67932059ffff646b33b0dc891fa9285748f4c998d00c963df0d",
+      "size": 9382068
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/rcx_patterns.rules",
+      "sha256": "d5bd9b1077ceac9929416abca272a6d52e51cd9a575453a31d129817bb286476",
+      "size": 44745
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+      "size": 12800135
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sky130_fd_sc_hd_merged.lef",
+      "sha256": "44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5",
+      "size": 2258431
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/timing/constraints.sdc",
+      "sha256": "434096aaef5fa4982a71e62ee9a3a43b3e672abb2325652b134689195470639e",
+      "size": 124617
+    }
+  ],
+  "schema_version": 1
+}

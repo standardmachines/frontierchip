@@ -1,0 +1,9 @@
+{
+  "def_exports": {
+    "floorplan/initial-80.odb": {
+      "def": "floorplan/initial-80.def",
+      "def_sha256": "82a16c29d9e12fba61de8dbc258f4525fea67b5dbb9154f9e7c588da91995ef8",
+      "odb_sha256": "351fc24fbb964c055cf62fa91ac60e46ffb0f98f7d51d5e8e35cff6dc96aa764"
+    }
+  }
+}

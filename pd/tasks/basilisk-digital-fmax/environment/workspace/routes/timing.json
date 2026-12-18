@@ -1,0 +1,14 @@
+{
+  "libraries": [
+    "technology/cells.lib",
+    "technology/RM_IHPSG13_1P_2048x64_c2_bm_bist.lib",
+    "technology/RM_IHPSG13_1P_256x48_c2_bm_bist.lib",
+    "technology/RM_IHPSG13_1P_512x64_c2_bm_bist.lib",
+    "technology/delay.lib"
+  ],
+  "netlists": [
+    "mapped.v"
+  ],
+  "sdc_env": {},
+  "top": "basilisk_digital_core"
+}

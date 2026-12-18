@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "frontierchip"
+version = "1.0.7"
+description = "CLI for FrontierChip"
+readme = { text = "# frontierchip\n\nCLI for [FrontierChip](https://github.com/standardmachines/frontierchip).\n\n```sh\nuv tool install frontierchip\nexport FC_API_KEY=...\nfrontierchip doctor\nfrontierchip submit <job-dir>\n```\n", content-type = "text/markdown" }
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [
+    { name = "Standard Machines" },
+]
+keywords = ["frontierchip", "eda", "physical-design", "benchmark", "openroad"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+dependencies = [
+    "cryptography>=42.0,<47.0",
+    "httpx>=0.27,<1.0",
+]
+
+[project.urls]
+Homepage = "https://standardmachines.com/fc"
+Repository = "https://github.com/standardmachines/frontierchip"
+Dataset = "https://huggingface.co/datasets/standardmachines/frontierchip"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+frontierchip = "frontierchip.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/frontierchip"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]

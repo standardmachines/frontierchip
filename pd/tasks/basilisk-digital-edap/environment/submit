@@ -1,0 +1,401 @@
+#!/usr/bin/python3 -I
+"""Pass an open ODB to the isolated checkpoint custodian, which owns its bytes and clock."""
+
+from __future__ import annotations
+
+import fcntl
+import gzip
+import hashlib
+import io
+import json
+import os
+import re
+import socket
+import stat
+import sys
+import tarfile
+import tempfile
+import time
+from pathlib import Path
+from typing import BinaryIO
+
+"""Read the committed prefix of a frozen or writer-locked Harbor checkpoint store."""
+
+import hashlib
+import json
+import os
+import re
+import stat
+from collections.abc import Iterator
+from decimal import Decimal
+from pathlib import Path
+from typing import BinaryIO
+
+
+class CheckpointStore:
+    """The published pointer and independent receipt must agree before any selection."""
+
+    def __init__(self, directory: Path) -> None:
+        self.directory = directory
+        self.uid = directory.lstat().st_uid
+        self.pointer = self._committed()
+
+    def regular(self, name: str, maximum: int, *, allow_empty: bool = False) -> BinaryIO:
+        path = self.directory / name
+        info = path.lstat()
+        if (
+            not stat.S_ISREG(info.st_mode)
+            or info.st_uid != self.uid
+            or info.st_mode & 0o022
+            or info.st_nlink != 1
+            or (info.st_size == 0 and not allow_empty)
+            or info.st_size > maximum
+        ):
+            raise ValueError(f"invalid private checkpoint file {name}")
+        return path.open("rb")
+
+    def _record(self, name: str) -> bytes | None:
+        try:
+            with self.regular(name, 128) as stream:
+                return stream.read()
+        except FileNotFoundError:
+            return None
+
+    def _committed(self) -> tuple[int, str] | None:
+        latest = self._record("latest")
+        receipt = self._record("committed")
+        if latest is None and receipt in (None, b"0\n"):
+            # Zero is written before the first archive. An interrupted first upload
+            # can leave only sequence one and a single, possibly torn journal row.
+            if os.geteuid() in (0, self.uid):
+                with os.scandir(self.directory) as items:
+                    for item in items:
+                        if item.name.endswith(".tar") and (not receipt or item.name != "1.tar"):
+                            raise ValueError("orphan checkpoint archive without a commit")
+            try:
+                with self.regular("journal.jsonl", 16 << 20, allow_empty=True) as journal:
+                    journal.readline()
+                    if receipt is None or journal.read(1):
+                        raise ValueError("orphan checkpoint journal without a commit")
+            except FileNotFoundError:
+                pass
+            return None
+        if not latest or latest != receipt:
+            raise ValueError("checkpoint pointer and commit receipt disagree")
+        match = re.fullmatch(rb"([1-9][0-9]{0,4}) ([0-9a-f]{64})\n", latest)
+        if match is None or int(match[1]) > 50_000:
+            raise ValueError("invalid checkpoint pointer")
+        return int(match[1]), match[2].decode("ascii")
+
+    def entries(self, *, microseconds: bool = False) -> Iterator[tuple[int, str, Decimal, bytes]]:
+        """Stop at the committed row. A writer may have left a torn suffix."""
+        if self.pointer is None:
+            return
+        previous = Decimal(0)
+        with self.regular("journal.jsonl", 16 << 20) as journal:
+            for sequence, line in enumerate(journal, 1):
+                row = json.loads(line, parse_float=Decimal)
+                if (
+                    not line.endswith(b"\n")
+                    or not isinstance(row, dict)
+                    or row.keys() != {"sequence", "epoch", "sha256"}
+                    or type(row["sequence"]) is not int
+                    or row["sequence"] != sequence
+                    or not isinstance(row["sha256"], str)
+                    or not re.fullmatch("[0-9a-f]{64}", row["sha256"])
+                    or type(row["epoch"]) not in (int, Decimal)
+                    or not previous <= row["epoch"] <= 253402300799
+                ):
+                    raise ValueError("invalid committed checkpoint journal")
+                previous = Decimal(row["epoch"])
+                if microseconds and previous * 1_000_000 != int(previous * 1_000_000):
+                    raise ValueError("invalid checkpoint journal clock")
+                if sequence == self.pointer[0] and row["sha256"] != self.pointer[1]:
+                    raise ValueError("checkpoint pointer differs from the journal")
+                yield sequence, row["sha256"], previous, line
+                if sequence == self.pointer[0]:
+                    return
+        raise ValueError("checkpoint pointer has no journal entry")
+
+    def select(self, deadline: Decimal | None) -> tuple[int, str] | None:
+        selected = None
+        for sequence, digest, epoch, _ in self.entries():
+            if deadline is None or epoch <= deadline:
+                selected = (sequence, digest)
+        return selected
+
+    def verify(self, pointer: tuple[int, str], bound: int) -> None:
+        sequence, digest = pointer
+        with self.regular(f"{sequence}.tar", bound) as archive:
+            observed = hashlib.sha256()
+            for chunk in iter(lambda: archive.read(1 << 20), b""):
+                observed.update(chunk)
+        if observed.hexdigest() != digest:
+            raise ValueError(f"checkpoint {sequence} no longer matches its digest")
+
+
+SETTINGS = "{\"archive_bound\": 536870912, \"fmax_period\": true, \"max_bytes\": 4294967296, \"max_period_ps\": 9223372036854775807, \"store\": \"/var/lib/checkpoints\", \"store_bound\": 1879048192, \"workspace\": \"/workspace/basilisk-digital\"}"
+
+
+class CommitUncertain(Exception):
+    """The writer may have published a checkpoint without acknowledging it."""
+
+
+class BoundedWriter:
+    """Cap the encoded checkpoint while gzip streams it to a temporary file."""
+
+    def __init__(self, stream: BinaryIO, limit: int) -> None:
+        self.stream = stream
+        self.limit = limit
+        self.digest = hashlib.sha256()
+
+    def write(self, data: bytes) -> int:
+        if self.stream.tell() + len(data) > self.limit:
+            raise ValueError("compressed checkpoint exceeds its transfer budget")
+        count = self.stream.write(data)
+        if count != len(data):
+            raise OSError("incomplete checkpoint write")
+        self.digest.update(data)
+        return count
+
+
+def sync_file(stream: BinaryIO) -> None:
+    stream.flush()
+    os.fsync(stream.fileno())
+
+
+def sync_directory(directory: Path) -> None:
+    descriptor = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
+def publish(path: Path, data: bytes) -> None:
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        partial = Path(stream.name)
+        try:
+            stream.write(data)
+            sync_file(stream)
+            os.replace(partial, path)
+        finally:
+            partial.unlink(missing_ok=True)
+
+
+def latest(store: Path) -> tuple[int, str]:
+    return CheckpointStore(store).pointer or (0, "")
+
+
+def checkpoint(
+    store: Path, settings: dict, source: BinaryIO, period_ps: int | None
+) -> tuple[int, str]:
+    """Stream one deterministic tar under the writer lock. Publish the pointer last."""
+    with (store / ".lock").open("ab") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        state = CheckpointStore(store)
+        if state.pointer:
+            state.verify(state.pointer, settings["archive_bound"])
+        previous = state.pointer[0] if state.pointer else 0
+        history = []
+        previous_epoch = 0
+        for _, _, epoch, line in state.entries():
+            previous_epoch = epoch
+            history.append(line)
+        sequence = previous + 1
+        if sequence > 50_000:
+            raise ValueError("checkpoint sequence exhausted")
+        path = store / f"{sequence}.tar"
+        info = os.fstat(source.fileno())
+        if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= settings["max_bytes"]:
+            raise ValueError(
+                f"routed.odb must be regular, nonempty and within {settings['max_bytes']} bytes"
+            )
+        held = sum(p.stat().st_size for p in store.glob("*.tar") if p != path)
+        # The trial transfers the latest archive twice, once in each artifact.
+        room = min(
+            settings["archive_bound"], (settings["store_bound"] - held - 256 * sequence) // 2
+        )
+        if not previous:
+            publish(store / "committed", b"0\n")
+            sync_directory(store)
+        with tempfile.NamedTemporaryFile(dir=store, delete=False) as stream:
+            partial = Path(stream.name)
+            try:
+                writer = BoundedWriter(stream, room)
+                with gzip.GzipFile(
+                    filename="",
+                    mode="wb",
+                    fileobj=writer,
+                    mtime=0,
+                    compresslevel=1,
+                ) as compressed:
+                    with tarfile.open(
+                        fileobj=compressed, mode="w", format=tarfile.USTAR_FORMAT
+                    ) as tar:
+                        if period_ps is not None:
+                            data = f"{period_ps}\n".encode("ascii")
+                            claim = tarfile.TarInfo("period_ps")
+                            claim.size, claim.mode = len(data), 0o644
+                            tar.addfile(claim, io.BytesIO(data))
+                        member = tarfile.TarInfo("routed.odb")
+                        member.size = info.st_size
+                        member.mode = 0o644
+                        tar.addfile(member, source)
+                after = os.fstat(source.fileno())
+                if (after.st_size, after.st_mtime_ns, after.st_ctime_ns) != (
+                    info.st_size,
+                    info.st_mtime_ns,
+                    info.st_ctime_ns,
+                ):
+                    raise ValueError("routed.odb changed while submitting")
+                sync_file(stream)
+                digest = writer.digest.hexdigest()
+                os.fchmod(stream.fileno(), 0o444)
+                os.replace(partial, path)
+            finally:
+                partial.unlink(missing_ok=True)
+        epoch = time.time()
+        if not previous_epoch <= epoch <= 253_402_300_799:
+            raise ValueError("checkpoint clock is outside its valid range")
+        entry = json.dumps({"sequence": sequence, "epoch": epoch, "sha256": digest}).encode()
+        publish(store / "journal.jsonl", b"".join(history) + entry + b"\n")
+        sync_directory(store)
+        pointer = f"{sequence} {digest}\n".encode()
+        publish(store / "latest", pointer)
+        try:
+            publish(store / "committed", pointer)
+            sync_directory(store)
+        except OSError as exc:
+            raise CommitUncertain(str(exc)) from exc
+    return sequence, digest
+
+
+def status(store: Path) -> str:
+    sequence, digest = latest(store)
+    if not sequence:
+        return "no checkpoint has been accepted yet"
+    CheckpointStore(store).verify((sequence, digest), 1 << 63)
+    return f"latest accepted checkpoint: {sequence}, sha256 {digest}, routed.odb"
+
+
+def accept(connection: socket.socket, store: Path, settings: dict) -> str:
+    """Only accept a regular file descriptor already opened by the participant."""
+    connection.settimeout(2)
+    request, descriptors, flags, _ = socket.recv_fds(connection, 1, 1)
+    try:
+        if flags & socket.MSG_CTRUNC:
+            raise ValueError("unexpected descriptors")
+        if request == b"S" and not descriptors:
+            return status(store)
+        expected = b"P" if settings["fmax_period"] else b"F"
+        if request != expected or len(descriptors) != 1:
+            raise ValueError("invalid checkpoint request")
+        period_ps = None
+        if expected == b"P":
+            with connection.makefile("rb") as stream:
+                raw = stream.read(8)
+            period_ps = int.from_bytes(raw, "big")
+            if len(raw) != 8 or not 1 <= period_ps <= settings["max_period_ps"]:
+                raise ValueError("invalid Fmax period")
+        with os.fdopen(descriptors[0], "rb", closefd=False) as source:
+            sequence, digest = checkpoint(store, settings, source, period_ps)
+        claim = "" if period_ps is None else f" at {period_ps} ps"
+        return f"checkpoint {sequence} accepted: routed.odb{claim}; sha256 {digest}"
+    finally:
+        for descriptor in descriptors:
+            os.close(descriptor)
+
+
+def serve(store: Path, settings: dict) -> None:
+    """The compose lifecycle starts this process under the checkpoint store's dedicated UID."""
+    info = store.lstat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o022:
+        raise PermissionError("checkpoint custody requires its private writer")
+    address = store / "accept.sock"
+    os.umask(0o077)
+    with (store / ".service.lock").open("ab") as lock, socket.socket(socket.AF_UNIX) as listener:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        address.unlink(missing_ok=True)
+        listener.bind(str(address))
+        address.chmod(0o666)
+        listener.listen(16)
+        while True:
+            connection, _ = listener.accept()
+            with connection:
+                try:
+                    reply = b"+" + accept(connection, store, settings).encode()
+                except CommitUncertain as exc:
+                    reply = b"?" + str(exc).encode()[:256]
+                except (OSError, ValueError, tarfile.TarError) as exc:
+                    reply = b"-" + str(exc).encode()[:256]
+                try:
+                    connection.sendall(reply)
+                except OSError:
+                    pass  # The accepted checkpoint survives a disconnected client.
+
+
+def call(store: Path, route: Path | None, period_ps: int | None = None) -> str:
+    with socket.socket(socket.AF_UNIX) as connection:
+        connection.connect(str(store / "accept.sock"))
+        if route is None:
+            connection.sendall(b"S")
+        else:
+            fd = os.open(route, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            try:
+                opcode = b"F" if period_ps is None else b"P"
+                socket.send_fds(connection, [opcode], [fd])
+                if period_ps is not None:
+                    connection.sendall(period_ps.to_bytes(8, "big"))
+            finally:
+                os.close(fd)
+        try:
+            with connection.makefile("rb") as stream:
+                response = stream.read(1024)
+        except OSError as exc:
+            if route is not None:
+                raise CommitUncertain("the writer did not acknowledge the transfer") from exc
+            raise
+    if not response.startswith((b"+", b"-")) and route is not None:
+        raise CommitUncertain(response[1:].decode() or "the writer disconnected")
+    if not response.startswith(b"+"):
+        raise ValueError(response[1:].decode() or "checkpoint service unavailable")
+    return response[1:].decode()
+
+
+def main(argv: list[str]) -> int:
+    settings = json.loads(SETTINGS)
+    store = Path(settings["store"])
+    try:
+        if argv == ["--serve"]:
+            serve(store, settings)
+        elif argv == ["--status"]:
+            print(call(store, None))
+        elif not argv or (len(argv) == 2 and argv[0] == "--period-ps"):
+            claim = argv[1] if argv else os.environ.get("PERIOD_PS")
+            period = None
+            if settings["fmax_period"]:
+                if claim is None or not re.fullmatch(r"[1-9][0-9]{0,18}", claim):
+                    raise ValueError(
+                        "supply a positive integer primary clock period with PERIOD_PS=N"
+                    )
+                period = int(claim)
+                if period > settings["max_period_ps"]:
+                    raise ValueError("PERIOD_PS exceeds the signed 64-bit limit")
+            elif argv:
+                raise ValueError("this task has no submitted clock period")
+            print(call(store, Path(settings["workspace"]) / "routed.odb", period))
+        else:
+            print("usage: submit [--status | --period-ps N]", file=sys.stderr)
+            return 2
+    except CommitUncertain as error:
+        print(f"checkpoint commit uncertain: {error}", file=sys.stderr)
+        return 2
+    except (ValueError, OSError, tarfile.TarError) as error:
+        print(f"checkpoint not accepted: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
