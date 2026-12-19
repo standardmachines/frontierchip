@@ -29,8 +29,6 @@ task=opencores-jpeg-encoder-edap
 harbor run --config "pd/tasks/$task/job.json" --path "pd/tasks/$task" --agent nop
 ```
 
-Inside the agent container, check remaining wall-clock budget at any time with `sandbox-timer remaining` (or `sandbox-timer status --json`).
-
 ## Verifier
 
 The verifier & grading run on a hosted API.

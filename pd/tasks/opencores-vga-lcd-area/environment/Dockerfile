@@ -1,4 +1,4 @@
-FROM ghcr.io/standardmachines/frontierchip-pd-agent:v1.1.0@sha256:04196393701fc96690ce4b2378a103aee6135e8c1fa5e0e73a83c99828f0f0a6
+FROM ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7
 USER root
 RUN test -x /usr/bin/python3
 RUN id -u agent || useradd --create-home --user-group --shell /bin/bash agent

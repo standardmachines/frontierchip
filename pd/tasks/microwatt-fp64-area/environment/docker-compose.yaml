@@ -9,15 +9,6 @@
       "post_start": [
         {
           "command": [
-            "/usr/local/bin/sandbox-timer",
-            "init",
-            "--budget-sec",
-            "28800"
-          ],
-          "user": "root"
-        },
-        {
-          "command": [
             "/bin/sh",
             "-c",
             "/usr/local/bin/submit --serve </dev/null >/dev/null 2>&1 &"

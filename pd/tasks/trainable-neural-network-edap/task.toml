@@ -21,7 +21,7 @@ episode_tool = "openroad"
 route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
-agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.1.0@sha256:04196393701fc96690ce4b2378a103aee6135e8c1fa5e0e73a83c99828f0f0a6"
+agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
 task_input_sha256 = "sha256:9bf571507ee9c0b5acdd4e40539a8018b5fcfee5285d3028494d8c2a5377bc10"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
@@ -36,7 +36,7 @@ storage_mb = 131072
 build_timeout_sec = 900
 
 [environment.healthcheck]
-command = "command -v episode-tool && command -v make && command -v submit && command -v sandbox-timer && command -v python3 && test -r /workspace/trainable-neural-network/objective.json && test -r /var/lib/sandbox-timer/anchor.json && /usr/local/bin/submit --status"
+command = "command -v episode-tool && command -v make && command -v submit && command -v python3 && test -r /workspace/trainable-neural-network/objective.json && /usr/local/bin/submit --status"
 retries = 5
 
 [agent]

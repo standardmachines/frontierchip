@@ -9,483 +9,483 @@ keywords = ["hardware", "physical-design", "eda", "openroad", "frontierchip"]
 
 [[tasks]]
 name = "standardmachines/basilisk-digital-area"
-digest = "sha256:9ef35dd2ce3aff4290dc2d8fe2fa3c126a4a6101f8c7122d142df020f6d4b8fc"
+digest = "sha256:c7294b6d55190ba3ca671b1b921721eb8335dd903a9c59d2746d60e878bc0d1d"
 
 [[tasks]]
 name = "standardmachines/basilisk-digital-edap"
-digest = "sha256:0dfc724bf49b78946772b27d20e2443408c93e605f4251e7a13316edc553557b"
+digest = "sha256:a6b6fece9d6c847f2a54361ee398dfc47fa9be90ea8649aec22ebfd3b208f692"
 
 [[tasks]]
 name = "standardmachines/basilisk-digital-fmax"
-digest = "sha256:f77b40a70635a4e7248cef6a86eda2f5ec241d6039eeb97c8edca2b21cf599d7"
+digest = "sha256:8f2bf5f702ae3f3946c3921668d28b5ca980a77a91f94efa0b3ad2f0b66c2e17"
 
 [[tasks]]
 name = "standardmachines/basilisk-digital-power"
-digest = "sha256:2174de045ff34881b0c2d61d5db665145cd9bd93711f321f1186eb8873927bb2"
+digest = "sha256:6c18347da8eb8e68e842baaeaa0f4eacb9ee5fefba198275be258e510974d6d0"
 
 [[tasks]]
 name = "standardmachines/caliptra-p384-area"
-digest = "sha256:2fdebc7f39161eacfc621c22b2d69afe872ce66db1a0e39c9fdea068d6a3d3e0"
+digest = "sha256:00f9ed6a4573a85188094b2f26436d5b015a0b4422b763604d99b5fdff5596b3"
 
 [[tasks]]
 name = "standardmachines/caliptra-p384-edap"
-digest = "sha256:2468da52651f46abde63ed66410c3980ec8823bd3daad7483d464f5d31e5883d"
+digest = "sha256:a7f32d670b97548f1c74432b44829d6a85526195c1536375cbd91c45eb3e4906"
 
 [[tasks]]
 name = "standardmachines/caliptra-p384-fmax"
-digest = "sha256:2d88c01592d3e57f91da43341cdd4541c929af18bac8f3233a369a5cf81e452f"
+digest = "sha256:034457a1db1cf383b7d2aebb04d04e24724ac5a8555aa6d118d82d8bafbff363"
 
 [[tasks]]
 name = "standardmachines/caliptra-p384-power"
-digest = "sha256:a4f35d122accf54d081d8d0c4ee971ffc5e9ea5eefcbc922c06b15a301c3491f"
+digest = "sha256:03bbc5871ef887577951caaf11e9621534cdaea750fdc56164bef7f2b8166678"
 
 [[tasks]]
 name = "standardmachines/coralnpu-scalar-area"
-digest = "sha256:2b5377753b465c1f4367a152ccb7f19ad36d99d9ec04ed3307c8731b1084bc16"
+digest = "sha256:c34e2bf43c13151316fd6d20ac62336ee9339ce781345dda67e3501fe6d7ad4e"
 
 [[tasks]]
 name = "standardmachines/coralnpu-scalar-edap"
-digest = "sha256:e3a62f7088ee44d751eebc4b0912f9838bd90e719acb6dda02d072a70b6669e9"
+digest = "sha256:4a258b6c69c253d091ff6a43474772617b1ff4017b0147a6eed203f47f24f9f3"
 
 [[tasks]]
 name = "standardmachines/coralnpu-scalar-fmax"
-digest = "sha256:2ffee3f9d44f01c95ece2581e4cf132d4b35230e6fba757da471546d4b6deb75"
+digest = "sha256:2e3c8dfe26f1542d1d1f70aa61d5e19d224598458e4b4dfd3f2dc7d4ef908ba4"
 
 [[tasks]]
 name = "standardmachines/coralnpu-scalar-power"
-digest = "sha256:155a32f0f8ac129795375bf93c5cfbac15a49b8ea4e1127b7f9f5cea2ae399ae"
+digest = "sha256:8ef110d91cb28506e4855bd8c45827ac384ddbdde9ea561edc5ed326abb00e5b"
 
 [[tasks]]
 name = "standardmachines/core-v-hpdcache-area"
-digest = "sha256:5bed1923fade12d7720de96ce4a75ecc4bc3347b87ed919942d44b133e16fca5"
+digest = "sha256:d63bf9168a223dbf44adc1eebc00b1f5a851782f3d0ca82599bc4476199a1735"
 
 [[tasks]]
 name = "standardmachines/core-v-hpdcache-edap"
-digest = "sha256:1bc647d4ba572b94cb0e1c11543c9a39c11647ff3b074db2319114f3d731cf10"
+digest = "sha256:9bd357a03ebb3ade56b9953350f50b45415644ce62e413260b41e71278b94bf9"
 
 [[tasks]]
 name = "standardmachines/core-v-hpdcache-fmax"
-digest = "sha256:47a409608f3ea32606230b5c5877ddb5d87a9981dbe4d907be90309e8ff09c72"
+digest = "sha256:9afd750de9a92c6256049679e726cc3f6d03cba5c3e0f5830de4ec7fbaa574f9"
 
 [[tasks]]
 name = "standardmachines/core-v-hpdcache-power"
-digest = "sha256:0d46a4ab600575d4c248b493c4b2d0a0f9353251ce5008870049096c151628f6"
+digest = "sha256:843b8f2fae6d482561b7b1d338cc1b30c3564912e2fc24a858c81a0bfe84803f"
 
 [[tasks]]
 name = "standardmachines/cva6-core-area"
-digest = "sha256:74f92cd51e9df5ead4611b6bf85567bcd85886b31abf54461acfc67c915495f6"
+digest = "sha256:139c3212d7910271fb39c25226ac0996c957d02d945f9adc37255f38b2270f08"
 
 [[tasks]]
 name = "standardmachines/cva6-core-edap"
-digest = "sha256:70a4f6abdec880df244915620c91c4e063520163a3a05279985dabf82a38b7d3"
+digest = "sha256:917cd823494e489e9a67f2e025474cea562268a2ede4aa27a23f3723cc5aa51c"
 
 [[tasks]]
 name = "standardmachines/cva6-core-fmax"
-digest = "sha256:dc26bc8a7d4876122d2aff4c959c1a1c604a6b9f7d10f19bee944fbf6f6fc1cc"
+digest = "sha256:c25406078200c237af80279297e0e3732fb7cb547874c5fdaa683cecd2210d65"
 
 [[tasks]]
 name = "standardmachines/cva6-core-power"
-digest = "sha256:d2b338a2c84878ff6d5c3a6ea93d6daa93fd514cdb24da3a65aba56ddfe8552a"
+digest = "sha256:5720bc6074ca24c14e5ecf4c9ca01ebfa16fe29da85d5f26d2defd5b52136305"
 
 [[tasks]]
 name = "standardmachines/fftgen-four-butterfly-area"
-digest = "sha256:23695119449e1ec23b0ff65112bd6e3d945f4cb974726be4221aad25f96feac8"
+digest = "sha256:d8d57e497cf3988815b6f4a7267ba2fd72e5f138b3974077d60d22fb810bef5d"
 
 [[tasks]]
 name = "standardmachines/fftgen-four-butterfly-edap"
-digest = "sha256:c00f0e45e9847809eae748303d32c21ebe7234a9bbcb8bf232d37e5ce1743b77"
+digest = "sha256:3f70ddd6e6a64c19d6bc452050af4798ab7b201627f3547a012d600d240a9164"
 
 [[tasks]]
 name = "standardmachines/fftgen-four-butterfly-fmax"
-digest = "sha256:847efbdfb1f0bac3076edf960a0bd0e5c11e2c85ef3a2b52fb8f20a354823aad"
+digest = "sha256:a6b301ff6897ba8ed45b592a00d1072695861abc0bde986b157559437cbbb25a"
 
 [[tasks]]
 name = "standardmachines/fftgen-four-butterfly-power"
-digest = "sha256:7ea5184b65a13fc55554858d570d545a1b60b78d6e1fd4f5b4bfe51a7a2cd691"
+digest = "sha256:5bdc161002337e7516d53e0de965a2408035e04cec3f7ad325379878dda6c1f7"
 
 [[tasks]]
 name = "standardmachines/floo-axi-mesh-area"
-digest = "sha256:f9799767fbadd2d86baf5bef3625f9d940cf0ec73a0b7b0c7149d2aa79db634f"
+digest = "sha256:e116490c5b49389fd4a9fd86e90e50cad777044f74c885c708fd351c3c9f3600"
 
 [[tasks]]
 name = "standardmachines/floo-axi-mesh-edap"
-digest = "sha256:b101287d59fa2c4e7487dfc966840239076cba02ee444e00fffae19f2c03fea0"
+digest = "sha256:0fbc30130698b7583902ffa7c71f3f1361eb7aced4acfdf05fb1d7439cd6f699"
 
 [[tasks]]
 name = "standardmachines/floo-axi-mesh-fmax"
-digest = "sha256:74d6baefe6386c2dafe22727955846eeddb34fa2b4affd0928978210c9c7f974"
+digest = "sha256:cc4e31dd8fa1daa513e050e7c12b9f24485c8593fe4c3360c647e0c431a8aa82"
 
 [[tasks]]
 name = "standardmachines/floo-axi-mesh-power"
-digest = "sha256:d2194fed0d2761d2204e63681da32f1eb65475d08f8226e1598ead1094aa2936"
+digest = "sha256:d3f37b09a602bf8e00c799e81ff49ab4a2659ece1fa2e05ea3e4e50c277eefbe"
 
 [[tasks]]
 name = "standardmachines/greyhound-efpga-area"
-digest = "sha256:673d94a516e24eb7fd666508529f426e982d1d4925310c3d7c1116584fb75d7a"
+digest = "sha256:ee779f01a8dbdf2fafa82301e1ee5de4aca86937aec6e8265b7305a03e29edce"
 
 [[tasks]]
 name = "standardmachines/greyhound-efpga-edap"
-digest = "sha256:4738fd0d9d7e2b808b520b5d6258c1a8f83d5895b2b0c49b383c81715cbc6bfe"
+digest = "sha256:743ab5754d96a859c54090abec600a8775a6ac6b9544fe28e662cd318684c14e"
 
 [[tasks]]
 name = "standardmachines/greyhound-efpga-fmax"
-digest = "sha256:0890b5415b4ec0a9a95580bbd6a66f51986f3fc3932ad3ca1ee3e1176f92dad1"
+digest = "sha256:e0ffb75fe0ba3713259b6e3dce2051ab740e4d51fd1b64173562c370eca1d0ee"
 
 [[tasks]]
 name = "standardmachines/greyhound-efpga-power"
-digest = "sha256:61ace7c31367f84871275433b12fe118244f6a64d74600934e4d870572e608b9"
+digest = "sha256:fe90214faada1e85b5525b6765ca40567dfd0ed457a2502d0ca764d251d90a0b"
 
 [[tasks]]
 name = "standardmachines/mempool-tile-area"
-digest = "sha256:7ca881c840a98359c38734b59f0735b855f6d93f5a3eeeb36345ec19aa603cfe"
+digest = "sha256:4ed531264dda26f6f74a59657f315306fd8c88b59005e9e053407d244583b954"
 
 [[tasks]]
 name = "standardmachines/mempool-tile-edap"
-digest = "sha256:ab0d0081c4e280bc9b0285773340da6a85248b52ec99d2348b36dd98a496b163"
+digest = "sha256:9c14497a51197309d02c64491bfdeb16cad82728276ab8dc7c77b000c2ad9abf"
 
 [[tasks]]
 name = "standardmachines/mempool-tile-fmax"
-digest = "sha256:4c357107c961d1b333ed5dda62c7ccf4b5a3a767e5c8f18d5fc70e8d1890c1e6"
+digest = "sha256:dd8bdd5e2f770cee9a8e8e96d866e03992631508856f562ac79c098284208aa0"
 
 [[tasks]]
 name = "standardmachines/mempool-tile-power"
-digest = "sha256:189ac99c38d573ed5b894ac46d62c5bbd23b8a1a76586e9b1709a49f7c684ed1"
+digest = "sha256:2fea148833cd40852f660c2b038faf0ad047137145f492a99d44964b748c7bf7"
 
 [[tasks]]
 name = "standardmachines/microwatt-fp64-area"
-digest = "sha256:3603c2c71ca8faa13bcdc476427501725c03c0b0e35f2903c09703f3279fcbcb"
+digest = "sha256:e874ab76444cef54fa99573adf33cfccc4e665d64c3e8aad23ce0b48fc6ea49f"
 
 [[tasks]]
 name = "standardmachines/microwatt-fp64-edap"
-digest = "sha256:ccc47ec4251c4e5d40c6111f30dca159e62271664a5ec423fdecdd0c5fc2ae4c"
+digest = "sha256:fb6149d69e6bb0f76069e7dc865c88253b1fcb02ae59e1917363e68be71af693"
 
 [[tasks]]
 name = "standardmachines/microwatt-fp64-fmax"
-digest = "sha256:e16831fe26f0b84e507c54a28124b926bee8e50b727c7ac2bf31b243d434079b"
+digest = "sha256:c7e13382a9b703a3a8f112506bbcaf3def7745d2462c2010e079cb88cb9f2d41"
 
 [[tasks]]
 name = "standardmachines/microwatt-fp64-power"
-digest = "sha256:01fc49b3ffa43fbb388da75ed153a877fe43e75acd5a718bbb419295d676acd6"
+digest = "sha256:1cb426203fa799749cfc600fa12c1c3af0b7325942f2e0b9d7b56e266cdb001d"
 
 [[tasks]]
 name = "standardmachines/nvdla-small-area"
-digest = "sha256:5406ef182fbd3f3d4266b4b0167489fa2023e4057eb03bdc6bdeef447b33d275"
+digest = "sha256:0b3f92430a98dec162b7d71be520db23a5579ce2d3fa86f4aceef024740c5080"
 
 [[tasks]]
 name = "standardmachines/nvdla-small-edap"
-digest = "sha256:060d5487321cd32cfbc49a663ac399b880560d4ef47d388cbe76ce50f8fb2b3d"
+digest = "sha256:70c566a5ac463bea0c47e644869ae1e8b3a8889f49a8d9bd4274f495784e6e7d"
 
 [[tasks]]
 name = "standardmachines/nvdla-small-fmax"
-digest = "sha256:ac16c56a9d08378368766966d600b2e79f5c424406d8e70db77a1fc7a29104f9"
+digest = "sha256:db370525d56a32e2061c8753e72a6765db48e87855d16c175aa91998b980d028"
 
 [[tasks]]
 name = "standardmachines/nvdla-small-power"
-digest = "sha256:359a2bd440adf344d97999a8b5561ee51d84db100a7f8ac193f41a28828e9586"
+digest = "sha256:1705fb0a077a945e5d44e329f6e0e5ab86f0b92c1cb0cdeb18b528286c55c70f"
 
 [[tasks]]
 name = "standardmachines/opencores-ethmac-area"
-digest = "sha256:02426154b16b33495aee4b44dd04ebb73f9e97a9170b60da7297797d373d9b38"
+digest = "sha256:fee2390ec96b7e8edb341b854b4046957021dee7a485405171f0d505a63ac66d"
 
 [[tasks]]
 name = "standardmachines/opencores-ethmac-edap"
-digest = "sha256:2b7ac761a1bd9f3e7d549aee522c62a155d967cdab2144c6db47d27aaeeea0d8"
+digest = "sha256:860b91c44f7ae05919d73f59b0437f43ef8572b1c1f96b76f4171aafe706a984"
 
 [[tasks]]
 name = "standardmachines/opencores-ethmac-fmax"
-digest = "sha256:24fb40d62fda61241bd362e15c21b2863b575ded4e6945b52e40a6c1a8bbec03"
+digest = "sha256:96f99ca4a01d1e51ec22ac0b1c8326ac18c4947379c476bbd92d16b9cafbdba3"
 
 [[tasks]]
 name = "standardmachines/opencores-ethmac-power"
-digest = "sha256:c54174f0c58f9222c176e146f50e3ad2077750e98455f06f4ec361da2cd711c7"
+digest = "sha256:4c4e37af43eb26cc19fe70eb820ccfdcad3b6c9412003c38aeb28935b78319af"
 
 [[tasks]]
 name = "standardmachines/opencores-jpeg-encoder-area"
-digest = "sha256:9dd19e980064f32b7690577761f3714732fc8122079e1a348f23720960cf595b"
+digest = "sha256:215a2b3aa1948d748b405acb64a05d25ad967d8fde11f91f8f780701b511f857"
 
 [[tasks]]
 name = "standardmachines/opencores-jpeg-encoder-edap"
-digest = "sha256:1e9db6d61d13c33401a648c2835e8aa0bf8f207161100f691e0a4d3c71eeee97"
+digest = "sha256:3623ed2282953ebbc530606ce7a5ee0766a9192130490cbcc085d8fa9765ff1b"
 
 [[tasks]]
 name = "standardmachines/opencores-jpeg-encoder-fmax"
-digest = "sha256:0f47be11d481b96e5e8c98d3f9a8273adaeebc67975f982ebd40dc042cdae69d"
+digest = "sha256:7e7760ac7e8a09a86cf6f3405cfe5ebcfacb334a845a5fbfe9ec7c1cdde696ac"
 
 [[tasks]]
 name = "standardmachines/opencores-jpeg-encoder-power"
-digest = "sha256:0f628d9718905776f88f55bd2b594067d6ea726400fd914e38dee0c3e2b75cd4"
+digest = "sha256:d617c50ed7d93c2ee521f3df2c7b2a89e8d24b3d7f9731d3134670f032cddef5"
 
 [[tasks]]
 name = "standardmachines/opencores-vga-lcd-area"
-digest = "sha256:634aed4b327227e23038f95e21cbd45a3078a0ead9b26486c7cfa805c5360d28"
+digest = "sha256:df379881a7fb826b401947037fb44ba1fab3bf8bd61938fc97b28f8fcece3334"
 
 [[tasks]]
 name = "standardmachines/opencores-vga-lcd-edap"
-digest = "sha256:84cff2ca1be1f8d47fb07faed01754851efe797e4ab0fcd64ebe0986498c4f44"
+digest = "sha256:14f510ab90eda23ae3d76a29592598cea3886ec662ea9a1c9a184368499bf8cc"
 
 [[tasks]]
 name = "standardmachines/opencores-vga-lcd-fmax"
-digest = "sha256:2562c1fca9bc17c04736daffe011e279e871d7aa7bd9c454da6ebc4114e5b2fe"
+digest = "sha256:7b7b9d1ba8f48797c333bc4e2cb43665c54bd9066ff904021bec8f6b361ea6a1"
 
 [[tasks]]
 name = "standardmachines/opencores-vga-lcd-power"
-digest = "sha256:cad3a1cce1ab21f1a9d1106fb6d1db3c9fcec3db24b4bc3400d9ce38b383515d"
+digest = "sha256:7749e441570a590cd12062ff5f459668b188cb066c32a6b12239fc7313fe600b"
 
 [[tasks]]
 name = "standardmachines/opentitan-otbn-area"
-digest = "sha256:946ce8e5d847c5d16a6ba7121f6f0478855f4a883815c49566dc369eb6c41ac7"
+digest = "sha256:56fc4dea266cee188383930ccf67c46003ded30259b9a8ab8187548193fb3f6d"
 
 [[tasks]]
 name = "standardmachines/opentitan-otbn-edap"
-digest = "sha256:9dbf5bf2386de47f99e5c58ea0992e87a20f2fb2f5a1494760a5c241ac372e49"
+digest = "sha256:a5a2599a5a5b511974801424a11ad177b6732123de32e775082cf78c91ffb226"
 
 [[tasks]]
 name = "standardmachines/opentitan-otbn-fmax"
-digest = "sha256:4de855615e2ab028d296b2bb49d890b848bfa7aef46b4bd7c7fec3d90d8a23c6"
+digest = "sha256:7ac34cb3024d318f2ab10608395f290d9db0e481687a5b0b858a29b0665bd8a5"
 
 [[tasks]]
 name = "standardmachines/opentitan-otbn-power"
-digest = "sha256:55aa798ace95ba0623eb622f4328a8c00dd6625170a1262471fd5255124d95bd"
+digest = "sha256:c3bbbf36ae5950765c9b005ae1a0c8f4e8335b5bdd94ac0363f93a9e5f2aeffd"
 
 [[tasks]]
 name = "standardmachines/pulp-axi-crossbar-area"
-digest = "sha256:060635169ff9573cd1aa78bda7fe12c2403ed85a25be30d9bb24f776d205da6b"
+digest = "sha256:44df6d1e2f8efa55fb95185bf87abb5983e14c8b576eaed76c5a44c51d4d362e"
 
 [[tasks]]
 name = "standardmachines/pulp-axi-crossbar-edap"
-digest = "sha256:d07b455002bde75168e12ad6877131958a46623f6bcb83c6e0c9c28f569938e3"
+digest = "sha256:befd4ba0f6d87bf57c4380e622e4a9a0a926bd45c122effc2a11ba1455ef44c0"
 
 [[tasks]]
 name = "standardmachines/pulp-axi-crossbar-fmax"
-digest = "sha256:c423df824ec80688da9aff834afb09b47190e5fbcce8d64961ae3643ae6888ea"
+digest = "sha256:133c59a41a9525cb64f7499a70e257a4438ff26fe05f950d52d4ba297f59cd93"
 
 [[tasks]]
 name = "standardmachines/pulp-axi-crossbar-power"
-digest = "sha256:7aef791eb2650494741fc05f42368c6dc84ee3e678c176631ce22c2ad24ee085"
+digest = "sha256:733cb4af9b3078d0ec928e540411a863900fe08863752f461603bee2cc6e3f4a"
 
 [[tasks]]
 name = "standardmachines/quadrocket-cluster-area"
-digest = "sha256:2c7fa1b7898a26f3ef5c3cc9763bf2a54967dac8583831d92f77b04dff9ffe1a"
+digest = "sha256:12508accd9e8cd748c5170c80653e50e8970b2bac59fe7ff6b33a6e54f978079"
 
 [[tasks]]
 name = "standardmachines/quadrocket-cluster-edap"
-digest = "sha256:6822fc5074a1537db7a07afd738b9a78f6a6c8e2c1a0bcb4af5f21bba5193a8b"
+digest = "sha256:937134b3147f3ae0395e052be9a91e1f2cc1a11c95301f03d68f1a389f3e9686"
 
 [[tasks]]
 name = "standardmachines/quadrocket-cluster-fmax"
-digest = "sha256:d00a0cdd0d0efdfcc4c2ee74dd675d7dc74f19a8414423e535a7b05af5982b64"
+digest = "sha256:4366e2aa186db360ce9260e28d0e77052ace92c6f166721f4916a9c5dc3bae37"
 
 [[tasks]]
 name = "standardmachines/quadrocket-cluster-power"
-digest = "sha256:9e1ef7cff9cc35c8b16cd67e656c21a3239f7a77788bf8c9d19bd3e48ecc903e"
+digest = "sha256:fd0c3fa947a5c86c881cc10af6f89d32b13e41b977b45b182a57cc6645a3f679"
 
 [[tasks]]
 name = "standardmachines/redmule-fp16-area"
-digest = "sha256:e328ad4b58735e2023b38793e157fa52de4fcfcb0fd082e1dcc8a2d28e2769e8"
+digest = "sha256:fcc81c7b39cf1c28f408cf83ddf83e7f75d195495ce79a1edacc114cc28978df"
 
 [[tasks]]
 name = "standardmachines/redmule-fp16-edap"
-digest = "sha256:9abdc66b403ea48e9e049ff159a90989b2acd41de143bc592831e28116a408fa"
+digest = "sha256:13d5d7985c434dae7da9003b3d5fe90f6967fa44b4a8a7b3ef57e100c44e122b"
 
 [[tasks]]
 name = "standardmachines/redmule-fp16-fmax"
-digest = "sha256:665c480f2bd1e862b03b55b57ef0b70a400d520131a45594816a573917e758b7"
+digest = "sha256:38fd734419776c2cff8e7ee527eb3fde1788479dc271833b39671ef73ea21140"
 
 [[tasks]]
 name = "standardmachines/redmule-fp16-power"
-digest = "sha256:2aa55566802c593d540e10ec65b5bd3caf8329bb5fe35927d43fcb7dd3f54e4b"
+digest = "sha256:c53f892948d3584c73a9c854493cb6c1e08f9300176418147edb6a6a28c9a467"
 
 [[tasks]]
 name = "standardmachines/riscboy-180-area"
-digest = "sha256:ee0a34bcc99a3921c757c93daae91aac1309b6ce7f2f2afa3fa2a399f6ab9972"
+digest = "sha256:3ad942c072964c1d3c0d015997c08b5b6804ef02a1dffb4dc404996b0f19f5a1"
 
 [[tasks]]
 name = "standardmachines/riscboy-180-edap"
-digest = "sha256:9bb48db8b373280b090258c57c9ab448e54bbf91a46509d33304b37a11492e23"
+digest = "sha256:acef73fe5dd2fa1d6e9b14d156dd668b7bd13bc00572c48a0b7aeedb701be2d6"
 
 [[tasks]]
 name = "standardmachines/riscboy-180-fmax"
-digest = "sha256:ca53f19d3461262f46cbc9f667352224988285f35a89c70090ba4769f453f7cc"
+digest = "sha256:71c958a07de888dae8a386e390fa66aac85df354611ce15e94b6780c9e5c9bdc"
 
 [[tasks]]
 name = "standardmachines/riscboy-180-power"
-digest = "sha256:057863211e00a362e3a84e4ad5e0297a13240c1153236a396e3837e032069c50"
+digest = "sha256:067b30b26bf7d46b0ce8f228d8982ef52de4f86632b338ade89a51c95e2f9485"
 
 [[tasks]]
 name = "standardmachines/spectravel-spectrometer-area"
-digest = "sha256:ab881c1534b3c1df206ac896041a01453f01a02dd170582313fd086f26b46afa"
+digest = "sha256:8a86306c40480909967120530e21dee365eb260b14f338839a2fd6a9212e1b4c"
 
 [[tasks]]
 name = "standardmachines/spectravel-spectrometer-edap"
-digest = "sha256:7306b93bf4d483f8e899c44f3c2ce5b5d9744d574a7b4db2751ba8ce5d6312d0"
+digest = "sha256:c7ff027a390d698235245d88e099364ef49cdbe294f4aed8bf87c61506fe1bb1"
 
 [[tasks]]
 name = "standardmachines/spectravel-spectrometer-fmax"
-digest = "sha256:cbbfcfeda2a870051bbcd56eb43aa75ebb9b7a2ee0bb06db1e8117719f9eed6a"
+digest = "sha256:dc0d7c70f654e068b013daf617d903bc4a3637d25f86063aa9e8aa723712a3e4"
 
 [[tasks]]
 name = "standardmachines/spectravel-spectrometer-power"
-digest = "sha256:27f72e08b32fd0b567962f693aa7c35a784c563b040ad6001c5287a015547b39"
+digest = "sha256:16fb7c26578cc1184d5c8f81aef6ffeaed64b04cc2508235f7884700c7c1c72d"
 
 [[tasks]]
 name = "standardmachines/streaming-gzip-compressor-area"
-digest = "sha256:7b6963897cae2620666057c1c886d74c72c689525cb51b270cb3b192aa2cf0ec"
+digest = "sha256:2b3b9803d2a6967957160fb60b9ed92b80e6fc69e8f04c94cf8ebbb6258523cc"
 
 [[tasks]]
 name = "standardmachines/streaming-gzip-compressor-edap"
-digest = "sha256:7f4d6c13ddfed687d1f2d2774dbe08a982fc631829d66041b591c73c1236a5b9"
+digest = "sha256:0085b0d61a758a795e9a30c1effba435a32cb3e903061df020117da7eba51b94"
 
 [[tasks]]
 name = "standardmachines/streaming-gzip-compressor-fmax"
-digest = "sha256:ecae04b44ad6ecc4d4097d36cbc64953d81a25d05499a3d74b67640941f6d58b"
+digest = "sha256:838ab13e649a0cd9c6fd1880bc722e2f0503dd2168e30c08cd4803e2b59317a4"
 
 [[tasks]]
 name = "standardmachines/streaming-gzip-compressor-power"
-digest = "sha256:edce77cfd098204e31d2a839e2d7ccb4d737b9d817386b9a6e6b42e6bfa19bc3"
+digest = "sha256:84162c5151c7240fce987db4a2810b023495417bf9386444150a0243cfc09dc6"
 
 [[tasks]]
 name = "standardmachines/swerv-eh1-area"
-digest = "sha256:94852371e7dbd82684086ca01b8ae2265d162541758ecc907432e0669b6d6f97"
+digest = "sha256:6ae0c99c894f3d117be9643112360f5ee57f2e4c2608d090bb7b0902aea943ce"
 
 [[tasks]]
 name = "standardmachines/swerv-eh1-edap"
-digest = "sha256:5bb45c16826247e1ecfe2391daa59d9c14617fe0f1dc95f69cc1e53c92a74762"
+digest = "sha256:c927f264d1ad6c81776db1073cd32609067370ebe9201bef2e74dcdced3abbe2"
 
 [[tasks]]
 name = "standardmachines/swerv-eh1-fmax"
-digest = "sha256:bbf85ca3778522d387a96312b4ca597ed2f0ea999d34cef2224524d6971d9696"
+digest = "sha256:d45c274d945cb0a8d6f3942d963753ffc931538e9e84b966f2c8a72aec13afd2"
 
 [[tasks]]
 name = "standardmachines/swerv-eh1-power"
-digest = "sha256:73a1ca8c786b6d5e7442b43075ef6f537ee3397998293c87d86593dcdd40c29a"
+digest = "sha256:d966b992655eaa1592773eb33818efc0939a507f1fa066c509e467f6a15eabdc"
 
 [[tasks]]
 name = "standardmachines/tpu8x8-area"
-digest = "sha256:ea7000262292ee66626175496a791b1bb3acdbba4b08ad89f3f897c77668289d"
+digest = "sha256:c44e5c9d2c527ba3ebed5e0edad40923bfe07cfed9f9c0f05b04ae0172a00475"
 
 [[tasks]]
 name = "standardmachines/tpu8x8-edap"
-digest = "sha256:2869df37d6fa2e7896ccc36456ea8c8f74c712c7f98fb252316df4877939be95"
+digest = "sha256:bb2ef37566642b7cbbea4fd043e2d9bacf9571b9b7bbe87de832d3a9e33d09ed"
 
 [[tasks]]
 name = "standardmachines/tpu8x8-fmax"
-digest = "sha256:af7b8d1bcac8beb3c59eece18320cc49c24d86ef661411794958038993b0b2ba"
+digest = "sha256:c69d349a093efebb0ca62c1922d47a09be836654f7e6ea6b1cf5535e9539ee7d"
 
 [[tasks]]
 name = "standardmachines/tpu8x8-power"
-digest = "sha256:1cac1e3bb72b4898d7c4b89d961c23d7bab6179e3350b4245310b091b5a6da66"
+digest = "sha256:a529125611d790d7d273de0f10f7ac89d7cd52a6e601915738472accfa26ae7e"
 
 [[tasks]]
 name = "standardmachines/trainable-neural-network-area"
-digest = "sha256:e2da4144d3a5865add460cb1a48211bb31e2d9572da405ec0b9d53754a68a801"
+digest = "sha256:143721d936021989d3dcf1cd08ee6cd450807ec5fa371a74559b68baec471f8a"
 
 [[tasks]]
 name = "standardmachines/trainable-neural-network-edap"
-digest = "sha256:5d2e12dcf3b2cc55049c4646fc31b745bce104f542e90aa0ea7843cd16988b97"
+digest = "sha256:f8a38f7ba77e7774cddf41e61d601fd44a844caefb53ec00efb2b990fd2653c8"
 
 [[tasks]]
 name = "standardmachines/trainable-neural-network-fmax"
-digest = "sha256:bc467258f355d6521e09d8cc2a4801cfe4e2a16c10ea2a58076c967a93c32ce0"
+digest = "sha256:f60cdbeb27a791eeb90207817491930494bf2a6ffc635b489294c5e322adcd31"
 
 [[tasks]]
 name = "standardmachines/trainable-neural-network-power"
-digest = "sha256:0a31ffec38fbb1618a9bfd2cdfacae677889e8b66186243cf4f9bfa5b5c21332"
+digest = "sha256:27ce088f398129be569db7b601f2f86815ceaff207594211487d30854bb5a4bc"
 
 [[tasks]]
 name = "standardmachines/udp-ipv4-64-area"
-digest = "sha256:10dfc92fbda49032d81ad2f988d561319594770fa7d99c0e9247eb2b8fd50fa8"
+digest = "sha256:be1947583a0d179163f7deb8a31f00dbf175f48f1f4b35392127f3f270e7bad6"
 
 [[tasks]]
 name = "standardmachines/udp-ipv4-64-edap"
-digest = "sha256:f773ebfe517b3beea3d0fa5eb463bb742327c1cd884c0fa5b22d9f6ebf03e0cb"
+digest = "sha256:0fe26fdd95c1abbe879b79ab14806f5057c9da4d34652bf15a7d6bae0129d963"
 
 [[tasks]]
 name = "standardmachines/udp-ipv4-64-fmax"
-digest = "sha256:5b0d2f8620bd23f38569224d9451ffd9d41a4ae996c1698c632a155200dfd130"
+digest = "sha256:998ca34492fdc25f460dc0cb41ae9d658d94569b6a1cc201fac239a5bb0de649"
 
 [[tasks]]
 name = "standardmachines/udp-ipv4-64-power"
-digest = "sha256:707996feab9036af526d64dc8fbe135c21dc21cbf995fb46cb32a685951bf568"
+digest = "sha256:5b41a7940cc7014cc1212af167ebb344784557e1107433367a8accf617b0e145"
 
 [[tasks]]
 name = "standardmachines/ultraembedded-jpeg-decoder-area"
-digest = "sha256:f6752ad6d72f088c0427862c936d006061222c5e03c559298e584ffe154a3dc3"
+digest = "sha256:752079de94064ae1ff51652f53233d1a543d965b6e896469368bb9a29b5e390e"
 
 [[tasks]]
 name = "standardmachines/ultraembedded-jpeg-decoder-edap"
-digest = "sha256:68312d05fbb0a115b9520da672aed17137ef09a48d9dcae291a9915e81ee8006"
+digest = "sha256:4b8c75fdf561a049bfa84f5ed0753323e059e519b1ccdf5521655fc43689a3b9"
 
 [[tasks]]
 name = "standardmachines/ultraembedded-jpeg-decoder-fmax"
-digest = "sha256:dffb2d6a224b0434374357b37bbcfe389ee64c6a0cd9c32f36493f740e681773"
+digest = "sha256:2334cba1ff817ea501205519b3e95aa4e7c533b574835d3c90cd807382634e6f"
 
 [[tasks]]
 name = "standardmachines/ultraembedded-jpeg-decoder-power"
-digest = "sha256:3e8675beb320c9533974ee7c61d5358c7545d3102c31e357329ca18894155520"
+digest = "sha256:f4820a6127e5935e8a3253924309202ab333b668b44c29d445d04a73cb739dfe"
 
 [[tasks]]
 name = "standardmachines/verigpu-four-core-area"
-digest = "sha256:9cfb2d36b2c27d358c3ece33164b4ce4624e1d49e29eae97cb38c6f9760b6c8c"
+digest = "sha256:49621e516a2b96ccb503fa8e8885d80db47f867780b799ab8146b62b477c803c"
 
 [[tasks]]
 name = "standardmachines/verigpu-four-core-edap"
-digest = "sha256:601b1cb5be80059ea51ae879f04c92c521ce9a4274e67c4c423f80193c0ff1a5"
+digest = "sha256:6840d05c327c11d89b7e211f9a0efc5fcfa043056eda5215299453963093387c"
 
 [[tasks]]
 name = "standardmachines/verigpu-four-core-fmax"
-digest = "sha256:5ef23dd057964b6676416714b2166e63fb47a8aa0405550fd2ea63a8147c2570"
+digest = "sha256:43db32ae6a7bc912c700e245395a360ce23648b70db794624dcc7a015fab9ab3"
 
 [[tasks]]
 name = "standardmachines/verigpu-four-core-power"
-digest = "sha256:8e794e8cf912d25490058330646772ee615fae53923d2ad9c45306e94f849555"
+digest = "sha256:85736d61d1e0a22d4afded3c9752059bbb9bd5fb8229062080ece930468e1886"
 
 [[tasks]]
 name = "standardmachines/vortex-simt-area"
-digest = "sha256:fc16563b401fb0901db48e2d8f95087dd0620b2f8326a7e8f74bba4c7fb619ae"
+digest = "sha256:1d7773f278e5eb91887f9a274ba1a19306f97fa1a08e868dc97cbf7d90d983ee"
 
 [[tasks]]
 name = "standardmachines/vortex-simt-edap"
-digest = "sha256:00d723a4aeae70bab85e79412f1df4073b97ab4ed83f8b49b1a5e4bced040e21"
+digest = "sha256:c2e7c1b3576d3af06b270349c008aa487e8db260fa08e6a24cfa91f0c653a846"
 
 [[tasks]]
 name = "standardmachines/vortex-simt-fmax"
-digest = "sha256:e29061c078fe3631757d1f81c2fa2a7aaf528263006b29deb7968ec59aa878a4"
+digest = "sha256:88dbf6114225cd6509d0d01a5ea80eb889f00a0857b0734aae7909372301a507"
 
 [[tasks]]
 name = "standardmachines/vortex-simt-power"
-digest = "sha256:8d8e63a3a44e30ff7010b759b84f4f4315f087993c16624892c313b9a0913f8d"
+digest = "sha256:8f2fa86379ab76912dd5cefa800b9f33f19d687354ea1a38255f63ea6fcfeec2"
 
 [[tasks]]
 name = "standardmachines/xgcd-1024-area"
-digest = "sha256:ee8f1a1ea9d360f8318222fd71b155586a2fe79ca3bdf5a16081ecc28faa3289"
+digest = "sha256:0e0b88474b19aca0905349161cbf46a1fe43acf4ea5a0200883d1c06ddf2f506"
 
 [[tasks]]
 name = "standardmachines/xgcd-1024-edap"
-digest = "sha256:e54dfe18a1425293bd142d1c610b15520a4ffcd5c05c477fbde1f64142b15a40"
+digest = "sha256:7eab4385bbcf566a1788cbcb3ad74efb16a6d2c112d3dd6255fc6afea984f4b0"
 
 [[tasks]]
 name = "standardmachines/xgcd-1024-fmax"
-digest = "sha256:5eb5426ba370b964c152596e069523199d1b4dd3df59f5084869ae4e26ac26cf"
+digest = "sha256:073330e3a0cde924ad6491b63051ac723030d6f0c6be48e7df2869f39d0dc8a3"
 
 [[tasks]]
 name = "standardmachines/xgcd-1024-power"
-digest = "sha256:e5919980ddf112cb6bb233a6873f0208a820b3bc8d1256acacf937511725d19f"
+digest = "sha256:80933c7cfd016e3bfe82c9f4d0e21d1377401edb1ca33a4196fa3eedb2ca9a33"
 
 [[tasks]]
 name = "standardmachines/zipcpu-fft2048-area"
-digest = "sha256:cc9c83d64642e362cbad33cb225472e9ea1395ed405c05f296931187a81eb56d"
+digest = "sha256:fedc37882e440c78d1edd70fb48ca5b0589acc90952f51fd90538061256eaafb"
 
 [[tasks]]
 name = "standardmachines/zipcpu-fft2048-edap"
-digest = "sha256:a4a185cbb6f3d60edd981bfd20f1f5f905793373760b00bd6a431547815a90ed"
+digest = "sha256:8c3db632fc3a237a0994d4842b18cbabb53969e5b692b62731bf52bfc37ace4e"
 
 [[tasks]]
 name = "standardmachines/zipcpu-fft2048-fmax"
-digest = "sha256:1a1b478d95a5cd8a950871662d1bb291d73d7ca09b152c0b10a085420442e42a"
+digest = "sha256:2515519c27cfd9154851fd79136de40c2b61c6dd7b054de9878b6ea1dd32b8eb"
 
 [[tasks]]
 name = "standardmachines/zipcpu-fft2048-power"
-digest = "sha256:3d9e48e336f427bcb56b77b9669e8fc3764f617fbb3abc1cedc2d39bf3d09a4b"
+digest = "sha256:3a0a980b6c021a919e3409890916d4b67c11379f9cd44b889e61e04ed42c80e3"
 
 [metadata]
 license = "Apache-2.0"
