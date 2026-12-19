@@ -1,0 +1,114 @@
+{
+  "base_url": "https://huggingface.co/datasets/standardmachines/frontierchip/resolve/2cfdae4140b4c396f2a5af98b15dbd8c198e9ae9/pd/blobs/sha256",
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/cells.lib",
+      "sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "size": 6692032
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "bdbea0a20ce27da18b1501107cfbc5d4e438ae226cf1107e9e87215a5bad78b1",
+      "size": 339201671
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/geometry/fixed.def",
+      "sha256": "83aab4cbdc302d540a371729bc40207d8db02f67a8d8fd1415e09445964a80fd",
+      "size": 12011858
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped.v",
+      "sha256": "f8a8296d215d341633aa74a3eb06fee8e73e855436da822b9de1775be880bac0",
+      "size": 126257021
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sram/BSG-FakeRAM-LICENSE",
+      "sha256": "b350f062177090bf2ce942d52e1e9c2fab2f96a0d93b50ae2dc2cac8f9ff4b84",
+      "size": 1529
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sram/NANGATE45-LICENSE.txt",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "size": 10174
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sram/fakeram45_1024x32.lef",
+      "sha256": "9ed78783be3cd409ede4d49ca946fab89ad2e7b835f5a50e7a21e9f653de7ac6",
+      "size": 28329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sram/fakeram45_1024x32.lib",
+      "sha256": "713385b60a8e3b0268525b6f5b8ebfcf546f7ff4da2270c13c8b26feb9eb3418",
+      "size": 8333
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sram/fakeram45_512x64.lef",
+      "sha256": "2d88d8204b5990182efad59f783c62253395a7a11c60b2c998a0b0088f496f62",
+      "size": 47806
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sram/fakeram45_512x64.lib",
+      "sha256": "52bec9c35e3ed922459e336aa0e3f9a9e90c1caff6a6d9fff1743902e00e5dce",
+      "size": 8320
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sram/fakeram45_64x28.lef",
+      "sha256": "00cf7cc5cbbc73f30df50cc6ce27990583a3c9cfa3aa04fc6cbc15917928132f",
+      "size": 20231
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sram/fakeram45_64x28.lib",
+      "sha256": "a4a68502cb76b9001094ea51e8e0e6f7b943471b23c8ec9b546461e4b21dc836",
+      "size": 8253
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sram/fakeram45_64x32.lef",
+      "sha256": "7b7ee9ce7519684b4430b407d333ab23621fc725b9615480121ecf8c32e35ee3",
+      "size": 22598
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/sram/fakeram45_64x32.lib",
+      "sha256": "bcf9eb40daf072b0fdeb1d98f13b0b9cfebc07e446f3c6dadc5702eaa3e9e8a7",
+      "size": 8291
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/cells.lef",
+      "sha256": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+      "size": 255903
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/cells.lib",
+      "sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "size": 6692032
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/rcx_patterns.rules",
+      "sha256": "2f65fafbe2c704b378563c53a680b93cef080c2799997019d43df7d1e5a563e9",
+      "size": 134186
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/tech.lef",
+      "sha256": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+      "size": 19485
+    }
+  ],
+  "schema_version": 1
+}

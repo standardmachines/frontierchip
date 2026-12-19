@@ -188,13 +188,10 @@ PY
 
 # Official runs keep credentials on the trusted host and stage offline pending_submission.
 # Inline submission requires explicit dev opt-in via FC_ALLOW_INLINE_SUBMIT=1.
-if [ "${FC_ALLOW_INLINE_SUBMIT:-0}" = "1" ] && [ -n "${FC_API_KEY:-}" ] && command -v fc-eval >/dev/null 2>&1 && api_reachable; then
-  ARGS=(submit "${PENDING_DIR}" --api-url "${API_URL}" --harbor-reward-dir "${VERIFIER_DIR}")
+if [ "${FC_ALLOW_INLINE_SUBMIT:-0}" = "1" ] && [ -n "${FC_API_KEY:-}" ] && command -v frontierchip >/dev/null 2>&1 && api_reachable; then
+  ARGS=(submit "${PENDING_DIR}" --api-url "${API_URL}")
   [ -n "${FC_RUN_ID:-}" ] && ARGS+=(--run-id "${FC_RUN_ID}")
-  [ -n "${FC_MODEL_LABEL:-}" ] && ARGS+=(--model-label "${FC_MODEL_LABEL}")
-  [ -n "${FC_PUBKEY:-}" ] && ARGS+=(--pubkey "${FC_PUBKEY}")
-  [ "${FC_ALLOW_UNPINNED_META:-0}" = "1" ] && ARGS+=(--dev-allow-unpinned-meta)
-  fc-eval "${ARGS[@]}"
+  frontierchip "${ARGS[@]}"
   rm -rf "${PENDING_DIR}"
   exit 0
 fi
@@ -202,4 +199,4 @@ fi
 echo "FrontierChip hosted grading staged for host-side submission."
 echo "Saved verified handoff bundle under ${PENDING_DIR}/submission_manifest.json"
 echo "Submit from your trusted host with:"
-echo "  fc-eval submit <job-dir>"
+echo "  frontierchip submit <job-dir>"

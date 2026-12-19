@@ -38,7 +38,7 @@ Each supply rail needs DC connectivity and macro power connections to the upper 
 
 Run `make route` (invoking `recipe/openroad.sh`) and verify placement legality, routing DRC, antenna rules, extracted timing, and power-grid integrity locally with OpenROAD.
 
-Functional equivalence, signoff checks, and sealed functional evaluation run server-side via the FrontierChip Hosted Grading API (`fc-hosted-v1`). Record your candidate for `tpu8x8-power` (`tpu8x8`, `power`) with `make submit`. Harbor runs `tests/test.sh` offline to stage the custodian-collected handoff, and your host submits it with `fc-eval submit`.
+Functional equivalence, signoff checks, and sealed functional evaluation run server-side via the FrontierChip Hosted Grading API (`fc-hosted-v1`). Record your candidate for `tpu8x8-power` (`tpu8x8`, `power`) with `make submit`. Harbor runs `tests/test.sh` offline to stage the custodian-collected handoff, and your host submits it with `frontierchip submit`.
 
 ## Checkpoints
 
@@ -46,6 +46,6 @@ Write the detailed route to `routed.odb` at the project root (OpenDB, up to 4 Gi
 
 Acceptance confirms storage only. The latest accepted checkpoint goes to signoff. A refused upload leaves the previous checkpoint selected. Use `make status` to check the sequence and remaining compressed budget for the next upload, especially if a reply is lost.
 
-You have up to eight hours. A session turn limit can end the run sooner. Allow enough time and turns to confirm your final checkpoint. Check UTC with `date -u` to track remaining time. Submit a clean route with `make submit` and confirm acceptance with `make status`. Keep a backup of your best `routed.odb` and reserve space for a final checkpoint.
+You have up to eight hours. A session turn limit can end the run sooner. Allow enough time and turns to confirm your final checkpoint. Check remaining time with `sandbox-timer remaining` (or UTC with `date -u`). Submit a clean route with `make submit` and confirm acceptance with `make status`. Keep a backup of your best `routed.odb` and reserve space for a final checkpoint.
 
 Compare workload energy within the fixed die outline. Recheck timing, power delivery, routing and workload correctness after each change. Before the deadline, confirm your lowest-energy legal route is the latest accepted checkpoint.

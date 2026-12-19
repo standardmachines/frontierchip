@@ -1,0 +1,78 @@
+{
+  "base_url": "https://huggingface.co/datasets/standardmachines/frontierchip/resolve/2cfdae4140b4c396f2a5af98b15dbd8c198e9ae9/pd/blobs/sha256",
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/chipbench/flow/platforms/nangate45/rcx_patterns.rules",
+      "sha256": "2f65fafbe2c704b378563c53a680b93cef080c2799997019d43df7d1e5a563e9",
+      "size": 134186
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "8c9eaf03ff01dc26dc48e16c249d933bfe8ecaf501b7fb94e69bdad46f9693ff",
+      "size": 65754739
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/dataset/data/vga_lcd/lef/NangateOpenCellLibrary.macro.mod.lef",
+      "sha256": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+      "size": 255903
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/dataset/data/vga_lcd/lef/NangateOpenCellLibrary.tech.lef",
+      "sha256": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+      "size": 19485
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/dataset/data/vga_lcd/lef/memory_block_128x8.lef",
+      "sha256": "5f41a50f086938f484aa4e12ac2bbc469f8e46d1ade19ce863c091bb271b8cce",
+      "size": 11582
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/dataset/data/vga_lcd/lef/memory_block_64x24.lef",
+      "sha256": "ccda98fea7f3bf4d38d64c7ca98b87f365cc6658a01f6df81cff6853d366e460",
+      "size": 15418
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/dataset/data/vga_lcd/lef/memory_block_64x8.lef",
+      "sha256": "926875abdbdd72b5c27f71c74b5b7bceb45c8c02b449c7296939ae9108d283cd",
+      "size": 9469
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/dataset/data/vga_lcd/lib/NangateOpenCellLibrary_typical.lib",
+      "sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "size": 6692032
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/dataset/data/vga_lcd/lib/memory_block_128x8.lib",
+      "sha256": "387fccb1eaa4595666d5c1aa4bf34e75cd1e46dab293d36cfb77dda6bd869d6c",
+      "size": 30026
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/dataset/data/vga_lcd/lib/memory_block_64x24.lib",
+      "sha256": "b53302913b1309c3f075be08eff052680fe073c12e25404a9747b7f99c035cb6",
+      "size": 56035
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/dataset/data/vga_lcd/lib/memory_block_64x8.lib",
+      "sha256": "9aabccf18bf121d3fee108e3c020da5f9c3c3a093cd64dad118a2a227230bf37",
+      "size": 28691
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/dataset/data/vga_lcd/vga_lcd.v",
+      "sha256": "f59a68c975b85647d3cf277e61e7e259ec0f3d27c546aa990efe0104cc3c3cee",
+      "size": 18695082
+    }
+  ],
+  "schema_version": 1
+}

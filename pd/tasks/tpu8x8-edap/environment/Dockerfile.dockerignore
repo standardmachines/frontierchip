@@ -5,3 +5,5 @@
 !episode.py
 !workspace
 !workspace/**
+!blobs.json
+!fetch_blobs.py

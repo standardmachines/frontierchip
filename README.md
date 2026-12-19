@@ -6,6 +6,14 @@ FrontierChip evaluates agents on end-to-end PD.
 
 Requires Linux AMD64, Docker, and Harbor 0.28+.
 
+Run directly from Harbor Hub (blobs auto-fetch and verify against pinned SHA-256 digests during container build):
+
+```sh
+harbor run -d standardmachines/frontierchip-pd@1.1.0 -i '*opencores-jpeg-encoder-edap' --agent nop
+```
+
+Or run from a local checkout (with optional local blob cache via `materialize.sh`):
+
 ```sh
 git clone https://github.com/standardmachines/frontierchip.git
 cd frontierchip
@@ -20,6 +28,8 @@ task=opencores-jpeg-encoder-edap
 ```sh
 harbor run --config "pd/tasks/$task/job.json" --path "pd/tasks/$task" --agent nop
 ```
+
+Inside the agent container, check remaining wall-clock budget at any time with `sandbox-timer remaining` (or `sandbox-timer status --json`).
 
 ## Verifier
 

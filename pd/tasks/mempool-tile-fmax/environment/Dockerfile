@@ -1,4 +1,4 @@
-FROM ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7
+FROM ghcr.io/standardmachines/frontierchip-pd-agent:v1.1.0@sha256:04196393701fc96690ce4b2378a103aee6135e8c1fa5e0e73a83c99828f0f0a6
 USER root
 RUN test -x /usr/bin/python3
 RUN id -u agent || useradd --create-home --user-group --shell /bin/bash agent
@@ -11,6 +11,10 @@ RUN chmod 0755 /usr/local/share/frontierchip
 RUN test -x /usr/local/bin/openroad
 RUN ln -s /usr/local/bin/openroad /usr/local/bin/episode-tool
 COPY --chown=agent:agent workspace/ /workspace/mempool-tile/
+ARG FC_BLOB_BASE_URL=""
+COPY --chmod=0644 blobs.json /tmp/fc-blobs.json
+COPY --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
+RUN FC_BLOB_BASE_URL="${FC_BLOB_BASE_URL}" /usr/bin/python3 -I /tmp/fc-fetch-blobs.py --manifest /tmp/fc-blobs.json --workspace /workspace/mempool-tile --owner agent:agent && rm -f /tmp/fc-blobs.json /tmp/fc-fetch-blobs.py
 WORKDIR /workspace/mempool-tile
 RUN chown agent:agent . && install -d -o agent -g agent /home/agent/.local /home/agent/.local/bin /home/agent/.local/share
 RUN printf '%s\n' '[ "$(id -u)" != "0" ] && export PATH="/home/agent/.local/bin:$PATH"' >> /home/agent/.bashrc \

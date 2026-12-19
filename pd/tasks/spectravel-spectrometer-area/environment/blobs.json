@@ -1,0 +1,48 @@
+{
+  "base_url": "https://huggingface.co/datasets/standardmachines/frontierchip/resolve/2cfdae4140b4c396f2a5af98b15dbd8c198e9ae9/pd/blobs/sha256",
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "2a3b81068321dc9f1ab749ae10f72053db355459b965640ab412835a032cdc37",
+      "size": 65269589
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/geometry/initial.def",
+      "sha256": "66408dc5e4250e46e28d1844e629bcadb0d6a6baae71c40b19c9f2a674b4e2f9",
+      "size": 306274
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped/netlist.v",
+      "sha256": "ec49202f775ffecdf574a714fac8c561e9f0efa29f60d7e5ce72b0eec9f92c4f",
+      "size": 25588388
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/functional.v",
+      "sha256": "e01450e9863fad3f0e128d9b1d010aee28af9a8fa12e96efbb0943c5b031d6a4",
+      "size": 169577
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/rcx_patterns.rules",
+      "sha256": "d5bd9b1077ceac9929416abca272a6d52e51cd9a575453a31d129817bb286476",
+      "size": 44745
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+      "size": 12800135
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/sky130_fd_sc_hd_merged.lef",
+      "sha256": "44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5",
+      "size": 2258431
+    }
+  ],
+  "schema_version": 1
+}

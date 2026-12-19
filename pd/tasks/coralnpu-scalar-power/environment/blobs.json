@@ -1,0 +1,96 @@
+{
+  "base_url": "https://huggingface.co/datasets/standardmachines/frontierchip/resolve/2cfdae4140b4c396f2a5af98b15dbd8c198e9ae9/pd/blobs/sha256",
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "03b30261b0870a9e167799ef35bda10adf4c8137977a25c19b6b4964b9036aec",
+      "size": 69063597
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/floorplans/initial.def",
+      "sha256": "c8f1ae1c8b1a3d69a7467e27603d593dc245a2f8408a4c486dd7b11e608d4a73",
+      "size": 30373013
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped.v",
+      "sha256": "e368dfd25367ba61db7c13eeec40ad6b00540e791bac18a3c6bc90b5b5a4313e",
+      "size": 21842475
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/Sram_2048x128.lef",
+      "sha256": "b5e1f8d50ef6dfa27d17370f684b45b9f33cd22558382619ca0157b9943a9882",
+      "size": 55563
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/Sram_2048x128.lib",
+      "sha256": "70378b4bce4d115fa6628a552555aefe2fa846ae239de145093bec91438a1ff9",
+      "size": 282718
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/Sram_512x128.lef",
+      "sha256": "90a142f23d6ff7203712b5c0c93fa90ad2bf3184e543aca4deffe035f7554e00",
+      "size": 45746
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/Sram_512x128.lib",
+      "sha256": "4127707cb0370d2b7de862376dfed8be44d56b4c90c4eced78729161d921c7f3",
+      "size": 281709
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/AO.lib",
+      "sha256": "b1ece108c0a2acd8d01c05cee6daee2834425037b1d9aad625d6f1dd640f1940",
+      "size": 22136706
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/INVBUF.lib",
+      "sha256": "a4ceb32e418e1aac8667e28fbd8e9e46baf520180be4db075598a4d7c681a56e",
+      "size": 309886
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/OA.lib",
+      "sha256": "6529c6c72465cd133dfbfb03952327ab2774bb6aa4be866d78fd7bc6c58c9f6f",
+      "size": 19915253
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/SEQ.lib",
+      "sha256": "57a0b403485b99ebd676942af4673ac086b86c7c75fbdc3e5c0038501dd22ba3",
+      "size": 1512690
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/SIMPLE.lib",
+      "sha256": "fa92e6ab1481810602811b1eea54bc016a341f11fb5188d7512c026599adf038",
+      "size": 2306883
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/cells.lef",
+      "sha256": "4eb73f825720d95eba4da455c7b2e7a28e444e88e9d8595d13492cf5eecfc0d1",
+      "size": 391403
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/rcx_patterns.rules",
+      "sha256": "32a117e5e866d3de1406e8f18d65b6f1857781f156638941a4769e25ef5252cc",
+      "size": 117122
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/tech.lef",
+      "sha256": "7694bf4f8ef2f9745e4579f454788a0cf048e8605320f32d1d83ec540ed4ca41",
+      "size": 20141
+    }
+  ],
+  "schema_version": 1
+}

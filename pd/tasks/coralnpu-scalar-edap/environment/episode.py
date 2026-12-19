@@ -63,7 +63,7 @@ def main(action: str) -> int:
     if action == "check":
         print(
             "Hosted grading mode: functional equivalence, signoff checks, and scoring "
-            "run server-side via the FrontierChip Hosted Grading API (`fc-eval submit`)."
+            "run server-side via the FrontierChip Hosted Grading API (`frontierchip submit`)."
         )
         return 0
     if action in {"submit", "status"}:

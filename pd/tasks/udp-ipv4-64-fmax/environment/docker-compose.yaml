@@ -3,11 +3,19 @@
     "main": {
       "build": {
         "context": ".",
-        "dockerfile": "Dockerfile",
-        "network": "none"
+        "dockerfile": "Dockerfile"
       },
       "pids_limit": 4096,
       "post_start": [
+        {
+          "command": [
+            "/usr/local/bin/sandbox-timer",
+            "init",
+            "--budget-sec",
+            "28800"
+          ],
+          "user": "root"
+        },
         {
           "command": [
             "/bin/sh",
