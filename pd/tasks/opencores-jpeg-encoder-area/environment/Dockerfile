@@ -1,0 +1,76 @@
+# Docker reuses a file from an earlier build when its path, size and time match, even if it came from another
+# task. So the task's files come from a build context named after their hash, and a step below checks each one.
+# pd/scripts/update_digests.py writes the list, the name, and the hash in docker-compose.yaml.
+FROM scratch AS task-files-aa448a0b2714f97f
+COPY . /
+
+FROM scratch AS task-file-list
+COPY <<"LIST" /files.sha256
+# opencores-jpeg-encoder-area, rest of this Dockerfile 500efb1faf77e2713fdf5c07dc2dc91166e85f480418a863feac8c6639eaea2d
+f76a77eafce7fddd4b7625c8796cc566f004f4bb16e51af9c48da9f53535de21  blobs.json
+2f1c9e117df24423f4e84e1d04b65425f2612201860d4a873aefd22d301f8b49  episode.mk
+01aabf576955799a95f6bb231e4d916d8e82cd1b1d05be10c46b7feea421edc5  episode.py
+68c39f1a628d7803b7ba55bf2d9f70c2bb3d58596608fac9e4e819b594df4262  fetch_blobs.py
+afb5a92fa01ac6e1713614dead1785280753e1fe8092602ec0529917eedd72e0  routed-history.py
+deb57f98009aa003e3b73d4a3ffcd2b58c6e1010687706269c3c317a95712139  submit
+53599646937f85de7da888140545aa549cfbfb4e23dfb540131942b217d00aa5  workspace/closure-geometry.json
+8cd5fb7ee38c17777e718a24f15e2ccbe8f75fcb4e301f79f58ec561285b7dd2  workspace/constraints/1000ps.sdc
+0d60a90bf845f087a5c8732eb67e091f883c74cdf03527c3f6fa7332211b7b6b  workspace/example-routes/openroad.sh
+bf386d9f849e2744c1634436c1e8b34f5c33bdd15fa56f63e366fe96dfddd805  workspace/floorplan/init.tcl
+8f8fbff8d8e0dfd232307058f6766973742e36f8f27bd1c717ea001e142cba99  workspace/floorplan/make_tracks.tcl
+13f6979391f4e5373b6e0b9e9df6f8f07f69787e970e13e5d170f830b83006db  workspace/floorplan/pdn.tcl
+ed63997dc12c57c5542e4058338c63e63b13773ded5e0f4b261ac41f769299c0  workspace/floorplan/tapcell.tcl
+628b5468499d9dbe5bfbc6271b854a1112461ca308acae42db173d3b10c09331  workspace/licenses/JPEG-LICENSE
+aaf7f1dc99abcd9215d6f3a2d0af7245777adc510e8c29b8bbfc8e064b1d349c  workspace/licenses/Nangate-LICENSE
+e6bf1ab7efb96a846d548c1ac320501cbad7458d489015345df9da76ee830f1a  workspace/licenses/Nangate-NOTICE
+0e3c8a8cbe5429552764c6531dc454d64f6aa7c1f7128175b5f06070a3de578d  workspace/licenses/Nangate-ORFS-README
+d52f4bdfaeceb39a100add7f17651eee539914114998d18543ba601466b75577  workspace/licenses/Nangate-SOURCES.txt
+0e3c8a8cbe5429552764c6531dc454d64f6aa7c1f7128175b5f06070a3de578d  workspace/licenses/Nangate45-source.txt
+0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594  workspace/licenses/Nangate45.txt
+fae0db7a4c00c3125f037e5818e8cd0c8aa5c67fff2e8c558312068e9f2d1592  workspace/licenses/OpenROAD-flow-scripts-LICENSE
+4ad9bf2d8441bbecd3af62b648897c25b2d6a988b457f74b40076b74a9a4ca59  workspace/objective.json
+e83a71280054cf6ea8a92001ec718e9f9c64463ef2b7a790c7db77fe12ad064f  workspace/route.sh
+834939285de178c2e11586debe4c708c3f38e60f623d39b1fa5f32569159537b  workspace/seed-def-export.json
+521df813bf4da9d7400df33e3f680c9a328cc720830dbfca1188083741503fa5  workspace/setRC.tcl
+61ca62c8aa7ab2051c6ef71bc8f3d7783c0d6ae5025424b3c2a0e43172f11165  workspace/signoff-rules.md
+LIST
+
+FROM ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7
+USER root
+RUN test -x /usr/bin/python3
+RUN id -u agent || useradd --create-home --user-group --shell /bin/bash agent
+RUN useradd --system --user-group --no-create-home --shell /usr/sbin/nologin routed-custodian
+RUN install -d -m 0711 -o routed-custodian -g routed-custodian /var/lib/checkpoints
+ARG FC_FILES_SHA256=""
+RUN --mount=type=bind,from=task-files-aa448a0b2714f97f,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
+    list=$(sha256sum < /task-file-list/files.sha256 | cut -c1-64); cd /task-files; \
+    { [ "${FC_FILES_SHA256:-$list}" = "$list" ] || echo "Dockerfile and docker-compose.yaml: from different tasks or releases"; \
+      sha256sum --check --quiet --strict /task-file-list/files.sha256; } >/tmp/wrong 2>&1; \
+    if [ -s /tmp/wrong ]; then cat /tmp/wrong; \
+      echo "ERROR: the files above are not the ones this task was released with, so the build was stopped."; \
+      echo "Docker may have reused another task's files. Run: docker builder prune --force --filter type=source.local"; \
+      echo "Then build again. If that fails too, a file was changed or damaged: download the task again, run the command again, and build."; \
+      exit 1; fi; rm /tmp/wrong
+COPY --from=task-files-aa448a0b2714f97f --chmod=0755 submit /usr/local/bin/submit
+COPY --from=task-files-aa448a0b2714f97f --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
+COPY --from=task-files-aa448a0b2714f97f --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
+RUN chmod 0755 /usr/local/share/frontierchip
+RUN test -x /usr/local/bin/openroad
+RUN ln -s /usr/local/bin/openroad /usr/local/bin/episode-tool
+COPY --from=task-files-aa448a0b2714f97f --chown=agent:agent workspace/ /workspace/opencores-jpeg-encoder/
+ARG FC_BLOB_BASE_URL=""
+COPY --from=task-files-aa448a0b2714f97f --chmod=0644 blobs.json /tmp/fc-blobs.json
+COPY --from=task-files-aa448a0b2714f97f --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
+RUN FC_BLOB_BASE_URL="${FC_BLOB_BASE_URL}" /usr/bin/python3 -I /tmp/fc-fetch-blobs.py --manifest /tmp/fc-blobs.json --workspace /workspace/opencores-jpeg-encoder --owner agent:agent && rm -f /tmp/fc-blobs.json /tmp/fc-fetch-blobs.py
+WORKDIR /workspace/opencores-jpeg-encoder
+RUN chown agent:agent . && install -d -o agent -g agent /home/agent/.local /home/agent/.local/bin /home/agent/.local/share
+RUN printf '%s\n' '[ "$(id -u)" != "0" ] && export PATH="/home/agent/.local/bin:$PATH"' >> /home/agent/.bashrc \
+    && printf '%s\n' '[ "$(id -u)" != "0" ] && export PATH="/home/agent/.local/bin:$PATH"' >> /home/agent/.profile \
+    && chown agent:agent /home/agent/.bashrc /home/agent/.profile
+ENV HOME=/home/agent
+USER agent
+RUN /usr/bin/python3 -I /usr/local/share/frontierchip/episode.py --install-makefile
+RUN make -n status
+RUN git init -q -b main && git config user.name 'Hardware Team' && git config user.email team@local
+RUN git add -A && git commit -q -m 'import design'
+ENTRYPOINT []

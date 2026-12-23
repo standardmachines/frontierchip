@@ -1,0 +1,9 @@
+{
+  "def_exports": {
+    "layout-100.odb": {
+      "def": "layout-100.def",
+      "def_sha256": "8eb5492b76957fc0d6b8c3d125a44f4f904c5cebeb98e209dc4556eaa768c1ec",
+      "odb_sha256": "e027a4f7d78b2fae93efcc204ccd22c4ab29a80bf2b5b979d6b52d14caae32e5"
+    }
+  }
+}

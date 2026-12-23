@@ -1,0 +1,14 @@
+{
+  "libraries": [
+    "cells.lib",
+    "sram/fakeram45_1024x32.lib",
+    "sram/fakeram45_512x64.lib",
+    "sram/fakeram45_64x28.lib",
+    "sram/fakeram45_64x32.lib"
+  ],
+  "netlists": [
+    "mapped.v"
+  ],
+  "sdc_env": {},
+  "top": "ChipTop"
+}

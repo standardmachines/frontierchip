@@ -1,0 +1,71 @@
+{
+  "design_id": "opencores-vga-lcd",
+  "inputs": {
+    "floorplan": [
+      "dataset/data/vga_lcd/def/macro_placed.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "dataset/data/vga_lcd/vga_lcd.v"
+    ],
+    "reference_rtl": [
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/generic_dpram.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/generic_spram.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/timescale.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/vga_clkgen.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/vga_colproc.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/vga_csm_pb.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/vga_cur_cregs.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/vga_curproc.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/vga_defines.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/vga_enh_top.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/vga_fifo.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/vga_fifo_dc.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/vga_pgen.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/vga_tgen.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/vga_vtim.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/vga_wb_master.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/rtl/vga_wb_slave.v",
+      "chipbench/flow/designs/nangate45/vga_lcd/macro.v"
+    ],
+    "route_constraints": [
+      "closure-clocks/nominal.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "technology": [
+      "dataset/data/vga_lcd/lef/NangateOpenCellLibrary.macro.mod.lef",
+      "dataset/data/vga_lcd/lef/NangateOpenCellLibrary.tech.lef",
+      "dataset/data/vga_lcd/lef/memory_block_128x8.lef",
+      "dataset/data/vga_lcd/lef/memory_block_64x24.lef",
+      "dataset/data/vga_lcd/lef/memory_block_64x8.lef",
+      "dataset/data/vga_lcd/lib/NangateOpenCellLibrary_typical.lib",
+      "dataset/data/vga_lcd/lib/memory_block_128x8.lib",
+      "dataset/data/vga_lcd/lib/memory_block_64x24.lib",
+      "dataset/data/vga_lcd/lib/memory_block_64x8.lib",
+      "chipbench/flow/platforms/nangate45/fastroute.tcl",
+      "chipbench/flow/platforms/nangate45/grid_strategy-M1-M4-M7.tcl",
+      "chipbench/flow/platforms/nangate45/make_tracks.tcl",
+      "chipbench/flow/platforms/nangate45/rcx_patterns.rules",
+      "chipbench/flow/platforms/nangate45/setRC.tcl",
+      "chipbench/flow/platforms/nangate45/tapcell.tcl"
+    ],
+    "timing_constraints": [
+      "closure-clocks/nominal.sdc"
+    ]
+  },
+  "objective": "fmax",
+  "operating_point": {
+    "nominal_period_fs": 2000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "wb_clk_i",
+  "schema_version": 2,
+  "top": "vga_enh_top"
+}

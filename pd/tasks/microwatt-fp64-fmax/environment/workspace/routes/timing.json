@@ -1,0 +1,14 @@
+{
+  "libraries": [
+    "technology/cells.lib",
+    "technology/Microwatt_FP_DFFRFile.lib",
+    "technology/RAM32_1RW1R.lib",
+    "technology/RAM512.lib",
+    "technology/multiply_add_64x64.lib"
+  ],
+  "netlists": [
+    "mapped/microwatt.v"
+  ],
+  "sdc_env": {},
+  "top": "microwatt"
+}

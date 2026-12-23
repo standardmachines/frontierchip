@@ -1,0 +1,54 @@
+{
+  "base_url": "https://huggingface.co/datasets/standardmachines/frontierchip/resolve/b328dfa107f61a0ba311c3a49ee69daf39b3456c/pd/blobs/sha256",
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "0832203598fb2d93ded649b49f2149fc787677d0a25c8b599efcf38841671fa9",
+      "size": 38524415
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped/netlist.v",
+      "sha256": "c2f594b50935d82ce8f7a913fffc6677af6ea899f4ccd943913f37604e9661b7",
+      "size": 11795032
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/NangateOpenCellLibrary.macro.mod.lef",
+      "sha256": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+      "size": 255903
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/NangateOpenCellLibrary.tech.lef",
+      "sha256": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+      "size": 19485
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/NangateOpenCellLibrary_typical.lib",
+      "sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "size": 6692032
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/rcx_patterns.rules",
+      "sha256": "2f65fafbe2c704b378563c53a680b93cef080c2799997019d43df7d1e5a563e9",
+      "size": 134186
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/small_mem.lef",
+      "sha256": "17b705cf8a07099378fb25a1f0229d942c6337949a37215c2fd23391ad1a50b7",
+      "size": 19779
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/technology/small_mem.lib",
+      "sha256": "a94fc698d00d5530e102cdae2e26878bfbd0eac6133ec3d163c7cee5d7e5486f",
+      "size": 72092
+    }
+  ],
+  "schema_version": 1
+}

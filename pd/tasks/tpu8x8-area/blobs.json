@@ -1,0 +1,90 @@
+{
+  "base_url": "https://huggingface.co/datasets/standardmachines/frontierchip/resolve/b328dfa107f61a0ba311c3a49ee69daf39b3456c/pd/blobs/sha256",
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/RM_IHPSG13_1P_256x64_c2_bm_bist.lef",
+      "sha256": "246405148ef9df63af32d955f20491c4d087678d03cbfec3eb3ad6653fc8d4c3",
+      "size": 246220
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/RM_IHPSG13_1P_256x64_c2_bm_bist.lib",
+      "sha256": "d117d4d86a07afd2d5302740fef0f9d1a12277490c600e1f1f7ba4633ca6e50a",
+      "size": 48967
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/RM_IHPSG13_1P_64x64_c2_bm_bist.lef",
+      "sha256": "2bbeda3804b585f9e1bdd22edf531a68898152f15a66c65ab643f49f873ae87f",
+      "size": 241827
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/RM_IHPSG13_1P_64x64_c2_bm_bist.lib",
+      "sha256": "6064c5909605d9d4242df1ab3043598e558951122d210c18f12f1ab15badd044",
+      "size": 48714
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/cells.lef",
+      "sha256": "c7575039af0b124e1834c407bfb9ac7a2db576d1e3533d98474dad3fbc2af589",
+      "size": 188966
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/cells.lib",
+      "sha256": "968b0cfdcefc49a88d9a5c48874769eaad9aba3509e1240b5e14a821bb07a3c4",
+      "size": 1715351
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/gds/RM_IHPSG13_1P_256x64_c2_bm_bist.gds",
+      "sha256": "d17b41f3b1395e73d08f37a152d72f88d51bb7ea52ecfcdbbbf1c7a6c630c6a6",
+      "size": 517488
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/gds/RM_IHPSG13_1P_64x64_c2_bm_bist.gds",
+      "sha256": "5c34c9ac58f5adea4066eb6ab0ffd7c776120eaa7bce3505af9a8b6ed0b9d0ae",
+      "size": 495210
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/gds/cells.gds",
+      "sha256": "6ee92931ad70eeb8f79ca89fe0d4f38892d9e7e14d1a1b21bfb7118e55bf232f",
+      "size": 626688
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped.v",
+      "sha256": "774e2b9ef5787ebe431b59dcd8c99197b6f0e77b08ee977138770336b12aea69",
+      "size": 5279047
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rcx_patterns.rules",
+      "sha256": "ffda02d57a6ecb39b02268be9511d89ef072911f17bd2dcd095f3f3cbeb5a905",
+      "size": 50282
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/seed.def",
+      "sha256": "2f039f64bf81b8d4746058f30bf0d9167574fd22565c882b83a0fa5377f487e0",
+      "size": 16267133
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/seed.odb",
+      "sha256": "6d51d538d9dfca4753772e17dffd1879691ee48082a23235493664a49448ded7",
+      "size": 30672073
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/tech.lef",
+      "sha256": "054f5b7b24d72365b4b1088be1331e04c1c2e3805de9f99c37e71938ed231efc",
+      "size": 28564
+    }
+  ],
+  "schema_version": 1
+}

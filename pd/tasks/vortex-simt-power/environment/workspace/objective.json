@@ -1,0 +1,50 @@
+{
+  "design_id": "vortex-simt",
+  "inputs": {
+    "example_routes": [
+      "routes/inputs.tcl",
+      "routes/openroad.sh",
+      "routes/openroad.tcl",
+      "routes/participant_clock.py",
+      "routes/route.py",
+      "routes/sdc",
+      "routes/seed"
+    ],
+    "floorplan": [
+      "seed.odb"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "technology": [
+      "cells.lef",
+      "fakeram45_1024x32.lef",
+      "fakeram45_128x64.lef",
+      "fakeram45_256x32.lef",
+      "tech.lef",
+      "cells.lib",
+      "fakeram45_1024x32.lib",
+      "fakeram45_128x64.lib",
+      "fakeram45_256x32.lib",
+      "setRC.tcl",
+      "rcx_patterns.rules",
+      "make_tracks.tcl",
+      "tapcell.tcl",
+      "pdn.tcl"
+    ],
+    "timing_constraints": [
+      "constraints.sdc"
+    ]
+  },
+  "objective": "power",
+  "operating_point": {
+    "target_period_fs": 3000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clk",
+  "schema_version": 2,
+  "top": "Vortex"
+}

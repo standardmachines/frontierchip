@@ -1,0 +1,43 @@
+{
+  "design_id": "opencores-jpeg-encoder",
+  "inputs": {
+    "def_exports": [
+      "seed-def-export.json"
+    ],
+    "example_routes": [
+      "example-routes/openroad.sh",
+      "route.sh",
+      "example-routes/participant_clock.py"
+    ],
+    "floorplan": [
+      "floorplan/initial-80.odb"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "route_constraints": [
+      "constraints/1000ps.sdc"
+    ],
+    "technology": [
+      "tech.lef",
+      "cells.lef",
+      "cells.lib",
+      "rcx_patterns.rules",
+      "setRC.tcl"
+    ],
+    "timing_constraints": [
+      "constraints/1000ps.sdc"
+    ]
+  },
+  "objective": "fmax",
+  "operating_point": {
+    "nominal_period_fs": 1000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clk",
+  "schema_version": 2,
+  "top": "jpeg_encoder"
+}

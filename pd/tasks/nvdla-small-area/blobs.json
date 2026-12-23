@@ -1,0 +1,246 @@
+{
+  "base_url": "https://huggingface.co/datasets/standardmachines/frontierchip/resolve/b328dfa107f61a0ba311c3a49ee69daf39b3456c/pd/blobs/sha256",
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/cells.lef",
+      "sha256": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+      "size": 255903
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/cells.lib",
+      "sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "size": 6692032
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "e66e785ce52149624f9b54a7e3fd3011d5d4dbaac098ba303c9a09a3064114cf",
+      "size": 322481011
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/floorplans/initial.def",
+      "sha256": "52bbcdc46fbbc43e1bcc40543289093f6932f42549af5611e731219811e4a762",
+      "size": 220531951
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped.v",
+      "sha256": "6c334302e91437ea96ab5129a8cf6828fdc139a51e3034af8f74fae0e64abece",
+      "size": 110994475
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_128X11_GL_M2_E2.lef",
+      "sha256": "61614aa4e31ea370c3d098da04d24940a509ffd88043bc1e539c1e3f1e6a56f3",
+      "size": 10527
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_128X11_GL_M2_E2.lib",
+      "sha256": "fccc294959539d2852afa610f73f660bdb951ec6ab0398e3feb354d1d5aafbb2",
+      "size": 40041
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_128X6_GL_M2_E2.lef",
+      "sha256": "8b59417f74fe64f069ab532e5b05f94dc8236e4252ce86d5b68489f968b4e5c8",
+      "size": 8471
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_128X6_GL_M2_E2.lib",
+      "sha256": "15f83ab87a75a61f94b3519110af7da23d197376da7e5f885f39aefee3ce0aa4",
+      "size": 30306
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_16X14_GL_M1_E2.lef",
+      "sha256": "6326cd747358283a78c4199a0dec621f6e7b6814fcc42dae9108ad25dd65a8a8",
+      "size": 9006
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_16X14_GL_M1_E2.lib",
+      "sha256": "7bc7ad4cc27b001ce87a115bd31d6f7ff93b422900e07b9d8bf93a03f2db1121",
+      "size": 41555
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_16X16_GL_M1_E2.lef",
+      "sha256": "605dfb9eddd6330d282198d341af33621fdc84a653802d8022268a160558c045",
+      "size": 9723
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_16X16_GL_M1_E2.lib",
+      "sha256": "d8a2aef0154a28a994de29625bfde2bc6d518e543fdd4925a6987cb46ec85e48",
+      "size": 45451
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_16X256_GL_M1_E2.lef",
+      "sha256": "e6a3f8af3dd17b6703996a02ea71771e365ad49141da5b9b6af9677b6d3de48f",
+      "size": 82320
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_16X256_GL_M1_E2.lib",
+      "sha256": "f38a1cc3dff78085c716f91e96441dcb203db77b5ea7a7120059b94180eb6963",
+      "size": 514365
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_16X272_GL_M1_E2.lef",
+      "sha256": "14d22146b44ef30daca34fe77803a859ab651b4a4d600d9e2293b7fb72ffd60f",
+      "size": 87106
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_16X272_GL_M1_E2.lib",
+      "sha256": "d5feeaaa58e8251dd735fe2f452cbf4560a10abe1e5b64079386c8f066525924",
+      "size": 545629
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_16X64_GL_M1_E2.lef",
+      "sha256": "745c9a5f57fffe5e59068d87c2f310ea8c7dac176420375f544e9cff5319f7ca",
+      "size": 25293
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_16X64_GL_M1_E2.lib",
+      "sha256": "6dfedeebe927aa9c49170f1e8c43f7c486298d1798bf7595b66730110e318569",
+      "size": 138957
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_16X66_GL_M1_E2.lef",
+      "sha256": "5d4864a2ab27161d1de2e915fa6bb1283544596e6c77d1f030cf54e62dfa1491",
+      "size": 25883
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_16X66_GL_M1_E2.lib",
+      "sha256": "7a0fe73b569102912003a03fd79235b67b1f387f88940d014248ef9d191cc192",
+      "size": 142853
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_256X4_GL_M2_E2.lef",
+      "sha256": "30bea5e2145b92bc1c107fc8b2a3a6e32516f0c3bb0ce49ac36f47792bdf5a6c",
+      "size": 8809
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_256X4_GL_M2_E2.lib",
+      "sha256": "6d1668c94378aa45a7d9f4afd405b78c5e6c5ce52e5f6a83d0c75901716a3658",
+      "size": 27855
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_256X8_GL_M2_E2.lef",
+      "sha256": "627d549ee63213dd26cbcf07a263dd0632d03f4e8a70aab9d4a89ea780314857",
+      "size": 10659
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_256X8_GL_M2_E2.lib",
+      "sha256": "4320fe7a603d04db405d717e8e6313db1481735a941fd54378166e820b43c687",
+      "size": 35739
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_60X22_GL_M1_E2.lef",
+      "sha256": "c5ae9aa182965798634dd1e631a5daa3c1f84aeae385f0c6d9d51d9295f248f5",
+      "size": 13331
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_60X22_GL_M1_E2.lib",
+      "sha256": "5c4363328ec23bc1ffb4214efeb0dc3f7586d6dfa0757603ebcb54e4dbcaab09",
+      "size": 60025
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_80X9_GL_M2_E2.lef",
+      "sha256": "4cc3bd7eafe6b5d3a7a7e07cb10019d81a0da7868d46deefc55c8b0a984ca0b8",
+      "size": 9299
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_80X9_GL_M2_E2.lib",
+      "sha256": "b8501b3c3ca4008b8d13bbeb8525701703877f78bb1c5deac21305063996f503",
+      "size": 36142
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_8X66_GL_M1_E2.lef",
+      "sha256": "f887fa20e23cc1579d0815f2a51364c48e35913ae4f86f506c7768be1da8d707",
+      "size": 25582
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMDP_8X66_GL_M1_E2.lib",
+      "sha256": "5f0546716050d31d47f0cb2bee59d01d0eff8d079fac6115896e7b0296f43f3e",
+      "size": 141101
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMPDP_128X18_GL_M2_D2.lef",
+      "sha256": "da2ffbf2c43c7f6f6c0f9cf58e9f96f71986b6f750b4ed527becf51219649af1",
+      "size": 14249
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMPDP_128X18_GL_M2_D2.lib",
+      "sha256": "6035bd945f7f79fb4929b8130fcdb550cef6512acdb08b6398e4bca34e7cbcad",
+      "size": 72100
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMPDP_256X64_GL_M2_D2.lef",
+      "sha256": "6c4c2cf2d65e68d12f3b26f573b1651cd04a993100213fe816c902ae88bd9311",
+      "size": 33076
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMPDP_256X64_GL_M2_D2.lib",
+      "sha256": "8fa3e8b739e38aa6b11c43fc83083b8cf1d2df931f831d9c45d1eec32124b072",
+      "size": 208891
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMPDP_80X17_GL_M2_D2.lef",
+      "sha256": "a20218f46a07b59f0535fdc11bf89cc903b0536cb13ffa17f003a7ee37d2ae1e",
+      "size": 12903
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/memories/RAMPDP_80X17_GL_M2_D2.lib",
+      "sha256": "a039918aa58e3bb0d4feccad7ea8fd2ba90081615d19e88227f328c51b669a2a",
+      "size": 69021
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rcx_patterns.rules",
+      "sha256": "2f65fafbe2c704b378563c53a680b93cef080c2799997019d43df7d1e5a563e9",
+      "size": 134186
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/LICENSE",
+      "sha256": "0f232029d97359752ac8a67f20e5fd6a703bb3af80f812ebff927a059a84cccb",
+      "size": 10504
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/tech.lef",
+      "sha256": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+      "size": 19485
+    }
+  ],
+  "schema_version": 1
+}

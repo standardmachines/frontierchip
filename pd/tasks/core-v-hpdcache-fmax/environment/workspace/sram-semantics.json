@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "masters": ["fakeram45_64x64"],
+  "ce": 1,
+  "we": 1,
+  "mask": true
+}

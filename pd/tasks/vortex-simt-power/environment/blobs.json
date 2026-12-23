@@ -1,0 +1,84 @@
+{
+  "base_url": "https://huggingface.co/datasets/standardmachines/frontierchip/resolve/b328dfa107f61a0ba311c3a49ee69daf39b3456c/pd/blobs/sha256",
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/cells.lef",
+      "sha256": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+      "size": 255903
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/cells.lib",
+      "sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "size": 6692032
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/fakeram45_1024x32.lef",
+      "sha256": "9ed78783be3cd409ede4d49ca946fab89ad2e7b835f5a50e7a21e9f653de7ac6",
+      "size": 28329
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/fakeram45_1024x32.lib",
+      "sha256": "713385b60a8e3b0268525b6f5b8ebfcf546f7ff4da2270c13c8b26feb9eb3418",
+      "size": 8333
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/fakeram45_128x64.lef",
+      "sha256": "450059913593a6604f6f6028a89c006fadb1be390cf10c05267edf32a4c81e60",
+      "size": 44626
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/fakeram45_128x64.lib",
+      "sha256": "82ea5c0c24309cb9b175185fbe335f4622060d41937b4055a8cfc0887e51654d",
+      "size": 8281
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/fakeram45_256x32.lef",
+      "sha256": "f96f49d4f9e52f0da5834b53917d20b7032c7d611131e5484991cf0e5f05d641",
+      "size": 25037
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/fakeram45_256x32.lib",
+      "sha256": "69f18164c84e37486480eaff0461538bd0e32eb7da31588ac5de8fcee516f0ef",
+      "size": 8319
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped.v",
+      "sha256": "e4f2322ce0c04ca8445b838bb7e229586c12a07c90c3e49557b9f6339c2647ca",
+      "size": 192403600
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rcx_patterns.rules",
+      "sha256": "2f65fafbe2c704b378563c53a680b93cef080c2799997019d43df7d1e5a563e9",
+      "size": 134186
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/seed.def",
+      "sha256": "e0a42c00d46f15a30510a8e345b197b5603a69fa5a2578e41fc71905fd330546",
+      "size": 126914400
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/seed.odb",
+      "sha256": "4c218d9c6ad7915d902a3f93d87d1149534ebcb56e585b51362783593636b3af",
+      "size": 368186534
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/tech.lef",
+      "sha256": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+      "size": 19485
+    }
+  ],
+  "schema_version": 1
+}

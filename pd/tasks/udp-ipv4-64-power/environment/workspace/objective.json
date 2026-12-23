@@ -1,0 +1,46 @@
+{
+  "design_id": "udp-ipv4-64",
+  "inputs": {
+    "example_routes": [
+      "routes/canonicalize.tcl",
+      "routes/inputs.tcl",
+      "routes/openroad.sh",
+      "routes/openroad.tcl",
+      "routes/participant_clock.py",
+      "routes/route.py",
+      "routes/sdc",
+      "routes/seed",
+      "routes/timing.json"
+    ],
+    "floorplan": [
+      "seed.odb"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "technology": [
+      "tech.lef",
+      "cells.lef",
+      "cells.lib",
+      "setRC.tcl",
+      "rcx_patterns.rules",
+      "make_tracks.tcl",
+      "tapcell.tcl",
+      "pdn.tcl"
+    ],
+    "timing_constraints": [
+      "constraints.sdc"
+    ]
+  },
+  "objective": "power",
+  "operating_point": {
+    "target_period_fs": 10000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clk",
+  "schema_version": 2,
+  "top": "udp_complete_64"
+}

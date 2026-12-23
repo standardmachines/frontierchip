@@ -1,0 +1,57 @@
+{
+  "design_id": "quadrocket-cluster",
+  "inputs": {
+    "floorplan": [
+      "geometry/fixed.def"
+    ],
+    "floorplan_import": [
+      "geometry/read_fixed_seed.tcl"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "route_constraints": [
+      "closure-clocks/10000000fs.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "technology": [
+      "cells.lib",
+      "sram/fakeram45_1024x32.lef",
+      "sram/fakeram45_1024x32.lib",
+      "sram/fakeram45_512x64.lef",
+      "sram/fakeram45_512x64.lib",
+      "sram/fakeram45_64x28.lef",
+      "sram/fakeram45_64x28.lib",
+      "sram/fakeram45_64x32.lef",
+      "sram/fakeram45_64x32.lib",
+      "technology/cells.lef",
+      "technology/cells.lib",
+      "technology/fastroute.tcl",
+      "technology/grid_strategy-M1-M4-M7.tcl",
+      "technology/make_tracks.tcl",
+      "technology/rcx_patterns.rules",
+      "technology/setRC.tcl",
+      "technology/tapcell.tcl",
+      "technology/tech.lef"
+    ],
+    "timing_constraints": [
+      "closure-clocks/10000000fs.sdc"
+    ]
+  },
+  "objective": "power",
+  "operating_point": {
+    "target_period_fs": 10000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clock_uncore",
+  "schema_version": 2,
+  "top": "ChipTop"
+}

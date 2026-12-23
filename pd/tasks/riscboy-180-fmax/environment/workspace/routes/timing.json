@@ -1,0 +1,23 @@
+{
+  "libraries": [
+    "pdk/gf180mcu_fd_sc_mcu9t5v0__tt_025C_5v00.lib",
+    "pdk/gf180mcu_fd_io__tt_025C_5v00.lib",
+    "pdk/gf180mcu_fd_ip_sram__sram256x8m8wm1__tt_025C_5v00.lib",
+    "pdk/gf180mcu_fd_ip_sram__sram512x8m8wm1__tt_025C_5v00.lib",
+    "pdk/gf180mcu_ws_io__tt_025C_5v00.lib",
+    "console/ip/gf180mcu_name_plate/lib/gf180mcu_name_plate.lib",
+    "console/ip/gf180mcu_ws_ip__id/lib/gf180mcu_ws_ip__id.lib",
+    "console/ip/gf180mcu_ws_ip__logo/lib/gf180mcu_ws_ip__logo.lib"
+  ],
+  "netlists": [
+    "mapped/chip_top.v"
+  ],
+  "sdc_env": {
+    "CLOCK_TRANSITION_CONSTRAINT": "0.15",
+    "CLOCK_UNCERTAINTY_CONSTRAINT": "0.25",
+    "DESIGN_NAME": "chip_top",
+    "OUTPUT_CAP_LOAD": "72.91",
+    "TIME_DERATING_CONSTRAINT": "5"
+  },
+  "top": "chip_top"
+}

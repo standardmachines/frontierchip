@@ -1,0 +1,1639 @@
+{
+ "schema_version": 1,
+ "limits": {"ndr_width_factor": 8, "signal_via_cuts": 4},
+ "designs": {
+  "caliptra-p384": {
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 200
+    },
+    {
+     "edge": "NORTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 200
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 605
+    },
+    {
+     "edge": "WEST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 399
+    }
+   ],
+   "starting_layout": {
+    "path": "collection-seed/seed.odb",
+    "sha256": "0674d8be6a19730dc2cec5327ec8cc9883d2512b37b5e359a91db7675a6792f3"
+   },
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "tap_max_x": 302763,
+   "tap_max_y": 5600,
+   "taps": 5319,
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "ecc_top",
+   "units_per_um": 2000
+  },
+  "coralnpu-scalar": {
+   "followpin_level": 1,
+   "layers": [
+    ["M1", 1, 18, 18],
+    ["M2", 2, 18, 18],
+    ["M3", 3, 18, 18],
+    ["M4", 4, 24, 24],
+    ["M5", 5, 24, 24],
+    ["M6", 6, 32, 32],
+    ["M7", 7, 32, 32],
+    ["M8", 8, 40, 40],
+    ["M9", 9, 40, 40],
+    ["Pad", 10, 40, 2000]
+   ],
+   "macros": {"Sram_2048x128": {"count": 1, "orients": ["R0"]}, "Sram_512x128": {"count": 1, "orients": ["R0"]}},
+   "mfg_grid": 1,
+   "pin_classes": [
+    {
+     "edge": "NORTH",
+     "layer": "M5",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 5084,
+     "overhang": 0,
+     "pins": 969
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "M5",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 5084,
+     "overhang": 0,
+     "pins": 1046
+    }
+   ],
+   "starting_layout": {
+    "path": "collection-seed/seed.odb",
+    "sha256": "b63df965477c1600dc54e8916c3f5046181ee301d72ff41706431c72691a4841"
+   },
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "tap_max_x": 15795,
+   "tap_max_y": 540,
+   "taps": 16684,
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "CoreMiniAxi",
+   "units_per_um": 1000
+  },
+  "core-v-hpdcache": {
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "macros": {
+    "fakeram45_64x64": {"count": 36, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]}
+   },
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 600
+    },
+    {
+     "edge": "NORTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 400
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 496
+    },
+    {
+     "edge": "WEST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 400
+    }
+   ],
+   "starting_layout": {"path": "seed.odb", "sha256": "73485de2e232426eb252ab8dbddc89ed3c0c857c3dd7bb1e8c9259331e458208"},
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "tap_max_x": 152663,
+   "tap_max_y": 5600,
+   "taps": 6448,
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "hpdcache_wrapper",
+   "units_per_um": 2000
+  },
+  "cva6-core": {
+   "clock_stub_limits": {"M1": 576},
+   "followpin_level": 1,
+   "layers": [
+    ["M1", 1, 18, 18],
+    ["M2", 2, 18, 18],
+    ["M3", 3, 18, 18],
+    ["M4", 4, 24, 24],
+    ["M5", 5, 24, 24],
+    ["M6", 6, 32, 32],
+    ["M7", 7, 32, 32],
+    ["M8", 8, 40, 40],
+    ["M9", 9, 40, 40],
+    ["Pad", 10, 40, 2000]
+   ],
+   "macros": {
+    "fakeram7_128x64": {"count": 2, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]},
+    "fakeram7_64x25": {"count": 2, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]},
+    "fakeram7_64x256": {"count": 2, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]},
+    "fakeram7_64x28": {"count": 2, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]}
+   },
+   "mfg_grid": 1,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "M4",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 5084,
+     "overhang": 0,
+     "pins": 328
+    },
+    {
+     "edge": "NORTH",
+     "layer": "M5",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 5084,
+     "overhang": 0,
+     "pins": 275
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "M5",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 5084,
+     "overhang": 0,
+     "pins": 240
+    },
+    {
+     "edge": "WEST",
+     "layer": "M4",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 5084,
+     "overhang": 0,
+     "pins": 119
+    }
+   ],
+   "starting_layout": {
+    "path": "floorplans/standard.odb",
+    "sha256": "7676c8b6cf3d93e289fbf1acb3e53e06a4c88930b191428df506daa9c601d2ed"
+   },
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "tap_max_x": 26730,
+   "tap_max_y": 540,
+   "taps": 2587,
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "cva6",
+   "units_per_um": 1000
+  },
+  "floo-axi-mesh": {
+   "clock_stub_limits": {"metal1": 6080},
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 2635
+    },
+    {
+     "edge": "NORTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 3290
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 3290
+    },
+    {
+     "edge": "WEST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 2616
+    }
+   ],
+   "starting_layout": {
+    "path": "geometry/fixed.def",
+    "sha256": "f720564d1801a268715d9cb6b3a0e7d9f9155a27337b57934f7a67c64ef41003"
+   },
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "floo_axi_mesh_noc",
+   "units_per_um": 2000
+  },
+  "mempool-tile": {
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "macros": {
+    "fakeram45_256x32": {"count": 16, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]},
+    "fakeram45_64x64": {"count": 4, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]}
+   },
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 289
+    },
+    {
+     "edge": "NORTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 60
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 364
+    },
+    {
+     "edge": "WEST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 560
+    }
+   ],
+   "starting_layout": {"path": "seed.odb", "sha256": "119d38fcee7198aa665edbc3a50cd24681267328e1a88ab5f7f39cd316d9c260"},
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "tap_max_x": 217263,
+   "tap_max_y": 5600,
+   "taps": 6011,
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "mempool_group",
+   "units_per_um": 2000
+  },
+  "microwatt-fp64": {
+   "alternate_supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "followpin_level": 1,
+   "layers": [
+    ["li1", 1, 170, 170],
+    ["met1", 2, 140, 140],
+    ["met2", 3, 140, 140],
+    ["met3", 4, 300, 300],
+    ["met4", 5, 300, 300],
+    ["met5", 6, 1600, 1600]
+   ],
+   "macros": {
+    "Microwatt_FP_DFFRFile": {"count": 1, "orients": ["R0"]},
+    "RAM32_1RW1R": {"count": 2, "orients": ["R0"]},
+    "RAM512": {"count": 1, "orients": ["R0"]},
+    "multiply_add_64x64": {"count": 2, "orients": ["R0"]}
+   },
+   "mfg_grid": 5,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "met3",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 6000,
+     "overhang": 0,
+     "pins": 14
+    },
+    {
+     "edge": "NORTH",
+     "layer": "met2",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 6000,
+     "overhang": 0,
+     "pins": 96
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "met2",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 6000,
+     "overhang": 0,
+     "pins": 21
+    },
+    {
+     "edge": "WEST",
+     "layer": "met3",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 6000,
+     "overhang": 0,
+     "pins": 10
+    }
+   ],
+   "starting_layout": {
+    "path": "geometry/fixed.def",
+    "sha256": "789f4b0505f2e82496f57f66f40c5d2a9afcc482670ca04f1db289b66128841c"
+   },
+   "supplies": {"VPWR": "POWER", "VGND": "GROUND"},
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "microwatt",
+   "units_per_um": 1000
+  },
+  "nvdla-small": {
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "macros": {
+    "RAMDP_128X11_GL_M2_E2": {"count": 1, "orients": ["R0"]},
+    "RAMDP_128X6_GL_M2_E2": {"count": 2, "orients": ["R0"]},
+    "RAMDP_16X14_GL_M1_E2": {"count": 1, "orients": ["R0"]},
+    "RAMDP_16X16_GL_M1_E2": {"count": 2, "orients": ["R0"]},
+    "RAMDP_16X256_GL_M1_E2": {"count": 1, "orients": ["R0"]},
+    "RAMDP_16X272_GL_M1_E2": {"count": 1, "orients": ["R0"]},
+    "RAMDP_16X64_GL_M1_E2": {"count": 16, "orients": ["R0"]},
+    "RAMDP_16X66_GL_M1_E2": {"count": 2, "orients": ["R0"]},
+    "RAMDP_256X4_GL_M2_E2": {"count": 1, "orients": ["R0"]},
+    "RAMDP_256X8_GL_M2_E2": {"count": 1, "orients": ["R0"]},
+    "RAMDP_60X22_GL_M1_E2": {"count": 1, "orients": ["R0"]},
+    "RAMDP_80X9_GL_M2_E2": {"count": 1, "orients": ["R0"]},
+    "RAMDP_8X66_GL_M1_E2": {"count": 4, "orients": ["R0"]},
+    "RAMPDP_128X18_GL_M2_D2": {"count": 8, "orients": ["R0"]},
+    "RAMPDP_256X64_GL_M2_D2": {"count": 64, "orients": ["R0"]},
+    "RAMPDP_80X17_GL_M2_D2": {"count": 1, "orients": ["R0"]}
+   },
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 172
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 166
+    },
+    {
+     "edge": "WEST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 200
+    }
+   ],
+   "starting_layout": {
+    "path": "collection-seed/seed.odb",
+    "sha256": "e66e785ce52149624f9b54a7e3fd3011d5d4dbaac098ba303c9a09a3064114cf"
+   },
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "tap_max_x": 217500,
+   "tap_max_y": 5600,
+   "taps": 137811,
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "NV_nvdla",
+   "units_per_um": 2000
+  },
+  "opencores-ethmac": {
+   "followpin_level": 1,
+   "layers": [
+    ["M1", 1, 18, 18],
+    ["M2", 2, 18, 18],
+    ["M3", 3, 18, 18],
+    ["M4", 4, 24, 24],
+    ["M5", 5, 24, 24],
+    ["M6", 6, 32, 32],
+    ["M7", 7, 32, 32],
+    ["M8", 8, 40, 40],
+    ["M9", 9, 40, 40],
+    ["Pad", 10, 40, 2000]
+   ],
+   "mfg_grid": 1,
+   "pin_classes": [
+    {
+     "edge": "NORTH",
+     "layer": "M5",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 5084,
+     "overhang": 0,
+     "pins": 200
+    },
+    {
+     "edge": "WEST",
+     "layer": "M4",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 5084,
+     "overhang": 0,
+     "pins": 16
+    }
+   ],
+   "starting_layout": {
+    "path": "layout-100.odb",
+    "sha256": "e027a4f7d78b2fae93efcc204ccd22c4ab29a80bf2b5b979d6b52d14caae32e5"
+   },
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "tap_max_x": 28958,
+   "tap_max_y": 540,
+   "taps": 1242,
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "ethmac",
+   "units_per_um": 1000
+  },
+  "opencores-jpeg-encoder": {
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 47
+    }
+   ],
+   "starting_layout": {
+    "path": "floorplan/initial-80.odb",
+    "sha256": "351fc24fbb964c055cf62fa91ac60e46ffb0f98f7d51d5e8e35cff6dc96aa764"
+   },
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "tap_max_x": 152663,
+   "tap_max_y": 5600,
+   "taps": 707,
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "jpeg_encoder",
+   "units_per_um": 2000
+  },
+  "opencores-vga-lcd": {
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "macros": {
+    "memory_block_128x8": {"count": 10, "orients": ["R0"]},
+    "memory_block_64x24": {"count": 2, "orients": ["R0"]},
+    "memory_block_64x8": {"count": 50, "orients": ["R0"]}
+   },
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 49
+    },
+    {
+     "edge": "NORTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 50
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 50
+    },
+    {
+     "edge": "WEST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 49
+    }
+   ],
+   "starting_layout": {
+    "path": "dataset/data/vga_lcd/def/macro_placed.def",
+    "sha256": "a5ede3b526a21256c3b792c5588ba2c01793bf1c3e586c706c459cac217f999a"
+   },
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "vga_enh_top",
+   "units_per_um": 2000
+  },
+  "opentitan-otbn": {
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "macros": {
+    "fakeram45_2048x39": {"count": 10, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]}
+   },
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 400
+    },
+    {
+     "edge": "NORTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 402
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 1074
+    },
+    {
+     "edge": "WEST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 305
+    }
+   ],
+   "starting_layout": {"path": "seed.odb", "sha256": "5c25aaea143f94e7880aeda505f264ba83c7311741390ae8822f628f1f1f45cf"},
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "tap_max_x": 266900,
+   "tap_max_y": 5600,
+   "taps": 8059,
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "otbn",
+   "units_per_um": 2000
+  },
+  "pulp-axi-crossbar": {
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 1348
+    },
+    {
+     "edge": "NORTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 1348
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 977
+    },
+    {
+     "edge": "WEST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 975
+    }
+   ],
+   "starting_layout": {"path": "seed.odb", "sha256": "66ff843fddd5f48a11bfb00bc46ab0f0699c4a5c2d45b05b4aede3a5478e94f6"},
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "tap_max_x": 302763,
+   "tap_max_y": 5600,
+   "taps": 4202,
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "axi_bc12",
+   "units_per_um": 2000
+  },
+  "quadrocket-cluster": {
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "macros": {
+    "fakeram45_1024x32": {"count": 149, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]},
+    "fakeram45_512x64": {"count": 64, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]},
+    "fakeram45_64x28": {"count": 24, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]},
+    "fakeram45_64x32": {"count": 24, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]}
+   },
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10560,
+     "overhang": 0,
+     "pins": 91
+    },
+    {
+     "edge": "NORTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10560,
+     "overhang": 0,
+     "pins": 90
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10560,
+     "overhang": 0,
+     "pins": 91
+    },
+    {
+     "edge": "WEST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10560,
+     "overhang": 0,
+     "pins": 91
+    }
+   ],
+   "starting_layout": {
+    "path": "geometry/fixed.def",
+    "sha256": "83aab4cbdc302d540a371729bc40207d8db02f67a8d8fd1415e09445964a80fd"
+   },
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "ChipTop",
+   "units_per_um": 2000
+  },
+  "redmule-fp16": {
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 400
+    },
+    {
+     "edge": "NORTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 400
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 449
+    },
+    {
+     "edge": "WEST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 375
+    }
+   ],
+   "starting_layout": {"path": "seed.odb", "sha256": "14a5d67b44813ba2371617484bcb894da2738169a18f3bd62585be9b20f106f7"},
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "tap_max_x": 277588,
+   "tap_max_y": 5600,
+   "taps": 1656,
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "redmule_engine",
+   "units_per_um": 2000
+  },
+  "riscboy-180": {
+   "followpin_level": 1,
+   "io_ring": {
+    "band": 700000,
+    "pad_center_tolerance": 5000,
+    "markers": {"name_plate": "south-east", "wafer_space_logo": "north-east", "chip_id": "south-west"},
+    "supply_pads": {
+     "count": {"VDD": 8, "VSS": 10},
+     "pins": {"VDD": "DVDD", "VSS": "DVSS"},
+     "opening_layer": "Metal5",
+     "opening_size": 50000
+    }
+   },
+   "layers": [
+    ["Metal1", 1, 460, 460],
+    ["Metal2", 2, 560, 560],
+    ["Metal3", 3, 560, 560],
+    ["Metal4", 4, 560, 560],
+    ["Metal5", 5, 880, 920]
+   ],
+   "macros": {
+    "gf180mcu_fd_ip_sram__sram256x8m8wm1": {"count": 2, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]},
+    "gf180mcu_fd_ip_sram__sram512x8m8wm1": {"count": 28, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]},
+    "gf180mcu_name_plate": {"count": 1, "orients": ["R0"]},
+    "gf180mcu_ws_ip__id": {"count": 1, "orients": ["R0"]},
+    "gf180mcu_ws_ip__logo": {"count": 1, "orients": ["R0"]}
+   },
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "Metal5",
+     "boxes": 1,
+     "span": 50000,
+     "extent": 50000,
+     "reach": 142000,
+     "overhang": 0,
+     "pins": 12
+    },
+    {
+     "edge": "NORTH",
+     "layer": "Metal5",
+     "boxes": 1,
+     "span": 50000,
+     "extent": 50000,
+     "reach": 142000,
+     "overhang": 0,
+     "pins": 16
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "Metal5",
+     "boxes": 1,
+     "span": 50000,
+     "extent": 50000,
+     "reach": 142000,
+     "overhang": 0,
+     "pins": 16
+    },
+    {
+     "edge": "WEST",
+     "layer": "Metal5",
+     "boxes": 1,
+     "span": 50000,
+     "extent": 50000,
+     "reach": 142000,
+     "overhang": 0,
+     "pins": 12
+    }
+   ],
+   "starting_layout": {
+    "path": "geometry/fixed.def",
+    "sha256": "8ebda30b9aeb62d12281280d9ef56517fed5f934c12c6970b12a686e7776b826"
+   },
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "timing_anchors": {"cells": 150, "patterns": []},
+   "top": "chip_top",
+   "units_per_um": 2000
+  },
+  "spectravel-spectrometer": {
+   "clock_stub_limits": {"li1": 7360},
+   "followpin_level": 1,
+   "layers": [
+    ["li1", 1, 170, 170],
+    ["met1", 2, 140, 140],
+    ["met2", 3, 140, 140],
+    ["met3", 4, 300, 300],
+    ["met4", 5, 300, 300],
+    ["met5", 6, 1600, 1600]
+   ],
+   "mfg_grid": 5,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "met3",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 12200,
+     "overhang": 4800,
+     "pins": 60
+    },
+    {
+     "edge": "NORTH",
+     "layer": "met2",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 12200,
+     "overhang": 4800,
+     "pins": 36
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "met2",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 12200,
+     "overhang": 4800,
+     "pins": 491
+    },
+    {
+     "edge": "WEST",
+     "layer": "met3",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 12200,
+     "overhang": 4800,
+     "pins": 49
+    }
+   ],
+   "starting_layout": {
+    "path": "geometry/initial.def",
+    "sha256": "66408dc5e4250e46e28d1844e629bcadb0d6a6baae71c40b19c9f2a674b4e2f9"
+   },
+   "supplies": {
+    "vccd1": "POWER",
+    "vccd2": "POWER",
+    "vdda1": "POWER",
+    "vdda2": "POWER",
+    "vssa1": "GROUND",
+    "vssa2": "GROUND",
+    "vssd1": "GROUND",
+    "vssd2": "GROUND"
+   },
+   "template_supply_overhang": {
+    "vccd1": 14680,
+    "vccd2": 24080,
+    "vdda1": 33480,
+    "vdda2": 42880,
+    "vssa1": 33480,
+    "vssa2": 42880,
+    "vssd1": 14680,
+    "vssd2": 24080
+   },
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "user_project_wrapper",
+   "units_per_um": 1000
+  },
+  "streaming-gzip-compressor": {
+   "clock_stub_limits": {"metal1": 6080},
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "macros": {
+    "fakeram45_2048x39": {"count": 44, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]}
+   },
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "WEST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 52
+    }
+   ],
+   "starting_layout": {"path": "seed.odb", "sha256": "da0ff2ab5c9aca260047d25226d8c80e1abeeeff5ce6bc7ace722b903af2f8cb"},
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "tap_max_x": 266900,
+   "tap_max_y": 5600,
+   "taps": 27777,
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "gzip_compressor_top",
+   "units_per_um": 2000
+  },
+  "swerv-eh1": {
+   "clock_stub_limits": {"metal1": 6080},
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "macros": {
+    "fakeram45_2048x39": {"count": 8, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]},
+    "fakeram45_256x34": {"count": 16, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]},
+    "fakeram45_64x21": {"count": 4, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]}
+   },
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "SOUTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 1416
+    }
+   ],
+   "starting_layout": {
+    "path": "mapped/macro_placed.def",
+    "sha256": "00fa4dfec9536bab42e5aa963852502f1f50c6c8e3df100e90a855028a8b6ee7"
+   },
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "swerv_wrapper",
+   "units_per_um": 2000
+  },
+  "tpu8x8": {
+   "followpin_level": 1,
+   "layers": [
+    ["Metal1", 1, 160, 180],
+    ["Metal2", 2, 200, 210],
+    ["Metal3", 3, 200, 210],
+    ["Metal4", 4, 200, 210],
+    ["Metal5", 5, 200, 210],
+    ["TopMetal1", 6, 1640, 1640],
+    ["TopMetal2", 7, 2000, 2000]
+   ],
+   "macros": {
+    "RM_IHPSG13_1P_256x64_c2_bm_bist": {"count": 2, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]},
+    "RM_IHPSG13_1P_64x64_c2_bm_bist": {"count": 6, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]}
+   },
+   "mfg_grid": 5,
+   "pin_classes": [
+    {
+     "edge": "SOUTH",
+     "layer": "Metal2",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 5720,
+     "overhang": 0,
+     "pins": 4
+    }
+   ],
+   "starting_layout": {"path": "seed.odb", "sha256": "6d51d538d9dfca4753772e17dffd1879691ee48082a23235493664a49448ded7"},
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "tpu_top",
+   "units_per_um": 1000
+  },
+  "trainable-neural-network": {
+   "alternate_supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "followpin_level": 1,
+   "layers": [
+    ["li1", 1, 170, 170],
+    ["met1", 2, 140, 140],
+    ["met2", 3, 140, 140],
+    ["met3", 4, 300, 300],
+    ["met4", 5, 300, 300],
+    ["met5", 6, 1600, 1600]
+   ],
+   "mfg_grid": 5,
+   "pin_classes": [
+    {
+     "edge": "NORTH",
+     "layer": "met2",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 9000,
+     "overhang": 0,
+     "pins": 114
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "met2",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 9000,
+     "overhang": 0,
+     "pins": 493
+    }
+   ],
+   "starting_layout": {
+    "path": "geometry/fixed.def",
+    "sha256": "61dadfdf7f63ebab67726be1384dfd57b41c8b3e44d9e9b8927294594cce5d1d"
+   },
+   "supplies": {"VPWR": "POWER", "VGND": "GROUND"},
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "trainable_nn",
+   "units_per_um": 1000
+  },
+  "udp-ipv4-64": {
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 476
+    },
+    {
+     "edge": "NORTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 400
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 432
+    },
+    {
+     "edge": "WEST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 400
+    }
+   ],
+   "starting_layout": {"path": "seed.odb", "sha256": "4f1fa00cffb2fa7eaecbe57e42a891c148eb6c9fccb377a225437adcbe66bbd5"},
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "tap_max_x": 302763,
+   "tap_max_y": 5600,
+   "taps": 5482,
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "udp_complete_64",
+   "units_per_um": 2000
+  },
+  "ultraembedded-jpeg-decoder": {
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "NORTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 132
+    }
+   ],
+   "starting_layout": {"path": "seed.odb", "sha256": "dc5b09a2dbc0d53f01ae7c0c47141e354736d1eec49390af05b5d30b834e83ee"},
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "tap_max_x": 302763,
+   "tap_max_y": 5600,
+   "taps": 2856,
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "jpeg_core",
+   "units_per_um": 2000
+  },
+  "verigpu-four-core": {
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "macros": {"small_mem": {"count": 12, "orients": ["R0"]}},
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 33
+    },
+    {
+     "edge": "NORTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 34
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 34
+    },
+    {
+     "edge": "WEST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 33
+    }
+   ],
+   "starting_layout": {
+    "path": "geometry/fixed.def",
+    "sha256": "f8a1a39153ff3991d0afac3e5d19a67a12e79e71fcb0f01166aae7bb9f1503f0"
+   },
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "gpu_card",
+   "units_per_um": 2000
+  },
+  "vortex-simt": {
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "macros": {
+    "fakeram45_1024x32": {"count": 4, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]},
+    "fakeram45_128x64": {"count": 16, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]},
+    "fakeram45_256x32": {"count": 16, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]}
+   },
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 800
+    },
+    {
+     "edge": "NORTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 681
+    },
+    {
+     "edge": "SOUTH",
+     "layer": "metal6",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 1415
+    },
+    {
+     "edge": "WEST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 601
+    }
+   ],
+   "starting_layout": {"path": "seed.odb", "sha256": "4c218d9c6ad7915d902a3f93d87d1149534ebcb56e585b51362783593636b3af"},
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "tap_max_x": 302763,
+   "tap_max_y": 5600,
+   "taps": 13959,
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "Vortex",
+   "units_per_um": 2000
+  },
+  "xgcd-1024": {
+   "alternate_supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "clock_stub_limits": {"li1": 7360},
+   "followpin_level": 1,
+   "layers": [
+    ["li1", 1, 170, 170],
+    ["met1", 2, 140, 140],
+    ["met2", 3, 140, 140],
+    ["met3", 4, 300, 300],
+    ["met4", 5, 300, 300],
+    ["met5", 6, 1600, 1600]
+   ],
+   "mfg_grid": 5,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "met3",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 5600,
+     "overhang": 0,
+     "pins": 76
+    },
+    {
+     "edge": "WEST",
+     "layer": "met3",
+     "boxes": 1,
+     "span": 5000,
+     "extent": 5000,
+     "reach": 5600,
+     "overhang": 0,
+     "pins": 40
+    }
+   ],
+   "starting_layout": {
+    "path": "geometry/initial.def",
+    "sha256": "874bfc30053beef5c1c797fcbcc0266746b4a91d960e59751189112ad71c12f3"
+   },
+   "supplies": {"VPWR": "POWER", "VGND": "GROUND"},
+   "timing_anchors": {"cells": 2, "patterns": []},
+   "top": "GcdWrapper",
+   "units_per_um": 1000
+  },
+  "zipcpu-fft2048": {
+   "clock_stub_limits": {"metal1": 6080},
+   "followpin_level": 1,
+   "layers": [
+    ["metal1", 1, 140, 130],
+    ["metal2", 2, 140, 140],
+    ["metal3", 3, 140, 140],
+    ["metal4", 4, 280, 280],
+    ["metal5", 5, 280, 280],
+    ["metal6", 6, 280, 280],
+    ["metal7", 7, 800, 800],
+    ["metal8", 8, 800, 800],
+    ["metal9", 9, 1600, 1600],
+    ["metal10", 10, 1600, 1600]
+   ],
+   "macros": {
+    "fakeram45_2048x39": {"count": 4, "orients": ["R0", "R90", "R180", "R270", "MX", "MY", "MXR90", "MYR90"]}
+   },
+   "mfg_grid": 10,
+   "pin_classes": [
+    {
+     "edge": "EAST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 75
+    },
+    {
+     "edge": "WEST",
+     "layer": "metal5",
+     "boxes": 1,
+     "span": 10000,
+     "extent": 10000,
+     "reach": 10280,
+     "overhang": 0,
+     "pins": 1
+    }
+   ],
+   "starting_layout": {"path": "seed.odb", "sha256": "95af4865f41c95803139f2593a009b253bac62aea28bd49c41d1a5f8c1e06377"},
+   "supplies": {"VDD": "POWER", "VSS": "GROUND"},
+   "tap_max_x": 302763,
+   "tap_max_y": 5600,
+   "taps": 10447,
+   "timing_anchors": {"cells": 0, "patterns": []},
+   "top": "fftmain",
+   "units_per_um": 2000
+  }
+ }
+}

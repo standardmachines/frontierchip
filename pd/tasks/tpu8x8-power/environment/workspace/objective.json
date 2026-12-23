@@ -1,0 +1,47 @@
+{
+  "design_id": "tpu8x8",
+  "inputs": {
+    "def_exports": [
+      "seed-def-export.json"
+    ],
+    "example_routes": [
+      "recipe/openroad.sh"
+    ],
+    "floorplan": [
+      "seed.odb"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "route_constraints": [
+      "constraints.sdc"
+    ],
+    "technology": [
+      "tech.lef",
+      "cells.lef",
+      "RM_IHPSG13_1P_256x64_c2_bm_bist.lef",
+      "RM_IHPSG13_1P_64x64_c2_bm_bist.lef",
+      "cells.lib",
+      "RM_IHPSG13_1P_256x64_c2_bm_bist.lib",
+      "RM_IHPSG13_1P_64x64_c2_bm_bist.lib",
+      "rcx_patterns.rules",
+      "gds/RM_IHPSG13_1P_256x64_c2_bm_bist.gds",
+      "gds/RM_IHPSG13_1P_64x64_c2_bm_bist.gds",
+      "gds/cells.gds"
+    ],
+    "timing_constraints": [
+      "constraints.sdc"
+    ]
+  },
+  "objective": "power",
+  "operating_point": {
+    "target_period_fs": 40000000
+  },
+  "platform": "ihp-sg13g2",
+  "primary_clock": "clk",
+  "schema_version": 2,
+  "top": "tpu_top"
+}

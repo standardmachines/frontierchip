@@ -1,0 +1,149 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "ci/**"]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1" # Weekly, to catch changes in the services a run depends on.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  RUFF: ruff@0.17.8
+  UV_FROZEN: "1"
+
+jobs:
+  static:
+    name: Digests and lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install Tcl
+        run: sudo apt-get update -q && sudo apt-get install -yq tcl # Evaluates SDC files.
+      - name: Digests match files
+        run: python3 pd/scripts/update_digests.py --check
+      - name: Release tree is intact
+        if: ${{ !cancelled() }}
+        run: ./pd/scripts/verify.sh
+      - name: Prompts, constraints and licenses
+        if: ${{ !cancelled() }}
+        run: python3 pd/scripts/lint_prompts_and_licenses.py
+      - name: I/O delays follow the clock
+        if: ${{ !cancelled() }}
+        run: python3 pd/scripts/lint_io_delays.py
+      - name: Shell scripts
+        if: ${{ !cancelled() }}
+        run: git ls-files -z '*.sh' | xargs -0 shellcheck
+      - name: Python scripts
+        if: ${{ !cancelled() }}
+        run: |
+          (cd cli && uvx "$RUFF" check . && uvx "$RUFF" format --check .)
+          uvx "$RUFF" check --config cli/pyproject.toml --ignore E501,SIM102,SIM105 pd/scripts
+          # Task scripts are sealed release content, so only check that they are valid.
+          uvx "$RUFF" check --isolated --target-version py311 --select E9,F63,F7,F82 pd/tasks
+      - name: Workflows
+        if: ${{ !cancelled() }}
+        run: uvx --from actionlint-py==1.7.12.25 actionlint
+
+  test:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install Tcl
+        run: sudo apt-get update -q && sudo apt-get install -yq tcl # Evaluates SDC files.
+      - name: Test the CLI and task scripts
+        run: uv run --project cli --extra dev pytest -q cli/tests pd/scripts/tests
+      - name: Build and run the packaged CLI
+        run: |
+          uv build --project cli --out-dir "$RUNNER_TEMP/dist"
+          uv venv "$RUNNER_TEMP/venv"
+          uv pip install --python "$RUNNER_TEMP/venv" "$RUNNER_TEMP"/dist/*.whl
+          "$RUNNER_TEMP/venv/bin/frontierchip" --help
+
+  remote:
+    name: Blobs, image and grader
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 pd/scripts/check_remote.py
+
+  # The README quickstart: build a task container, run an agent that submits nothing,
+  # and expect a clean zero.
+  harbor:
+    name: Harbor ${{ matrix.harbor }} (${{ matrix.blobs }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - harbor: "0.28.0" # Oldest version the README supports.
+            blobs: fetched during build
+          - harbor: "0.31.0"
+            blobs: materialized
+    env:
+      TASK: opencores-jpeg-encoder-edap
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Materialize and verify the task
+        if: matrix.blobs == 'materialized'
+        run: |
+          ./pd/scripts/materialize.sh "$TASK"
+          ./pd/scripts/verify.sh "$TASK"
+      - name: Run the task
+        run: |
+          uvx --from "harbor==${{ matrix.harbor }}" harbor run \
+            --config "pd/tasks/$TASK/job.json" --path "pd/tasks/$TASK" --agent nop --jobs-dir jobs
+      - name: Check the result
+        run: |
+          shopt -s nullglob
+          trials=(jobs/*/"$TASK"__*/)
+          [ "${#trials[@]}" -eq 1 ] || { echo "expected one trial, found ${#trials[@]}"; exit 1; }
+          trial=${trials[0]}
+          jq -e '.exception_info == null' "$trial/result.json"
+          jq -e '.state == "no_submission"' "$trial/verifier/fc-status.json"
+          jq -e '.reward == 0' "$trial/verifier/reward.json"
+      - name: Remove materialized blobs
+        if: matrix.blobs == 'materialized'
+        run: |
+          ./pd/scripts/materialize.sh --remove "$TASK"
+          rm -rf jobs
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: jobs-harbor-${{ matrix.harbor }}
+          path: jobs
+          if-no-files-found: ignore

@@ -1,0 +1,282 @@
+{
+  "base_url": "https://huggingface.co/datasets/standardmachines/frontierchip/resolve/b328dfa107f61a0ba311c3a49ee69daf39b3456c/pd/blobs/sha256",
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/collection-seed/seed.odb",
+      "sha256": "948826da5b3245553aaaf0e1b10e49e28fee2a5cf053069b3b7609a7cba19034",
+      "size": 38928965
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/console/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/console/hdl/hazard3/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/console/hdl/libfpga/License",
+      "sha256": "a131c0f72d66ab4a778a1f263725e8adf078b53e6332dbd06432da836b86c3d1",
+      "size": 466
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/console/hdl/twowiredebug/LICENSE",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "size": 7048
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/console/ip/gf180mcu_name_plate/lef/gf180mcu_name_plate.lef",
+      "sha256": "7b9171ca12474a4f2a2274dc76ed3d39fbf4a84ce3d7644cf4d89707896d57b7",
+      "size": 313
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/console/ip/gf180mcu_name_plate/lib/gf180mcu_name_plate.lib",
+      "sha256": "fe49f4ee430741c616b22d8f46fd8ad764582818c43b349e2eb987b79c8b1076",
+      "size": 366
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/console/ip/gf180mcu_name_plate/vh/gf180mcu_name_plate.v",
+      "sha256": "e0e501b4a241eb44f98496003b084b079937a2dc1abf426a9b6d7614578e4057",
+      "size": 38
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/console/ip/gf180mcu_ws_ip__id/lef/gf180mcu_ws_ip__id.lef",
+      "sha256": "5b95b4195df9ebe8fa141e7295452f87c7d321e603977a3b498fef1e6bbb7a22",
+      "size": 310
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/console/ip/gf180mcu_ws_ip__id/lib/gf180mcu_ws_ip__id.lib",
+      "sha256": "cc6c37a84ccbdcc729c276aa3c7060ca55debb5fa20ea689f5bed8e14daed410",
+      "size": 364
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/console/ip/gf180mcu_ws_ip__id/vh/gf180mcu_ws_ip__id.v",
+      "sha256": "f7d606d60bcf0b1adb66b7226367527c11c76ac7911d83385e9241308e4aeacf",
+      "size": 37
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/console/ip/gf180mcu_ws_ip__logo/lef/gf180mcu_ws_ip__logo.lef",
+      "sha256": "1e6f99b7574c9918a3bbba64fecf0c442b3c174f453ebdba135ccc0dadd26279",
+      "size": 316
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/console/ip/gf180mcu_ws_ip__logo/lib/gf180mcu_ws_ip__logo.lib",
+      "sha256": "f7fe5d2d5d872f0f9e686880e9e8ef1009b96cf7fb5b480233213fcf8a50f524",
+      "size": 368
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/console/ip/gf180mcu_ws_ip__logo/vh/gf180mcu_ws_ip__logo.v",
+      "sha256": "c85e7796cb959c44470039c3adf96c7b093cbad1455977db8701909e944dedf6",
+      "size": 39
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/console/librelane/chip_top.sdc",
+      "sha256": "5c18cf8e24f3ff931b4c417260c44573910ab532dce497565759f3d093e2c7c4",
+      "size": 10896
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/console/librelane/config.yaml",
+      "sha256": "03284418ae077df62f57c53fdd87a58cb1a6b3b14d0a159bb6819f02af31c9b4",
+      "size": 22753
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/console/librelane/pdn_cfg.tcl",
+      "sha256": "7321b57d1f9c16bd0239d0103636790efb44abf565aab33290c5f97f5947cd07",
+      "size": 8419
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/geometry/fixed.def",
+      "sha256": "8ebda30b9aeb62d12281280d9ef56517fed5f934c12c6970b12a686e7776b826",
+      "size": 323596
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped/chip_top.v",
+      "sha256": "d12027600757979b138106e57ae36bbf982ae79f7d55899bc3a13293aa13e7ba",
+      "size": 10612579
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_io__bi_t.lef",
+      "sha256": "d9072587bcc81e6b4bbf3b62fccf641c6bf09766be1ab13f00dc0399d650e672",
+      "size": 21211
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_io__cor.lef",
+      "sha256": "45140a991b24ba314e3fa8aab72f565ed03b611c9826c394a09eac8958775454",
+      "size": 36496
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_io__ff_n40C_5v50.lib",
+      "sha256": "0483a56afe172e4cec7c0c0be7c051d686459eaf386643f15c2dc9f0d8dec3c5",
+      "size": 207181
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_io__fill1.lef",
+      "sha256": "3a2c29601ef3b9a33b3d4c453431211345b772f056e57d78621cce032fdb9755",
+      "size": 6982
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_io__fill10.lef",
+      "sha256": "8d4e507d22b296abd9751758182621f0c40d34db26eb0e050f5bd32d39d42aeb",
+      "size": 17917
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_io__fill5.lef",
+      "sha256": "3efa87eea1fcd70c00c97261eac4786b59d4e943829cb4dc5464ed967b3a6e8e",
+      "size": 17833
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_io__fillnc.lef",
+      "sha256": "721aad522f31c2ba7ad7c1898d6614ad2c42b14d85b8ab19a01666dfb433d2cc",
+      "size": 6985
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_io__in_s.lef",
+      "sha256": "7b367a911bd837db029b298de82aede87a646e243bbeddf0116b643487b6db2e",
+      "size": 19352
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_io__ss_125C_4v50.lib",
+      "sha256": "177adefe97afad12e48a0293ede7d1211a54569647caa67165e95e018c8d5e80",
+      "size": 206699
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_ip_sram__sram256x8m8wm1.lef",
+      "sha256": "9e0bd9c73f8cc42cda72e219aff0681710c0b196e96adada0fda39e85bb8897e",
+      "size": 26189
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_ip_sram__sram256x8m8wm1__ff_n40C_5v50.lib",
+      "sha256": "1a8be0f66a547b660b0869b57c34ba45190d58f296a40b30491dbdc446e34b90",
+      "size": 36063
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_ip_sram__sram256x8m8wm1__ss_125C_4v50.lib",
+      "sha256": "6527daaa029fd39b31569c9c14d81cfd6a44bb4e3f6aea9be6942531cff79a48",
+      "size": 35399
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_ip_sram__sram256x8m8wm1__tt_025C_5v00.lib",
+      "sha256": "653e4a9d30183ffda2b76750e2ddf3b90d5613546952f0876bf44ff787f04622",
+      "size": 35697
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_ip_sram__sram512x8m8wm1.lef",
+      "sha256": "f30453be8a3919de697ad6f9828cc0e31602ed5ad7cc462dd85b7d54e47872af",
+      "size": 32075
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_ip_sram__sram512x8m8wm1__ff_n40C_5v50.lib",
+      "sha256": "56abe1919d371d2943aff6970d91b9ea6fed16786edb98d2918c2f66f14b896e",
+      "size": 36019
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_ip_sram__sram512x8m8wm1__ss_125C_4v50.lib",
+      "sha256": "bf411ffa77f14d92e0c1e9023521d3b30551547ddc8e09b9a8458dcc17f19e36",
+      "size": 35362
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_ip_sram__sram512x8m8wm1__tt_025C_5v00.lib",
+      "sha256": "37176ba5b13be51f6197d1da2cd34f6c2710fd10d53f24e9bda67fec7d333446",
+      "size": 35624
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_sc_mcu9t5v0.lef",
+      "sha256": "38afbef95529165e1d8999d5b5613c4aec9869df8c1ce6b5555e74586ba4c826",
+      "size": 656542
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_sc_mcu9t5v0.v",
+      "sha256": "7dc2d6578c3580b0716c6a883a1b33c6cc7172f29c74ac1b148b0b20f981fe16",
+      "size": 975396
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_sc_mcu9t5v0__ff_n40C_5v50.lib",
+      "sha256": "32c0df6b4f10c109739249484ca904f52360aec10f6fda03f888578366b11011",
+      "size": 20298114
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_sc_mcu9t5v0__ss_125C_4v50.lib",
+      "sha256": "1395e579721dc58db5c5437b2d7cc1449be4aac195e4dcc5e8971041a612812b",
+      "size": 19956970
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_fd_sc_mcu9t5v0__tt_025C_5v00.lib",
+      "sha256": "36ef3fc0d9c41cd1e070c2842d7c0089023f23a5d1e746d47a43799eee11f2ab",
+      "size": 20028631
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_ws_io__dvdd.lef",
+      "sha256": "2b1b8deafd6a050ab22575a9e99a1ab62aa9ab9711575746856a382a613973d7",
+      "size": 19544
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_ws_io__dvss.lef",
+      "sha256": "4f1c2a23011aa7b3ef6a3461d72e7409c357a9f96f04a7d17ec964e7cbff125a",
+      "size": 19230
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_ws_io__ff_n40C_5v50.lib",
+      "sha256": "9fc9534d8f339212f7aea07f073d574d123c750bf3ec75aa17c94c122b2230e9",
+      "size": 4354
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_ws_io__ss_125C_4v50.lib",
+      "sha256": "66fa0dc4d49543c04320678c458814470c5af6ee5a81ee8068615e7cf97515be",
+      "size": 4354
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/pdk/gf180mcu_ws_io__tt_025C_5v00.lib",
+      "sha256": "67b3875f54443702e91588fe02812955cb9b94ceda40a702248f7d10855ba69d",
+      "size": 4344
+    }
+  ],
+  "schema_version": 1
+}

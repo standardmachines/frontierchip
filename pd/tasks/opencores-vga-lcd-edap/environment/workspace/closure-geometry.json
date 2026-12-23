@@ -1,0 +1,29 @@
+{
+  "die_dbu": [
+    0,
+    0,
+    2539280,
+    2539280
+  ],
+  "geometry_def": "dataset/data/vga_lcd/def/macro_placed.def",
+  "grid": "manufacturing_and_placement_site",
+  "hard_macros": "movable_and_reorientable_immutable_masters",
+  "keepouts": "tunable",
+  "outline": "independently_resizable_width_and_height",
+  "pdn_policy": {
+    "dc_connectivity": "check_power_grid",
+    "followpins": "continuous_m1_on_occupied_rows",
+    "ir_drop_signoff": "analyze_power_grid",
+    "macro_pg_connection": "upper_metal_grid",
+    "max_ir_drop_vdd_pct": 5,
+    "min_upper_metal_strap_layers": 2,
+    "strap_orientation": "orthogonal_pdk_pdn_layers",
+    "zero_drc": true
+  },
+  "pins": "preserve_edge_and_order",
+  "rows_and_power_grid": "tunable_legal_rows_and_pdn",
+  "seed": "dataset/data/vga_lcd/def/macro_placed.def",
+  "source_port_id": "sha256:3ce5317625ad7a11e212e2f319e91425c4280a8e5d183bd031ccdef28982f8a4",
+  "units_per_micron": 2000,
+  "work_unit": "one checked display frame"
+}

@@ -1,0 +1,43 @@
+{
+  "design_id": "floo-axi-mesh",
+  "inputs": {
+    "floorplan": [
+      "geometry/fixed.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped/mesh.v"
+    ],
+    "route_constraints": [
+      "closure-clocks/nominal.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "technology": [
+      "technology/cells.lib",
+      "technology/cells.lef",
+      "technology/tech.lef",
+      "technology/rcx_patterns.rules",
+      "technology/setRC.tcl",
+      "technology/make_tracks.tcl",
+      "technology/pdn.tcl"
+    ],
+    "timing_constraints": [
+      "closure-clocks/nominal.sdc"
+    ]
+  },
+  "objective": "edap",
+  "operating_point": {
+    "nominal_period_fs": 2000000
+  },
+  "platform": "nangate45",
+  "primary_clock": "clk_i",
+  "schema_version": 2,
+  "top": "floo_axi_mesh_noc"
+}

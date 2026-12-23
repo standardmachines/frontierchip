@@ -1,0 +1,65 @@
+[
+  {
+    "repository": "openhwgroup/cva6",
+    "revision": "3a389af15180ab17229a6e742f7c0bf109dd6f92",
+    "path": "LICENSE",
+    "git_blob": "3a2b87e2d69e600999f1f648f751ea185e3ee06a",
+    "local": "CVA6-Solderpad.txt"
+  },
+  {
+    "repository": "openhwgroup/cva6",
+    "revision": "3a389af15180ab17229a6e742f7c0bf109dd6f92",
+    "path": "LICENSE.Berkeley",
+    "git_blob": "946eca94ff71f68e080c18ae081c6f172d605fcc",
+    "local": "CVA6-Berkeley.txt"
+  },
+  {
+    "repository": "openhwgroup/cva6",
+    "revision": "3a389af15180ab17229a6e742f7c0bf109dd6f92",
+    "path": "LICENSE.SiFive",
+    "git_blob": "7e709337548a437d5ac680af73c15c1a38a28d0e",
+    "local": "CVA6-SiFive.txt"
+  },
+  {
+    "repository": "openhwgroup/cva6",
+    "revision": "3a389af15180ab17229a6e742f7c0bf109dd6f92",
+    "path": "vendor/pulp-platform/axi/LICENSE",
+    "git_blob": "18e4f67692a9203423564bcd81b8c6c85140e747",
+    "local": "CVA6-PULP-vendor.txt"
+  },
+  {
+    "repository": "pulp-platform/cvfpu",
+    "revision": "3116391bf66660f806b45e212b9949c528b4e270",
+    "path": "LICENSE",
+    "git_blob": "5ca76ba6b9baa026af71ce88cb11215c8575bb8c",
+    "local": "CVFPU.txt"
+  },
+  {
+    "repository": "openhwgroup/cv-hpdcache",
+    "revision": "04de80896981527c34fbbd35d7b1ef787a082d7c",
+    "path": "LICENSE",
+    "git_blob": "86350fb901b4f2f2029f3ab83f11bed8d1ec53f3",
+    "local": "HPDcache.txt"
+  },
+  {
+    "repository": "pulp-platform/fpu_div_sqrt_mvp",
+    "revision": "86e1f558b3c95e91577c41b2fc452c86b04e85ac",
+    "path": "LICENSE",
+    "git_blob": "18e4f67692a9203423564bcd81b8c6c85140e747",
+    "local": "PULP-div-sqrt.txt"
+  },
+  {
+    "repository": "chipsalliance/caliptra-rtl",
+    "revision": "49370266d12cb0c4a8f71b3a0ff7e54ba7d4866e",
+    "path": "LICENSE",
+    "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "local": "Apache-2.0.txt"
+  },
+  {
+    "repository": "spdx/license-list-data",
+    "revision": "8a04f0303d95c4f932210b118588c662665bd383",
+    "path": "text/SHL-2.0.txt",
+    "git_blob": "9218b47a72294e52e296dca3858cfdd2afee9bae",
+    "local": "SHL-2.0.txt"
+  }
+]

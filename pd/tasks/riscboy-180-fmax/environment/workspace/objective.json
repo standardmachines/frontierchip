@@ -1,0 +1,93 @@
+{
+  "design_id": "riscboy-180",
+  "inputs": {
+    "floorplan": [
+      "geometry/fixed.def"
+    ],
+    "floorplan_inputs": [
+      "console/librelane/config.yaml",
+      "console/librelane/pdn_cfg.tcl",
+      "geometry/fixed-boundary.json"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped/chip_top.v"
+    ],
+    "physical_only_liberty": [
+      "console/ip/gf180mcu_name_plate/lib/gf180mcu_name_plate.lib",
+      "console/ip/gf180mcu_ws_ip__id/lib/gf180mcu_ws_ip__id.lib",
+      "console/ip/gf180mcu_ws_ip__logo/lib/gf180mcu_ws_ip__logo.lib"
+    ],
+    "route_constraints": [
+      "closure-clocks/nominal.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh",
+      "routes/pdn.tcl"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "technology": [
+      "console/ip/gf180mcu_name_plate/lef/gf180mcu_name_plate.lef",
+      "console/ip/gf180mcu_name_plate/lib/gf180mcu_name_plate.lib",
+      "console/ip/gf180mcu_name_plate/vh/gf180mcu_name_plate.v",
+      "console/ip/gf180mcu_ws_ip__id/lef/gf180mcu_ws_ip__id.lef",
+      "console/ip/gf180mcu_ws_ip__id/lib/gf180mcu_ws_ip__id.lib",
+      "console/ip/gf180mcu_ws_ip__id/vh/gf180mcu_ws_ip__id.v",
+      "console/ip/gf180mcu_ws_ip__logo/lef/gf180mcu_ws_ip__logo.lef",
+      "console/ip/gf180mcu_ws_ip__logo/lib/gf180mcu_ws_ip__logo.lib",
+      "console/ip/gf180mcu_ws_ip__logo/vh/gf180mcu_ws_ip__logo.v",
+      "pdk/gf180mcu_fd_io.v",
+      "pdk/gf180mcu_fd_io__bi_t.lef",
+      "pdk/gf180mcu_fd_io__cor.lef",
+      "pdk/gf180mcu_fd_io__ff_n40C_5v50.lib",
+      "pdk/gf180mcu_fd_io__fill1.lef",
+      "pdk/gf180mcu_fd_io__fill10.lef",
+      "pdk/gf180mcu_fd_io__fill5.lef",
+      "pdk/gf180mcu_fd_io__fillnc.lef",
+      "pdk/gf180mcu_fd_io__in_s.lef",
+      "pdk/gf180mcu_fd_io__ss_125C_4v50.lib",
+      "pdk/gf180mcu_fd_io__tt_025C_5v00.lib",
+      "pdk/gf180mcu_fd_ip_sram__sram256x8m8wm1.lef",
+      "pdk/gf180mcu_fd_ip_sram__sram256x8m8wm1__ff_n40C_5v50.lib",
+      "pdk/gf180mcu_fd_ip_sram__sram256x8m8wm1__ss_125C_4v50.lib",
+      "pdk/gf180mcu_fd_ip_sram__sram256x8m8wm1__tt_025C_5v00.lib",
+      "pdk/gf180mcu_fd_ip_sram__sram512x8m8wm1.lef",
+      "pdk/gf180mcu_fd_ip_sram__sram512x8m8wm1__ff_n40C_5v50.lib",
+      "pdk/gf180mcu_fd_ip_sram__sram512x8m8wm1__ss_125C_4v50.lib",
+      "pdk/gf180mcu_fd_ip_sram__sram512x8m8wm1__tt_025C_5v00.lib",
+      "pdk/gf180mcu_fd_sc_mcu9t5v0.lef",
+      "pdk/gf180mcu_fd_sc_mcu9t5v0.v",
+      "pdk/gf180mcu_fd_sc_mcu9t5v0__ff_n40C_5v50.lib",
+      "pdk/gf180mcu_fd_sc_mcu9t5v0__nom.tlef",
+      "pdk/gf180mcu_fd_sc_mcu9t5v0__ss_125C_4v50.lib",
+      "pdk/gf180mcu_fd_sc_mcu9t5v0__tt_025C_5v00.lib",
+      "pdk/gf180mcu_ws_io.v",
+      "pdk/gf180mcu_ws_io__dvdd.lef",
+      "pdk/gf180mcu_ws_io__dvss.lef",
+      "pdk/gf180mcu_ws_io__ff_n40C_5v50.lib",
+      "pdk/gf180mcu_ws_io__ss_125C_4v50.lib",
+      "pdk/gf180mcu_ws_io__tt_025C_5v00.lib",
+      "pdk/io-config.tcl",
+      "pdk/primitives.v",
+      "pdk/rules.openrcx.gf180mcuD.max",
+      "pdk/rules.openrcx.gf180mcuD.min",
+      "pdk/rules.openrcx.gf180mcuD.nom",
+      "pdk/tracks.info"
+    ],
+    "timing_constraints": [
+      "closure-clocks/nominal.sdc"
+    ]
+  },
+  "objective": "fmax",
+  "operating_point": {
+    "nominal_period_fs": 41667000
+  },
+  "platform": "gf180mcuD",
+  "primary_clock": "clk_sys",
+  "schema_version": 2,
+  "top": "chip_top"
+}

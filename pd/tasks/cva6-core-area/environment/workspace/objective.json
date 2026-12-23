@@ -1,0 +1,78 @@
+{
+  "design_id": "cva6-core",
+  "inputs": {
+    "def_exports": [
+      "floorplans/def-exports.json"
+    ],
+    "example_routes": [
+      "example-routes/asap7/README.md",
+      "example-routes/asap7/asap7_geometry.py",
+      "example-routes/asap7/asap7_inputs.py",
+      "example-routes/asap7/asap7_macros.py",
+      "example-routes/asap7/openroad.sh",
+      "example-routes/asap7/route.py",
+      "example-routes/asap7/participant_clock.py"
+    ],
+    "floorplan": [
+      "floorplans/standard.odb"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "design/mapped.v"
+    ],
+    "route_constraints": [
+      "constraints/924ps.sdc"
+    ],
+    "technology": [
+      "technology/lef/asap7_tech_1x_201209.lef",
+      "technology/lef/asap7sc7p5t_28_R_1x_220121a.lef",
+      "technology/lef/asap7sc7p5t_28_L_1x_220121a.lef",
+      "technology/lef/asap7sc7p5t_28_SL_1x_220121a.lef",
+      "technology/lef/fakeram7_64x256.lef",
+      "technology/lef/fakeram7_128x64.lef",
+      "technology/lef/fakeram7_64x28.lef",
+      "technology/lef/fakeram7_64x25.lef",
+      "technology/lib/NLDM/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib.gz",
+      "technology/lib/NLDM/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib.gz",
+      "technology/lib/NLDM/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib.gz",
+      "technology/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib.gz",
+      "technology/lib/NLDM/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib",
+      "technology/lib/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz",
+      "technology/lib/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz",
+      "technology/lib/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz",
+      "technology/lib/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz",
+      "technology/lib/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib",
+      "technology/lib/NLDM/asap7sc7p5t_AO_SLVT_TT_nldm_211120.lib.gz",
+      "technology/lib/NLDM/asap7sc7p5t_INVBUF_SLVT_TT_nldm_220122.lib.gz",
+      "technology/lib/NLDM/asap7sc7p5t_OA_SLVT_TT_nldm_211120.lib.gz",
+      "technology/lib/NLDM/asap7sc7p5t_SIMPLE_SLVT_TT_nldm_211120.lib.gz",
+      "technology/lib/NLDM/asap7sc7p5t_SEQ_SLVT_TT_nldm_220123.lib",
+      "technology/lib/NLDM/fakeram7_64x256.lib",
+      "technology/lib/NLDM/fakeram7_128x64.lib",
+      "technology/lib/NLDM/fakeram7_64x28.lib",
+      "technology/lib/NLDM/fakeram7_64x25.lib",
+      "technology/gds/asap7sc7p5t_28_R_220121a.gds",
+      "technology/gds/asap7sc7p5t_28_L_220121a.gds",
+      "technology/gds/asap7sc7p5t_28_SL_220121a.gds",
+      "technology/rcx_patterns.rules",
+      "technology/setRC.tcl",
+      "technology/KLayout/asap7.lyt",
+      "technology/drc/asap7.lydrc",
+      "technology/openRoad/make_tracks.tcl",
+      "technology/README.md"
+    ],
+    "timing_constraints": [
+      "constraints/924ps.sdc"
+    ]
+  },
+  "objective": "area",
+  "operating_point": {
+    "target_period_fs": 1500000
+  },
+  "platform": "asap7",
+  "primary_clock": "clk_i",
+  "schema_version": 2,
+  "top": "cva6"
+}

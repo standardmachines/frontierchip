@@ -1,0 +1,47 @@
+{
+  "design_id": "coralnpu-scalar",
+  "inputs": {
+    "floorplan": [
+      "floorplans/initial.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped.v"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "technology": [
+      "memories/Sram_2048x128.lef",
+      "memories/Sram_2048x128.lib",
+      "memories/Sram_512x128.lef",
+      "memories/Sram_512x128.lib",
+      "pdn.tcl",
+      "technology/AO.lib",
+      "technology/INVBUF.lib",
+      "technology/OA.lib",
+      "technology/SEQ.lib",
+      "technology/SIMPLE.lib",
+      "technology/cells.lef",
+      "technology/rcx_patterns.rules",
+      "technology/setRC.tcl",
+      "technology/tech.lef"
+    ],
+    "timing_constraints": [
+      "constraints.sdc"
+    ]
+  },
+  "objective": "area",
+  "operating_point": {
+    "target_period_fs": 6000000
+  },
+  "platform": "asap7",
+  "primary_clock": "io_aclk",
+  "schema_version": 2,
+  "top": "CoreMiniAxi"
+}

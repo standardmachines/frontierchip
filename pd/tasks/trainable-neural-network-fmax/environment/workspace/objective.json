@@ -1,0 +1,45 @@
+{
+  "design_id": "trainable-neural-network",
+  "inputs": {
+    "floorplan": [
+      "geometry/fixed.def"
+    ],
+    "geometry_policy": [
+      "closure-geometry.json"
+    ],
+    "mapped_netlist": [
+      "mapped/netlist.v"
+    ],
+    "route_constraints": [
+      "closure-clocks/nominal.sdc"
+    ],
+    "routing_recipes": [
+      "routes/openroad.sh"
+    ],
+    "seed_database": [
+      "collection-seed/seed.odb"
+    ],
+    "technology": [
+      "technology/fastroute.tcl",
+      "technology/make_tracks.tcl",
+      "technology/pdn.tcl",
+      "technology/rcx_patterns.rules",
+      "technology/setRC.tcl",
+      "technology/sky130_fd_sc_hd.tlef",
+      "technology/sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "technology/sky130_fd_sc_hd_merged.lef",
+      "technology/tapcell.tcl"
+    ],
+    "timing_constraints": [
+      "closure-clocks/nominal.sdc"
+    ]
+  },
+  "objective": "fmax",
+  "operating_point": {
+    "nominal_period_fs": 200000000
+  },
+  "platform": "sky130hd",
+  "primary_clock": "wb_clk_i",
+  "schema_version": 2,
+  "top": "trainable_nn"
+}

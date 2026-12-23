@@ -1,0 +1,53 @@
+{
+  "services": {
+    "main": {
+      "build": {
+        "additional_contexts": {
+          "task-files-ed742e576716ae53": "."
+        },
+        "args": {
+          "FC_FILES_SHA256": "ed742e576716ae53551d5895ca68b0cea2a670f177a1d53c17dc07588fc089d1"
+        },
+        "context": ".",
+        "dockerfile": "Dockerfile"
+      },
+      "cap_add": [
+        "DAC_READ_SEARCH",
+        "KILL",
+        "SETGID",
+        "SETUID"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "pids_limit": 4096,
+      "post_start": [
+        {
+          "command": [
+            "/bin/sh",
+            "-c",
+            "/usr/local/bin/submit --serve </dev/null >/dev/null 2>&1 &"
+          ],
+          "user": "routed-custodian"
+        }
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "user": "0:0",
+      "volumes": [
+        "harbor-handoff:/var/lib/handoff"
+      ]
+    }
+  },
+  "volumes": {
+    "harbor-handoff": {
+      "driver": "local",
+      "driver_opts": {
+        "device": "tmpfs",
+        "o": "size=541065216,nr_inodes=64,uid=0,gid=0,mode=0700,noexec,nosuid,nodev",
+        "type": "tmpfs"
+      }
+    }
+  }
+}

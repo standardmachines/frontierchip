@@ -1,0 +1,126 @@
+{
+  "base_url": "https://huggingface.co/datasets/standardmachines/frontierchip/resolve/b328dfa107f61a0ba311c3a49ee69daf39b3456c/pd/blobs/sha256",
+  "files": [
+    {
+      "mode": "0644",
+      "path": "environment/workspace/cells.lef",
+      "sha256": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+      "size": 255903
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/cells.lib",
+      "sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "size": 6692032
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/mapped.v",
+      "sha256": "134c2f016366de3f35b5d6ae47a1f1141ea169454e933d702a0413fefca988d2",
+      "size": 109917844
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/permutation.lef",
+      "sha256": "45deb6479b953073225c88018f164f51f2775d39275246eee5b25241fb797dfa",
+      "size": 35140
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/permutation.lib",
+      "sha256": "d131db4a5eea3f8d945783e0da8de2edd74d089c7611baa651e9480abc88d5c4",
+      "size": 8335
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rcx_patterns.rules",
+      "sha256": "2f65fafbe2c704b378563c53a680b93cef080c2799997019d43df7d1e5a563e9",
+      "size": 134186
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/bimpy.v",
+      "sha256": "56013ef2dd9f4436c9772baeaa4bae016f1b4e89c6e1e39a867e1d0eaf805345",
+      "size": 4058
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/bitreverse.v",
+      "sha256": "d16c6c87a8b81a9aedc15eaa4370a20ac88cbe729ae62702cb56ce1538722846",
+      "size": 5677
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/butterfly.v",
+      "sha256": "09db42c62207bf6c308ba4d0d1a7c779247bb5cda574d83f70dea46e1d720b73",
+      "size": 35372
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/convround.v",
+      "sha256": "60e1707042e348685c2377ce8ac3348694c45491bcd931dbcec07f89c55ecd24",
+      "size": 4933
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/fftmain.v",
+      "sha256": "2f79855888d828088212421add627cf2d5ebffe0866dd1990ec4cff7fb72f429",
+      "size": 8542
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/fftstage.v",
+      "sha256": "3b3a814de947cbeb78721d8730a4fd51e611378aff04a07a8be9358829360df4",
+      "size": 15420
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/hwbfly.v",
+      "sha256": "539190fd9dc8122b96e909d13a00ba555f658e845d9cc211a7a4d9060e4a7ff9",
+      "size": 21807
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/laststage.v",
+      "sha256": "025961a7aa857fd653fc4747a6a7d9e11c60f1d959644255b647670bf3db2ed8",
+      "size": 6069
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/longbimpy.v",
+      "sha256": "1e0206db6d2fb83f8aad4399aad2cc240f17e386557a93aa0f0b93767aa90d11",
+      "size": 13788
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/permutation_ram.v",
+      "sha256": "954faa2a98d343a0e8f3f428c1bd56b9a8725e37cf2b0ce68b2ff55a9e310da1",
+      "size": 1530
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/rtl/qtrstage.v",
+      "sha256": "5d81c6458e79696907f1cf6f845e882545876ea5c3cf02210d72764b8296334b",
+      "size": 9922
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/seed.def",
+      "sha256": "823227fb75a5b173b1423e4ec67df60284b843c7080806567ea6cf4b2545cb2f",
+      "size": 108470496
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/seed.odb",
+      "sha256": "95af4865f41c95803139f2593a009b253bac62aea28bd49c41d1a5f8c1e06377",
+      "size": 394545538
+    },
+    {
+      "mode": "0644",
+      "path": "environment/workspace/tech.lef",
+      "sha256": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+      "size": 19485
+    }
+  ],
+  "schema_version": 1
+}

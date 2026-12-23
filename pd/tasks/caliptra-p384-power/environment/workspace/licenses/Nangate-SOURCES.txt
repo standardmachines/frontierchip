@@ -1,0 +1,24 @@
+Nangate Open Cell Library, 45 nm, PDKv1.3_v2010_12.Apache.CCL
+
+Silvaco's reissue supplies Nangate-LICENSE and Nangate-NOTICE. The NOTICE
+attributes the library to Silvaco and identifies Apache License 2.0 for
+contributed source code or software and Creative Commons Attribution 4.0
+International for contributed documentation. The original copyright and
+license markings remain in the distributed technology and cell views.
+https://foss-eda-tools.googlesource.com/third_party/freepdk45/+/954b16e2fcd52994e9d3c8b5af35b5f91d261889
+
+The following three views are taken from OpenROAD-flow-scripts commit
+bc334a4aa4093a61080a56f4eb50087bd185dd23, under flow/platforms/nangate45/.
+https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/bc334a4aa4093a61080a56f4eb50087bd185dd23/flow/platforms/nangate45
+
+SHA-256                                                           Distribution path
+8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1  lib/NangateOpenCellLibrary_typical.lib
+834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2  lef/NangateOpenCellLibrary.tech.lef
+a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef  lef/NangateOpenCellLibrary.macro.mod.lef
+
+The timing library includes the TAPCELL_X1 addition to the reissued NLDM.
+Nangate-ORFS-README reproduces the platform maintainer's account of its GDS
+abstract regeneration, AOI21_X1 contact enclosure correction and flow files.
+OpenROAD-flow-scripts-LICENSE reproduces that project's LICENSE_BUILD_RUN_SCRIPTS
+for its build and run scripts. Additional RTL, SRAM views and models carry their
+own source and license information.

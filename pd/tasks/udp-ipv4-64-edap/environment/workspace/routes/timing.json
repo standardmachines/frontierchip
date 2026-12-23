@@ -1,0 +1,10 @@
+{
+  "libraries": [
+    "cells.lib"
+  ],
+  "netlists": [
+    "mapped.v"
+  ],
+  "sdc_env": {},
+  "top": "udp_complete_64"
+}

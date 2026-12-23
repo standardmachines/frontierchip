@@ -1,0 +1,454 @@
+schema_version = "1.0"
+
+[dataset]
+name = "standardmachines/frontierchip-pd"
+version = "1.2.0"
+description = "FrontierChip evaluates agents on end-to-end physical design."
+authors = [{ name = "Standard Machines" }]
+keywords = ["hardware", "physical-design", "eda", "openroad", "frontierchip"]
+
+[[tasks]]
+name = "standardmachines/caliptra-p384-area"
+digest = "sha256:2531bee701c890558a6cb6c403b515926a481cbcbb7984fe73ea96f98eb6deaf"
+
+[[tasks]]
+name = "standardmachines/caliptra-p384-edap"
+digest = "sha256:4636f1266b487f50be0d19d0bdbe3c19102e0ec3b974657bb00e3b60bfe5037d"
+
+[[tasks]]
+name = "standardmachines/caliptra-p384-fmax"
+digest = "sha256:f9c538a9e9f848491e9f87f6451d46968ac9953ff416fdab17ccaa887daeb0f6"
+
+[[tasks]]
+name = "standardmachines/caliptra-p384-power"
+digest = "sha256:2b5bda0f1587924222d480167a9738c54689294fe40fc334809f5faa5ac91f8b"
+
+[[tasks]]
+name = "standardmachines/coralnpu-scalar-area"
+digest = "sha256:295172fb15425a3b2a58fbd1931fd84e4aec8f7a97cec5f3a6b1469a4f2559f2"
+
+[[tasks]]
+name = "standardmachines/coralnpu-scalar-edap"
+digest = "sha256:8ded5ae4a06ac4feda8ed4fe454bd237d76a00f97cc526e135e675df5f6e45dc"
+
+[[tasks]]
+name = "standardmachines/coralnpu-scalar-fmax"
+digest = "sha256:7f5ea17be8a334a91022b34a3cc791401af0d14b3f9d4ca8d346509dbd8d4791"
+
+[[tasks]]
+name = "standardmachines/coralnpu-scalar-power"
+digest = "sha256:9f8dea7bf1522f6e1dc695db594dae7e014aef981922b513e93b9ac7b53bfbc4"
+
+[[tasks]]
+name = "standardmachines/core-v-hpdcache-area"
+digest = "sha256:c5482be5f1fe46b18151dfc70ad8510e7a45769fd360f4f315ab0721d2949024"
+
+[[tasks]]
+name = "standardmachines/core-v-hpdcache-edap"
+digest = "sha256:6641d6bea3968a4f230f6981fddc9f13e512b4b35152354d96a30dff6f32db3c"
+
+[[tasks]]
+name = "standardmachines/core-v-hpdcache-fmax"
+digest = "sha256:2368ee3019b09dfc675f589cfd5c4842c6eb393d42ad1ae5bf20f2d0ff166a4f"
+
+[[tasks]]
+name = "standardmachines/core-v-hpdcache-power"
+digest = "sha256:72b79ec600508fae918352588fe84b9e76cabb44653b4c1235709238d42f7c02"
+
+[[tasks]]
+name = "standardmachines/cva6-core-area"
+digest = "sha256:c3e7bfbbb26fbd3cf66a7dd44497c22f72c41931566359a6696a62a638672937"
+
+[[tasks]]
+name = "standardmachines/cva6-core-edap"
+digest = "sha256:98c937269be6f17e0828f9a40e729ed6db2e8139c6761e4313384efe0d4e32af"
+
+[[tasks]]
+name = "standardmachines/cva6-core-fmax"
+digest = "sha256:21038fbc4eb895faad3a1be01d7d760c7ecfc8299888e088a29403766438bfba"
+
+[[tasks]]
+name = "standardmachines/cva6-core-power"
+digest = "sha256:2ade3164ffee8052645c6f1e985ab11d1bbf1a6a604c3a978ab3d08e04a41b60"
+
+[[tasks]]
+name = "standardmachines/floo-axi-mesh-area"
+digest = "sha256:f73469eafbc04488f3865942ae6008b38a194856cdc3fe1512fb043fe348f882"
+
+[[tasks]]
+name = "standardmachines/floo-axi-mesh-edap"
+digest = "sha256:053def7a9ce6e799bd35d47856c760c44b33c121cdb4bd1271369c29568fc9d8"
+
+[[tasks]]
+name = "standardmachines/floo-axi-mesh-fmax"
+digest = "sha256:b75744fd4bb5d9ffdddf8e0cd1586143e2e98358c76e42ba47830a50b5ed484c"
+
+[[tasks]]
+name = "standardmachines/floo-axi-mesh-power"
+digest = "sha256:9d62b5a8862ae3e0b631acfa55dbfcb344fde571f2fdfd4187319d33c1317d6c"
+
+[[tasks]]
+name = "standardmachines/mempool-tile-area"
+digest = "sha256:e191ffb007f4ab8a386ef60704180689476a34dc63044d9dace2d366bad0776d"
+
+[[tasks]]
+name = "standardmachines/mempool-tile-edap"
+digest = "sha256:05e4ca31095669d33963deaf5fd5430a0e734e524363d5fed4ef1c2dfe966b81"
+
+[[tasks]]
+name = "standardmachines/mempool-tile-fmax"
+digest = "sha256:03e38f3060d82a8e01be30b86b18f18b5a40b4aa0d65fb0609ea6e86eb1d037b"
+
+[[tasks]]
+name = "standardmachines/mempool-tile-power"
+digest = "sha256:846f986b26ce5ad9cb92babbe09e257b66e800c0ff7d6e423a57e541a769eca8"
+
+[[tasks]]
+name = "standardmachines/microwatt-fp64-area"
+digest = "sha256:53a5a092e4788a2f708a9e2a0e093de3bc212dd8fe153994b3a1f768b6310c30"
+
+[[tasks]]
+name = "standardmachines/microwatt-fp64-edap"
+digest = "sha256:5769c670b71437dcfb9ef8be4a377b1fb5643254e3fb1606de39dfdf2f3e79bd"
+
+[[tasks]]
+name = "standardmachines/microwatt-fp64-fmax"
+digest = "sha256:598ae7cc9e7ab2f364252c72eb8f38eee5776674716f81989c3034877727db95"
+
+[[tasks]]
+name = "standardmachines/microwatt-fp64-power"
+digest = "sha256:85cc015efa046ac8099ed29680ae3a0bc3aeb2c2c5b373b82e6b71bd387a6def"
+
+[[tasks]]
+name = "standardmachines/nvdla-small-area"
+digest = "sha256:8fef8986551a5c9fb12d1ffd53682d2b8b580cefca6c8e8fa0c306b60e8a9f7c"
+
+[[tasks]]
+name = "standardmachines/nvdla-small-edap"
+digest = "sha256:a83e5aadfa3463eac999d3a9ef5e89b99a7114f2443b04add1830b2686aa010f"
+
+[[tasks]]
+name = "standardmachines/nvdla-small-fmax"
+digest = "sha256:bebdc18e84f8a76f75a06e8b56e68be2d95ec0db331793355419a13a7af727fb"
+
+[[tasks]]
+name = "standardmachines/nvdla-small-power"
+digest = "sha256:671a9b1838acfd75197d2649ee848c016426db17a01952dea37daa82478a93bc"
+
+[[tasks]]
+name = "standardmachines/opencores-ethmac-area"
+digest = "sha256:b058065cc41b253e27ce8c1e9798fef1a015897fd19dfc22e972ce87d15b300e"
+
+[[tasks]]
+name = "standardmachines/opencores-ethmac-edap"
+digest = "sha256:d2b0f15e859ff4f0f7f5b047828fcd436d3600facc3fd5a8709f61e94fb430ed"
+
+[[tasks]]
+name = "standardmachines/opencores-ethmac-fmax"
+digest = "sha256:e58534e478255b282de15825e78995add03f30b26f23fc78e426c24a47835018"
+
+[[tasks]]
+name = "standardmachines/opencores-ethmac-power"
+digest = "sha256:78042a4f4fc9707c896794068059cda13a4248e09e05a48cf0aa3aa3b5e27c6a"
+
+[[tasks]]
+name = "standardmachines/opencores-jpeg-encoder-area"
+digest = "sha256:41d3fee4b6fdf295aa9ce8eb2319503706e63ee0d3665a52dd81216f749a9858"
+
+[[tasks]]
+name = "standardmachines/opencores-jpeg-encoder-edap"
+digest = "sha256:8d78e76b0061968b67d861d38007d3ff02497c7b511b6e9ba4a23257cf3c4c0f"
+
+[[tasks]]
+name = "standardmachines/opencores-jpeg-encoder-fmax"
+digest = "sha256:2e6587a5b1bc120eb694940a7a10aa38a2f025d604ea0b0b6296b29c17b5faa4"
+
+[[tasks]]
+name = "standardmachines/opencores-jpeg-encoder-power"
+digest = "sha256:7cd176cd958610ea1286e18eaa060d59cca35d19a09a30ea7a95996b7cbc98d7"
+
+[[tasks]]
+name = "standardmachines/opencores-vga-lcd-area"
+digest = "sha256:cf9420f98caec33d5a8ff24ad562f987fcce23fde97adec65159c2adb2166100"
+
+[[tasks]]
+name = "standardmachines/opencores-vga-lcd-edap"
+digest = "sha256:ad09bcb054ccfad114b4ce860f1645d8658abd7a02073c3abab9add293e83256"
+
+[[tasks]]
+name = "standardmachines/opencores-vga-lcd-fmax"
+digest = "sha256:d431e5a6735f45f30145d2746105902564dcdb01766ee87f7fb0911921d3f601"
+
+[[tasks]]
+name = "standardmachines/opencores-vga-lcd-power"
+digest = "sha256:3f653ed2f51822b2df9df7d2ca30e62ee8fdc257c85247c78c970f3a99f412dc"
+
+[[tasks]]
+name = "standardmachines/opentitan-otbn-area"
+digest = "sha256:7c1bc717834f8d6728c65b13504a43286a1000fdfc517a17a17480ca7a9ab02a"
+
+[[tasks]]
+name = "standardmachines/opentitan-otbn-edap"
+digest = "sha256:a6c2153e64b24e904b4af589760ed07d5fafe7dfada5467bd6cb5c4e527cdf30"
+
+[[tasks]]
+name = "standardmachines/opentitan-otbn-fmax"
+digest = "sha256:f1e28c44b206219c6daeeadcab1542fd03ccae7c5054837b4216efa47feea5ee"
+
+[[tasks]]
+name = "standardmachines/opentitan-otbn-power"
+digest = "sha256:4d1e8f18a7ebf8971d67c5f49606bf728c43854b2a55009e11a98d6ee772db5e"
+
+[[tasks]]
+name = "standardmachines/pulp-axi-crossbar-area"
+digest = "sha256:308cd419298e3ebbef094c50beb6916d8628d8bcd3fa76a64253ab0d889c94eb"
+
+[[tasks]]
+name = "standardmachines/pulp-axi-crossbar-edap"
+digest = "sha256:6c33fc05a283a39ac173de37d8e3169c6eb546fc213e0c235a3c5b61384c76e5"
+
+[[tasks]]
+name = "standardmachines/pulp-axi-crossbar-fmax"
+digest = "sha256:41b01054e2f91e7de9d8870ac67a92d3848ac77952333aee635bb0ee5c767740"
+
+[[tasks]]
+name = "standardmachines/pulp-axi-crossbar-power"
+digest = "sha256:4546e55486783b9f8c94100c958a2cbf1c8364d88e1ff4a00ca79a0fd544649c"
+
+[[tasks]]
+name = "standardmachines/quadrocket-cluster-area"
+digest = "sha256:ad898aee4c3271256d624d8826c26d1a8c378f00b6dad4b4f8ef3a367fcfd1a7"
+
+[[tasks]]
+name = "standardmachines/quadrocket-cluster-edap"
+digest = "sha256:2f4e83e2b438847be47ab0cfa1613bfd59140d86e82123253b6b76971612862e"
+
+[[tasks]]
+name = "standardmachines/quadrocket-cluster-fmax"
+digest = "sha256:3e0454ccec32ce2e5d16eed577250999026dbb0d2f6149742f1384415008f5a4"
+
+[[tasks]]
+name = "standardmachines/quadrocket-cluster-power"
+digest = "sha256:67f2cb25ad7fb75038edeec3a6beae0915d99038a82e1bb73b71b8cefe47a029"
+
+[[tasks]]
+name = "standardmachines/redmule-fp16-area"
+digest = "sha256:2faa2dc4cdab20ac93e2da442043dab0eed4a318af05ef08664f98a4a0109d0a"
+
+[[tasks]]
+name = "standardmachines/redmule-fp16-edap"
+digest = "sha256:965949d99c64e5bdcf7c6fa0a542caf47f4f2ca2bc4c175adc793908c23088bc"
+
+[[tasks]]
+name = "standardmachines/redmule-fp16-fmax"
+digest = "sha256:6391d5b303e738ddea03eeeecc967e94be1523537561f2320e0c8d6526b694a8"
+
+[[tasks]]
+name = "standardmachines/redmule-fp16-power"
+digest = "sha256:f914291fc245132cc5e2bb440a1137e862f7b3e9d2b30323cff479f7ea6a810a"
+
+[[tasks]]
+name = "standardmachines/riscboy-180-area"
+digest = "sha256:602f812b457fcaf4b8216cd10cd44cab7e6a379ba0f15b0c9be67bfc90f4f73c"
+
+[[tasks]]
+name = "standardmachines/riscboy-180-edap"
+digest = "sha256:2a694e353764a14d3ee5060e9564b720c574e1316def7cae9069bac315e5eabe"
+
+[[tasks]]
+name = "standardmachines/riscboy-180-fmax"
+digest = "sha256:77ea6e95b7c90c38f8dedf050c0e242c33fb415378bb6862b29b8ecb76147948"
+
+[[tasks]]
+name = "standardmachines/riscboy-180-power"
+digest = "sha256:c6d44781fd20436600c2c1a60345c7b307f029892ef750595fe447afdc2f603d"
+
+[[tasks]]
+name = "standardmachines/spectravel-spectrometer-area"
+digest = "sha256:91889f0e351c054154e90d72b9a170b3e6c980523cb9db8dbf694b04941cda02"
+
+[[tasks]]
+name = "standardmachines/spectravel-spectrometer-edap"
+digest = "sha256:d42b609310b05c5d44f8e218db6d8f6b042c0c1b688d602d89af93f8a2bb4a97"
+
+[[tasks]]
+name = "standardmachines/spectravel-spectrometer-fmax"
+digest = "sha256:cb73bb0e789354da51db627a121dd5dbe7310fc579c358a2630f9ff6d6d1ce85"
+
+[[tasks]]
+name = "standardmachines/spectravel-spectrometer-power"
+digest = "sha256:09a9e0d8fc494f4420fd7c2d715ba3cd4173ed29b1d6460f330f3ee6e1fa982c"
+
+[[tasks]]
+name = "standardmachines/streaming-gzip-compressor-area"
+digest = "sha256:4445cd4a67105ed826ef8bf35c2c5b016c26b5bc1a0da53c66d2d77635437030"
+
+[[tasks]]
+name = "standardmachines/streaming-gzip-compressor-edap"
+digest = "sha256:de36f470cad5d50c0b5fad11b805592ca4ccd8746a92d7124185fa7c07065541"
+
+[[tasks]]
+name = "standardmachines/streaming-gzip-compressor-fmax"
+digest = "sha256:8f5c7dbc9de6db2740448d2f02a8d0e00c4cb0092e2597fa77e2dd89be923508"
+
+[[tasks]]
+name = "standardmachines/streaming-gzip-compressor-power"
+digest = "sha256:bb81d9bc9c19963f02a53c0fdc89190cb2f77054b6319fb51e4da13d3b304069"
+
+[[tasks]]
+name = "standardmachines/swerv-eh1-area"
+digest = "sha256:593b0859f130539e6ccdb42b69a31ed121217e1065b80da612da0c6e9da03d01"
+
+[[tasks]]
+name = "standardmachines/swerv-eh1-edap"
+digest = "sha256:34c95599107b1abf62198e5dddb0befc4ff185e980b889488d30559fafe035b2"
+
+[[tasks]]
+name = "standardmachines/swerv-eh1-fmax"
+digest = "sha256:bc717c9ceb5eedf8e29cb45c44e9c1c890575337e36b4b3baa9d1781552d9f04"
+
+[[tasks]]
+name = "standardmachines/swerv-eh1-power"
+digest = "sha256:d182c31e8803bb260df72bdad5a0479a288b78ad5253ab81313e036848a33aef"
+
+[[tasks]]
+name = "standardmachines/tpu8x8-area"
+digest = "sha256:248c19b666dc8a2185b502cf0931a9d60445e0a5a5cf82106da671f4c3e19a94"
+
+[[tasks]]
+name = "standardmachines/tpu8x8-edap"
+digest = "sha256:ba35dac01ffe12cf53f2afb735df556ec06a60b84a93b0dc537775d05af8c63c"
+
+[[tasks]]
+name = "standardmachines/tpu8x8-fmax"
+digest = "sha256:f33c5b0c571c5059cf1116ec91b8724158392bc0af9d611d6642aac658274d93"
+
+[[tasks]]
+name = "standardmachines/tpu8x8-power"
+digest = "sha256:7b1d7c1e6e3b762f70a2a825787ac8d5c4d1b6b2e4e58afe3270fca834009ddf"
+
+[[tasks]]
+name = "standardmachines/trainable-neural-network-area"
+digest = "sha256:3bcc69b50c09f0b959e7b65861e345acf2594131fb5693e26577954dc03d805c"
+
+[[tasks]]
+name = "standardmachines/trainable-neural-network-edap"
+digest = "sha256:53e06f93defc1834a0fb666f47597e5d16e6ea07596e3bd2a5a74d03d18acb5e"
+
+[[tasks]]
+name = "standardmachines/trainable-neural-network-fmax"
+digest = "sha256:107b68beda4983d5b79449d01e60576b1b4f76acb2528a231a32b8fa9dfbdb1f"
+
+[[tasks]]
+name = "standardmachines/trainable-neural-network-power"
+digest = "sha256:5e6e17599f87f8c5befee1c17df5f8c64a9849d5f5e30badb5bccc7d79afb381"
+
+[[tasks]]
+name = "standardmachines/udp-ipv4-64-area"
+digest = "sha256:33b08342a4e757462cf052a7bb336acc0f04beb4c4355d557fd7dce90e34d1ef"
+
+[[tasks]]
+name = "standardmachines/udp-ipv4-64-edap"
+digest = "sha256:25158a2e095cb2bea88dbb76105ddf5b1c124176e1031bf47826ef93d5e3d740"
+
+[[tasks]]
+name = "standardmachines/udp-ipv4-64-fmax"
+digest = "sha256:32dc8d26648e0322b70f72f010f0100ee76fb83e29921e5fe543bfc3fcf201d9"
+
+[[tasks]]
+name = "standardmachines/udp-ipv4-64-power"
+digest = "sha256:d8bb6ffcd0242c8fb491d7a67042f2a25f2a67a4ed8d813ce36abd500d03877f"
+
+[[tasks]]
+name = "standardmachines/ultraembedded-jpeg-decoder-area"
+digest = "sha256:5ef3863c9d15bcaba1e789fcf11e390fb5a7b8d19b5534940bdbe00c8b25e784"
+
+[[tasks]]
+name = "standardmachines/ultraembedded-jpeg-decoder-edap"
+digest = "sha256:a33ad710ad1358c1993e082c26ac1778ef39177546376a524dceffd3c8791fbc"
+
+[[tasks]]
+name = "standardmachines/ultraembedded-jpeg-decoder-fmax"
+digest = "sha256:58fcdbe4572be81803d3d8c9c24fba4b4c8b7182918f531e7a3911a76c54ce01"
+
+[[tasks]]
+name = "standardmachines/ultraembedded-jpeg-decoder-power"
+digest = "sha256:2bf2b40b3fe586d69f02fcc9b7cb72620594fba0d13ead4dbc643a3a1467fe74"
+
+[[tasks]]
+name = "standardmachines/verigpu-four-core-area"
+digest = "sha256:598ef209a3787d9783b4575fc9a3b9a7f3a33b09090dea9d0e73b48327309271"
+
+[[tasks]]
+name = "standardmachines/verigpu-four-core-edap"
+digest = "sha256:00985f728cf0340375d255f3793aace5ea2472ea9381683317c7b01c34c4c29d"
+
+[[tasks]]
+name = "standardmachines/verigpu-four-core-fmax"
+digest = "sha256:9c3736690ffea9e0f899a6bfbf543b61354746714e032e69f13a0d6b5c5b1e38"
+
+[[tasks]]
+name = "standardmachines/verigpu-four-core-power"
+digest = "sha256:787fe9f5d221f7af2b04ac79345e9d2aad8d70cb8ee3dc2c34abbc98126c32a2"
+
+[[tasks]]
+name = "standardmachines/vortex-simt-area"
+digest = "sha256:147c2bc8cdfe3201bd0694260365ed62d9b7d6c1e5cbb59db11cab7a67fb6711"
+
+[[tasks]]
+name = "standardmachines/vortex-simt-edap"
+digest = "sha256:b494ba02c40409b0e2e04730300525734410743bf0b47e84149653dc0debc046"
+
+[[tasks]]
+name = "standardmachines/vortex-simt-fmax"
+digest = "sha256:59b3eb8a0902d750e3901016f4d640968802f5839b83b181fda8a9c4a3e278e7"
+
+[[tasks]]
+name = "standardmachines/vortex-simt-power"
+digest = "sha256:bf9189f02d1a621938ddeb341c0b5da4f335aa4ad78fac3a9090b3fd7599349a"
+
+[[tasks]]
+name = "standardmachines/xgcd-1024-area"
+digest = "sha256:ca856c38a54aa8c7b7d510c37b3d4567a075abeb07c5c7cf626b56b685c23267"
+
+[[tasks]]
+name = "standardmachines/xgcd-1024-edap"
+digest = "sha256:6057e27c1118914eeedd110b1049133abfb29212c9cbc26471745ba2b8e1463a"
+
+[[tasks]]
+name = "standardmachines/xgcd-1024-fmax"
+digest = "sha256:c725d67e3362661bd023a5ace2e6e8369c58e00d9fe35a4134a2d4d8d54a0621"
+
+[[tasks]]
+name = "standardmachines/xgcd-1024-power"
+digest = "sha256:b03f6ddd94c88c6f72a7af50ee462c0f73d70769662b4a82fd0e2870009c1611"
+
+[[tasks]]
+name = "standardmachines/zipcpu-fft2048-area"
+digest = "sha256:2c36d45aa338e8f66a0f05db4b9a077cb88b76667d043b30bb4ce215dd8a3801"
+
+[[tasks]]
+name = "standardmachines/zipcpu-fft2048-edap"
+digest = "sha256:f36871d76ff090c74e0eff78c59c1abd3703067883c13d42a93c53e5833ddd56"
+
+[[tasks]]
+name = "standardmachines/zipcpu-fft2048-fmax"
+digest = "sha256:1431dfdcc212f164a45ba71220a3b7e1de18b0b7a35ddc2087fa758c57fdca4a"
+
+[[tasks]]
+name = "standardmachines/zipcpu-fft2048-power"
+digest = "sha256:e9ef9daecc2c750b55887381650930af035530899a09176b0638f10f1c9f8e9e"
+
+[metadata]
+license = "Apache-2.0"
+split = "public"
+task_count = 108
+grading_mode = "hosted_api"
+hosted_api_contract = "fc-hosted-v1"
+hosted_api_url = "https://api.frontierchip.standardmachines.com"
+hosted_cli_install = "uv tool install frontierchip==1.2.0"
+hosted_cli_command = "frontierchip submit <job-dir>"
+harbor_hub_verifier_mode = "hosted_api_offline_staging"
+harbor_hub_verifier_note = "Hosted-only verifier: tests/test.sh stages verified offline pending_submission bundles (and local 0.0 reward for empty unsubmitted handoffs); authoritative functional equivalence, signoff, and scoring run server-side via https://api.frontierchip.standardmachines.com (`frontierchip submit <job-dir>`). No private verifier code or Private-15 holdout tasks are included."
+publish_command = "harbor publish pd/tasks pd/dataset.toml --tag 1.2.0 --public"
+blob_base_url = "https://huggingface.co/datasets/standardmachines/frontierchip/resolve/b328dfa107f61a0ba311c3a49ee69daf39b3456c/pd/blobs/sha256"

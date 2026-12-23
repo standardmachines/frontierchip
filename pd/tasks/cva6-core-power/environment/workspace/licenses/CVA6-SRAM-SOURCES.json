@@ -1,0 +1,91 @@
+{
+  "abk_license_blob": "1dcfd4a88ae7ed13350d7d4fe79fb261e054ef0d",
+  "abk_repository": "https://github.com/ABKGroup/FakeRAM2.0",
+  "abk_revision": "49dad15badc28a55363813e105c830c7776fc588",
+  "adaptation": "The original CVA6 64x256 configuration adds 25 micrometers of original published height before snapping to the row grid. Library comparisons preserve the published generation date and normalize four colon alignments in write-data timing metadata.",
+  "direct_native_physical": {
+    "fakeram7_128x64": {
+      "native_source": "test/asap7/fakeram7_128x64.lef",
+      "source_sha256": "c0eb0741b9e8587012fda3218d41489082556ae1766d6077da05bf05448d6abe",
+      "unmodified_ABK_geometry_matches": true
+    },
+    "fakeram7_64x25": {
+      "native_source": "test/asap7/fakeram7_64x25.lef",
+      "source_sha256": "bab23ea1418064aa1c30a83dde214f0ee5d1cd6d7a1e5e867ea5bc2f83d15d27",
+      "unmodified_ABK_geometry_matches": true
+    },
+    "fakeram7_64x256": {
+      "native_source": "test/asap7/fakeram7_64x256.lef",
+      "source_sha256": "4bf9c3c42db578f3c2477d962b0684378d929f3795ef026adf10ec3f9496e11a",
+      "unmodified_ABK_geometry_matches": false
+    },
+    "fakeram7_64x28": {
+      "native_source": "test/asap7/fakeram7_64x28.lef",
+      "source_sha256": "0b55a3fffbdc290227731ee1f3757cec160fdeb993d978720842a682da322c66",
+      "unmodified_ABK_geometry_matches": false
+    }
+  },
+  "generator_files": {
+    "LICENSE": "e4bea28a1ab8febd86b31363cfcf2985092df39a912d92845bb61d7634fc053a",
+    "utils/area.py": "63930a7a7df3959cceb37d08b14ebbea41253872381da85d3135f16588532d97",
+    "utils/class_memory.py": "f6a5a2cfff3409ad0b03967b2db2458886e812ab51e8cac3fb201ff3eb91dfa3",
+    "utils/class_process.py": "dd4a3cbb5eb6c3ce225bf0e755017af00402c1b6c507a1dc2f08dea58886a6a5",
+    "utils/create_lef.py": "cc1e526e3d02358077e0b72128a000f0c829cbe3ebb2ac093dcd9c04ad8756aa",
+    "utils/create_lib.py": "e2624a6ee11599b1471292c54bf29a39a40e401e046da3bde55d5fdb7f44f1b7"
+  },
+  "generator_qualification": "The original ABK implementation labels its electrical/timing constants as dummy estimates. All values here retain the published ORFS model.",
+  "issued": {
+    "lef/fakeram7_128x64.lef": {
+      "published_git_blob": "8b0977f4b95efc775475cfd11a471f3f05af027e",
+      "sha256": "c0eb0741b9e8587012fda3218d41489082556ae1766d6077da05bf05448d6abe",
+      "size": 25728
+    },
+    "lef/fakeram7_64x25.lef": {
+      "published_git_blob": "70cb255428cd22465c2d1a9c600cee25e2ae53c5",
+      "sha256": "bab23ea1418064aa1c30a83dde214f0ee5d1cd6d7a1e5e867ea5bc2f83d15d27",
+      "size": 11000
+    },
+    "lef/fakeram7_64x256.lef": {
+      "published_git_blob": "d1b8f95fee6721c067da1526afcf1e9a6d1fee54",
+      "sha256": "4bf9c3c42db578f3c2477d962b0684378d929f3795ef026adf10ec3f9496e11a",
+      "size": 92478
+    },
+    "lef/fakeram7_64x28.lef": {
+      "published_git_blob": "725ac021638c37cf51a44279b7724a396df17f45",
+      "sha256": "0b55a3fffbdc290227731ee1f3757cec160fdeb993d978720842a682da322c66",
+      "size": 11987
+    },
+    "lib/NLDM/fakeram7_128x64.lib": {
+      "published_git_blob": "8bcf2d6ae74099458ef8c09e11cd1dd07f2a3b2e",
+      "sha256": "32afa304b1ba298c3efbd2eee8ad1ca9f5191a899450314de9cdb826635188ef",
+      "size": 12277
+    },
+    "lib/NLDM/fakeram7_64x25.lib": {
+      "published_git_blob": "1afa95f09b4c8d457527793f9cf613e3940eb52e",
+      "sha256": "df53838484f394e7e4a2d372d8c9bece17ca38bf6e4ef79d254c3cfbccf35327",
+      "size": 12232
+    },
+    "lib/NLDM/fakeram7_64x256.lib": {
+      "published_git_blob": "8282373b44b65e0c91b3e1954c912c915cbf0a8a",
+      "sha256": "68e34a7ca31a9f3b81f9950365f172c42e10e58508e9c6514c488bd22eedf20f",
+      "size": 12281
+    },
+    "lib/NLDM/fakeram7_64x28.lib": {
+      "published_git_blob": "1681b2bf1f763ad3f301d80a7db3ae1fa79ab53a",
+      "sha256": "1cc34f47ea4c63af153ffaeb3c3be81efd7c722d14fac21a130aa741765e0052",
+      "size": 12232
+    }
+  },
+  "licenses": {
+    "functional_hdl": "licenses/BSG-FakeRAM.LICENSE",
+    "physical_lefs": "licenses/OpenROAD-LICENSE",
+    "timing_and_power": "licenses/ABK-FakeRAM2-LICENSE"
+  },
+  "native_repository": "https://github.com/The-OpenROAD-Project/OpenROAD",
+  "native_revision": "80c6be93c28244f9f72840852a667daef764a4ff",
+  "orfs": "bc334a4aa4093a61080a56f4eb50087bd185dd23",
+  "orfs_repository": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts",
+  "published_configuration_blob": "a7d378fa0efbdccc66dbd9dd0c08ff98fd1823ab",
+  "published_configuration_path": "flow/platforms/asap7/ram/cva6.cfg",
+  "published_configuration_sha256": "e38d092859bf248ba08567f7c4024f1abb7b176c4f999a085b0a8f5fb6338e8e"
+}

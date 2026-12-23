@@ -1,0 +1,16 @@
+{
+  "libraries": [
+    "memories/Sram_2048x128.lib",
+    "memories/Sram_512x128.lib",
+    "technology/AO.lib",
+    "technology/INVBUF.lib",
+    "technology/OA.lib",
+    "technology/SEQ.lib",
+    "technology/SIMPLE.lib"
+  ],
+  "netlists": [
+    "mapped.v"
+  ],
+  "sdc_env": {},
+  "top": "CoreMiniAxi"
+}

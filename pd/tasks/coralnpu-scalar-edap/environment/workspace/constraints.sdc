@@ -1,0 +1,10 @@
+# ASAP7 Liberty declares ps and fF natively.
+set fc_primary_period_ps [expr {[info exists ::env(FC_PRIMARY_PERIOD_PS)] ? $::env(FC_PRIMARY_PERIOD_PS) * 1 : 6000}]
+create_clock -name io_aclk -period $fc_primary_period_ps [get_ports io_aclk]
+set_clock_uncertainty 40 [get_clocks io_aclk]
+set_input_delay -clock io_aclk -max [expr {$fc_primary_period_ps * 100.0 / 6000}] [all_inputs -no_clocks]
+set_input_delay -clock io_aclk -min [expr {$fc_primary_period_ps * 20.0 / 6000}] [all_inputs -no_clocks]
+set_output_delay -clock io_aclk -max [expr {$fc_primary_period_ps * 100.0 / 6000}] [all_outputs]
+set_output_delay -clock io_aclk -min [expr {$fc_primary_period_ps * -20.0 / 6000}] [all_outputs]
+set_input_transition 40 [all_inputs]
+set_load 4 [all_outputs]
