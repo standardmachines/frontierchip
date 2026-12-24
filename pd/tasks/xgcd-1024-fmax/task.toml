@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/xgcd-1024-fmax"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of xgcd-1024 with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:0e41feca3a6802ee9e8ce3d852fc2abd1176bc7692f7550ceba1f5ff0b350117"
+task_input_sha256 = "sha256:14979abf5ac1ce95d7120a6def53b23abb3d9749e2067a08a3b5bfcbd2e66548"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-period-v1"

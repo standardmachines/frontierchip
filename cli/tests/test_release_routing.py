@@ -17,11 +17,13 @@ from test_client import (
 )
 
 from frontierchip.cli import main
-from frontierchip.contract import RELEASE_API_URLS
+from frontierchip.contract import CURRENT_RELEASE, RELEASE_API_URLS, RELEASE_HEADER
 
 TASK = "basilisk-digital-area"
 ODB = b"ROUTED-ODB"
-OLD, NEW = "1.1.1", "1.2.0"
+OLD, NEW = "1.1.1", CURRENT_RELEASE
+# Patch releases of the current version: an earlier one, and one that this client has never seen.
+PATCHES = ("1.2.0", "1.2.99")
 
 
 @pytest.fixture(autouse=True)
@@ -34,17 +36,25 @@ def _clean_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 class Graders:
     """Both graders behind one transport. They share a signing key and verifier digest."""
 
-    def __init__(self, monkeypatch: pytest.MonkeyPatch, *, receipt_release: str | None = None):
+    def __init__(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+        *,
+        served: str = NEW,
+        receipt_release: str | None = None,
+    ) -> None:
         self.private, key = _make_keypair()
         self.key, self.key_id, self.receipt_release = key, key.key_id, receipt_release
         self.requests: list[tuple[str, str]] = []
         monkeypatch.setattr("frontierchip.cli.PINNED_VERIFYING_KEYS", (key,))
-        # Releases share one public address. A test address shows where a request went.
-        monkeypatch.setitem(RELEASE_API_URLS, OLD, "https://old-release.example.test")
+        self.built_for: list[str | None] = []
+        # All releases share one public address. A test address shows where a request went.
+        monkeypatch.setitem(RELEASE_API_URLS, "1.1", "https://old-release.example.test")
+        self.served = {RELEASE_API_URLS["1.1"]: OLD, RELEASE_API_URLS["1.2"]: served}
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
         host = f"https://{request.url.host}"
-        release = next(name for name, url in RELEASE_API_URLS.items() if url == host)
+        release = self.served[host]
         self.requests.append((release, f"{request.method} {request.url.path}"))
         path = request.url.path
         if path == "/v1/meta":
@@ -65,6 +75,7 @@ class Graders:
         )
         payload["release_version"] = self.receipt_release or release
         if path == "/v1/submissions/init":
+            self.built_for.append(request.headers.get(RELEASE_HEADER))
             upload = {"method": "PUT", "url": f"{host}/upload"}
             body = {"submission_id": payload["submission_id"], "upload": upload}
             return httpx.Response(200, json=body)
@@ -124,6 +135,67 @@ def test_trial_goes_to_its_own_grader(
     assert (trial / "verifier" / "reward.txt").is_file()
 
 
+@pytest.mark.parametrize("built_for", PATCHES)
+@pytest.mark.parametrize("served", [NEW, *PATCHES])
+def test_a_patch_release_needs_no_new_client(
+    served: str, built_for: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The grader learns what each layout was built for, and decides whether it can grade it."""
+    graders = Graders(monkeypatch, served=served)
+    trial = _trial(tmp_path / "job" / "trial", built_for)
+    _trial(tmp_path / "job" / "other", NEW)
+    assert _submit(graders, str(trial)) == 0
+    assert graders.built_for == [built_for]
+    receipt = json.loads((trial / "verifier" / "receipt.json").read_text(encoding="utf-8"))
+    assert receipt["payload"]["release_version"] == served
+    # One job may hold trials of several patch releases.
+    assert _submit(graders, str(tmp_path / "job")) == 0
+    assert graders.built_for == [built_for, NEW]
+
+
+def test_a_wait_that_a_patch_release_interrupted_can_be_resumed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    trial = _trial(tmp_path / "trial", "1.2.0")
+    graders = Graders(monkeypatch, served="1.2.0")
+    monkeypatch.setattr("frontierchip.cli.write_receipt", _interrupt)
+    with pytest.raises(KeyboardInterrupt):
+        _submit(graders, str(trial))
+    monkeypatch.undo()
+    monkeypatch.setenv("FC_API_KEY", "fc_test_key")
+    later = Graders(monkeypatch, served=NEW, receipt_release="1.2.0")
+    later.private, later.key_id = graders.private, graders.key_id
+    monkeypatch.setattr("frontierchip.cli.PINNED_VERIFYING_KEYS", (graders.key,))
+    assert _submit(later, str(trial)) == 0
+    assert (graders.uploads, later.uploads) == (1, 0)
+    # Its receipt is kept too: a later release never grades a finished layout again by itself.
+    assert _submit(later, str(trial)) == 0
+    assert later.uploads == 0
+
+
+def _interrupt(*_args: object) -> None:
+    raise KeyboardInterrupt
+
+
+def test_the_graders_refusal_is_shown(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    graders = Graders(monkeypatch, served="1.2.99")
+    message = "Release 1.2.99 can't grade a layout built for 1.2.0"
+
+    def refuse(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/v1/submissions/init":
+            error = {"code": "RELEASE_NOT_GRADED", "message": message}
+            return httpx.Response(409, json={"error": error})
+        return graders(request)
+
+    transport = httpx.MockTransport(refuse)
+    trial = str(_trial(tmp_path / "trial", "1.2.0"))
+    assert main(["submit", trial], transport=transport, upload_transport=transport) == 1
+    assert message in capsys.readouterr().err
+    assert graders.uploads == 0
+
+
 def test_every_release_has_the_same_public_address() -> None:
     assert set(RELEASE_API_URLS.values()) == {"https://api.frontierchip.standardmachines.com"}
 
@@ -131,9 +203,9 @@ def test_every_release_has_the_same_public_address() -> None:
 def test_wrong_grader_is_refused_before_upload(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """An FC_API_URL left over from 1.1.1 must not grade a 1.2.0 layout."""
+    """An FC_API_URL left over from 1.1.1 must not grade a 1.2.1 layout."""
     graders = Graders(monkeypatch)
-    monkeypatch.setenv("FC_API_URL", RELEASE_API_URLS[OLD])
+    monkeypatch.setenv("FC_API_URL", RELEASE_API_URLS["1.1"])
     assert _submit(graders, str(_trial(tmp_path / "trial", NEW))) == 1
     assert "grades release 1.1.1" in json.loads(capsys.readouterr().out)["error"]
     assert graders.uploads == 0
@@ -160,7 +232,7 @@ def test_saved_receipt_is_reused_only_within_its_release(
     for release, uploads in ((OLD, 1), (OLD, 1), (NEW, 2), (NEW, 2)):
         assert _submit(graders, *single, "--release", release) == 0
         assert graders.uploads == uploads
-    # The 1.1.1 receipt is still there, where `summarize` doesn't mix it with 1.2.0.
+    # The 1.1.1 receipt is still there, where `summarize` doesn't mix it with 1.2.1.
     (saved,) = (tmp_path / "receipts").glob(f"{TASK}.receipt.json")
     (kept,) = (tmp_path / "receipts").glob(f"{TASK}.receipt.json.*.superseded")
     releases = [json.loads(p.read_text())["payload"]["release_version"] for p in (saved, kept)]
@@ -183,7 +255,8 @@ def test_layout_without_a_release_needs_the_flag(
     [
         ((OLD, NEW), [], "submit each separately"),
         ((NEW,), ["--release", OLD], "conflicts"),
-        (("9.9.9",), [], "upgrade the frontierchip CLI"),
+        (("1.3.0",), [], "upgrade the frontierchip CLI"),
+        (("1.2",), [], "upgrade the frontierchip CLI"),
     ],
 )
 def test_ambiguous_or_unknown_releases_are_refused(

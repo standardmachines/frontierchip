@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/microwatt-fp64-power"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of microwatt-fp64 with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:3651bc5382da4a5d92fcbfa457a7cf1250622c5b74639232c5c691c3c0ed6403"
+task_input_sha256 = "sha256:9aacc3835fad8a0bcca27ea307d5c24ffaa9b9de3c5ec1a1942e397af80d35e3"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-v1"

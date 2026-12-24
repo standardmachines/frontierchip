@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/spectravel-spectrometer-edap"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of spectravel-spectrometer with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:7d56ea240369295e5feea932e40ea497b4fb9b9830f2610f96ff8371713c8c13"
+task_input_sha256 = "sha256:20717539cd3b8068a3311d0b44d11ecb0710e5b1188666e97c7f4f54084edbf6"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-period-v1"

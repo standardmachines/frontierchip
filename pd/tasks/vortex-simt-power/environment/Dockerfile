@@ -1,7 +1,7 @@
 # Docker reuses a file from an earlier build when its path, size and time match, even if it came from another
 # task. So the task's files come from a build context named after their hash, and a step below checks each one.
 # pd/scripts/update_digests.py writes the list, the name, and the hash in docker-compose.yaml.
-FROM scratch AS task-files-8369b765fb0dcd79
+FROM scratch AS task-files-d877c4418b0a3838
 COPY . /
 
 FROM scratch AS task-file-list
@@ -27,16 +27,16 @@ fae0db7a4c00c3125f037e5818e8cd0c8aa5c67fff2e8c558312068e9f2d1592  workspace/lice
 c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  workspace/licenses/upstream-notice
 8f8fbff8d8e0dfd232307058f6766973742e36f8f27bd1c717ea001e142cba99  workspace/make_tracks.tcl
 507f50d2d820ff6215d21b3d6c64bf8625b2988cf98f04e697dd157a051580c4  workspace/objective.json
-13f6979391f4e5373b6e0b9e9df6f8f07f69787e970e13e5d170f830b83006db  workspace/pdn.tcl
+6effb897d5117ca2a96e15d7ad1d1655beeacd04b5a64e5b686790aa1cacbf7a  workspace/pdn.tcl
 448adaf70ced4f9a98d0d43395cbc7f73e244a20d2eedac0cc2ec70e00a2b7ae  workspace/routes/inputs.tcl
 25fcbd88e3d801288d57ead4def2a9d0485fb2c755cb8f0bb5f6ed420687938b  workspace/routes/openroad.sh
-4f7986438a22378da7d94a7d0042bfa00305169744d6e13913e5eb5206042833  workspace/routes/openroad.tcl
+313c9f073d5e89be4e624f2b3d63762f4df5c87191d7170afdf06ea3d2403d01  workspace/routes/openroad.tcl
 8450bfd895c06bb1dd6ec0b1f36d96faf675b4a93626dbade44c4fcd6d473436  workspace/routes/participant_clock.py
 28f65ac67ca4bdb0076313b22d66d487f7bfcdd48a3444fe9ea4ea5bc02cfa4d  workspace/routes/route.py
 20805f966e2b6f310da5d4a8620ab30ac7d9b100537c75fcc30af49fc3a44504  workspace/routes/sdc
 436d4ba6ed2a90f268260c7fab9681764ef4cc676fdf31a472a1858d1b4cffaf  workspace/routes/seed
 521df813bf4da9d7400df33e3f680c9a328cc720830dbfca1188083741503fa5  workspace/setRC.tcl
-8c686afca5c1bbace1ed6d6a8f6d355072d503aa76953f61eb6801ef73334743  workspace/signoff-rules.md
+3cbf1e4c584c224d4b1ac57c3c169653d374dcfad3cf6b28b7220d6a7433f109  workspace/signoff-rules.md
 ed63997dc12c57c5542e4058338c63e63b13773ded5e0f4b261ac41f769299c0  workspace/tapcell.tcl
 LIST
 
@@ -47,7 +47,7 @@ RUN id -u agent || useradd --create-home --user-group --shell /bin/bash agent
 RUN useradd --system --user-group --no-create-home --shell /usr/sbin/nologin routed-custodian
 RUN install -d -m 0711 -o routed-custodian -g routed-custodian /var/lib/checkpoints
 ARG FC_FILES_SHA256=""
-RUN --mount=type=bind,from=task-files-8369b765fb0dcd79,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
+RUN --mount=type=bind,from=task-files-d877c4418b0a3838,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
     list=$(sha256sum < /task-file-list/files.sha256 | cut -c1-64); cd /task-files; \
     { [ "${FC_FILES_SHA256:-$list}" = "$list" ] || echo "Dockerfile and docker-compose.yaml: from different tasks or releases"; \
       sha256sum --check --quiet --strict /task-file-list/files.sha256; } >/tmp/wrong 2>&1; \
@@ -56,16 +56,16 @@ RUN --mount=type=bind,from=task-files-8369b765fb0dcd79,target=/task-files --moun
       echo "Docker may have reused another task's files. Run: docker builder prune --force --filter type=source.local"; \
       echo "Then build again. If that fails too, a file was changed or damaged: download the task again, run the command again, and build."; \
       exit 1; fi; rm /tmp/wrong
-COPY --from=task-files-8369b765fb0dcd79 --chmod=0755 submit /usr/local/bin/submit
-COPY --from=task-files-8369b765fb0dcd79 --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
-COPY --from=task-files-8369b765fb0dcd79 --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
+COPY --from=task-files-d877c4418b0a3838 --chmod=0755 submit /usr/local/bin/submit
+COPY --from=task-files-d877c4418b0a3838 --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
+COPY --from=task-files-d877c4418b0a3838 --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
 RUN chmod 0755 /usr/local/share/frontierchip
 RUN test -x /usr/local/bin/openroad
 RUN ln -s /usr/local/bin/openroad /usr/local/bin/episode-tool
-COPY --from=task-files-8369b765fb0dcd79 --chown=agent:agent workspace/ /workspace/vortex-simt/
+COPY --from=task-files-d877c4418b0a3838 --chown=agent:agent workspace/ /workspace/vortex-simt/
 ARG FC_BLOB_BASE_URL=""
-COPY --from=task-files-8369b765fb0dcd79 --chmod=0644 blobs.json /tmp/fc-blobs.json
-COPY --from=task-files-8369b765fb0dcd79 --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
+COPY --from=task-files-d877c4418b0a3838 --chmod=0644 blobs.json /tmp/fc-blobs.json
+COPY --from=task-files-d877c4418b0a3838 --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
 RUN FC_BLOB_BASE_URL="${FC_BLOB_BASE_URL}" /usr/bin/python3 -I /tmp/fc-fetch-blobs.py --manifest /tmp/fc-blobs.json --workspace /workspace/vortex-simt --owner agent:agent && rm -f /tmp/fc-blobs.json /tmp/fc-fetch-blobs.py
 WORKDIR /workspace/vortex-simt
 RUN chown agent:agent . && install -d -o agent -g agent /home/agent/.local /home/agent/.local/bin /home/agent/.local/share

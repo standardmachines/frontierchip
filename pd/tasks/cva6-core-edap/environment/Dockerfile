@@ -1,7 +1,7 @@
 # Docker reuses a file from an earlier build when its path, size and time match, even if it came from another
 # task. So the task's files come from a build context named after their hash, and a step below checks each one.
 # pd/scripts/update_digests.py writes the list, the name, and the hash in docker-compose.yaml.
-FROM scratch AS task-files-8ff135dfa28c7270
+FROM scratch AS task-files-767964b875360743
 COPY . /
 
 FROM scratch AS task-file-list
@@ -46,7 +46,7 @@ fae0db7a4c00c3125f037e5818e8cd0c8aa5c67fff2e8c558312068e9f2d1592  workspace/lice
 0d4bb5faca4b9bb1b22a56369bc7f3380a8ee5a2d228f0ebcd2fe95d8b10a62f  workspace/licenses/SHL-2.0.txt
 2131ee62a283a563424bcb5087020cc8f400b2cad732217bf298747267564abb  workspace/licenses/source-lock.json
 50e550eded7a7b43e91160a7f8c140b934668b8bbfb925e9fe374bd5b5cc6e99  workspace/objective.json
-cb97402b830e72ee4a28f526c8c1bebe0b77e06f9d2fe78a6ccef319e397d69a  workspace/signoff-rules.md
+44e91bd900943d9ff7ecb5718cbf50d2f65045638960d66eba9aaa6d02c7732b  workspace/signoff-rules.md
 c0d9587a636ca54246cdbdbded3919a7e49efcf50904700335432017a6d8fba2  workspace/technology/KLayout/asap7.lyt
 2d4ccc26693e0109bc7038f6765c3c3b4363ad52904ad31c712bde7a7eb3212c  workspace/technology/README.md
 dc78ccd8b2b30498f25ef885c2c28a9c2a565c38cb30a87460282c8a36c7765d  workspace/technology/drc/asap7.lydrc
@@ -61,7 +61,7 @@ RUN id -u agent || useradd --create-home --user-group --shell /bin/bash agent
 RUN useradd --system --user-group --no-create-home --shell /usr/sbin/nologin routed-custodian
 RUN install -d -m 0711 -o routed-custodian -g routed-custodian /var/lib/checkpoints
 ARG FC_FILES_SHA256=""
-RUN --mount=type=bind,from=task-files-8ff135dfa28c7270,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
+RUN --mount=type=bind,from=task-files-767964b875360743,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
     list=$(sha256sum < /task-file-list/files.sha256 | cut -c1-64); cd /task-files; \
     { [ "${FC_FILES_SHA256:-$list}" = "$list" ] || echo "Dockerfile and docker-compose.yaml: from different tasks or releases"; \
       sha256sum --check --quiet --strict /task-file-list/files.sha256; } >/tmp/wrong 2>&1; \
@@ -70,16 +70,16 @@ RUN --mount=type=bind,from=task-files-8ff135dfa28c7270,target=/task-files --moun
       echo "Docker may have reused another task's files. Run: docker builder prune --force --filter type=source.local"; \
       echo "Then build again. If that fails too, a file was changed or damaged: download the task again, run the command again, and build."; \
       exit 1; fi; rm /tmp/wrong
-COPY --from=task-files-8ff135dfa28c7270 --chmod=0755 submit /usr/local/bin/submit
-COPY --from=task-files-8ff135dfa28c7270 --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
-COPY --from=task-files-8ff135dfa28c7270 --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
+COPY --from=task-files-767964b875360743 --chmod=0755 submit /usr/local/bin/submit
+COPY --from=task-files-767964b875360743 --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
+COPY --from=task-files-767964b875360743 --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
 RUN chmod 0755 /usr/local/share/frontierchip
 RUN test -x /usr/local/bin/openroad
 RUN ln -s /usr/local/bin/openroad /usr/local/bin/episode-tool
-COPY --from=task-files-8ff135dfa28c7270 --chown=agent:agent workspace/ /workspace/cva6-core/
+COPY --from=task-files-767964b875360743 --chown=agent:agent workspace/ /workspace/cva6-core/
 ARG FC_BLOB_BASE_URL=""
-COPY --from=task-files-8ff135dfa28c7270 --chmod=0644 blobs.json /tmp/fc-blobs.json
-COPY --from=task-files-8ff135dfa28c7270 --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
+COPY --from=task-files-767964b875360743 --chmod=0644 blobs.json /tmp/fc-blobs.json
+COPY --from=task-files-767964b875360743 --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
 RUN FC_BLOB_BASE_URL="${FC_BLOB_BASE_URL}" /usr/bin/python3 -I /tmp/fc-fetch-blobs.py --manifest /tmp/fc-blobs.json --workspace /workspace/cva6-core --owner agent:agent && rm -f /tmp/fc-blobs.json /tmp/fc-fetch-blobs.py
 WORKDIR /workspace/cva6-core
 RUN chown agent:agent . && install -d -o agent -g agent /home/agent/.local /home/agent/.local/bin /home/agent/.local/share

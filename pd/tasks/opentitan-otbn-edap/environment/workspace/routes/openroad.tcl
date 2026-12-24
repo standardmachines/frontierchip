@@ -121,6 +121,7 @@ if {$pdn ne {}} {
     source $pdn
     pdngen -ripup
     pdngen
+    if {[info procs remove_uncovered_power_vias] ne {}} { remove_uncovered_power_vias }
 }
 set density [expr {max(0.40, [gpl::get_global_placement_uniform_density])}]
 global_placement -density $density -timing_driven -routability_driven

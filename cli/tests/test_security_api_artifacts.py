@@ -285,7 +285,7 @@ def test_manifest_safe_child_path_traversal_rejected(tmp_path: Path, bad_rel: st
     (tmp_path / "escape.odb").write_bytes(b"SECRET")
     manifest = {
         "schema_version": PENDING_SUBMISSION_SCHEMA,
-        "release_version": "1.2.0",
+        "release_version": "1.2.1",
         "task_id": "basilisk-digital-area",
         "artifact_path": bad_rel,
         "artifact_sha256": "sha256:" + "a" * 64,
@@ -322,7 +322,7 @@ def test_manifest_and_artifact_symlinks_rejected(tmp_path: Path) -> None:
     (pending / "handoff.odb").symlink_to(secret)
     manifest = {
         "schema_version": PENDING_SUBMISSION_SCHEMA,
-        "release_version": "1.2.0",
+        "release_version": "1.2.1",
         "task_id": "basilisk-digital-area",
         "artifact_path": "handoff.odb",
         "artifact_sha256": digest.sha256_prefixed,

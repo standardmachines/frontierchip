@@ -29,28 +29,32 @@ Every placed logic cell needs one `CORE_WELLTAP` cell within 133.45 µm horizont
 ## Supplies
 
 - Route exactly these supply nets, with these uses: POWER on `VDD`; GROUND on `VSS`.
-- No other special net may carry metal or pins. Delete any other net with use `POWER` or `GROUND`, even an empty one such as OpenROAD's `zero_` or `one_`, and tie constant inputs with tie cells.
+- Delete any other net with use `POWER` or `GROUND`, even an empty one such as OpenROAD's `zero_` or `one_`, and tie constant inputs with tie cells.
+- Route signal nets with ordinary wires. Signoff cannot measure special wires on a signal net, so it rejects them. A signal net or port that is only marked special counts as an ordinary one.
 - Name each supply terminal after its net. Make it `INOUT` with use `POWER` or `GROUND`, and give it placed boxes on routing layers.
 - Connect every supply pin of every cell. Well-bias pins may stay unconnected. Run `global_connect` after adding cells, because signoff does not do it for you.
 - Find the highest layer that carries the rail's own wires. No pin or via pad of that rail may be on a higher layer. IR-drop signoff fails otherwise.
+- IR-drop signoff takes supply only from the rail's drawn straps on that highest layer, not from pin boxes. `pdngen` can leave a strap out where a pin box already exists, which can raise the measured drop. After running it, check that every pin box on that layer has a strap of the same net under it.
 - Supply-pin stubs of up to 1 µm at the die edge are allowed only on `metal1`.
 - Keep different supply nets at least the layer's minimum spacing apart, measured corner to corner on diagonals.
+- Keep power via cuts off the via-layer obstructions inside macros and library cells.
 - Clear the old power grid before running `pdngen` again, or its vias stack up.
 
 ## Routing
 
 - Signoff does not limit which routing layers signals and clocks use. Any range set in the supplied recipe or database is a starting choice.
 - Signal wires must be orthogonal, with no zero-length or doubled-back segments and no wire end extending past the layer's normal extension: half the wire's width, or the LEF `WIREEXTENSION` if that is larger. Where a wire runs straight through a point, an extension there must be exactly half its width.
+- At a bend, extend the wire by half its width so that its metal covers the outer corner. With a shorter extension, such as 0, the metal there can be narrower than the layer's minimum width, and signoff then rejects it. OpenROAD's own `check_drc` does not report this.
+- `check_drc` checks the die in tiles and can miss a violation whose metal crosses a tile edge. Signoff also applies the LEF's minimum area, and its spacing beside wide metal or along long parallel runs, to the merged metal of each net. Meet these rules even where `check_drc` reports nothing.
 - Keep every bend and end point of a signal wire, and the placement point and center of every via and patch, inside the die. Wire and via metal may cross the edge by at most half the layer's minimum width. After shrinking the die, remove or redraw what is left outside.
 - Do not use the wire types `COVER`, `SHIELD` or `NOSHIELD`, or the net properties `XTALK` or `SHIELDNET`, on any net, apart from `COVER` supply wires already in the starting layout.
-- Keep each side of a metal patch within 8 minimum widths, or within twice the length that gives a minimum-width wire its minimum area if that is more.
 - Keep existing nondefault rules unchanged. A new rule may set one `WIDTH` and an optional `SPACING` per layer, plus `HARDSPACING`. Its width must be 1 to 8 times the layer minimum, and its spacing at least the minimum. Wire on a signal net may use at most 2 times the minimum width.
-- A via defined in the layout must join two adjacent routing layers, use LEF cut sizes, enclose every cut on both layers and be centered on its origin. Its metal must form one connected piece: rectangles on the same layer join where they overlap or share an edge, not where they meet only at a corner. On signal nets it may have at most 4 cuts and span at most one cut plus two cut pitches on each axis, with metal extending past the cuts by at most twice the layer's largest LEF enclosure or one minimum width, whichever is more. On supply nets, metal may always extend 16 cut pitches past the cuts. Neighboring cut rows or columns in any new via may be at most 4 cut pitches apart. Do not redefine a LEF via.
+- A via defined in the layout must join two adjacent routing layers, use LEF cut sizes, enclose every cut on both layers and be centered on its origin. Its metal must form one connected piece: rectangles on the same layer join where they overlap or share an edge, not where they meet only at a corner. On signal nets it may have at most 4 cuts and span at most one cut plus two cut pitches on each axis, with metal extending past the cuts by at most twice the layer's largest LEF enclosure or one minimum width, whichever is more. On supply nets, metal may always extend 16 cut pitches past the cuts. Neighboring cut rows or columns may be more than 4 cut pitches apart only on supply nets, and only if the cuts fill a complete grid with an even pitch in each direction. Do not redefine a LEF via.
 - All placed via cuts on a layer, signal and power together, must meet the LEF cut spacing, including its adjacent-cut and array rules. Cuts must not overlap, except two identical vias of one supply net at exactly the same spot. On layers with power vias, this also covers the cuts inside library cells.
 - Above and below each cut, the merged metal of its net must meet the LEF minimum enclosure, or cover the cut where the LEF sets no minimum.
 - Routing tracks must use the layers below and cross the die. The step must be at least the layer's minimum width and at most the die span `S` on that axis. With step `p`, the count may be at most `max(floor(S/p) + 256, 2 * (floor(S/p) + 1))`.
 - Keep the units, metal `FILLS` and special `COVER` shapes of the starting layout.
-- If you draw wires through the database, make every connection a shared point: split a wire wherever another wire or via of the same net meets it. Put at most one patch on a wire path, at its first point. Don't rely on overlapping metal or a patch to join them, because extraction can then see the net as split.
+- Shapes of a signal net on one layer connect where they overlap or share an edge, not where they meet only at a corner. Where two parts of a net join without a common wire point, for example through a metal patch, the metal of a die pin or two wires that only overlap, a wire of that layer's default width must fit through the joining metal.
 - Do not add regions, groups, scan chains or DEF property definitions. Delete temporary ones before writing `routed.odb`.
 
 | Layer | Min width (µm) | Min spacing (µm) |
@@ -69,8 +73,7 @@ Every placed logic cell needs one `CORE_WELLTAP` cell within 133.45 µm horizont
 ## Logic and names
 
 - Submit one flat block named `otbn`, with no child blocks.
-- Use only letters, digits and `_ . $ / | : [ ] \ -` in names. Avoid `//`, `/*` and a trailing backslash. Unescaped square brackets must follow a name and hold only letters, digits and `_`, as in `data[3]`.
-- Do not start a cell instance name with a backslash character, or the layout is rejected. The backslash that opens an escaped Verilog identifier is syntax, not part of the name.
+- Use only letters, digits and `_ ! . $ / | : [ ] \ -` in names. Avoid `//`, `/*` and a trailing backslash.
 - Instance, net and port names must stay distinct from each other once backslashes are removed. A net may share its own port's name. Names such as `eco_buf_1` and `eco_net_1` are safe.
 - Every register, latch and clock gate must match one in the supplied netlist. Keep their names, because a renamed one is accepted only if the logic feeding it identifies it.
 - Keep every logic gate of the supplied netlist, even if nothing uses its output, and add no new logic beyond the edits the task instructions allow. Do not run `eliminate_dead_logic`, which removes unused gates.

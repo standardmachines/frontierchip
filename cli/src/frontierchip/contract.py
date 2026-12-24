@@ -5,12 +5,16 @@ import re
 CONTRACT_VERSION = "fc-hosted-v1"
 CONTRACT_REVISION = "2026-12-14.3"
 API_PREFIX = "/v1"
-CURRENT_RELEASE = "1.2.0"
-# The hosted API grades with the latest release only. Scores do not carry across releases.
+CURRENT_RELEASE = "1.2.1"
+# The hosted API grades with the latest release only. This client works with every patch release of
+# these major.minor versions. A release that changes the public tasks, their constraints or their
+# references needs a new minor version.
 RELEASE_API_URLS: dict[str, str] = {
-    "1.1.1": "https://api.frontierchip.standardmachines.com",
-    "1.2.0": "https://api.frontierchip.standardmachines.com",
+    "1.1": "https://api.frontierchip.standardmachines.com",
+    "1.2": "https://api.frontierchip.standardmachines.com",
 }
+# Names the release that a layout was built for, so that the grader can refuse one it can't grade.
+RELEASE_HEADER = "FrontierChip-Release"
 REGRADED_RELEASE = "1.0.0-regraded"
 
 RECEIPT_VERSION = "fc-receipt-v1"
@@ -23,13 +27,8 @@ UNVERSIONED_PENDING_RELEASE = "1.1.1"
 RECEIPT_DOMAIN_PREFIX = b"frontierchip:fc-receipt-v1\n"
 RUN_CERTIFICATE_DOMAIN_PREFIX = b"frontierchip:fc-run-cert-v1\n"
 
-# Public tasks in each release. An official run covers every one of them.
-PUBLIC_TASK_COUNTS: dict[str, int] = {
-    "1.0.0-regraded": 120,
-    "1.1.0": 120,
-    "1.1.1": 120,
-    "1.2.0": 108,
-}
+# Public tasks in each major.minor version. An official run covers every one of them.
+PUBLIC_TASK_COUNTS: dict[str, int] = {"1.0": 120, "1.1": 120, "1.2": 108}
 PRIVATE_TASK_COUNT = 60
 
 OBJECTIVES: tuple[str, ...] = ("area", "edap", "fmax", "power")
@@ -40,9 +39,6 @@ QUOTA_TIERS: frozenset[str] = frozenset(
 
 CERTIFICATION_CLASSES: frozenset[str] = frozenset({"official", "self_reported"})
 COMPAT_PROFILES: frozenset[str] = frozenset({"strict", "v1.0-compat"})
-TASK_CORPUS_VERSIONS: frozenset[str] = frozenset(
-    {"pd-tasks/1.0.0", "pd-tasks/1.1.0", "pd-tasks/1.1.1", "pd-tasks/1.2.0"}
-)
 LEGACY_COMPAT_FLAGS: frozenset[str] = frozenset(
     {
         "legacy_v1_run_global_connect",
@@ -159,5 +155,12 @@ RUN_CERTIFICATE_REQUIRED_FIELDS: frozenset[str] = frozenset(
 SHA256_PREFIXED_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 FAKE_DEV_VERIFIER_DIGEST = "sha256:fake-dev-only"
 TASK_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{1,95}$")
+_RELEASE_RE = re.compile(r"([0-9]+\.[0-9]+)\.[0-9]+(-regraded)?")
 SUBMISSION_ID_RE = re.compile(r"^sub_[0-9a-f]{32}$")
 RUN_ID_RE = re.compile(r"^run_[0-9a-f]{32}$")
+
+
+def minor_version(release: object) -> str | None:
+    """Return the major.minor version of a release, or None if it isn't a release name."""
+    match = _RELEASE_RE.fullmatch(release) if isinstance(release, str) else None
+    return match[1] if match else None

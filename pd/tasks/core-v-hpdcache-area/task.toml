@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/core-v-hpdcache-area"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of core-v-hpdcache with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:37d5f36cfde59a56010f0549a01011a1d10b14b049c32f1e0c955c6727bf1279"
+task_input_sha256 = "sha256:ad74148396bf93d6d4a586600658c3b0efa7985980ca19c9043e5583ced5c6ec"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-v1"

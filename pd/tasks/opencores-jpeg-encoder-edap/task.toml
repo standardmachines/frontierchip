@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/opencores-jpeg-encoder-edap"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of opencores-jpeg-encoder with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "example-routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:9a4a564a9401038870b18defe94bbf44d3dfa4fc451a55bdff68f158cbc3c5fd"
+task_input_sha256 = "sha256:213b3e054d2e993a528f5884a1866c00e3f7658ecab25a37477e657cc3a56432"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-period-v1"

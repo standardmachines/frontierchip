@@ -29,6 +29,7 @@ from frontierchip.contract import (
     RELEASE_API_URLS,
     RUN_ID_RE,
     SUBMISSION_TERMINAL_STATUSES,
+    minor_version,
 )
 from frontierchip.crypto import (
     PINNED_VERIFYING_KEYS,
@@ -73,33 +74,42 @@ def _checkout_release(args: argparse.Namespace) -> str:
     marker = root / "pd" / "RELEASE" if root is not None else None
     if marker is not None and marker.is_file():
         release = marker.read_text(encoding="utf-8").strip()
-        if release in RELEASE_API_URLS:
+        if minor_version(release) in RELEASE_API_URLS:
             return release
     return CURRENT_RELEASE
 
 
-def _submission_release(candidates: list[SubmissionCandidate], requested: str | None) -> str:
-    """Return the one release that every layout was built for. Never guess it.
+def _release_argument(value: str) -> str:
+    if minor_version(value) not in RELEASE_API_URLS:
+        raise argparse.ArgumentTypeError(
+            f"{value!r} is not a release that this CLI knows "
+            f"({', '.join(f'{minor}.x' for minor in RELEASE_API_URLS)})"
+        )
+    return value
 
-    A layout graded under another release gets a score that means nothing, because the
-    timing constraints and bounds differ.
+
+def _submission_release(candidates: list[SubmissionCandidate], requested: str | None) -> str:
+    """Return a release of the one major.minor version that every layout was built for.
+
+    Never guess it. A layout graded under another version gets a score that means nothing,
+    because the timing constraints and bounds differ. Patch releases share them.
     """
     recorded = {item.release_version for item in candidates if item.release_version is not None}
-    if len(recorded) > 1:
+    if len({minor_version(release) for release in recorded}) > 1:
         raise ArtifactDiscoveryError(
             f"trials come from releases {', '.join(sorted(recorded))}; submit each separately"
         )
-    if requested is not None and recorded - {requested}:
+    release = requested or next(iter(sorted(recorded)), None)
+    if any(minor_version(built) != minor_version(release) for built in recorded):
         raise ArtifactDiscoveryError(
-            f"--release {requested} conflicts with trials built for {recorded.pop()}"
+            f"--release {requested} conflicts with trials built for {', '.join(sorted(recorded))}"
         )
-    release = requested or next(iter(recorded), None)
     if release is None or (
         requested is None and any(item.release_version is None for item in candidates)
     ):
         raise ArtifactDiscoveryError(
             "layout does not record its benchmark release; pass --release "
-            f"({' or '.join(RELEASE_API_URLS)})"
+            f"(for example {CURRENT_RELEASE})"
         )
     return release
 
@@ -137,7 +147,10 @@ def _try_reuse_existing_receipt(
     if expected_org_id is not None and payload.get("org_id") != expected_org_id:
         return None
     # Releases can share a verifier image, so the digest alone does not identify the release.
-    if expected_release is not None and payload.get("release_version") != expected_release:
+    # A receipt of an earlier patch release stays valid: a layout isn't graded again by itself.
+    if expected_release is not None and minor_version(
+        payload.get("release_version")
+    ) != minor_version(expected_release):
         return None
     if (
         expected_verifier_digest is not None
@@ -349,6 +362,7 @@ def _submit_one(
                 run_id=run_id,
                 attempt_id=candidate.attempt_id,
                 model_label=candidate.model_label,
+                built_for=candidate.release_version or expected_release,
             )
             submission_id = str(init_resp["submission_id"])
             write_json_atomic(
@@ -445,7 +459,11 @@ def _resolve_server_trust_context(
     try:
         meta = client.meta()
         served = meta.get("benchmark_release")
-        if expected_release is not None and isinstance(served, str) and served != expected_release:
+        if (
+            expected_release is not None
+            and isinstance(served, str)
+            and minor_version(served) != minor_version(expected_release)
+        ):
             raise ReceiptVerificationError(
                 f"{client.base_url} grades release {served}, but the layouts were built "
                 f"for {expected_release}"
@@ -688,7 +706,9 @@ def _cmd_submit(
                 verdict = f"FAIL ({gate})"
             else:
                 verdict = str(status)
-            resumed = " [cached]" if sub.get("resumed_from_receipt") else ""
+            resumed = ""
+            if sub.get("resumed_from_receipt"):
+                resumed = f" [cached, graded with {sub['receipt']['payload']['release_version']}]"
             tid = sub.get("task_id")
             sid = sub.get("submission_id")
             print(f"  {tid}: {verdict} | score={score_str} | id={sid}{resumed}")
@@ -784,7 +804,7 @@ def _add_common_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--api-url", default=None, help="API URL (env: FC_API_URL)")
     parser.add_argument(
         "--release",
-        choices=tuple(RELEASE_API_URLS),
+        type=_release_argument,
         default=None,
         help="Benchmark release (default: the trial's release, then the checkout's)",
     )

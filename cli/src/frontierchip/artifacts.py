@@ -22,6 +22,7 @@ from frontierchip.contract import (
     SHA256_PREFIXED_RE,
     UNVERSIONED_PENDING_RELEASE,
     UNVERSIONED_PENDING_SCHEMA,
+    minor_version,
 )
 
 HASH_CHUNK_BYTES = 1 << 20
@@ -334,7 +335,7 @@ def _candidate_from_pending_dir(
         release_version = UNVERSIONED_PENDING_RELEASE
     elif schema == PENDING_SUBMISSION_SCHEMA:
         release_version = manifest.get("release_version")
-        if release_version not in RELEASE_API_URLS:
+        if minor_version(release_version) not in RELEASE_API_URLS:
             raise ArtifactDiscoveryError(
                 f"unknown release_version {release_version!r} in {manifest_path}; "
                 "upgrade the frontierchip CLI"

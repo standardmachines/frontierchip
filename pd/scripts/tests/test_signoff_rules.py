@@ -126,38 +126,60 @@ def test_supply_sources_are_the_pads_the_grid_reaches() -> None:
         assert ("Sources move with their pads." in text) == (objective in {"area", "edap"})
 
 
-def test_special_port_rule_is_limited_to_the_exact_pin_check() -> None:
+def test_straps_not_pin_boxes_feed_a_design_without_pad_ring() -> None:
+    for design in DESIGNS:
+        for objective in ("area", "edap", "fmax", "power"):
+            supplies = _text(design, objective).split("## Supplies")[1].split("\n## ")[0]
+            highest = supplies.find("Find the highest layer that carries the rail's own wires.")
+            straps = supplies.find("supply only from the rail's drawn straps on that highest layer")
+            # A pad ring is fed through its pads, which the I/O ring section covers.
+            if design == "riscboy-180":
+                assert (highest, straps) == (-1, -1)
+            else:
+                assert 0 <= highest < straps
+                assert "every pin box on that layer has a strap of the same net under it" in supplies
+
+
+def test_special_wires_on_signal_nets_are_accepted_only_inside_a_port_pin() -> None:
     for design in DESIGNS:
         for objective in ("area", "power", "fmax", "edap"):
-            stated = "Don't mark signal ports special" in _text(design, objective)
-            assert stated == (design == "riscboy-180" and objective in {"power", "fmax"})
+            text = _text(design, objective)
+            assert "Signoff cannot measure special wires on a signal net, so it rejects them" in text
+            assert "only marked special counts as an ordinary one" in text
+            assert "mark signal ports special" not in text
+            covered = "inside one box of the net's own port pin on the same layer" in text
+            assert covered == (design == "riscboy-180")
 
 
 def test_design_specific_rules_appear_only_where_they_apply() -> None:
     for design in DESIGNS:
         text = _text(design, "area")
-        assert "Do not start a cell instance name with a backslash character" in text
         assert "All placed via cuts on a layer, signal and power together" in text
         assert "Cuts must not overlap, except two identical vias" in text
         assert "the LEF minimum enclosure" in text
         assert "Do not tie an output to a constant or a supply net." in text
         assert "Its metal must form one connected piece" in text
-        assert "Keep each side of a metal patch within 8 minimum widths" in text
-        assert "Put at most one patch on a wire path" in text
+        assert "can miss a violation whose metal crosses a tile edge" in text
+        assert "At a bend, extend the wire by half its width" in text
+        assert "OpenROAD's own `check_drc` does not report this." in text
+        assert ("Only nets with use `CLOCK` that carry an SDC clock may do this." in text) == ("clock_stub_limits" in DESIGNS[design])
+        assert "Keep power via cuts off the via-layer obstructions" in text
+        assert "must fit through the joining metal" in text and "Put at most one patch" not in text
         assert "`extract_parasitics -ext_model_file " in text
         assert "metal may always extend 16 cut pitches past the cuts" in text
         assert "on any net, apart from `COVER` supply wires" in text
         assert "Keep every bend and end point of a signal wire" in text
         assert "Delete any other net with use `POWER` or `GROUND`, even an empty one" in text
-        assert "may be at most 4 cut pitches apart" in text
-        assert "Unescaped square brackets must follow a name" in text
-        assert "`_ !" not in text
+        assert "only if the cuts fill a complete grid" in text
+        assert "Use only letters, digits and `_ ! . $ /" in text
         assert "No net may have more than one always-on driver" in text
         assert ("supplied `routes/pdn.tcl`" in text) == (design == "riscboy-180")
         assert ("combinational feedback loops" in text) == (design == "greyhound-efpga")
         assert ("## I/O ring" in text) == (design == "riscboy-180")
         assert ("may be on a higher layer" in text) == (design != "riscboy-180")
         assert ("supply domain" in text) == (design == "spectravel-spectrometer")
+        assert ("must still match a cell" in text) == (design == "basilisk-digital")
+        assert ("Do not remove or rename them" in text) == ("The graded SDC names" in text)
         assert ("The graded SDC names" in text) == (
             design in {"basilisk-digital", "riscboy-180", "xgcd-1024"}
         )

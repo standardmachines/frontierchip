@@ -121,6 +121,7 @@ if {$pdn ne {}} {
     cut_rows -halo_width_x 1.0 -halo_width_y 5.04 -row_min_width 5.0
     source $pdn
     pdngen
+    if {[info procs remove_repeated_power_vias] ne {}} { remove_repeated_power_vias }
 }
 # Each chip terminal is its bond pad: the terminal shape lies inside the pad cell's own pin.
 # Timing repair must not put a buffer between them, and the net needs no wire, so the router

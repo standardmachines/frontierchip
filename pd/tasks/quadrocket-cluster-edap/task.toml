@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/quadrocket-cluster-edap"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of quadrocket-cluster with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:d00c392956edb66e6c6ae27ab8606ba7976be7429a754060e7af8e44ba8a643a"
+task_input_sha256 = "sha256:a4535df9e2c6082797a42a333a8cbd4c8617f1d42924043a56067170ef2fce60"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-period-v1"

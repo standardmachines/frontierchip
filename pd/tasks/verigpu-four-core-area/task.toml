@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/verigpu-four-core-area"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of verigpu-four-core with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:8bbf244bfb60dd6cb7cea689410b67d24941ca0dba13bb9e94242b195969a310"
+task_input_sha256 = "sha256:32d090df29e084122597ce332c9ee9b75e0cae7c2a9a6c48c8ba490e7f70e4ba"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-v1"

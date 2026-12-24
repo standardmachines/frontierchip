@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/mempool-tile-fmax"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of mempool-tile with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:973ab46c3335bce73394e4731120b2b77b57e7d116a893b405f4a60dd79a134b"
+task_input_sha256 = "sha256:04a31f31fc3c10833a3f791960c75068d832df3e37e920b0db097e2b2157caf1"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-period-v1"

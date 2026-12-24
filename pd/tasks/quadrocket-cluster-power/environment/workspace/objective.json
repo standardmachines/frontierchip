@@ -17,7 +17,8 @@
       "closure-clocks/10000000fs.sdc"
     ],
     "routing_recipes": [
-      "routes/openroad.sh"
+      "routes/openroad.sh",
+      "routes/pdn.tcl"
     ],
     "seed_database": [
       "collection-seed/seed.odb"

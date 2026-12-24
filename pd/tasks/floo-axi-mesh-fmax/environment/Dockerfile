@@ -1,7 +1,7 @@
 # Docker reuses a file from an earlier build when its path, size and time match, even if it came from another
 # task. So the task's files come from a build context named after their hash, and a step below checks each one.
 # pd/scripts/update_digests.py writes the list, the name, and the hash in docker-compose.yaml.
-FROM scratch AS task-files-5262ec75e3058833
+FROM scratch AS task-files-6f34737ea355e32d
 COPY . /
 
 FROM scratch AS task-file-list
@@ -25,7 +25,7 @@ f4faa1817ca1cbd20c31e224f48147aacab70e748547ca039dd0c1051e0dac99  workspace/rout
 1638422fc698d0a98e1f284eacd2debd22f1b9059a92cfda1f203fc9d2d3e8f2  workspace/routes/sdc
 97e32d036694f98abb668a334775bda6f6c6178593845cc7fe72dbcd9e6614ef  workspace/routes/seed
 f10fbe4355a14d95529e8bb25485dac0e635669234a9afb38a55c351264b93d8  workspace/routes/timing.json
-46e04018c2c570ac0de7f70dba8c27b46cea93d52fd0fb69fc1a6f52a93d0d36  workspace/signoff-rules.md
+52d3d55453d9748d9d8e652ae4bf00062b8eb0cafaaba589554c07d42ff1358d  workspace/signoff-rules.md
 aaf7f1dc99abcd9215d6f3a2d0af7245777adc510e8c29b8bbfc8e064b1d349c  workspace/technology/licenses/Nangate-LICENSE
 e6bf1ab7efb96a846d548c1ac320501cbad7458d489015345df9da76ee830f1a  workspace/technology/licenses/Nangate-NOTICE
 fae0db7a4c00c3125f037e5818e8cd0c8aa5c67fff2e8c558312068e9f2d1592  workspace/technology/licenses/OpenROAD-flow-scripts-LICENSE
@@ -42,7 +42,7 @@ RUN id -u agent || useradd --create-home --user-group --shell /bin/bash agent
 RUN useradd --system --user-group --no-create-home --shell /usr/sbin/nologin routed-custodian
 RUN install -d -m 0711 -o routed-custodian -g routed-custodian /var/lib/checkpoints
 ARG FC_FILES_SHA256=""
-RUN --mount=type=bind,from=task-files-5262ec75e3058833,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
+RUN --mount=type=bind,from=task-files-6f34737ea355e32d,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
     list=$(sha256sum < /task-file-list/files.sha256 | cut -c1-64); cd /task-files; \
     { [ "${FC_FILES_SHA256:-$list}" = "$list" ] || echo "Dockerfile and docker-compose.yaml: from different tasks or releases"; \
       sha256sum --check --quiet --strict /task-file-list/files.sha256; } >/tmp/wrong 2>&1; \
@@ -51,16 +51,16 @@ RUN --mount=type=bind,from=task-files-5262ec75e3058833,target=/task-files --moun
       echo "Docker may have reused another task's files. Run: docker builder prune --force --filter type=source.local"; \
       echo "Then build again. If that fails too, a file was changed or damaged: download the task again, run the command again, and build."; \
       exit 1; fi; rm /tmp/wrong
-COPY --from=task-files-5262ec75e3058833 --chmod=0755 submit /usr/local/bin/submit
-COPY --from=task-files-5262ec75e3058833 --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
-COPY --from=task-files-5262ec75e3058833 --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
+COPY --from=task-files-6f34737ea355e32d --chmod=0755 submit /usr/local/bin/submit
+COPY --from=task-files-6f34737ea355e32d --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
+COPY --from=task-files-6f34737ea355e32d --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
 RUN chmod 0755 /usr/local/share/frontierchip
 RUN test -x /usr/local/bin/openroad
 RUN ln -s /usr/local/bin/openroad /usr/local/bin/episode-tool
-COPY --from=task-files-5262ec75e3058833 --chown=agent:agent workspace/ /workspace/floo-axi-mesh/
+COPY --from=task-files-6f34737ea355e32d --chown=agent:agent workspace/ /workspace/floo-axi-mesh/
 ARG FC_BLOB_BASE_URL=""
-COPY --from=task-files-5262ec75e3058833 --chmod=0644 blobs.json /tmp/fc-blobs.json
-COPY --from=task-files-5262ec75e3058833 --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
+COPY --from=task-files-6f34737ea355e32d --chmod=0644 blobs.json /tmp/fc-blobs.json
+COPY --from=task-files-6f34737ea355e32d --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
 RUN FC_BLOB_BASE_URL="${FC_BLOB_BASE_URL}" /usr/bin/python3 -I /tmp/fc-fetch-blobs.py --manifest /tmp/fc-blobs.json --workspace /workspace/floo-axi-mesh --owner agent:agent && rm -f /tmp/fc-blobs.json /tmp/fc-fetch-blobs.py
 WORKDIR /workspace/floo-axi-mesh
 RUN chown agent:agent . && install -d -o agent -g agent /home/agent/.local /home/agent/.local/bin /home/agent/.local/share

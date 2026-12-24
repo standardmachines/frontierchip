@@ -40,7 +40,6 @@ SUPPLY_RULES = {
         "rejects them."
     ),
 }
-# Only the exact pin check of the fixed-outline tasks compares a port's special mark.
 # Resistances that an agent needs to repeat signoff's extraction or IR-drop check.
 IR_DROP_RULES = {
     "spectravel-spectrometer": (
@@ -49,9 +48,11 @@ IR_DROP_RULES = {
         "3.368786E-3 via3 0.376635E-3 via4 0.00580E-3} {set_layer_rc -via $v -resistance $r}`."
     ),
 }
-SPECIAL_PORT_RULES = {
-    "riscboy-180": "Don't mark signal ports special; OpenROAD can't undo it.",
-}
+# The only special wires on a signal net that the grader accepts. They need a pad.
+COVERED_PAD_WIRES = (
+    ", unless each lies inside one box of the net's own port pin on the same layer and the net's "
+    "touching pins connect it without them"
+)
 LOGIC_RULES = {
     "quadrocket-cluster": "Do not put buffers or inverters on nets driven by `TBUF_X1` cells.",
     "spectravel-spectrometer": "Do not put buffers or inverters on the `analog_io[30:0]` nets.",
@@ -137,8 +138,7 @@ def _signal_pins(facts: dict, exact: bool) -> list[str]:
         *_bullets(
             "Keep every pin's name, direction, use and net. A SIGNAL output may move to another "
             "net, for example behind a new buffer.",
-            "Keep every pin on its original edge as one box, with its center nearer to that edge than to "
-        "any other. Do not add boxes.",
+            "Keep every pin on its original edge as one box. Do not add boxes.",
             "Keep the order of pin centers along each edge. A pin may not extend past the center "
             "of the next pin.",
             "Stay within the limits below. A pin left unchanged on an unchanged die is exempt.",
@@ -199,10 +199,11 @@ def _supplies(design: str, facts: dict, exact: bool) -> list[str]:
             "Do not mix them."
         )
     items += [
-        "No other special net may carry metal or pins. Delete any other net with use `POWER` or "
-        "`GROUND`, even an empty one such as OpenROAD's `zero_` or `one_`, and tie constant inputs "
-        "with tie cells.",
-        *([SPECIAL_PORT_RULES[design]] if exact and design in SPECIAL_PORT_RULES else []),
+        "Delete any other net with use `POWER` or `GROUND`, even an empty one such as OpenROAD's "
+        "`zero_` or `one_`, and tie constant inputs with tie cells.",
+        "Route signal nets with ordinary wires. Signoff cannot measure special wires on a signal net, "
+        f"so it rejects them{COVERED_PAD_WIRES if 'io_ring' in facts else ''}. A signal net or port "
+        "that is only marked special counts as an ordinary one.",
         "Name each supply terminal after its net. Make it `INOUT` with use `POWER` or `GROUND`, "
         "and give it placed boxes on routing layers.",
         "Connect every supply pin of every cell. Well-bias pins may stay unconnected. Run "
@@ -217,6 +218,14 @@ def _supplies(design: str, facts: dict, exact: bool) -> list[str]:
         items.append(
             "Find the highest layer that carries the rail's own wires. No pin or via pad of that "
             "rail may be on a higher layer. IR-drop signoff fails otherwise."
+        )
+        # The grader's IR-drop step puts its sources on the straps of this layer. A bare pin box is
+        # not rejected by itself, but no source sits on it.
+        items.append(
+            "IR-drop signoff takes supply only from the rail's drawn straps on that highest layer, "
+            "not from pin boxes. `pdngen` can leave a strap out where a pin box already exists, "
+            "which can raise the measured drop. After running it, check that every pin box on that "
+            "layer has a strap of the same net under it."
         )
     followpin = layers[facts["followpin_level"] - 1]
     stub = f"Supply-pin stubs of up to 1 µm at the die edge are allowed only on `{followpin}`."
@@ -250,6 +259,7 @@ def _supplies(design: str, facts: dict, exact: bool) -> list[str]:
     items += [
         "Keep different supply nets at least the layer's minimum spacing apart, measured corner "
         "to corner on diagonals.",
+        "Keep power via cuts off the via-layer obstructions inside macros and library cells.",
         "Clear the old power grid before running `pdngen` again, or its vias stack up.",
     ]
     if design in IR_DROP_RULES:
@@ -271,7 +281,7 @@ def _routing(facts: dict, limits: dict, policy: dict) -> list[str]:
             clock += (
                 f" Clock metal below `{low}` must be a short pin connection: at most {lengths}, "
                 "touching a pin and either a via up or a second pin. Pieces joined only through "
-                "pins count as one."
+                "pins count as one. Only nets with use `CLOCK` that carry an SDC clock may do this."
             )
         items.append(clock)
     else:
@@ -284,6 +294,14 @@ def _routing(facts: dict, limits: dict, policy: dict) -> list[str]:
         "wire end extending past the layer's normal extension: half the wire's width, or the LEF "
         "`WIREEXTENSION` if that is larger. Where a wire runs straight through a point, an extension "
         "there must be exactly half its width.",
+        "At a bend, extend the wire by half its width so that its metal covers the outer corner. "
+        "With a shorter extension, such as 0, the metal there can be narrower than the layer's "
+        "minimum width, and signoff then rejects it. OpenROAD's own `check_drc` does not report "
+        "this.",
+        "`check_drc` checks the die in tiles and can miss a violation whose metal crosses a tile "
+        "edge. Signoff also applies the LEF's minimum area, and its spacing beside wide metal or "
+        "along long parallel runs, to the merged metal of each net. Meet these rules even where "
+        "`check_drc` reports nothing.",
         "Keep every bend and end point of a signal wire, and the placement point and center of every "
         "via and patch, inside the die. Wire and via metal may cross the edge by at most half the "
         "layer's minimum width"
@@ -291,8 +309,6 @@ def _routing(facts: dict, limits: dict, policy: dict) -> list[str]:
         "After shrinking the die, remove or redraw what is left outside.",
         "Do not use the wire types `COVER`, `SHIELD` or `NOSHIELD`, or the net properties `XTALK` or "
         "`SHIELDNET`, on any net, apart from `COVER` supply wires already in the starting layout.",
-        "Keep each side of a metal patch within 8 minimum widths, or within twice the length that "
-        "gives a minimum-width wire its minimum area if that is more.",
         "Keep existing nondefault rules unchanged. A new rule may set one `WIDTH` and an optional "
         "`SPACING` per layer, plus `HARDSPACING`. Its width must be "
         f"1 to {limits['ndr_width_factor']} times the layer minimum, and its spacing at least "
@@ -305,8 +321,9 @@ def _routing(facts: dict, limits: dict, policy: dict) -> list[str]:
         f"have at most {limits['signal_via_cuts']} cuts and span at most one cut plus two cut "
         "pitches on each axis, with metal extending past the cuts by at most twice the "
         "layer's largest LEF enclosure or one minimum width, whichever is more. On supply nets, metal "
-        "may always extend 16 cut pitches past the cuts. Neighboring cut rows or columns in any new via may be at most 4 cut "
-        "pitches apart. Do not redefine a LEF via.",
+        "may always extend 16 cut pitches past the cuts. Neighboring cut rows or columns may be more than 4 cut "
+        "pitches apart only on supply nets, and only if the cuts fill a complete grid with an even pitch in "
+        "each direction. Do not redefine a LEF via.",
         "All placed via cuts on a layer, signal and power together, must meet the LEF cut spacing, "
         "including its adjacent-cut and array rules. Cuts must not overlap, except two identical "
         "vias of one supply net at exactly the same spot. On layers with power vias, this also covers the cuts inside library cells.",
@@ -316,10 +333,10 @@ def _routing(facts: dict, limits: dict, policy: dict) -> list[str]:
         "the layer's minimum width and at most the die span `S` on that axis. With step `p`, the "
         "count may be at most `max(floor(S/p) + 256, 2 * (floor(S/p) + 1))`.",
         "Keep the units, metal `FILLS` and special `COVER` shapes of the starting layout.",
-        "If you draw wires through the database, make every connection a shared point: split a wire "
-        "wherever another wire or via of the same net meets it. Put at most one patch on a wire path, "
-        "at its first point. Don't rely on overlapping metal or a "
-        "patch to join them, because extraction can then see the net as split.",
+        "Shapes of a signal net on one layer connect where they overlap or share an edge, not where "
+        "they meet only at a corner. Where two parts of a net join without a common wire point, for "
+        "example through a metal patch, the metal of a die pin or two wires that only overlap, a wire "
+        "of that layer's default width must fit through the joining metal.",
         "Do not add regions, groups, scan chains or DEF property definitions. Delete temporary ones "
         "before writing `routed.odb`.",
     ]
@@ -342,11 +359,8 @@ def _names_with_lengths(lengths: dict[str, int], units: int) -> str:
 def _logic(design: str, facts: dict) -> list[str]:
     items = [
         f"Submit one flat block named `{facts['top']}`, with no child blocks.",
-        "Use only letters, digits and `_ . $ / | : [ ] \\ -` in names. Avoid `//`, `/*` and a "
-        "trailing backslash. Unescaped square brackets must follow a name and hold only letters, "
-        "digits and `_`, as in `data[3]`.",
-        "Do not start a cell instance name with a backslash character, or the layout is rejected. "
-        "The backslash that opens an escaped Verilog identifier is syntax, not part of the name.",
+        "Use only letters, digits and `_ ! . $ / | : [ ] \\ -` in names. Avoid `//`, `/*` and a "
+        "trailing backslash.",
         "Instance, net and port names must stay distinct from each other once backslashes are "
         "removed. A net may share its own port's name. Names such as `eco_buf_1` and `eco_net_1` "
         "are safe.",
@@ -376,13 +390,14 @@ def _logic(design: str, facts: dict) -> list[str]:
     anchors = facts["timing_anchors"]
     if anchors["cells"]:
         items.append(
-            f"The graded SDC names {anchors['cells']} cells. Keep the names of the sequential "
-            "ones. Keep the logic of the combinational ones, and do not let them reach more "
+            f"The graded SDC names {anchors['cells']} cells. Do not remove or rename them; resizing "
+            "is fine. Keep the logic of the combinational ones, and do not let them reach more "
             "timing endpoints than before."
         )
     if anchors["patterns"]:
         items.append(
-            f"No new cell may match these SDC patterns: {_names(anchors['patterns'])}."
+            "Each of these SDC patterns must still match a cell, and no new cell may match one: "
+            f"{_names(anchors['patterns'])}."
         )
     return ["## Logic and names", "", *_bullets(*items)]
 

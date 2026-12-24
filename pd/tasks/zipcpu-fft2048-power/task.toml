@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/zipcpu-fft2048-power"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of zipcpu-fft2048 with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:5083435b7d7e5e1c927a3a9e42c2e3f93fb740cd9d8861ddebc87a178e6f1a4f"
+task_input_sha256 = "sha256:2cbccf20f265a330a382f2f707e1b052360c42d8a1a0db6e1113b900c9fdb61c"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-v1"

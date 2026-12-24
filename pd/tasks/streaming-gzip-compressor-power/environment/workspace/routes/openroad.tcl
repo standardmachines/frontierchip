@@ -120,6 +120,7 @@ set supply_options [starter_supply_options [ord::get_db_block] 0]
 if {$pdn ne {}} {
     source $pdn
     pdngen
+    if {[info procs remove_uncovered_power_vias] ne {}} { remove_uncovered_power_vias }
 }
 set density [expr {max(0.60, [gpl::get_global_placement_uniform_density])}]
 # Split data nets with thousands of loads into nearby groups before timing-driven placement.

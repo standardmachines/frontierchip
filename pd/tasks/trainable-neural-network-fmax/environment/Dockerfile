@@ -1,7 +1,7 @@
 # Docker reuses a file from an earlier build when its path, size and time match, even if it came from another
 # task. So the task's files come from a build context named after their hash, and a step below checks each one.
 # pd/scripts/update_digests.py writes the list, the name, and the hash in docker-compose.yaml.
-FROM scratch AS task-files-5d846c3956d4ba40
+FROM scratch AS task-files-ebe90e4be32a4c06
 COPY . /
 
 FROM scratch AS task-file-list
@@ -28,7 +28,7 @@ cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  workspace/lice
 1638422fc698d0a98e1f284eacd2debd22f1b9059a92cfda1f203fc9d2d3e8f2  workspace/routes/sdc
 97e32d036694f98abb668a334775bda6f6c6178593845cc7fe72dbcd9e6614ef  workspace/routes/seed
 3346461f1fcaea1640fd639548d7e2850d1dd5ab70fe3fd180e83a59e6e08319  workspace/routes/timing.json
-aa093e6c503e352b838cb67df493ae02a9d1e550f1c3d790a67fbaa533fb725a  workspace/signoff-rules.md
+fd530eda5e79f1e7d55b3031b234871899353901602fce7ded11e0059371a252  workspace/signoff-rules.md
 a84110f70e0ff1540f4cfed6730d56b3011c6c06a6c897a4bd600522bb175dd3  workspace/technology/fastroute.tcl
 b4b280f0d5f3d52007e2531d2abd74d7f4aa600ceb9fffdf3041c781fe82ad8c  workspace/technology/make_tracks.tcl
 d2244586d860af05157a2555a49602a5dfff178f636a797a7c892e8d395b74a8  workspace/technology/pdn.tcl
@@ -44,7 +44,7 @@ RUN id -u agent || useradd --create-home --user-group --shell /bin/bash agent
 RUN useradd --system --user-group --no-create-home --shell /usr/sbin/nologin routed-custodian
 RUN install -d -m 0711 -o routed-custodian -g routed-custodian /var/lib/checkpoints
 ARG FC_FILES_SHA256=""
-RUN --mount=type=bind,from=task-files-5d846c3956d4ba40,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
+RUN --mount=type=bind,from=task-files-ebe90e4be32a4c06,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
     list=$(sha256sum < /task-file-list/files.sha256 | cut -c1-64); cd /task-files; \
     { [ "${FC_FILES_SHA256:-$list}" = "$list" ] || echo "Dockerfile and docker-compose.yaml: from different tasks or releases"; \
       sha256sum --check --quiet --strict /task-file-list/files.sha256; } >/tmp/wrong 2>&1; \
@@ -53,16 +53,16 @@ RUN --mount=type=bind,from=task-files-5d846c3956d4ba40,target=/task-files --moun
       echo "Docker may have reused another task's files. Run: docker builder prune --force --filter type=source.local"; \
       echo "Then build again. If that fails too, a file was changed or damaged: download the task again, run the command again, and build."; \
       exit 1; fi; rm /tmp/wrong
-COPY --from=task-files-5d846c3956d4ba40 --chmod=0755 submit /usr/local/bin/submit
-COPY --from=task-files-5d846c3956d4ba40 --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
-COPY --from=task-files-5d846c3956d4ba40 --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
+COPY --from=task-files-ebe90e4be32a4c06 --chmod=0755 submit /usr/local/bin/submit
+COPY --from=task-files-ebe90e4be32a4c06 --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
+COPY --from=task-files-ebe90e4be32a4c06 --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
 RUN chmod 0755 /usr/local/share/frontierchip
 RUN test -x /usr/local/bin/openroad
 RUN ln -s /usr/local/bin/openroad /usr/local/bin/episode-tool
-COPY --from=task-files-5d846c3956d4ba40 --chown=agent:agent workspace/ /workspace/trainable-neural-network/
+COPY --from=task-files-ebe90e4be32a4c06 --chown=agent:agent workspace/ /workspace/trainable-neural-network/
 ARG FC_BLOB_BASE_URL=""
-COPY --from=task-files-5d846c3956d4ba40 --chmod=0644 blobs.json /tmp/fc-blobs.json
-COPY --from=task-files-5d846c3956d4ba40 --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
+COPY --from=task-files-ebe90e4be32a4c06 --chmod=0644 blobs.json /tmp/fc-blobs.json
+COPY --from=task-files-ebe90e4be32a4c06 --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
 RUN FC_BLOB_BASE_URL="${FC_BLOB_BASE_URL}" /usr/bin/python3 -I /tmp/fc-fetch-blobs.py --manifest /tmp/fc-blobs.json --workspace /workspace/trainable-neural-network --owner agent:agent && rm -f /tmp/fc-blobs.json /tmp/fc-fetch-blobs.py
 WORKDIR /workspace/trainable-neural-network
 RUN chown agent:agent . && install -d -o agent -g agent /home/agent/.local /home/agent/.local/bin /home/agent/.local/share

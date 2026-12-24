@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/swerv-eh1-fmax"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of swerv-eh1 with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:22764c1809d8322575b6aaba1a6c11850b974d385ebf8621be43ce1426cd80ad"
+task_input_sha256 = "sha256:ce106ae795957a84a7dba410e210849d33cf0e00aa3e3b064512fa0ace64ab03"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-period-v1"

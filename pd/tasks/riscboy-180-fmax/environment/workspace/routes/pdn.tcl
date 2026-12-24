@@ -26,3 +26,31 @@ add_pdn_connect -grid {grid} -layers {Metal2 Metal3}
 define_pdn_grid -name {macro} -macro -default -starts_with POWER -halo {1.0 1.0}
 add_pdn_connect -grid {macro} -layers {Metal3 Metal4}
 add_pdn_connect -grid {macro} -layers {Metal4 Metal5}
+
+
+# Run after pdngen. The core grid and the grids of neighbouring macros can all place the same via on
+# one strap crossing. Signoff allows two identical vias at one spot but no more, so where there are
+# more, this keeps one.
+proc remove_repeated_power_vias {} {
+    set removed 0
+    foreach net [[ord::get_db_block] getNets] {
+        if {![$net isSpecial] || [$net getSigType] ni {POWER GROUND}} { continue }
+        set placed [dict create]
+        foreach wire [$net getSWires] {
+            foreach shape [$wire getWires] {
+                if {![$shape isVia]} { continue }
+                set via [$shape getBlockVia]
+                if {$via eq "NULL"} { set via [$shape getTechVia] }
+                dict lappend placed [list [$via getName] {*}[$shape getViaXY]] $shape
+            }
+        }
+        dict for {spot shapes} $placed {
+            if {[llength $shapes] <= 2} { continue }
+            foreach shape [lrange $shapes 1 end] {
+                odb::dbSBox_destroy $shape
+                incr removed
+            }
+        }
+    }
+    puts "Removed $removed repeated power vias."
+}

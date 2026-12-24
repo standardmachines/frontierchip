@@ -1,7 +1,7 @@
 # Docker reuses a file from an earlier build when its path, size and time match, even if it came from another
 # task. So the task's files come from a build context named after their hash, and a step below checks each one.
 # pd/scripts/update_digests.py writes the list, the name, and the hash in docker-compose.yaml.
-FROM scratch AS task-files-9068a1f409800406
+FROM scratch AS task-files-26c2a89a82fbe30d
 COPY . /
 
 FROM scratch AS task-file-list
@@ -15,7 +15,7 @@ afb5a92fa01ac6e1713614dead1785280753e1fe8092602ec0529917eedd72e0  routed-history
 ff195bce92b3fda35c95f8113e837834a1b26cf7eb00c7f390c37b872af0de06  submit
 b486b947db4ab2d8cd7ea1f1360600818ccdc48234f534f3135082b4cdd6475e  workspace/closure-geometry.json
 a4cb0c3e1fbb0ef6d0ac8bbf29954ce025e486230fb538a424094ba1e5d1794a  workspace/constraints.sdc
-13f6979391f4e5373b6e0b9e9df6f8f07f69787e970e13e5d170f830b83006db  workspace/grid_strategy-M1-M4-M7.tcl
+6effb897d5117ca2a96e15d7ad1d1655beeacd04b5a64e5b686790aa1cacbf7a  workspace/grid_strategy-M1-M4-M7.tcl
 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594  workspace/licenses/Apache-2.0.txt
 aaf7f1dc99abcd9215d6f3a2d0af7245777adc510e8c29b8bbfc8e064b1d349c  workspace/licenses/Nangate-LICENSE
 e6bf1ab7efb96a846d548c1ac320501cbad7458d489015345df9da76ee830f1a  workspace/licenses/Nangate-NOTICE
@@ -29,13 +29,13 @@ b41106a9d0de1cf6ab4ea56bedf677503085c0570248f37fe2cdf657a5e72601  workspace/lice
 0b03b57a3bfa1219cefc24ec003b618ae781858f3ce9a0d649d132b6623acad0  workspace/objective.json
 0ce02f197fcbf3c49b1f2a9465c03aea304e960c75370d681386177c7c7aeb56  workspace/routes/inputs.tcl
 25fcbd88e3d801288d57ead4def2a9d0485fb2c755cb8f0bb5f6ed420687938b  workspace/routes/openroad.sh
-0622e04877ca22fd573fc9b5b0e629588c98dc9efcd0b24efc01a7dbe404bd57  workspace/routes/openroad.tcl
+f43aa970a0e47b582d1df41ead119b32fc4127c9d1929cb147dd24f709693d8c  workspace/routes/openroad.tcl
 8450bfd895c06bb1dd6ec0b1f36d96faf675b4a93626dbade44c4fcd6d473436  workspace/routes/participant_clock.py
 28f65ac67ca4bdb0076313b22d66d487f7bfcdd48a3444fe9ea4ea5bc02cfa4d  workspace/routes/route.py
 20805f966e2b6f310da5d4a8620ab30ac7d9b100537c75fcc30af49fc3a44504  workspace/routes/sdc
 436d4ba6ed2a90f268260c7fab9681764ef4cc676fdf31a472a1858d1b4cffaf  workspace/routes/seed
 521df813bf4da9d7400df33e3f680c9a328cc720830dbfca1188083741503fa5  workspace/setRC.tcl
-8029be7d3002d97ac46b96e1c67b0918d3a30c068192c00c2ba6453fbb1790fc  workspace/signoff-rules.md
+962b271459a998e23e3a9c186ae2bd2c6b8be6df30a9e5d95a84f6b1b55f7061  workspace/signoff-rules.md
 a4620aed518938a6a86b709dcd5ea63bd828ac6f7c5dc15d4edf8d945bc0064e  workspace/sram-semantics.json
 ed63997dc12c57c5542e4058338c63e63b13773ded5e0f4b261ac41f769299c0  workspace/tapcell.tcl
 b350f062177090bf2ce942d52e1e9c2fab2f96a0d93b50ae2dc2cac8f9ff4b84  workspace/technology/sram-models/LICENSE
@@ -50,7 +50,7 @@ RUN id -u agent || useradd --create-home --user-group --shell /bin/bash agent
 RUN useradd --system --user-group --no-create-home --shell /usr/sbin/nologin routed-custodian
 RUN install -d -m 0711 -o routed-custodian -g routed-custodian /var/lib/checkpoints
 ARG FC_FILES_SHA256=""
-RUN --mount=type=bind,from=task-files-9068a1f409800406,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
+RUN --mount=type=bind,from=task-files-26c2a89a82fbe30d,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
     list=$(sha256sum < /task-file-list/files.sha256 | cut -c1-64); cd /task-files; \
     { [ "${FC_FILES_SHA256:-$list}" = "$list" ] || echo "Dockerfile and docker-compose.yaml: from different tasks or releases"; \
       sha256sum --check --quiet --strict /task-file-list/files.sha256; } >/tmp/wrong 2>&1; \
@@ -59,16 +59,16 @@ RUN --mount=type=bind,from=task-files-9068a1f409800406,target=/task-files --moun
       echo "Docker may have reused another task's files. Run: docker builder prune --force --filter type=source.local"; \
       echo "Then build again. If that fails too, a file was changed or damaged: download the task again, run the command again, and build."; \
       exit 1; fi; rm /tmp/wrong
-COPY --from=task-files-9068a1f409800406 --chmod=0755 submit /usr/local/bin/submit
-COPY --from=task-files-9068a1f409800406 --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
-COPY --from=task-files-9068a1f409800406 --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
+COPY --from=task-files-26c2a89a82fbe30d --chmod=0755 submit /usr/local/bin/submit
+COPY --from=task-files-26c2a89a82fbe30d --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
+COPY --from=task-files-26c2a89a82fbe30d --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
 RUN chmod 0755 /usr/local/share/frontierchip
 RUN test -x /usr/local/bin/openroad
 RUN ln -s /usr/local/bin/openroad /usr/local/bin/episode-tool
-COPY --from=task-files-9068a1f409800406 --chown=agent:agent workspace/ /workspace/mempool-tile/
+COPY --from=task-files-26c2a89a82fbe30d --chown=agent:agent workspace/ /workspace/mempool-tile/
 ARG FC_BLOB_BASE_URL=""
-COPY --from=task-files-9068a1f409800406 --chmod=0644 blobs.json /tmp/fc-blobs.json
-COPY --from=task-files-9068a1f409800406 --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
+COPY --from=task-files-26c2a89a82fbe30d --chmod=0644 blobs.json /tmp/fc-blobs.json
+COPY --from=task-files-26c2a89a82fbe30d --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
 RUN FC_BLOB_BASE_URL="${FC_BLOB_BASE_URL}" /usr/bin/python3 -I /tmp/fc-fetch-blobs.py --manifest /tmp/fc-blobs.json --workspace /workspace/mempool-tile --owner agent:agent && rm -f /tmp/fc-blobs.json /tmp/fc-fetch-blobs.py
 WORKDIR /workspace/mempool-tile
 RUN chown agent:agent . && install -d -o agent -g agent /home/agent/.local /home/agent/.local/bin /home/agent/.local/share

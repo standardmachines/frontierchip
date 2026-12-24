@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/redmule-fp16-power"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of redmule-fp16 with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:21f8ff48523b0957c97f8f79fc3369f1a8b6cb88f4d6b33730910705040e143f"
+task_input_sha256 = "sha256:fdc1db1661809bc80b006b2415cc659c744b4c8e347a3ce4f13600047cecb9aa"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-v1"

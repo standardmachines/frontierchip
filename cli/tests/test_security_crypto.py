@@ -355,6 +355,15 @@ def test_non_canonical_base64_rejected() -> None:
         ),
         (
             {
+                "benchmark_release": "1.2.1",
+                "release_version": "1.2.1",
+                "compat_profile": "strict",
+                "task_corpus_version": "pd-tasks/1.2.0",
+            },
+            "requires task_corpus_version='pd-tasks/1.2.1'",
+        ),
+        (
+            {
                 "benchmark_release": "1.2.0",
                 "release_version": "1.2.0",
                 "legacy_compat_flags_active": ["allow_legacy_missing_welltaps"],
@@ -371,7 +380,7 @@ def test_versioning_invariants_rejected(overrides: dict[str, Any], match: str) -
         verify_signed_document(doc, [key], expected_kind="receipt")
 
 
-@pytest.mark.parametrize("release", ["1.1.1", "1.2.0"])
+@pytest.mark.parametrize("release", ["1.1.1", "1.2.0", "1.2.1", "1.2.99"])
 def test_receipt_accepted_with_its_own_corpus(release: str) -> None:
     priv, key = _make_keypair()
     payload = _receipt_payload(
@@ -390,7 +399,7 @@ def test_receipt_accepted_with_its_own_corpus(release: str) -> None:
 def test_official_cert_rejects_legacy_compat_flags() -> None:
     priv, key = _make_keypair()
     payload = _public_cert_payload(
-        task_count=PUBLIC_TASK_COUNTS["1.1.0"],
+        task_count=PUBLIC_TASK_COUNTS["1.1"],
         certification_class="official",
         benchmark_release="1.0.0-regraded",
         release_version="1.0.0-regraded",
@@ -486,7 +495,7 @@ def test_run_certificate_invariants_rejected() -> None:
 
     # Control: valid official certificate passes.
     valid_official = _public_cert_payload(
-        task_count=PUBLIC_TASK_COUNTS["1.1.0"], certification_class="official"
+        task_count=PUBLIC_TASK_COUNTS["1.1"], certification_class="official"
     )
     verify_signed_document(
         _sign(priv, key.key_id, "run_certificate", valid_official),
@@ -507,7 +516,7 @@ def test_run_certificate_invariants_rejected() -> None:
 
     # FAKE_DEV_VERIFIER_DIGEST forbidden on official certificate.
     fake_official = _public_cert_payload(
-        task_count=PUBLIC_TASK_COUNTS["1.1.0"],
+        task_count=PUBLIC_TASK_COUNTS["1.1"],
         certification_class="official",
         verifier_digest=FAKE_DEV_VERIFIER_DIGEST,
     )
@@ -516,7 +525,7 @@ def test_run_certificate_invariants_rejected() -> None:
 
     # operator_voided_count != 0 forbidden on official certificate.
     voided_official = _public_cert_payload(
-        task_count=PUBLIC_TASK_COUNTS["1.1.0"],
+        task_count=PUBLIC_TASK_COUNTS["1.1"],
         certification_class="official",
         operator_voided_count=1,
     )

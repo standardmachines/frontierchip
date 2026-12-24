@@ -1,7 +1,7 @@
 # Docker reuses a file from an earlier build when its path, size and time match, even if it came from another
 # task. So the task's files come from a build context named after their hash, and a step below checks each one.
 # pd/scripts/update_digests.py writes the list, the name, and the hash in docker-compose.yaml.
-FROM scratch AS task-files-a23aa5523e2713c3
+FROM scratch AS task-files-f98e7bf6f3f72dd7
 COPY . /
 
 FROM scratch AS task-file-list
@@ -37,7 +37,7 @@ fae0db7a4c00c3125f037e5818e8cd0c8aa5c67fff2e8c558312068e9f2d1592  workspace/lice
 436d4ba6ed2a90f268260c7fab9681764ef4cc676fdf31a472a1858d1b4cffaf  workspace/routes/seed
 d9c383d334a23178fe1fd19d3ca17cbbda2eec93db7ac5f15cec6430320fad2b  workspace/routes/timing.json
 521df813bf4da9d7400df33e3f680c9a328cc720830dbfca1188083741503fa5  workspace/setRC.tcl
-fcfeaf3162cfef63237dd533100a2e331f5f412685f4526f56026f0079f2fd16  workspace/signoff-rules.md
+4d7f0bfe725161cc0f78e1d0969082b478c4b79e0e6ed36f7b33414d1f3edb12  workspace/signoff-rules.md
 ed63997dc12c57c5542e4058338c63e63b13773ded5e0f4b261ac41f769299c0  workspace/tapcell.tcl
 LIST
 
@@ -48,7 +48,7 @@ RUN id -u agent || useradd --create-home --user-group --shell /bin/bash agent
 RUN useradd --system --user-group --no-create-home --shell /usr/sbin/nologin routed-custodian
 RUN install -d -m 0711 -o routed-custodian -g routed-custodian /var/lib/checkpoints
 ARG FC_FILES_SHA256=""
-RUN --mount=type=bind,from=task-files-a23aa5523e2713c3,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
+RUN --mount=type=bind,from=task-files-f98e7bf6f3f72dd7,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
     list=$(sha256sum < /task-file-list/files.sha256 | cut -c1-64); cd /task-files; \
     { [ "${FC_FILES_SHA256:-$list}" = "$list" ] || echo "Dockerfile and docker-compose.yaml: from different tasks or releases"; \
       sha256sum --check --quiet --strict /task-file-list/files.sha256; } >/tmp/wrong 2>&1; \
@@ -57,16 +57,16 @@ RUN --mount=type=bind,from=task-files-a23aa5523e2713c3,target=/task-files --moun
       echo "Docker may have reused another task's files. Run: docker builder prune --force --filter type=source.local"; \
       echo "Then build again. If that fails too, a file was changed or damaged: download the task again, run the command again, and build."; \
       exit 1; fi; rm /tmp/wrong
-COPY --from=task-files-a23aa5523e2713c3 --chmod=0755 submit /usr/local/bin/submit
-COPY --from=task-files-a23aa5523e2713c3 --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
-COPY --from=task-files-a23aa5523e2713c3 --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
+COPY --from=task-files-f98e7bf6f3f72dd7 --chmod=0755 submit /usr/local/bin/submit
+COPY --from=task-files-f98e7bf6f3f72dd7 --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
+COPY --from=task-files-f98e7bf6f3f72dd7 --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
 RUN chmod 0755 /usr/local/share/frontierchip
 RUN test -x /usr/local/bin/openroad
 RUN ln -s /usr/local/bin/openroad /usr/local/bin/episode-tool
-COPY --from=task-files-a23aa5523e2713c3 --chown=agent:agent workspace/ /workspace/udp-ipv4-64/
+COPY --from=task-files-f98e7bf6f3f72dd7 --chown=agent:agent workspace/ /workspace/udp-ipv4-64/
 ARG FC_BLOB_BASE_URL=""
-COPY --from=task-files-a23aa5523e2713c3 --chmod=0644 blobs.json /tmp/fc-blobs.json
-COPY --from=task-files-a23aa5523e2713c3 --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
+COPY --from=task-files-f98e7bf6f3f72dd7 --chmod=0644 blobs.json /tmp/fc-blobs.json
+COPY --from=task-files-f98e7bf6f3f72dd7 --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
 RUN FC_BLOB_BASE_URL="${FC_BLOB_BASE_URL}" /usr/bin/python3 -I /tmp/fc-fetch-blobs.py --manifest /tmp/fc-blobs.json --workspace /workspace/udp-ipv4-64 --owner agent:agent && rm -f /tmp/fc-blobs.json /tmp/fc-fetch-blobs.py
 WORKDIR /workspace/udp-ipv4-64
 RUN chown agent:agent . && install -d -o agent -g agent /home/agent/.local /home/agent/.local/bin /home/agent/.local/share

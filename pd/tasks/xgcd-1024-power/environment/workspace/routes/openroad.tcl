@@ -150,7 +150,7 @@ if {$pdn ne {}} {
     source $pdn
     pdngen
 }
-set density [expr {max(0.60, [gpl::get_global_placement_uniform_density])}]
+set density [expr {max(0.40, [gpl::get_global_placement_uniform_density])}]
 global_placement -density $density -timing_driven -routability_driven
 estimate_parasitics -placement
 repair_design
@@ -167,9 +167,15 @@ global_connect
 detailed_placement
 check_placement
 pin_access
+# Hold back layer capacity for pin access and local wires.
+set_global_routing_layer_adjustment met1 0.3
+set_global_routing_layer_adjustment met2 0.3
 global_route
 estimate_parasitics -global_routing
-detailed_route -output_drc [file join $::env(COLLECTION_WORK) drc.rpt]
+# Stop after router pass 40 at the latest, so that the route always ends. Raise
+# -droute_end_iter, up to 64, if violations are left.
+detailed_route -droute_end_iter 40 -output_drc [file join $::env(COLLECTION_WORK) drc.rpt]
 filler_placement $fillers
 connect_and_check_supply_terms [ord::get_db_block] $supply_options
 write_db [file join $::env(COLLECTION_WORK) 6_final.odb]
+puts "The router left [detailed_route_num_drvs] routing violations in this layout."

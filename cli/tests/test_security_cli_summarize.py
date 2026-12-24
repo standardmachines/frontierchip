@@ -369,7 +369,7 @@ def test_submit_rejects_manifest_sha256_and_byte_mismatch(
             json.dumps(
                 {
                     "schema_version": PENDING_SUBMISSION_SCHEMA,
-                    "release_version": "1.2.0",
+                    "release_version": "1.2.1",
                     "task_id": "basilisk-digital-area",
                     "artifact_path": "routed.odb",
                     "artifact_sha256": manifest_sha,
@@ -507,7 +507,7 @@ def test_finding5_empty_and_damaged_trials_isolated_with_temp_cleanup(
             block_id, objective = task_id.rsplit("-", 1)
             p = _receipt_payload(
                 submission_id=sub_id,
-                release_version="1.2.0",
+                release_version="1.2.1",
                 run_id=None,
                 task_id=task_id,
                 block_id=block_id,
@@ -544,7 +544,7 @@ def test_finding5_empty_and_damaged_trials_isolated_with_temp_cleanup(
             "submit",
             str(job),
             "--release",
-            "1.2.0",
+            "1.2.1",
             "--api-url",
             "http://testserver",
             "--api-key",
@@ -581,7 +581,7 @@ def test_finding5_empty_and_damaged_trials_isolated_with_temp_cleanup(
             "submit",
             str(job),
             "--release",
-            "1.2.0",
+            "1.2.1",
             "--api-url",
             "http://testserver",
             "--api-key",
@@ -722,7 +722,7 @@ def test_summarize_strict_gates_and_cert_receipt_mismatch(tmp_path: Path) -> Non
     def _write_full_dir(
         name: str,
         *,
-        count: int = PUBLIC_TASK_COUNTS["1.1.0"],
+        count: int = PUBLIC_TASK_COUNTS["1.1"],
         receipt_overrides: dict[int, dict[str, Any]] | None = None,
         all_receipt_overrides: dict[str, Any] | None = None,
         write_cert: bool = True,

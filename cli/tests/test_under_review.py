@@ -16,7 +16,7 @@ SUBMISSION = {"status": "failed", "failed_gate": "infra_error", "passed": False,
 
 
 class FailingGrader(Graders):
-    """A 1.2.0 grader that ends every submission without a verdict."""
+    """A 1.2.1 grader that ends every submission without a verdict."""
 
     under_review: Any = True
     status_check: int | None = None
@@ -162,4 +162,4 @@ def test_the_end_of_the_wait_is_not_the_end_of_the_grade(
 
 
 def test_the_default_wait_outlasts_the_longest_grade() -> None:
-    assert build_parser().parse_args(["submit", "x"]).timeout == 25_200
+    assert build_parser().parse_args(["submit", "x"]).timeout == 79_200

@@ -1,7 +1,7 @@
 # Docker reuses a file from an earlier build when its path, size and time match, even if it came from another
 # task. So the task's files come from a build context named after their hash, and a step below checks each one.
 # pd/scripts/update_digests.py writes the list, the name, and the hash in docker-compose.yaml.
-FROM scratch AS task-files-f26b8e8ff9e4d3f3
+FROM scratch AS task-files-8ad7ccdbf49cd560
 COPY . /
 
 FROM scratch AS task-file-list
@@ -37,7 +37,7 @@ add988448e8bed63f26dd5601ec229bf5312d6b65d58ed23b221cfc60d02e224  workspace/rout
 20805f966e2b6f310da5d4a8620ab30ac7d9b100537c75fcc30af49fc3a44504  workspace/routes/sdc
 97e32d036694f98abb668a334775bda6f6c6178593845cc7fe72dbcd9e6614ef  workspace/routes/seed
 2bcadb89aa81bb614af8ba93c0a3ae1eaae16899734bdec7566f230fe017552d  workspace/routes/timing.json
-774a505accb50d3518e1bbfef232938db8307cbb17b6171e604a801759ef3923  workspace/signoff-rules.md
+c85fdb71ba1c90371b7b4a25780301a6a3215e35054e1401472ac94d28f0d812  workspace/signoff-rules.md
 ce6e29fe23b648839009c53035901066653d5850f9419ba85169c715b2cebd14  workspace/technology/setRC.tcl
 LIST
 
@@ -48,7 +48,7 @@ RUN id -u agent || useradd --create-home --user-group --shell /bin/bash agent
 RUN useradd --system --user-group --no-create-home --shell /usr/sbin/nologin routed-custodian
 RUN install -d -m 0711 -o routed-custodian -g routed-custodian /var/lib/checkpoints
 ARG FC_FILES_SHA256=""
-RUN --mount=type=bind,from=task-files-f26b8e8ff9e4d3f3,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
+RUN --mount=type=bind,from=task-files-8ad7ccdbf49cd560,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
     list=$(sha256sum < /task-file-list/files.sha256 | cut -c1-64); cd /task-files; \
     { [ "${FC_FILES_SHA256:-$list}" = "$list" ] || echo "Dockerfile and docker-compose.yaml: from different tasks or releases"; \
       sha256sum --check --quiet --strict /task-file-list/files.sha256; } >/tmp/wrong 2>&1; \
@@ -57,16 +57,16 @@ RUN --mount=type=bind,from=task-files-f26b8e8ff9e4d3f3,target=/task-files --moun
       echo "Docker may have reused another task's files. Run: docker builder prune --force --filter type=source.local"; \
       echo "Then build again. If that fails too, a file was changed or damaged: download the task again, run the command again, and build."; \
       exit 1; fi; rm /tmp/wrong
-COPY --from=task-files-f26b8e8ff9e4d3f3 --chmod=0755 submit /usr/local/bin/submit
-COPY --from=task-files-f26b8e8ff9e4d3f3 --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
-COPY --from=task-files-f26b8e8ff9e4d3f3 --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
+COPY --from=task-files-8ad7ccdbf49cd560 --chmod=0755 submit /usr/local/bin/submit
+COPY --from=task-files-8ad7ccdbf49cd560 --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
+COPY --from=task-files-8ad7ccdbf49cd560 --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
 RUN chmod 0755 /usr/local/share/frontierchip
 RUN test -x /usr/local/bin/openroad
 RUN ln -s /usr/local/bin/openroad /usr/local/bin/episode-tool
-COPY --from=task-files-f26b8e8ff9e4d3f3 --chown=agent:agent workspace/ /workspace/coralnpu-scalar/
+COPY --from=task-files-8ad7ccdbf49cd560 --chown=agent:agent workspace/ /workspace/coralnpu-scalar/
 ARG FC_BLOB_BASE_URL=""
-COPY --from=task-files-f26b8e8ff9e4d3f3 --chmod=0644 blobs.json /tmp/fc-blobs.json
-COPY --from=task-files-f26b8e8ff9e4d3f3 --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
+COPY --from=task-files-8ad7ccdbf49cd560 --chmod=0644 blobs.json /tmp/fc-blobs.json
+COPY --from=task-files-8ad7ccdbf49cd560 --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
 RUN FC_BLOB_BASE_URL="${FC_BLOB_BASE_URL}" /usr/bin/python3 -I /tmp/fc-fetch-blobs.py --manifest /tmp/fc-blobs.json --workspace /workspace/coralnpu-scalar --owner agent:agent && rm -f /tmp/fc-blobs.json /tmp/fc-fetch-blobs.py
 WORKDIR /workspace/coralnpu-scalar
 RUN chown agent:agent . && install -d -o agent -g agent /home/agent/.local /home/agent/.local/bin /home/agent/.local/share

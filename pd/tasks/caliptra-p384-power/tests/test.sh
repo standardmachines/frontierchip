@@ -314,7 +314,7 @@ artifact_sha256 = f"sha256:{h.hexdigest()}"
 artifact_bytes = dest.stat().st_size
 manifest = {
     "schema_version": "fc-pending-submission-v2",
-    "release_version": "1.2.0",
+    "release_version": "1.2.1",
     "task_id": task_id,
     "artifact_path": artifact_name,
     "artifact_sha256": artifact_sha256,

@@ -13,7 +13,7 @@ import httpx
 
 from frontierchip.api import ApiError, HostedGradingClient, resolve_api_key
 from frontierchip.artifacts import find_repo_root
-from frontierchip.contract import CURRENT_RELEASE
+from frontierchip.contract import CURRENT_RELEASE, minor_version
 from frontierchip.crypto import (
     PINNED_VERIFYING_KEYS,
     ReceiptVerificationError,
@@ -162,7 +162,7 @@ def _check_api_and_auth(
                     checks.append(
                         CheckResult("api", "fail", f"{base} pinned verifying key mismatch")
                     )
-                elif served != release:
+                elif minor_version(served) != minor_version(release):
                     checks.append(
                         CheckResult("api", "fail", f"{base} grades release {served}, not {release}")
                     )
@@ -171,7 +171,7 @@ def _check_api_and_auth(
                         CheckResult(
                             "api",
                             "pass",
-                            f"{base} (release {release}, key {matched.key_id} verified)",
+                            f"{base} (release {served}, key {matched.key_id} verified)",
                         )
                     )
             except (ApiError, ReceiptVerificationError) as exc:

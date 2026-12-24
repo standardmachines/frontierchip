@@ -7,7 +7,12 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from frontierchip.contract import FAKE_DEV_VERIFIER_DIGEST, OBJECTIVES, PUBLIC_TASK_COUNTS
+from frontierchip.contract import (
+    FAKE_DEV_VERIFIER_DIGEST,
+    OBJECTIVES,
+    PUBLIC_TASK_COUNTS,
+    minor_version,
+)
 from frontierchip.crypto import (
     ReceiptVerificationError,
     VerificationResult,
@@ -247,9 +252,9 @@ def summarize_receipts_dir(
             ) from exc
 
     release = benchmark_release or release_versions[0]
-    if release not in PUBLIC_TASK_COUNTS:
+    public_count = PUBLIC_TASK_COUNTS.get(minor_version(release) or "")
+    if public_count is None:
         raise SummarizeError(f"this CLI doesn't know how many public tasks release {release!r} has")
-    public_count = PUBLIC_TASK_COUNTS[release]
     complete = len(public_payloads) == public_count
     if strict:
         if len(org_ids) != 1:

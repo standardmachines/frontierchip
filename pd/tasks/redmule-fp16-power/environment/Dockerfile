@@ -1,7 +1,7 @@
 # Docker reuses a file from an earlier build when its path, size and time match, even if it came from another
 # task. So the task's files come from a build context named after their hash, and a step below checks each one.
 # pd/scripts/update_digests.py writes the list, the name, and the hash in docker-compose.yaml.
-FROM scratch AS task-files-9e9caec42ecb505c
+FROM scratch AS task-files-1528ebecace03b9e
 COPY . /
 
 FROM scratch AS task-file-list
@@ -43,7 +43,7 @@ f01d1b07e57752ca71a7664c788f9d527341b3763f218f4f3803d49636ba4c44  workspace/obje
 436d4ba6ed2a90f268260c7fab9681764ef4cc676fdf31a472a1858d1b4cffaf  workspace/routes/seed
 ab1d9a1f28d42c2811b16b0ec774838bed6e75ca7f356aa4a68a6224e934e776  workspace/routes/timing.json
 521df813bf4da9d7400df33e3f680c9a328cc720830dbfca1188083741503fa5  workspace/setRC.tcl
-6a2665ceab0282ca0216bdd47e1e12f1b958490b1cbe1a17b719944427e718a8  workspace/signoff-rules.md
+c2a8407652041f97ae53c72aa828662b893fc0de3e9e4068dd7d57a0beaf1a64  workspace/signoff-rules.md
 ed63997dc12c57c5542e4058338c63e63b13773ded5e0f4b261ac41f769299c0  workspace/tapcell.tcl
 LIST
 
@@ -54,7 +54,7 @@ RUN id -u agent || useradd --create-home --user-group --shell /bin/bash agent
 RUN useradd --system --user-group --no-create-home --shell /usr/sbin/nologin routed-custodian
 RUN install -d -m 0711 -o routed-custodian -g routed-custodian /var/lib/checkpoints
 ARG FC_FILES_SHA256=""
-RUN --mount=type=bind,from=task-files-9e9caec42ecb505c,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
+RUN --mount=type=bind,from=task-files-1528ebecace03b9e,target=/task-files --mount=type=bind,from=task-file-list,target=/task-file-list \
     list=$(sha256sum < /task-file-list/files.sha256 | cut -c1-64); cd /task-files; \
     { [ "${FC_FILES_SHA256:-$list}" = "$list" ] || echo "Dockerfile and docker-compose.yaml: from different tasks or releases"; \
       sha256sum --check --quiet --strict /task-file-list/files.sha256; } >/tmp/wrong 2>&1; \
@@ -63,16 +63,16 @@ RUN --mount=type=bind,from=task-files-9e9caec42ecb505c,target=/task-files --moun
       echo "Docker may have reused another task's files. Run: docker builder prune --force --filter type=source.local"; \
       echo "Then build again. If that fails too, a file was changed or damaged: download the task again, run the command again, and build."; \
       exit 1; fi; rm /tmp/wrong
-COPY --from=task-files-9e9caec42ecb505c --chmod=0755 submit /usr/local/bin/submit
-COPY --from=task-files-9e9caec42ecb505c --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
-COPY --from=task-files-9e9caec42ecb505c --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
+COPY --from=task-files-1528ebecace03b9e --chmod=0755 submit /usr/local/bin/submit
+COPY --from=task-files-1528ebecace03b9e --chmod=0644 routed-history.py /usr/local/lib/routed-history.py
+COPY --from=task-files-1528ebecace03b9e --chmod=0644 episode.mk episode.py /usr/local/share/frontierchip/
 RUN chmod 0755 /usr/local/share/frontierchip
 RUN test -x /usr/local/bin/openroad
 RUN ln -s /usr/local/bin/openroad /usr/local/bin/episode-tool
-COPY --from=task-files-9e9caec42ecb505c --chown=agent:agent workspace/ /workspace/redmule-fp16/
+COPY --from=task-files-1528ebecace03b9e --chown=agent:agent workspace/ /workspace/redmule-fp16/
 ARG FC_BLOB_BASE_URL=""
-COPY --from=task-files-9e9caec42ecb505c --chmod=0644 blobs.json /tmp/fc-blobs.json
-COPY --from=task-files-9e9caec42ecb505c --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
+COPY --from=task-files-1528ebecace03b9e --chmod=0644 blobs.json /tmp/fc-blobs.json
+COPY --from=task-files-1528ebecace03b9e --chmod=0755 fetch_blobs.py /tmp/fc-fetch-blobs.py
 RUN FC_BLOB_BASE_URL="${FC_BLOB_BASE_URL}" /usr/bin/python3 -I /tmp/fc-fetch-blobs.py --manifest /tmp/fc-blobs.json --workspace /workspace/redmule-fp16 --owner agent:agent && rm -f /tmp/fc-blobs.json /tmp/fc-fetch-blobs.py
 WORKDIR /workspace/redmule-fp16
 RUN chown agent:agent . && install -d -o agent -g agent /home/agent/.local /home/agent/.local/bin /home/agent/.local/share

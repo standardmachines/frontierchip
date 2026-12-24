@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/trainable-neural-network-fmax"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of trainable-neural-network with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:b4d1d70c8bd532395d7ba14e7bda8dbafdfdecf1a875e165871a85a5b4eadb77"
+task_input_sha256 = "sha256:2103d4a130f0064846de59d1583adb56f666e0fb9f624d59cdab3f0261b1d76c"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-period-v1"

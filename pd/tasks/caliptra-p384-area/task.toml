@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/caliptra-p384-area"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of caliptra-p384 with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:b701148aea73b82c974728e06d69a5cf26fc1c71e74de5bf61569ddc7727fc58"
+task_input_sha256 = "sha256:918aab9d91e16c1e71fd34c88ad2122f35bd681bd6bb6f837ddfaea74628c25c"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-v1"

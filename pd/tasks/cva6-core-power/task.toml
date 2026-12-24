@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/cva6-core-power"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of cva6-core with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "example-routes/asap7/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:75e73b36639f12961f1205883521a6026bb3a61997b9cee8025852851b423dff"
+task_input_sha256 = "sha256:1fedd52a5158978b7c9d7f33e9970030846a6d817426b8d778a4fa4470528a58"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-v1"

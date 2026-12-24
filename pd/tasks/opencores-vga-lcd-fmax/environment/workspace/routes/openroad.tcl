@@ -121,6 +121,7 @@ if {$pdn ne {}} {
     cut_rows -halo_width_x 2.0 -halo_width_y 20.0 -row_min_width 5.0
     source $pdn
     pdngen
+    if {[info procs remove_uncovered_power_vias] ne {}} { remove_uncovered_power_vias }
 }
 set density [expr {max(0.60, [gpl::get_global_placement_uniform_density])}]
 global_placement -density $density -timing_driven -routability_driven

@@ -15,11 +15,13 @@ from frontierchip.contract import (
     API_PREFIX,
     CURRENT_RELEASE,
     RELEASE_API_URLS,
+    RELEASE_HEADER,
     SUBMISSION_TERMINAL_STATUSES,
+    minor_version,
 )
 
-# Longer than the longest grading limit, 18,000 s, plus time in the queue and to start a machine.
-DEFAULT_WAIT_SECONDS = 25_200.0
+# Longer than the longest grading limit, 72,000 s, plus time in the queue and to start a machine.
+DEFAULT_WAIT_SECONDS = 79_200.0
 _RETRYABLE_STATUS_CODES = frozenset({429, 502, 503, 504})
 _NON_IDEMPOTENT_RETRYABLE_STATUS_CODES = frozenset({429, 503})
 _LOOPBACK_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
@@ -65,7 +67,8 @@ class ApiError(RuntimeError):
 
 def resolve_api_url(explicit: str | None = None, release: str = CURRENT_RELEASE) -> str:
     """Return the explicit URL, then FC_API_URL, then the grader for ``release``."""
-    raw = (explicit or os.environ.get("FC_API_URL") or RELEASE_API_URLS[release]).strip()
+    given = explicit or os.environ.get("FC_API_URL")
+    raw = (given or RELEASE_API_URLS[minor_version(release) or ""]).strip()
     return raw.rstrip("/")
 
 
@@ -175,8 +178,9 @@ class HostedGradingClient:
         json_body: dict[str, Any] | None = None,
         params: dict[str, Any] | None = None,
         idempotent: bool | None = None,
+        extra_headers: dict[str, str] | None = None,
     ) -> dict[str, Any]:
-        headers = self._auth_headers() if auth else {}
+        headers = {**(self._auth_headers() if auth else {}), **(extra_headers or {})}
         is_idempotent = (
             idempotent if idempotent is not None else method.upper() in ("GET", "HEAD", "PUT")
         )
@@ -253,6 +257,7 @@ class HostedGradingClient:
         run_id: str | None = None,
         attempt_id: str | None = None,
         model_label: str | None = None,
+        built_for: str | None = None,
     ) -> dict[str, Any]:
         body: dict[str, Any] = {
             "task_id": task_id,
@@ -264,7 +269,11 @@ class HostedGradingClient:
             "model_label": model_label,
         }
         return self._request_json(
-            "POST", f"{API_PREFIX}/submissions/init", auth=True, json_body=body
+            "POST",
+            f"{API_PREFIX}/submissions/init",
+            auth=True,
+            json_body=body,
+            extra_headers={RELEASE_HEADER: built_for} if built_for else None,
         )
 
     def upload_artifact(

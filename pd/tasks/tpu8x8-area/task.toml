@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/tpu8x8-area"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of tpu8x8 with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "recipe/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:9dfce36f0a69dbc30b030e75f256d05d17ecea4381d02238870e01a461347487"
+task_input_sha256 = "sha256:1c956e5769431777cd22e854090db6ff80dea5f9bfc2093615cca686740ba964"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-v1"

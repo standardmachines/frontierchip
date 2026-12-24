@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/pulp-axi-crossbar-edap"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of pulp-axi-crossbar with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:5182bacd00bb8a664d89571b902f9e9a20f062f8b1f5d65ba28fb30b0d9cf009"
+task_input_sha256 = "sha256:1da044a6ee6e2a26a10ec40dff7779d1fd1d4346688a9cd7ac79205636a30b3e"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-period-v1"

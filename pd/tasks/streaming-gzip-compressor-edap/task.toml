@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/streaming-gzip-compressor-edap"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of streaming-gzip-compressor with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:c3ebd9b44f655cdc875873177c2cd393fc886d415d0aa51946c990e9c64a2316"
+task_input_sha256 = "sha256:45482077e03130f1a2483e581166fcdde8a6bf972a3873cd81d21ac0d8a2f951"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-period-v1"

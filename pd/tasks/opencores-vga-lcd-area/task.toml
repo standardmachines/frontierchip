@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/opencores-vga-lcd-area"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of opencores-vga-lcd with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:715be62adcaee311d97be6fa6b8b58901950c7c9c067ca1facf38b71c58c373f"
+task_input_sha256 = "sha256:b143720bafe3a664de95a7f907706c6984fdb2441869b167fdeebc2fb5a261ed"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-v1"

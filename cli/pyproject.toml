@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "frontierchip"
-version = "1.2.0"
+version = "1.2.1"
 description = "CLI for FrontierChip"
 readme = { text = "# frontierchip\n\nCLI for [FrontierChip](https://github.com/standardmachines/frontierchip).\n\n```sh\nuv tool install frontierchip\nexport FC_API_KEY=...\nfrontierchip doctor\nfrontierchip submit <job-dir>\n```\n", content-type = "text/markdown" }
 license = "Apache-2.0"

@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/coralnpu-scalar-edap"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of coralnpu-scalar with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:42aa55c1fd18303aba3838ae8666c7889abd1bb40ee469d561d07c4a1df43cf9"
+task_input_sha256 = "sha256:910e2b50f12f0e8ec448d2e610e178e8a24690a27e828f6ad08bfbbfe3766ba1"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-period-v1"

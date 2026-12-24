@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/opentitan-otbn-power"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of opentitan-otbn with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:1386610861c5e261fdf596626b53b2f1c39ec64f20d0ff6fa3080e44ebf598ae"
+task_input_sha256 = "sha256:bf532356d8c7305cbd3bb44db477a4db3fc3f6509bbec6f6af379338427fe7f5"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-v1"

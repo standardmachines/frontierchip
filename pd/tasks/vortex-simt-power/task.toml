@@ -6,7 +6,7 @@ artifacts = [
 
 [task]
 name = "standardmachines/vortex-simt-power"
-version = "1.2.0"
+version = "1.2.1"
 description = "PD of vortex-simt with openroad"
 keywords = ["hardware", "pd"]
 authors = [{ name = "Standard Machines" }]
@@ -22,7 +22,7 @@ route_recipe = "routes/openroad.sh"
 grading_mode = "hosted_api"
 hosted_api_contract = "fc-hosted-v1"
 agent_image = "ghcr.io/standardmachines/frontierchip-pd-agent:v1.0.0@sha256:ba54423ce715579cdfb21199cd8bafb8d2b385900f4c45e2b6143b7e29512de7"
-task_input_sha256 = "sha256:761da9943b78f8cbf9e52e670dd6fc2f179c36c72947dd05d315d2c2acab2feb"
+task_input_sha256 = "sha256:0c00718ad3a12a850e7eb230c0dd3bce63bcff9823c3dc88608cb20844f1c350"
 submission_kind = "routed_odb"
 checkpoint_time_source = "collector-accepted-v1"
 submission_archive = "ustar-gzip-v1"

@@ -113,13 +113,13 @@ def _sample_receipt_payload(
             {"die_area_um2": 10000.0, "fmax_mhz": 200.0, "power_mw": 12.5} if passed else None
         ),
         "verifier_digest": _TEST_VERIFIER_DIGEST,
-        "release_version": "1.2.0",
+        "release_version": "1.2.1",
         "issued_at": "2026-12-18T10:00:00Z",
     }
 
 
 def test_version_and_pinned_production_key() -> None:
-    assert __version__ == "1.2.0"
+    assert __version__ == "1.2.1"
     assert len(PINNED_VERIFYING_KEYS) == 1
     pinned = PINNED_VERIFYING_KEYS[0]
     assert pinned.key_id == "fc-ed25519-prod-2026-12"
@@ -249,7 +249,7 @@ def test_run_certificate_and_summarize_roundtrip(tmp_path: Path) -> None:
         ],
         "private_15_summary": None,
         "verifier_digest": _TEST_VERIFIER_DIGEST,
-        "release_version": "1.2.0",
+        "release_version": "1.2.1",
         "issued_at": "2026-12-18T10:05:00Z",
     }
     cert_doc = _sign_document(priv, key_entry.key_id, "run_certificate", cert_payload)
@@ -260,7 +260,7 @@ def test_run_certificate_and_summarize_roundtrip(tmp_path: Path) -> None:
     assert summary["verified_receipt_count"] == 1
     assert summary["public"]["passed_count"] == 1
     table = format_summary_table(summary)
-    assert f"PARTIAL (1/{PUBLIC_TASK_COUNTS['1.2.0']})" in table
+    assert f"PARTIAL (1/{PUBLIC_TASK_COUNTS['1.2']})" in table
 
 
 def test_tar_inspection_and_artifact_discovery(tmp_path: Path) -> None:
@@ -457,7 +457,7 @@ def test_cli_parser_and_mocked_submit_end_to_end(
             "submit",
             str(odb),
             "--release",
-            "1.2.0",
+            "1.2.1",
             "--task",
             "basilisk-digital-area",
             "--api-url",
@@ -574,7 +574,7 @@ def test_doctor_checks_and_cli(
             return httpx.Response(
                 200,
                 json={
-                    "benchmark_release": "1.2.0",
+                    "benchmark_release": "1.2.1",
                     "verifying_keys": [
                         {
                             "key_id": pinned.key_id,

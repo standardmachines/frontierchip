@@ -35,7 +35,7 @@ from frontierchip.contract import (
     RUN_CERTIFICATE_REQUIRED_FIELDS,
     RUN_CERTIFICATE_VERSION,
     SHA256_PREFIXED_RE,
-    TASK_CORPUS_VERSIONS,
+    minor_version,
 )
 
 DocumentKind = Literal["receipt", "run_certificate"]
@@ -336,7 +336,11 @@ def _validate_versioning_invariants(
 
     if bench_rel is not None and (not isinstance(bench_rel, str) or not bench_rel.strip()):
         raise ReceiptVerificationError(f"invalid benchmark_release: {bench_rel!r}")
-    if corpus_ver is not None and corpus_ver not in TASK_CORPUS_VERSIONS:
+    if corpus_ver is not None and not (
+        isinstance(corpus_ver, str)
+        and corpus_ver.startswith("pd-tasks/")
+        and minor_version(corpus_ver.removeprefix("pd-tasks/")) in PUBLIC_TASK_COUNTS
+    ):
         raise ReceiptVerificationError(f"invalid task_corpus_version: {corpus_ver!r}")
     if judge_ver is not None and (
         not isinstance(judge_ver, str) or not judge_ver.startswith("judge/")
@@ -366,10 +370,10 @@ def _validate_versioning_invariants(
                 "compat_profile='v1.0-compat' requires task_corpus_version='pd-tasks/1.0.0', "
                 f"got {corpus_ver!r}"
             )
-    if effective_rel.startswith("1.2.") and corpus_ver not in (None, "pd-tasks/1.2.0"):
+    if effective_rel.startswith("1.2.") and corpus_ver not in (None, f"pd-tasks/{effective_rel}"):
         raise ReceiptVerificationError(
             f"benchmark_release={effective_rel!r} requires "
-            f"task_corpus_version='pd-tasks/1.2.0', got {corpus_ver!r}"
+            f"task_corpus_version='pd-tasks/{effective_rel}', got {corpus_ver!r}"
         )
     if effective_rel.startswith("1.1."):
         if effective_rel == "1.1.0":
@@ -632,7 +636,7 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
     is_official = payload["certification_class"] == "official"
     _validate_versioning_invariants(payload, is_official=is_official)
     release = payload.get("benchmark_release") or payload["release_version"]
-    public_count = PUBLIC_TASK_COUNTS.get(release)
+    public_count = PUBLIC_TASK_COUNTS.get(minor_version(release) or "")
     if is_official and public_count is None:
         raise ReceiptVerificationError(
             f"this CLI doesn't know how many public tasks release {release!r} has"
@@ -921,7 +925,9 @@ def verify_submission_receipt(
         )
     if expected_run_id is not None and payload.get("run_id") != expected_run_id:
         raise ReceiptVerificationError("signed receipt run_id disagrees with submitted run_id")
-    if expected_release is not None and payload.get("release_version") != expected_release:
+    if expected_release is not None and minor_version(
+        payload.get("release_version")
+    ) != minor_version(expected_release):
         raise ReceiptVerificationError(
             f"signed receipt is for release {payload.get('release_version')!r}, "
             f"not {expected_release!r}"
