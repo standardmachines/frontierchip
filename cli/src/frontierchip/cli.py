@@ -30,6 +30,7 @@ from frontierchip.contract import (
     RUN_ID_RE,
     SUBMISSION_TERMINAL_STATUSES,
     minor_version,
+    release_spec,
 )
 from frontierchip.crypto import (
     PINNED_VERIFYING_KEYS,
@@ -115,6 +116,14 @@ def _submission_release(candidates: list[SubmissionCandidate], requested: str | 
 
 
 def _state_file_for_candidate(candidate: SubmissionCandidate) -> Path:
+    name = candidate.receipt_path.name
+    if (
+        name != "receipt.json"
+        and name != f"{candidate.task_id}.receipt.json"
+        and name.endswith(".receipt.json")
+    ):
+        stem = name.removesuffix(".receipt.json")
+        return candidate.receipt_path.parent / f".{stem}.submission_state.json"
     return candidate.receipt_path.parent / f".{candidate.task_id}.submission_state.json"
 
 
@@ -127,6 +136,7 @@ def _try_reuse_existing_receipt(
     expected_org_id: str | None = None,
     expected_verifier_digest: str | None = None,
     expected_release: str | None = None,
+    expected_attempt_id: str | None = None,
 ) -> dict[str, Any] | None:
     if not verifying_keys:
         return None
@@ -157,6 +167,8 @@ def _try_reuse_existing_receipt(
         and payload.get("verifier_digest") != expected_verifier_digest
     ):
         return None
+    if expected_attempt_id is not None and payload.get("attempt_id") != expected_attempt_id:
+        return None
     if (
         payload.get("task_id") == candidate.task_id
         and payload.get("artifact_sha256") == expected_sha256
@@ -166,6 +178,7 @@ def _try_reuse_existing_receipt(
         return {
             "submission_id": payload.get("submission_id"),
             "task_id": payload.get("task_id"),
+            "attempt_id": payload.get("attempt_id"),
             "status": "completed",
             "passed": payload.get("passed"),
             "failed_gate": payload.get("failed_gate"),
@@ -193,9 +206,16 @@ def _try_load_pending_submission_id(
         state = strict_json_loads(state_path.read_text(encoding="utf-8"))
     except (OSError, ValueError, ReceiptVerificationError):
         return None
+    if not isinstance(state, dict):
+        return None
     if (
-        isinstance(state, dict)
-        and state.get("task_id") == candidate.task_id
+        "attempt_id" in state
+        and candidate.attempt_id is not None
+        and state.get("attempt_id") != candidate.attempt_id
+    ):
+        return None
+    if (
+        state.get("task_id") == candidate.task_id
         and state.get("artifact_sha256") == expected_sha256
         and state.get("clock_period_ps") == candidate.clock_period_ps
         and state.get("run_id") == run_id
@@ -212,6 +232,7 @@ def _verified_submission_view(
     pinned: bool,
     allow_sealed_private: bool = False,
     expected_task_id: str | None = None,
+    expected_attempt_id: str | None = None,
     expected_artifact_sha256: str | None = None,
     expected_clock_period_ps: int | None = None,
     expected_run_id: str | None = None,
@@ -241,6 +262,7 @@ def _verified_submission_view(
         submission,
         verifying_keys,
         expected_task_id=expected_task_id,
+        expected_attempt_id=expected_attempt_id,
         expected_artifact_sha256=expected_artifact_sha256,
         expected_clock_period_ps=expected_clock_period_ps,
         expected_run_id=expected_run_id,
@@ -309,6 +331,10 @@ def _submit_one(
         effective_reward_dir = (
             harbor_reward_dir if harbor_reward_dir is not None else candidate.harbor_verifier_dir
         )
+        spec = release_spec(expected_release)
+        bind_attempt_id = (
+            candidate.attempt_id if (spec is not None and spec.attempts_per_task > 1) else None
+        )
 
         if not force:
             reused = _try_reuse_existing_receipt(
@@ -319,6 +345,7 @@ def _submit_one(
                 expected_org_id=expected_org_id,
                 expected_verifier_digest=expected_verifier_digest,
                 expected_release=expected_release,
+                expected_attempt_id=bind_attempt_id,
             )
             if reused is not None:
                 if effective_reward_dir is not None:
@@ -369,6 +396,7 @@ def _submit_one(
                 state_path,
                 {
                     "task_id": candidate.task_id,
+                    "attempt_id": candidate.attempt_id,
                     "submission_id": submission_id,
                     "run_id": run_id,
                     "artifact_sha256": digest.sha256_prefixed,
@@ -407,6 +435,7 @@ def _submit_one(
             pinned=keys_pinned,
             allow_sealed_private=allow_sealed_private,
             expected_task_id=candidate.task_id,
+            expected_attempt_id=bind_attempt_id,
             expected_artifact_sha256=digest.sha256_prefixed,
             expected_clock_period_ps=candidate.clock_period_ps,
             expected_run_id=run_id,
@@ -489,17 +518,25 @@ def _cmd_run(
     *,
     transport: httpx.BaseTransport | None = None,
 ) -> int:
+    release = _checkout_release(args)
+    spec = release_spec(release)
+    default_attempts = spec.attempts_per_task if spec is not None else 1
     with HostedGradingClient(
         base_url=args.api_url,
-        release=_checkout_release(args),
+        release=release,
         api_key=args.api_key,
         transport=transport,
     ) as client:
         if args.run_command == "create":
+            requested_attempts = getattr(args, "attempts_per_task", None)
+            attempts = requested_attempts if requested_attempts is not None else default_attempts
             run_doc = client.create_run(
                 model_label=args.model_label,
                 split="public",
-                single_attempt_policy=True,
+                single_attempt_policy=(attempts == 1),
+                attempts_per_task=(
+                    attempts if (attempts != 1 or requested_attempts is not None) else None
+                ),
             )
             if args.json:
                 _emit_json(run_doc)
@@ -511,7 +548,10 @@ def _cmd_run(
                     f"Split:       {run_doc['split']} "
                     f"(expected {run_doc['expected_task_count']} tasks)"
                 )
-                print(f"Policy:      single_attempt={run_doc['single_attempt_policy']}")
+                policy = f"single_attempt={run_doc['single_attempt_policy']}"
+                if run_doc.get("attempts_per_task") is not None:
+                    policy += f", attempts_per_task={run_doc['attempts_per_task']}"
+                print(f"Policy:      {policy}")
             return 0
 
         if args.run_command == "show":
@@ -674,7 +714,12 @@ def _cmd_submit(
     finally:
         cleanup_candidates(candidates)
 
-    results.sort(key=lambda r: str(r.get("task_id", "")))
+    results.sort(
+        key=lambda r: (
+            str(r.get("task_id", "")),
+            str(r.get("attempt_id") or r.get("submission_id") or ""),
+        )
+    )
     skipped.sort(key=lambda s: str(s["task_id"]))
     errors.sort(key=lambda e: e["task_id"])
 
@@ -867,6 +912,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_run_create = run_sub.add_parser("create", help="Create a run", description="Create a run.")
     p_run_create.add_argument("--model-label", required=True, help="Model identifier")
+    p_run_create.add_argument(
+        "--attempts-per-task",
+        type=int,
+        default=None,
+        help="Scored attempts per task (default: release contract, e.g. 1 for v1.2, 2 for v1.5)",
+    )
     _add_common_args(p_run_create)
 
     p_run_show = run_sub.add_parser("show", help="Show run status", description="Show run status.")

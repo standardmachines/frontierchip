@@ -13,7 +13,8 @@ scales, a finding is raised when:
 2. a max delay has a positive fixed part, which still floors the period.
 
 Delays on clocks with a fixed period may stay fixed. Generated clocks count as
-scaling. The Fmax and EDAP SDCs of a block must also be identical, and prompts
+scaling. When both Fmax and EDAP tasks are present for a block, their SDCs must
+be identical; EDAP-only releases (v1.5+) validate each EDAP SDC directly. Prompts
 must state the share of each max delay, as `20%`, `0.20x` or `0.2 * period`.
 
 Requires tclsh 8.5 or later.
@@ -191,7 +192,7 @@ def main(argv: list[str] | None = None) -> int:
     if findings:
         print(f"FAIL: {len(findings)} I/O delay finding(s)", file=sys.stderr)
         return 1
-    print("OK: every Fmax and EDAP I/O delay on a scaling clock follows the submitted period")
+    print("OK: every variable-period (Fmax/EDAP) I/O delay on a scaling clock follows the submitted period")
     return 0
 
 

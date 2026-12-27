@@ -48,9 +48,15 @@ class Graders:
         self.requests: list[tuple[str, str]] = []
         monkeypatch.setattr("frontierchip.cli.PINNED_VERIFYING_KEYS", (key,))
         self.built_for: list[str | None] = []
+        self.run_create_bodies: list[dict[str, Any]] = []
         # All releases share one public address. A test address shows where a request went.
         monkeypatch.setitem(RELEASE_API_URLS, "1.1", "https://old-release.example.test")
-        self.served = {RELEASE_API_URLS["1.1"]: OLD, RELEASE_API_URLS["1.2"]: served}
+        monkeypatch.setitem(RELEASE_API_URLS, "1.5", "https://v15-release.example.test")
+        self.served = {
+            RELEASE_API_URLS["1.1"]: OLD,
+            RELEASE_API_URLS["1.2"]: served,
+            RELEASE_API_URLS["1.5"]: "1.5.0",
+        }
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
         host = f"https://{request.url.host}"
@@ -82,10 +88,19 @@ class Graders:
         if path == "/upload":
             return httpx.Response(200)
         if path == "/v1/runs":
-            run = {"run_id": "run_" + "0" * 32, "model_label": "m", "split": "public"}
-            return httpx.Response(
-                200, json={**run, "expected_task_count": 120, "single_attempt_policy": True}
-            )
+            req_body = json.loads(request.read().decode("utf-8"))
+            self.run_create_bodies.append(req_body)
+            is_v15 = release.startswith("1.5.")
+            run: dict[str, Any] = {
+                "run_id": "run_" + "0" * 32,
+                "model_label": req_body.get("model_label", "m"),
+                "split": req_body.get("split", "public"),
+                "expected_task_count": 30 if is_v15 else 120,
+                "single_attempt_policy": req_body.get("single_attempt_policy", not is_v15),
+            }
+            if "attempts_per_task" in req_body:
+                run["attempts_per_task"] = req_body["attempts_per_task"]
+            return httpx.Response(200, json=run)
         keys = ("submission_id", "task_id", "passed", "failed_gate", "score_ticks", "score",
                 "points", "metrics", "verifier_digest")  # fmt: skip
         receipt = _sign_document(self.private, self.key_id, "receipt", payload)
@@ -277,7 +292,14 @@ def test_ambiguous_or_unknown_releases_are_refused(
 
 @pytest.mark.parametrize(
     ("checkout", "flag", "expected"),
-    [(None, None, NEW), (OLD, None, OLD), (NEW, None, NEW), (OLD, NEW, NEW)],
+    [
+        (None, None, NEW),
+        (OLD, None, OLD),
+        (NEW, None, NEW),
+        (OLD, NEW, NEW),
+        ("1.5.0", None, "1.5.0"),
+        (NEW, "1.5.0", "1.5.0"),
+    ],
 )
 def test_run_create_follows_the_flag_then_the_checkout(
     checkout: str | None,
@@ -295,3 +317,10 @@ def test_run_create_follows_the_flag_then_the_checkout(
     args = ["run", "create", "--model-label", "m", *(["--release", flag] if flag else [])]
     assert main(args, transport=httpx.MockTransport(graders)) == 0
     assert graders.releases == {expected}
+    req = graders.run_create_bodies[-1]
+    if expected.startswith("1.5."):
+        assert req["single_attempt_policy"] is False
+        assert req["attempts_per_task"] == 2
+    else:
+        assert req["single_attempt_policy"] is True
+        assert "attempts_per_task" not in req

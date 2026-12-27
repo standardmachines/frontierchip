@@ -18,6 +18,7 @@ from frontierchip.contract import (
     RELEASE_HEADER,
     SUBMISSION_TERMINAL_STATUSES,
     minor_version,
+    release_spec,
 )
 
 # Longer than the longest grading limit, 72,000 s, plus time in the queue and to start a machine.
@@ -122,6 +123,7 @@ class HostedGradingClient:
         upload_transport: httpx.BaseTransport | None = None,
         sleep_fn: Callable[[float], None] = time.sleep,
     ) -> None:
+        self.release = release
         self.base_url = resolve_api_url(base_url, release)
         self.allow_insecure_http = allow_insecure_http
         self._has_custom_transport = transport is not None
@@ -382,16 +384,49 @@ class HostedGradingClient:
         *,
         model_label: str,
         split: str = "public",
-        single_attempt_policy: bool = True,
+        single_attempt_policy: bool | None = None,
+        attempts_per_task: int | None = None,
         metadata: dict[str, Any] | None = None,
         idempotency_key: str | None = None,
     ) -> dict[str, Any]:
+        spec = release_spec(self.release)
+        default_attempts = spec.attempts_per_task if spec is not None else 1
+
+        if attempts_per_task is not None:
+            if (
+                isinstance(attempts_per_task, bool)
+                or not isinstance(attempts_per_task, int)
+                or attempts_per_task < 1
+            ):
+                raise ApiError(
+                    f"attempts_per_task must be a positive integer, got {attempts_per_task!r}",
+                    code="INVALID_ATTEMPTS",
+                )
+            if single_attempt_policy is True and attempts_per_task != 1:
+                raise ApiError(
+                    f"single_attempt_policy=True conflicts with "
+                    f"attempts_per_task={attempts_per_task}",
+                    code="INVALID_POLICY",
+                )
+            resolved_attempts = attempts_per_task
+            resolved_single = (
+                attempts_per_task == 1 if single_attempt_policy is None else single_attempt_policy
+            )
+        elif single_attempt_policy is None:
+            resolved_attempts = default_attempts
+            resolved_single = default_attempts == 1
+        else:
+            resolved_single = single_attempt_policy
+            resolved_attempts = 1 if single_attempt_policy else max(default_attempts, 2)
+
         body: dict[str, Any] = {
             "model_label": model_label,
             "split": split,
-            "single_attempt_policy": single_attempt_policy,
+            "single_attempt_policy": resolved_single,
             "metadata": metadata or {},
         }
+        if resolved_attempts > 1 or attempts_per_task is not None:
+            body["attempts_per_task"] = resolved_attempts
         if idempotency_key is not None:
             body["idempotency_key"] = idempotency_key
         return self._request_json(

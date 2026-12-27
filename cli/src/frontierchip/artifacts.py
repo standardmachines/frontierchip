@@ -29,6 +29,17 @@ HASH_CHUNK_BYTES = 1 << 20
 _PRUNED_DISCOVERY_DIRS = frozenset({"agent", "user-agent", "artifacts", "verifier", ".git"})
 _MAX_TAR_MEMBERS = 16
 _PERIOD_RE = re.compile(r"^[1-9][0-9]{0,18}$")
+_SAFE_TOKEN_RE = re.compile(r"[^A-Za-z0-9._-]+")
+
+
+def _safe_filename_token(raw: str) -> str:
+    """Return a single-segment filename token that cannot traverse directories."""
+    cleaned = _SAFE_TOKEN_RE.sub("_", raw).strip(".")
+    if not cleaned or cleaned != raw or len(cleaned) > 64:
+        digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
+        prefix = cleaned[:48] or "attempt"
+        return f"{prefix}_{digest}"
+    return cleaned
 
 
 class ArtifactDiscoveryError(ValueError):
@@ -969,6 +980,24 @@ def discover_submission_batch(
         except BaseException:
             cleanup_candidates(candidates)
             raise
+        if out_dir is not None:
+            task_counts: dict[str, int] = {}
+            for cand in candidates:
+                task_counts[cand.task_id] = task_counts.get(cand.task_id, 0) + 1
+            used_paths: set[Path] = set()
+            for idx, cand in enumerate(candidates):
+                if task_counts[cand.task_id] <= 1:
+                    continue
+                raw_key = cand.attempt_id or (
+                    cand.trial_dir.name if cand.trial_dir is not None else f"attempt_{idx}"
+                )
+                token = _safe_filename_token(raw_key)
+                candidate_path = out_dir / f"{cand.task_id}.{token}.receipt.json"
+                if candidate_path in used_paths:
+                    suffix = hashlib.sha256(f"{raw_key}:{idx}".encode()).hexdigest()[:12]
+                    candidate_path = out_dir / f"{cand.task_id}.{token}_{suffix}.receipt.json"
+                used_paths.add(candidate_path)
+                cand.receipt_path = candidate_path
         return DiscoveryBatch(candidates=candidates, skipped=skipped, errors=errors)
 
     odb = target / "routed.odb"

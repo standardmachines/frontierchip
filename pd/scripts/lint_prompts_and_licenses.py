@@ -36,6 +36,16 @@ import signoff_rules
 
 WORKSPACE = "environment/workspace"
 OBJECTIVES = ("area", "edap", "fmax", "power")
+EDAP_ONLY_OBJECTIVES = ("edap",)
+
+
+def active_objectives(release: str | None) -> tuple[str, ...]:
+    """Return the required objectives for a FrontierChip release version."""
+    if isinstance(release, str):
+        match = re.fullmatch(r"([0-9]+)\.([0-9]+)\.[0-9]+(?:-regraded)?", release.strip())
+        if match and (int(match.group(1)), int(match.group(2))) >= (1, 5):
+            return EDAP_ONLY_OBJECTIVES
+    return OBJECTIVES
 
 # Minimum full-text sizes (bytes) to distinguish real license texts from short headers.
 MIN_LGPL21_BYTES = 20_000
@@ -921,10 +931,21 @@ def lint_repo(
     blocks_by_id = {b["id"]: b for b in blocks}
 
     findings: list[Finding] = []
-    expected = sorted(f"{name}-{goal}" for name in blocks_by_id for goal in OBJECTIVES)
+    release_path = pd_dir / "RELEASE"
+    release = (
+        release_path.read_text(encoding="utf-8").strip()
+        if release_path.is_file()
+        else index_doc.get("release")
+    )
+    objectives = active_objectives(release if isinstance(release, str) else None)
+    expected = sorted(f"{name}-{goal}" for name in blocks_by_id for goal in objectives)
     if not blocks or len(blocks_by_id) != len(blocks) or sorted(t["task_id"] for t in tasks) != expected:
         findings.append(
-            Finding("catalog", "pd/index.json", "every block needs exactly its four tasks")
+            Finding(
+                "catalog",
+                "pd/index.json",
+                f"every block needs exactly its {len(objectives)} task(s) ({', '.join(objectives)})",
+            )
         )
 
     _check_third_party_notices(repo_root, blocks, findings)

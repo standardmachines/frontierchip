@@ -18,11 +18,30 @@ import signoff_rules as rules  # noqa: E402
 FACTS = rules.load_facts()
 DESIGNS = FACTS["designs"]  # A release can leave designs out. Tests about a missing one are skipped.
 TASKS = json.loads((REPO_ROOT / "pd/index.json").read_text(encoding="utf-8"))["tasks"]
+TASKS_BY_DESIGN: dict[str, list[str]] = {}
+for _row in TASKS:
+    TASKS_BY_DESIGN.setdefault(_row["block_id"], []).append(_row["objective"])
+
+
+def _design_objectives(design: str) -> list[str]:
+    if design not in DESIGNS or design not in TASKS_BY_DESIGN:
+        pytest.skip(f"{design} is not in this release")
+    return TASKS_BY_DESIGN[design]
+
+
+def _first_objective(
+    design: str, preferred: tuple[str, ...] = ("edap", "area", "fmax", "power")
+) -> str:
+    present = _design_objectives(design)
+    for goal in preferred:
+        if goal in present:
+            return goal
+    return present[0]
 
 
 def _text(design: str, objective: str) -> str:
-    if design not in DESIGNS:
-        pytest.skip(f"{design} is not in this release")
+    if design not in DESIGNS or objective not in TASKS_BY_DESIGN.get(design, ()):
+        pytest.skip(f"{design}-{objective} is not in this release")
     task_dir = REPO_ROOT / "pd/tasks" / f"{design}-{objective}"
     return rules.expected_text(task_dir, design, FACTS)
 
@@ -31,9 +50,8 @@ def _text(design: str, objective: str) -> str:
 def task(tmp_path: Path) -> tuple[Path, dict]:
     """A copy of one task's rule inputs, with a small stand-in for the starting layout."""
     design = "coralnpu-scalar"
-    if design not in DESIGNS:
-        pytest.skip(f"{design} is not in this release")
-    source = REPO_ROOT / "pd/tasks" / f"{design}-area"
+    objective = _first_objective(design)
+    source = REPO_ROOT / "pd/tasks" / f"{design}-{objective}"
     task_dir = tmp_path / source.name
     workspace = task_dir / rules.WORKSPACE
     workspace.mkdir(parents=True)
@@ -102,21 +120,23 @@ def test_microns_are_exact(dbu: int, units: int, text: str) -> None:
 
 
 def test_tap_limits_are_stated_per_axis() -> None:
-    text = _text("coralnpu-scalar", "area")
+    text = _text("coralnpu-scalar", _first_objective("coralnpu-scalar"))
     assert "15.795 µm horizontally (15795 DBU) and 0.54 µm vertically (540 DBU)" in text
-    assert "## Well taps" not in _text("tpu8x8", "area")
+    assert "## Well taps" not in _text("tpu8x8", _first_objective("tpu8x8"))
 
 
 def test_pin_rules_follow_the_outline_policy() -> None:
     assert "Max reach into die" in _text("xgcd-1024", "edap")
     for objective in ("fmax", "power"):
+        if objective not in TASKS_BY_DESIGN.get("xgcd-1024", ()):
+            continue
         text = _text("xgcd-1024", objective)
         assert "Keep every signal pin as it is" in text
         assert "Max reach into die" not in text
 
 
 def test_supply_sources_are_the_pads_the_grid_reaches() -> None:
-    for objective in ("area", "power", "fmax", "edap"):
+    for objective in _design_objectives("riscboy-180"):
         text = _text("riscboy-180", objective)
         assert "the supply pads (8 on `VDD` and 10 on `VSS`)" in text
         assert "a LEF port of its supply pin (`DVDD` or `DVSS`) on the same layer" in text
@@ -128,7 +148,7 @@ def test_supply_sources_are_the_pads_the_grid_reaches() -> None:
 
 def test_straps_not_pin_boxes_feed_a_design_without_pad_ring() -> None:
     for design in DESIGNS:
-        for objective in ("area", "edap", "fmax", "power"):
+        for objective in TASKS_BY_DESIGN.get(design, ()):
             supplies = _text(design, objective).split("## Supplies")[1].split("\n## ")[0]
             highest = supplies.find("Find the highest layer that carries the rail's own wires.")
             straps = supplies.find("supply only from the rail's drawn straps on that highest layer")
@@ -142,7 +162,7 @@ def test_straps_not_pin_boxes_feed_a_design_without_pad_ring() -> None:
 
 def test_special_wires_on_signal_nets_are_accepted_only_inside_a_port_pin() -> None:
     for design in DESIGNS:
-        for objective in ("area", "power", "fmax", "edap"):
+        for objective in TASKS_BY_DESIGN.get(design, ()):
             text = _text(design, objective)
             assert "Signoff cannot measure special wires on a signal net, so it rejects them" in text
             assert "only marked special counts as an ordinary one" in text
@@ -153,7 +173,9 @@ def test_special_wires_on_signal_nets_are_accepted_only_inside_a_port_pin() -> N
 
 def test_design_specific_rules_appear_only_where_they_apply() -> None:
     for design in DESIGNS:
-        text = _text(design, "area")
+        if design not in TASKS_BY_DESIGN:
+            continue
+        text = _text(design, _first_objective(design))
         assert "All placed via cuts on a layer, signal and power together" in text
         assert "Cuts must not overlap, except two identical vias" in text
         assert "the LEF minimum enclosure" in text
@@ -210,18 +232,27 @@ def test_clock_slew_limit_matches_the_sdc() -> None:
                 limits.setdefault(row["block_id"], set()).add(round(cycle * share * 1000))
     assert limits == {name: {30} for name in {"mempool-tile"} & DESIGNS.keys()}
     assert limits.keys() == rules.TIMING_RULES.keys() & DESIGNS.keys()
-    assert "at most 30 ps" in _text("mempool-tile", "fmax")
-    assert "slew" not in _text("xgcd-1024", "fmax")
+    assert "at most 30 ps" in _text("mempool-tile", _first_objective("mempool-tile", ("fmax", "edap")))
+    assert "slew" not in _text("xgcd-1024", _first_objective("xgcd-1024", ("fmax", "edap")))
 
 
 def test_overhanging_supply_pins_follow_the_outline_policy() -> None:
-    area, fmax = (_text("spectravel-spectrometer", goal) for goal in ("area", "fmax"))
-    for text in (area, fmax):
+    resizable = _text(
+        "spectravel-spectrometer",
+        _first_objective("spectravel-spectrometer", ("edap", "area")),
+    )
+    texts = [resizable]
+    fixed: str | None = None
+    if "fmax" in TASKS_BY_DESIGN.get("spectravel-spectrometer", ()):
+        fixed = _text("spectravel-spectrometer", "fmax")
+        texts.append(fixed)
+    for text in texts:
         assert "The supply pins in `geometry/initial.def` extend up to 42.88 µm past the die." in text
         assert "The starting database has them trimmed to it." in text
-    assert "End every supply pin inside the die. If you resize the die" in area
-    assert "or make every pin of a rail match the DEF" in fmax
-    assert "past the die" not in _text("xgcd-1024", "area")
+    assert "End every supply pin inside the die. If you resize the die" in resizable
+    if fixed is not None:
+        assert "or make every pin of a rail match the DEF" in fixed
+    assert "past the die" not in _text("xgcd-1024", _first_objective("xgcd-1024"))
 
 
 def test_macro_orientations_follow_lef_symmetry() -> None:
@@ -235,7 +266,12 @@ def test_macro_orientations_follow_lef_symmetry() -> None:
         "opencores-vga-lcd", "riscboy-180", "verigpu-four-core",
     } & DESIGNS.keys()
     for design in fixed:
-        assert "`R0`" in (REPO_ROOT / f"pd/tasks/{design}-area/instruction.md").read_text("utf-8")
-    assert "| `Sram_512x128` | 1 | R0 only |" in _text("coralnpu-scalar", "area")
-    assert "all eight" in _text("cva6-core", "area")
-    assert "override the general `hard_macros` entry" in _text("cva6-core", "area")
+        goal = _first_objective(design)
+        assert "`R0`" in (REPO_ROOT / f"pd/tasks/{design}-{goal}/instruction.md").read_text("utf-8")
+    assert "| `Sram_512x128` | 1 | R0 only |" in _text(
+        "coralnpu-scalar", _first_objective("coralnpu-scalar")
+    )
+    assert "all eight" in _text("cva6-core", _first_objective("cva6-core"))
+    assert "override the general `hard_macros` entry" in _text(
+        "cva6-core", _first_objective("cva6-core")
+    )
