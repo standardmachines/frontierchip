@@ -1145,6 +1145,7 @@ def discover_submissions(
     attempt_id: str | None = None,
     model_label: str | None = None,
     out_dir: Path | None = None,
+    release: str | None = None,
 ) -> list[SubmissionCandidate]:
     batch = discover_submission_batch(
         target,
@@ -1153,6 +1154,7 @@ def discover_submissions(
         attempt_id=attempt_id,
         model_label=model_label,
         out_dir=out_dir,
+        release=release,
     )
     if batch.errors:
         cleanup_candidates(batch.candidates)

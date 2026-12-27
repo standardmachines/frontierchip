@@ -75,8 +75,12 @@ def _checkout_release(args: argparse.Namespace) -> str:
     marker = root / "pd" / "RELEASE" if root is not None else None
     if marker is not None and marker.is_file():
         release = marker.read_text(encoding="utf-8").strip()
-        if minor_version(release) in RELEASE_API_URLS:
-            return release
+        if minor_version(release) not in RELEASE_API_URLS:
+            raise ArtifactDiscoveryError(
+                f"{marker} specifies unsupported release {release!r}; "
+                "upgrade the frontierchip CLI or pass --release"
+            )
+        return release
     return CURRENT_RELEASE
 
 
@@ -573,9 +577,9 @@ def _cmd_run(
 
         if args.run_command == "certify":
             requested_run_id = args.run_id.strip()
-            verifying_keys, keys_pinned, _org, _dig = _resolve_server_trust_context(
-                client, expected_release=release
-            )
+            # Older runs remain certifiable even after the API moves to a newer release,
+            # so do not reject /v1/meta for serving a newer benchmark_release here.
+            verifying_keys, keys_pinned, _org, _dig = _resolve_server_trust_context(client)
             cert = client.issue_run_certificate(requested_run_id)
             verified = verify_signed_document(
                 cert,
@@ -590,10 +594,12 @@ def _cmd_run(
                     f"Run Certificate run_id {cp.get('run_id')!r} disagrees with "
                     f"requested run {requested_run_id!r}"
                 )
-            if minor_version(cp.get("release_version")) != minor_version(release):
+            if args.release is not None and minor_version(
+                cp.get("release_version")
+            ) != minor_version(args.release):
                 raise ReceiptVerificationError(
                     f"Run Certificate release {cp.get('release_version')!r} disagrees with "
-                    f"requested release {release!r}"
+                    f"--release {args.release!r}"
                 )
             if args.out:
                 write_json_atomic(Path(args.out), cert)

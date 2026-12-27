@@ -507,11 +507,17 @@ def test_v15_official_certificates_public_and_all_plus_negative_gates() -> None:
     with pytest.raises(ReceiptVerificationError, match=r"not allowed for release 1\.5\.0"):
         verify_signed_document(_sign(priv, key.key_id, "run_certificate", smuggled), [key])
 
-    # Negative 12 (P2-2): passed_attempts_count=0 on split="all" with passing public attempts.
+    # Negative 12 (P2-1/P2-2): passed_attempts_count outside tight [pub+priv, pub+min(priv*k, att)].
     bad_pa = json.loads(json.dumps(all_cert))
     bad_pa["passed_attempts_count"] = 0
     with pytest.raises(ReceiptVerificationError, match="passed_attempts_count"):
         verify_signed_document(_sign(priv, key.key_id, "run_certificate", bad_pa), [key])
+
+    over_pa = json.loads(json.dumps(all_cert))
+    # 30 public passing attempts + 10 passing private tasks * k=2 -> max 50 (not 51).
+    over_pa["passed_attempts_count"] = 51
+    with pytest.raises(ReceiptVerificationError, match="passed_attempts_count"):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", over_pa), [key])
 
 
 def test_v15_contract_downgrade_malformed_release_and_task_binding_rejected() -> None:
@@ -822,6 +828,19 @@ def test_api_create_run_release_aware_policy_and_validation() -> None:
             client_v12.create_run(
                 model_label="m12", single_attempt_policy=False, attempts_per_task=1
             )
+
+    # P1-B: unknown/malformed release in HostedGradingClient.create_run fails closed.
+    with (
+        HostedGradingClient(
+            base_url="http://testserver",
+            release="1.5.0-rc1",
+            api_key="fc_test",
+            transport=transport,
+        ) as client_bad,
+        pytest.raises(ApiError, match="unsupported or invalid release") as exc_info,
+    ):
+        client_bad.create_run(model_label="m_bad")
+    assert exc_info.value.code == "INVALID_RELEASE"
 
 
 def test_cli_submit_k2_harbor_job_with_out_dir_no_collisions(
@@ -1226,3 +1245,172 @@ def test_v12_inline_pending_state_resumes_from_host_trial_and_certify_binding(
     )
     assert rc_cert == 1
     assert "run_id" in json.loads(capsys.readouterr().out)["error"]
+
+
+def test_run_certify_cross_release_and_malformed_checkout_release(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """P1-A: certifying older v1.2 run on a v1.5 server works; P1-B: bad pd/RELEASE fails closed."""
+    priv, key = _make_keypair()
+    monkeypatch.setattr("frontierchip.cli.PINNED_VERIFYING_KEYS", (key,))
+    monkeypatch.setenv("FC_API_KEY", "fc_test_key")
+
+    v12_run_id = "run_12121212121212121212121212121212"
+    v12_rcpt_sha = sha256_prefixed(b"v12-rcpt")
+    v12_cert = _sign(
+        priv,
+        key.key_id,
+        "run_certificate",
+        {
+            "certificate_version": RUN_CERTIFICATE_VERSION,
+            "certificate_id": "cert_12121212121212121212121212121212",
+            "run_id": v12_run_id,
+            "org_id": "org_v12",
+            "org_tier": "community",
+            "certification_class": "self_reported",
+            "model_label": "m12",
+            "split": "public",
+            "single_attempt_policy": True,
+            "run_created_at": "2026-12-20T00:00:00Z",
+            "dedup_hit_count": 0,
+            "prior_org_submissions_on_run_tasks": 0,
+            "org_run_count": 1,
+            "total_attempts": 1,
+            "max_attempts_per_task": 1,
+            "roster_sha256": sha256_prefixed(b"basilisk-digital-area"),
+            "operator_voided_count": 0,
+            "task_count": 1,
+            "passed_count": 1,
+            "mean_score": 0.7,
+            "mean_points": 70.0,
+            "public_30_mean_score": 0.7,
+            "public_30_mean_points": 70.0,
+            "per_objective": {
+                "area": {
+                    "task_count": 1,
+                    "passed_count": 1,
+                    "mean_score": 0.7,
+                    "mean_points": 70.0,
+                }
+            },
+            "receipt_digests": [
+                {
+                    "task_id": "basilisk-digital-area",
+                    "receipt_sha256": v12_rcpt_sha,
+                    "passed": True,
+                    "score_ticks": 700,
+                    "score": 0.7,
+                }
+            ],
+            "private_15_summary": None,
+            "verifier_digest": _VERIFIER_DIGEST,
+            "release_version": "1.2.1",
+            "issued_at": "2026-12-20T01:00:00Z",
+        },
+    )
+    v15_cert = _sign(
+        priv,
+        key.key_id,
+        "run_certificate",
+        _v15_cert_from_receipts(
+            [_v15_receipt(block_id="pub-00", attempt_id="att_0", run_id=_RUN_ID)],
+            certification_class="self_reported",
+        ),
+    )
+
+    api_calls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        api_calls.append(f"{request.method} {request.url.path}")
+        if request.url.path == "/v1/meta":
+            return httpx.Response(
+                200,
+                json={"benchmark_release": "1.5.0", "certified_verifier_digest": _VERIFIER_DIGEST},
+            )
+        if request.url.path == "/v1/auth/whoami":
+            return httpx.Response(200, json={"org_id": "org_v12"})
+        if request.method == "POST" and request.url.path == f"/v1/runs/{v12_run_id}/certificate":
+            return httpx.Response(200, json=v12_cert)
+        if request.method == "POST" and request.url.path == f"/v1/runs/{_RUN_ID}/certificate":
+            return httpx.Response(200, json=v15_cert)
+        raise AssertionError(f"unexpected request: {request.method} {request.url}")
+
+    transport = httpx.MockTransport(handler)
+    monkeypatch.chdir(tmp_path)
+
+    # P1-A: certifying a v1.2 run while /v1/meta serves 1.5.0 works (with or without --release).
+    out_v12 = tmp_path / "v12_cert.json"
+    rc_v12 = main(
+        [
+            "run",
+            "certify",
+            v12_run_id,
+            "--release",
+            "1.2.1",
+            "--out",
+            str(out_v12),
+            "--api-url",
+            "http://testserver",
+            "--json",
+        ],
+        transport=transport,
+    )
+    assert rc_v12 == 0
+    assert out_v12.is_file()
+    assert json.loads(capsys.readouterr().out)["payload"]["run_id"] == v12_run_id
+
+    # Explicit --release mismatch against the returned certificate is still rejected.
+    rc_mismatch = main(
+        [
+            "run",
+            "certify",
+            v12_run_id,
+            "--release",
+            "1.5.0",
+            "--api-url",
+            "http://testserver",
+            "--json",
+        ],
+        transport=transport,
+    )
+    assert rc_mismatch == 1
+    assert "disagrees with --release" in json.loads(capsys.readouterr().out)["error"]
+
+    # Certifying a v1.5 run succeeds and writes --out.
+    out_v15 = tmp_path / "v15_cert.json"
+    rc_v15 = main(
+        [
+            "run",
+            "certify",
+            _RUN_ID,
+            "--release",
+            "1.5.0",
+            "--out",
+            str(out_v15),
+            "--api-url",
+            "http://testserver",
+            "--json",
+        ],
+        transport=transport,
+    )
+    assert rc_v15 == 0
+    assert out_v15.is_file()
+    capsys.readouterr()
+
+    # P1-B: malformed or unknown pd/RELEASE in checkout fails closed without calling the API.
+    bad_repo = tmp_path / "bad_repo"
+    (bad_repo / "pd" / "tasks").mkdir(parents=True)
+    (bad_repo / "pd" / "index.json").write_text("{}", encoding="utf-8")
+    monkeypatch.chdir(bad_repo / "pd")
+    for bad_marker in ("1.5.0-rc1", "1.6.0", "1.0.0"):
+        (bad_repo / "pd" / "RELEASE").write_text(f"{bad_marker}\n", encoding="utf-8")
+        calls_before = len(api_calls)
+        rc_bad = main(
+            ["run", "create", "--model-label", "m", "--api-url", "http://testserver", "--json"],
+            transport=transport,
+        )
+        assert rc_bad == 1
+        assert "unsupported release" in json.loads(capsys.readouterr().out)["error"]
+        assert len(api_calls) == calls_before

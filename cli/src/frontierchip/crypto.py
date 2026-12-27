@@ -942,11 +942,12 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
                     f"max_attempts_per_task={max_attempts_per_task} (max {max_allowed})"
                 )
         if passed_attempts_val is not None:
-            max_priv_passes = (
+            raw_priv_cap = (
                 priv_attempts
                 if priv_attempts is not None
                 else total_attempts - len(payload["receipt_digests"])
             )
+            max_priv_passes = min(priv_passed * expected_k, raw_priv_cap)
             if not (
                 public_passed_attempts + priv_passed
                 <= passed_attempts_val

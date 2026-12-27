@@ -390,7 +390,12 @@ class HostedGradingClient:
         idempotency_key: str | None = None,
     ) -> dict[str, Any]:
         spec = release_spec(self.release)
-        default_attempts = spec.attempts_per_task if spec is not None else 1
+        if spec is None:
+            raise ApiError(
+                f"unsupported or invalid release {self.release!r}",
+                code="INVALID_RELEASE",
+            )
+        default_attempts = spec.attempts_per_task
 
         if attempts_per_task is not None:
             if (
