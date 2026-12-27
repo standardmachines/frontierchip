@@ -22,8 +22,6 @@ from frontierchip.contract import (
     COMPAT_PROFILES,
     FAKE_DEV_VERIFIER_DIGEST,
     LEGACY_COMPAT_FLAGS,
-    OBJECTIVES,
-    PRIVATE_TASK_COUNT,
     PUBLIC_TASK_COUNTS,
     QUOTA_TIERS,
     RECEIPT_DOMAIN_PREFIX,
@@ -329,14 +327,27 @@ def _is_nonneg_int(value: Any) -> bool:
 def _validate_versioning_invariants(
     payload: Mapping[str, Any], *, is_official: bool = False
 ) -> None:
+    rel_ver = payload.get("release_version")
     bench_rel = payload.get("benchmark_release")
     corpus_ver = payload.get("task_corpus_version")
     judge_ver = payload.get("judge_version")
     compat = payload.get("compat_profile")
     legacy_flags = payload.get("legacy_compat_flags_active")
 
-    if bench_rel is not None and (not isinstance(bench_rel, str) or not bench_rel.strip()):
-        raise ReceiptVerificationError(f"invalid benchmark_release: {bench_rel!r}")
+    if not isinstance(rel_ver, str) or release_spec(rel_ver) is None:
+        raise ReceiptVerificationError(f"unsupported or invalid release_version: {rel_ver!r}")
+    if bench_rel is not None:
+        if not isinstance(bench_rel, str) or not bench_rel.strip():
+            raise ReceiptVerificationError(f"invalid benchmark_release: {bench_rel!r}")
+        if release_spec(bench_rel) is None:
+            raise ReceiptVerificationError(
+                f"unsupported or invalid benchmark_release: {bench_rel!r}"
+            )
+        if minor_version(bench_rel) != minor_version(rel_ver):
+            raise ReceiptVerificationError(
+                f"benchmark_release {bench_rel!r} minor version disagrees with "
+                f"release_version {rel_ver!r}"
+            )
     if corpus_ver is not None and not (
         isinstance(corpus_ver, str)
         and corpus_ver.startswith("pd-tasks/")
@@ -355,7 +366,7 @@ def _validate_versioning_invariants(
     ):
         raise ReceiptVerificationError(f"invalid legacy_compat_flags_active: {legacy_flags!r}")
 
-    effective_rel = bench_rel if isinstance(bench_rel, str) else str(payload.get("release_version"))
+    effective_rel = bench_rel if isinstance(bench_rel, str) else rel_ver
     if legacy_flags and (compat == "strict" or effective_rel != REGRADED_RELEASE or is_official):
         raise ReceiptVerificationError(
             f"legacy_compat_flags_active {legacy_flags!r} forbidden under "
@@ -372,16 +383,12 @@ def _validate_versioning_invariants(
                 f"got {corpus_ver!r}"
             )
     eff_minor = minor_version(effective_rel)
-    if (
-        eff_minor is not None
-        and eff_minor not in ("1.0", "1.1")
-        and corpus_ver not in (None, f"pd-tasks/{effective_rel}")
-    ):
+    if eff_minor not in ("1.0", "1.1") and corpus_ver not in (None, f"pd-tasks/{effective_rel}"):
         raise ReceiptVerificationError(
             f"benchmark_release={effective_rel!r} requires "
             f"task_corpus_version='pd-tasks/{effective_rel}', got {corpus_ver!r}"
         )
-    if effective_rel.startswith("1.1."):
+    if eff_minor == "1.1":
         if effective_rel == "1.1.0":
             if corpus_ver is not None and corpus_ver != "pd-tasks/1.1.0":
                 raise ReceiptVerificationError(
@@ -418,10 +425,22 @@ def _validate_receipt_payload(payload: Mapping[str, Any]) -> None:
     _validate_versioning_invariants(payload, is_official=False)
     release = payload.get("benchmark_release") or payload["release_version"]
     spec = release_spec(release)
-    allowed_objectives = spec.objectives if spec is not None else OBJECTIVES
-    if payload["objective"] not in allowed_objectives:
+    assert spec is not None
+    if payload["objective"] not in spec.objectives:
         raise ReceiptVerificationError(f"invalid objective: {payload['objective']!r}")
-    if spec is not None and spec.attempts_per_task > 1:
+    task_id = payload.get("task_id")
+    block_id = payload.get("block_id")
+    if (
+        not isinstance(task_id, str)
+        or not isinstance(block_id, str)
+        or not block_id
+        or task_id != f"{block_id}-{payload['objective']}"
+    ):
+        raise ReceiptVerificationError(
+            f"receipt task_id {task_id!r} disagrees with block_id={block_id!r} "
+            f"and objective={payload['objective']!r}"
+        )
+    if spec.attempts_per_task > 1:
         attempt_id = payload.get("attempt_id")
         if not isinstance(attempt_id, str) or not attempt_id.strip():
             raise ReceiptVerificationError(
@@ -544,8 +563,12 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
         if not _is_nonneg_int(payload[int_field]):
             raise ReceiptVerificationError(f"{int_field} must be a non-negative integer")
     # Certificates before 1.2.0 don't have this field.
-    if not _is_nonneg_int(payload.get("cleared_public_attempts", 0)):
+    cleared_public = payload.get("cleared_public_attempts", 0)
+    if not _is_nonneg_int(cleared_public):
         raise ReceiptVerificationError("cleared_public_attempts must be a non-negative integer")
+    cleared_private = payload.get("cleared_private_attempts", 0)
+    if not _is_nonneg_int(cleared_private):
+        raise ReceiptVerificationError("cleared_private_attempts must be a non-negative integer")
     attempts_per_task_val = payload.get("attempts_per_task")
     if attempts_per_task_val is not None:
         if (
@@ -559,18 +582,21 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
                 "single_attempt_policy=true conflicts with attempts_per_task != 1"
             )
     is_official = payload["certification_class"] == "official"
+    _validate_versioning_invariants(payload, is_official=is_official)
     release = payload.get("benchmark_release") or payload["release_version"]
     spec = release_spec(release)
-    expected_k = spec.attempts_per_task if spec is not None else 1
-    allowed_objectives = spec.objectives if spec is not None else OBJECTIVES
-    public_count = spec.public_task_count if spec is not None else None
-    private_count = spec.private_task_count if spec is not None else PRIVATE_TASK_COUNT
-    if (
-        attempts_per_task_val is not None
-        and is_official
-        and spec is not None
-        and attempts_per_task_val != expected_k
-    ):
+    assert spec is not None
+    expected_k = spec.attempts_per_task
+    allowed_objectives = spec.objectives
+    public_count = spec.public_task_count
+    private_count = spec.private_task_count
+    if is_official and expected_k > 1:
+        if attempts_per_task_val != expected_k:
+            raise ReceiptVerificationError(
+                f"official certificate for {release} requires attempts_per_task={expected_k}, "
+                f"got {attempts_per_task_val!r}"
+            )
+    elif attempts_per_task_val is not None and is_official and attempts_per_task_val != expected_k:
         raise ReceiptVerificationError(
             f"official certificate for {release} requires attempts_per_task={expected_k}, "
             f"got {attempts_per_task_val}"
@@ -630,6 +656,14 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
         tid = entry.get("task_id")
         if not isinstance(tid, str) or not tid:
             raise ReceiptVerificationError(f"invalid or duplicate task_id in certificate: {tid!r}")
+        if "-" not in tid:
+            raise ReceiptVerificationError(f"invalid task_id format in certificate: {tid!r}")
+        block_part, obj_part = tid.rsplit("-", 1)
+        if not block_part or obj_part not in allowed_objectives:
+            raise ReceiptVerificationError(
+                f"certificate task_id {tid!r} has objective {obj_part!r} not allowed "
+                f"for release {release}"
+            )
         if expected_k == 1:
             if tid in seen_tasks:
                 raise ReceiptVerificationError(
@@ -744,11 +778,6 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
             )
 
     private_summary = payload["private_15_summary"]
-    _validate_versioning_invariants(payload, is_official=is_official)
-    if is_official and public_count is None:
-        raise ReceiptVerificationError(
-            f"this CLI doesn't know how many public tasks release {release!r} has"
-        )
     if is_official and payload["operator_voided_count"] != 0:
         raise ReceiptVerificationError(
             "official certificate requires operator_voided_count == 0, "
@@ -763,6 +792,10 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
         if private_summary is not None:
             raise ReceiptVerificationError(
                 "public split certificate must have private_15_summary == null"
+            )
+        if cleared_private != 0:
+            raise ReceiptVerificationError(
+                "public split certificate must have cleared_private_attempts == 0"
             )
         if is_official and task_count != public_count:
             raise ReceiptVerificationError(
@@ -782,6 +815,19 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
                 raise ReceiptVerificationError(
                     f"official public certificate for {release} requires {expected_k} attempts "
                     f"per task; incomplete: {', '.join(incomplete_tasks[:5])}"
+                )
+            expected_total_attempts = public_count * expected_k + cleared_public
+            if total_attempts != expected_total_attempts:
+                raise ReceiptVerificationError(
+                    f"official public certificate for {release} requires total_attempts == "
+                    f"{expected_total_attempts} (tasks*k + cleared_public_attempts), "
+                    f"got {total_attempts}"
+                )
+            if max_attempts_per_task > expected_k + cleared_public:
+                raise ReceiptVerificationError(
+                    f"official public certificate for {release} has impossible "
+                    f"max_attempts_per_task={max_attempts_per_task} "
+                    f"(max {expected_k + cleared_public})"
                 )
         if passed_attempts_val is not None and passed_attempts_val != public_passed_attempts:
             raise ReceiptVerificationError(
@@ -809,6 +855,20 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
             raise ReceiptVerificationError(
                 "certificate per_objective totals disagree with task_count"
             )
+        by_obj_tasks: dict[str, int] = {}
+        by_obj_passed: dict[str, int] = {}
+        for tid, entries in entries_by_task.items():
+            obj_name = tid.rsplit("-", 1)[1]
+            by_obj_tasks[obj_name] = by_obj_tasks.get(obj_name, 0) + 1
+            if any(e["passed"] for e in entries):
+                by_obj_passed[obj_name] = by_obj_passed.get(obj_name, 0) + 1
+        for obj_name, stats in per_obj.items():
+            if stats["task_count"] != by_obj_tasks.get(obj_name, 0) or stats[
+                "passed_count"
+            ] != by_obj_passed.get(obj_name, 0):
+                raise ReceiptVerificationError(
+                    f"certificate per_objective[{obj_name!r}] disagrees with receipt_digests"
+                )
     else:
         if not isinstance(private_summary, dict):
             raise ReceiptVerificationError("split='all' certificate requires private_15_summary")
@@ -861,16 +921,40 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
                     f"attempts per public task; incomplete: {', '.join(incomplete_tasks[:5])}"
                 )
             expected_priv_attempts = private_count * expected_k
-            if priv_attempts is not None and priv_attempts != expected_priv_attempts:
+            if priv_attempts != expected_priv_attempts:
                 raise ReceiptVerificationError(
                     f"official split='all' certificate for {release} requires "
-                    f"{expected_priv_attempts} private attempts, got {priv_attempts}"
+                    f"private_15_summary.attempt_count == {expected_priv_attempts}, "
+                    f"got {priv_attempts!r}"
                 )
-            min_total_attempts = (public_count + private_count) * expected_k
-            if total_attempts < min_total_attempts:
+            expected_total_attempts = (
+                (public_count + private_count) * expected_k + cleared_public + cleared_private
+            )
+            if total_attempts != expected_total_attempts:
                 raise ReceiptVerificationError(
-                    f"official split='all' certificate for {release} requires at least "
-                    f"{min_total_attempts} total attempts, got {total_attempts}"
+                    f"official split='all' certificate for {release} requires total_attempts == "
+                    f"{expected_total_attempts}, got {total_attempts}"
+                )
+            max_allowed = expected_k + max(cleared_public, cleared_private)
+            if max_attempts_per_task > max_allowed:
+                raise ReceiptVerificationError(
+                    f"official split='all' certificate for {release} has impossible "
+                    f"max_attempts_per_task={max_attempts_per_task} (max {max_allowed})"
+                )
+        if passed_attempts_val is not None:
+            max_priv_passes = (
+                priv_attempts
+                if priv_attempts is not None
+                else total_attempts - len(payload["receipt_digests"])
+            )
+            if not (
+                public_passed_attempts + priv_passed
+                <= passed_attempts_val
+                <= public_passed_attempts + max_priv_passes
+            ):
+                raise ReceiptVerificationError(
+                    f"split='all' certificate passed_attempts_count ({passed_attempts_val}) "
+                    "inconsistent with public and private pass bounds"
                 )
         if len(seen_tasks) + priv_tasks != task_count:
             raise ReceiptVerificationError(
@@ -1083,13 +1167,18 @@ def verify_submission_receipt(
         )
     if expected_run_id is not None and payload.get("run_id") != expected_run_id:
         raise ReceiptVerificationError("signed receipt run_id disagrees with submitted run_id")
-    if expected_release is not None and minor_version(
-        payload.get("release_version")
-    ) != minor_version(expected_release):
-        raise ReceiptVerificationError(
-            f"signed receipt is for release {payload.get('release_version')!r}, "
-            f"not {expected_release!r}"
-        )
+    if expected_release is not None:
+        exp_minor = minor_version(expected_release)
+        if minor_version(payload.get("release_version")) != exp_minor:
+            raise ReceiptVerificationError(
+                f"signed receipt is for release {payload.get('release_version')!r}, "
+                f"not {expected_release!r}"
+            )
+        bench_rel = payload.get("benchmark_release")
+        if bench_rel is not None and minor_version(bench_rel) != exp_minor:
+            raise ReceiptVerificationError(
+                f"signed receipt benchmark_release is {bench_rel!r}, not {expected_release!r}"
+            )
     return verified
 
 

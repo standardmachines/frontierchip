@@ -109,3 +109,41 @@ def test_invalid_sdc_is_reported(tmp_path: Path) -> None:
 
 def test_released_tasks_pass() -> None:
     assert lint_mod.lint(PD_DIR) == []
+
+
+def test_v15_edap_only_passes_and_rejects_missing_or_empty(tmp_path: Path) -> None:
+    delay = "set_input_delay -clock clk -max [expr {$t * 0.05}] [all_inputs]\n"
+    v15_dir = tmp_path / "v15_edap_only"
+    workspace = v15_dir / "tasks" / "sample-edap" / "environment/workspace"
+    workspace.mkdir(parents=True)
+    (workspace / "constraints.sdc").write_text(PERIOD + delay)
+    (workspace / "objective.json").write_text(
+        json.dumps(
+            {
+                "inputs": {"timing_constraints": ["constraints.sdc"]},
+                "operating_point": {"nominal_period_fs": 10_000_000},
+            }
+        )
+    )
+    (v15_dir / "tasks" / "sample-edap" / "instruction.md").write_text(PROMPT)
+    (v15_dir / "RELEASE").write_text("1.5.0\n")
+    (v15_dir / "index.json").write_text(
+        json.dumps(
+            {
+                "release": "1.5.0",
+                "tasks": [{"task_id": "sample-edap", "block_id": "sample", "objective": "edap"}],
+            }
+        )
+    )
+    assert lint_mod.lint(v15_dir) == []
+
+    # Pre-v1.5 release with only EDAP must fail closed.
+    (v15_dir / "RELEASE").write_text("1.2.1\n")
+    findings_v12 = lint_mod.lint(v15_dir)
+    assert any("expected variable-period objectives ['edap', 'fmax']" in f for f in findings_v12)
+
+    # Empty variable-period task set must never pass vacuously.
+    empty_dir = tmp_path / "empty"
+    empty_dir.mkdir()
+    (empty_dir / "index.json").write_text(json.dumps({"tasks": []}))
+    assert any("no Fmax or EDAP tasks" in f for f in lint_mod.lint(empty_dir))

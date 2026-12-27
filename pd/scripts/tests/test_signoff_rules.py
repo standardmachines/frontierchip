@@ -147,8 +147,10 @@ def test_supply_sources_are_the_pads_the_grid_reaches() -> None:
 
 
 def test_straps_not_pin_boxes_feed_a_design_without_pad_ring() -> None:
+    checked: set[str] = set()
     for design in DESIGNS:
         for objective in TASKS_BY_DESIGN.get(design, ()):
+            checked.add(design)
             supplies = _text(design, objective).split("## Supplies")[1].split("\n## ")[0]
             highest = supplies.find("Find the highest layer that carries the rail's own wires.")
             straps = supplies.find("supply only from the rail's drawn straps on that highest layer")
@@ -158,23 +160,31 @@ def test_straps_not_pin_boxes_feed_a_design_without_pad_ring() -> None:
             else:
                 assert 0 <= highest < straps
                 assert "every pin box on that layer has a strap of the same net under it" in supplies
+    assert checked == set(TASKS_BY_DESIGN)
+    assert checked
 
 
 def test_special_wires_on_signal_nets_are_accepted_only_inside_a_port_pin() -> None:
+    checked: set[str] = set()
     for design in DESIGNS:
         for objective in TASKS_BY_DESIGN.get(design, ()):
+            checked.add(design)
             text = _text(design, objective)
             assert "Signoff cannot measure special wires on a signal net, so it rejects them" in text
             assert "only marked special counts as an ordinary one" in text
             assert "mark signal ports special" not in text
             covered = "inside one box of the net's own port pin on the same layer" in text
             assert covered == (design == "riscboy-180")
+    assert checked == set(TASKS_BY_DESIGN)
+    assert checked
 
 
 def test_design_specific_rules_appear_only_where_they_apply() -> None:
+    checked: set[str] = set()
     for design in DESIGNS:
         if design not in TASKS_BY_DESIGN:
             continue
+        checked.add(design)
         text = _text(design, _first_objective(design))
         assert "All placed via cuts on a layer, signal and power together" in text
         assert "Cuts must not overlap, except two identical vias" in text
@@ -205,6 +215,8 @@ def test_design_specific_rules_appear_only_where_they_apply() -> None:
         assert ("The graded SDC names" in text) == (
             design in {"basilisk-digital", "riscboy-180", "xgcd-1024"}
         )
+    assert checked == set(TASKS_BY_DESIGN)
+    assert checked
 
 
 def test_layer_limits_are_stated_exactly_where_signoff_enforces_them() -> None:

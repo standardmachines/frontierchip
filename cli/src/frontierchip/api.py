@@ -402,22 +402,34 @@ class HostedGradingClient:
                     f"attempts_per_task must be a positive integer, got {attempts_per_task!r}",
                     code="INVALID_ATTEMPTS",
                 )
-            if single_attempt_policy is True and attempts_per_task != 1:
+            if spec is not None and attempts_per_task != spec.attempts_per_task:
                 raise ApiError(
-                    f"single_attempt_policy=True conflicts with "
+                    f"release {self.release} requires attempts_per_task={spec.attempts_per_task}, "
+                    f"got {attempts_per_task}",
+                    code="INVALID_ATTEMPTS",
+                )
+            if single_attempt_policy is not None and single_attempt_policy != (
+                attempts_per_task == 1
+            ):
+                raise ApiError(
+                    f"single_attempt_policy={single_attempt_policy} conflicts with "
                     f"attempts_per_task={attempts_per_task}",
                     code="INVALID_POLICY",
                 )
             resolved_attempts = attempts_per_task
-            resolved_single = (
-                attempts_per_task == 1 if single_attempt_policy is None else single_attempt_policy
-            )
+            resolved_single = attempts_per_task == 1
         elif single_attempt_policy is None:
             resolved_attempts = default_attempts
             resolved_single = default_attempts == 1
         else:
+            if spec is not None and spec.attempts_per_task > 1 and single_attempt_policy:
+                raise ApiError(
+                    f"release {self.release} requires single_attempt_policy=False "
+                    f"(k={spec.attempts_per_task})",
+                    code="INVALID_POLICY",
+                )
             resolved_single = single_attempt_policy
-            resolved_attempts = 1 if single_attempt_policy else max(default_attempts, 2)
+            resolved_attempts = default_attempts
 
         body: dict[str, Any] = {
             "model_label": model_label,

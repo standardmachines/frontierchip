@@ -63,16 +63,20 @@ JUNK_DIRS = {".AppleDouble", "@eaDir", "__pycache__"}
 TASK_EXTRA_METADATA = {"blobs.json", "harbor-portable.json", "presentation.json", "README.md"}
 OBJECTIVES = ("area", "edap", "fmax", "power")
 EDAP_ONLY_OBJECTIVES = ("edap",)
+RELEASE_OBJECTIVES = {
+    "1.0": OBJECTIVES,
+    "1.1": OBJECTIVES,
+    "1.2": OBJECTIVES,
+    "1.5": EDAP_ONLY_OBJECTIVES,
+}
 
 
 def active_objectives(release: str) -> tuple[str, ...]:
     """Return the required objectives for a FrontierChip release version."""
-    match = re.fullmatch(r"([0-9]+)\.([0-9]+)\.[0-9]+(?:-regraded)?", release)
-    if not match:
-        raise ValueError(f"invalid release version: {release!r}")
-    if (int(match.group(1)), int(match.group(2))) >= (1, 5):
-        return EDAP_ONLY_OBJECTIVES
-    return OBJECTIVES
+    match = re.fullmatch(r"([0-9]+\.[0-9]+)\.[0-9]+(?:-regraded)?", release)
+    if not match or match.group(1) not in RELEASE_OBJECTIVES:
+        raise ValueError(f"unsupported or invalid release version: {release!r}")
+    return RELEASE_OBJECTIVES[match.group(1)]
 REQUIRED_METADATA = (
     "blobs.json",
     "presentation.json",

@@ -149,6 +149,15 @@ def _group_stats(
         if unique_task_count
         else 0.0
     )
+    present_best_at_k_score = (
+        round(
+            sum(max(float(r["score"]) for r in items) for items in by_task.values())
+            / unique_task_count,
+            6,
+        )
+        if unique_task_count
+        else 0.0
+    )
     is_complete = expected_tasks is None or (
         unique_task_count == expected_tasks
         and all(len(items) == attempts_per_task for items in by_task.values())
@@ -187,6 +196,8 @@ def _group_stats(
         "best_at_k_points": best_at_k_points,
         "present_mean_score": present_mean_score,
         "present_mean_points": round(present_mean_score * 100.0, 2),
+        "present_best_at_k_score": present_best_at_k_score,
+        "present_best_at_k_points": round(present_best_at_k_score * 100.0, 2),
         "ci95_low_points": ci_low,
         "ci95_high_points": ci_high,
         "best_at_k_ci95_low_points": best_ci_low,
@@ -296,11 +307,18 @@ def summarize_receipts_dir(
     seen_payload_hashes: set[str] = set()
     by_task: dict[str, list[VerificationResult]] = defaultdict(list)
     by_task_attempt: dict[tuple[str, str], list[VerificationResult]] = defaultdict(list)
+    task_identity: dict[str, tuple[str, str]] = {}
     for _path, res in verified:
         if res.payload_sha256 in seen_payload_hashes:
             raise SummarizeError(f"duplicate identical receipt detected: {res.payload_sha256}")
         seen_payload_hashes.add(res.payload_sha256)
         tid = str(res.payload["task_id"])
+        identity = (str(res.payload["block_id"]), str(res.payload["objective"]))
+        if tid in task_identity and task_identity[tid] != identity:
+            raise SummarizeError(
+                f"inconsistent block_id/objective across attempts for task {tid!r}"
+            )
+        task_identity[tid] = identity
         by_task[tid].append(res)
         if expected_k > 1:
             att = res.payload.get("attempt_id")
@@ -413,9 +431,10 @@ def summarize_receipts_dir(
                     f"{release} (k={expected_k})"
                 )
             cert_k = verified_cert.payload.get("attempts_per_task")
-            if cert_k is not None and cert_k != expected_k:
+            if cert_k != expected_k:
                 raise SummarizeError(
-                    f"--strict requires attempts_per_task={expected_k} for {release}, got {cert_k}"
+                    f"--strict requires attempts_per_task={expected_k} for {release}, "
+                    f"got {cert_k!r}"
                 )
         if verified_cert.payload.get("certification_class") != "official":
             raise SummarizeError(
@@ -458,25 +477,52 @@ def summarize_receipts_dir(
         if raw_runs != {cp["run_id"]}:
             raise SummarizeError("Run Certificate run_id disagrees with receipts")
         if expected_k == 1:
-            cert_map: dict[Any, str] = {
-                str(e["task_id"]): str(e["receipt_sha256"]) for e in cp["receipt_digests"]
+            cert_map: dict[Any, tuple[str, bool, int]] = {
+                str(e["task_id"]): (
+                    str(e["receipt_sha256"]),
+                    bool(e["passed"]),
+                    int(e["score_ticks"]),
+                )
+                for e in cp["receipt_digests"]
             }
-            pub_map: dict[Any, str] = {
-                str(res.payload["task_id"]): res.payload_sha256 for res in public_results
+            pub_map: dict[Any, tuple[str, bool, int]] = {
+                str(res.payload["task_id"]): (
+                    res.payload_sha256,
+                    bool(res.payload["passed"]),
+                    int(res.payload["score_ticks"]),
+                )
+                for res in public_results
             }
         else:
             cert_map = {
-                (str(e["task_id"]), str(e["attempt_id"])): str(e["receipt_sha256"])
+                (str(e["task_id"]), str(e["attempt_id"])): (
+                    str(e["receipt_sha256"]),
+                    bool(e["passed"]),
+                    int(e["score_ticks"]),
+                )
                 for e in cp["receipt_digests"]
             }
             pub_map = {
-                (str(res.payload["task_id"]), str(res.payload["attempt_id"])): res.payload_sha256
+                (str(res.payload["task_id"]), str(res.payload["attempt_id"])): (
+                    res.payload_sha256,
+                    bool(res.payload["passed"]),
+                    int(res.payload["score_ticks"]),
+                )
                 for res in public_results
             }
         if cert_map != pub_map:
             raise SummarizeError(
                 "Run Certificate receipt_digests do not match verified public receipts"
             )
+        if public_by_task:
+            local_pub_mean = sum(
+                sum(int(p["score_ticks"]) for p in items) / (1000.0 * len(items))
+                for items in public_by_task.values()
+            ) / len(public_by_task)
+            if abs(float(cp["public_30_mean_score"]) - local_pub_mean) > 1e-5:
+                raise SummarizeError(
+                    "Run Certificate public_30_mean_score disagrees with verified public receipts"
+                )
 
     if verified_cert is not None:
         cert_class = str(verified_cert.payload["certification_class"])
@@ -486,12 +532,15 @@ def summarize_receipts_dir(
             "run_id": verified_cert.payload["run_id"],
             "certification_class": cert_class,
             "single_attempt_policy": verified_cert.payload["single_attempt_policy"],
-            "attempts_per_task": verified_cert.payload.get("attempts_per_task", expected_k),
+            "attempts_per_task": verified_cert.payload.get("attempts_per_task"),
+            "mean_score": float(verified_cert.payload["mean_score"]),
+            "mean_points": float(verified_cert.payload["mean_points"]),
             "dedup_hit_count": verified_cert.payload["dedup_hit_count"],
             "prior_org_submissions_on_run_tasks": verified_cert.payload[
                 "prior_org_submissions_on_run_tasks"
             ],
             "cleared_public_attempts": verified_cert.payload.get("cleared_public_attempts", 0),
+            "cleared_private_attempts": verified_cert.payload.get("cleared_private_attempts", 0),
             "org_run_count": verified_cert.payload["org_run_count"],
             "total_attempts": verified_cert.payload["total_attempts"],
             "max_attempts_per_task": verified_cert.payload["max_attempts_per_task"],
@@ -555,6 +604,10 @@ def summarize_receipts_dir(
         else None
     )
     if private_results:
+        if verified_cert is not None and not isinstance(cert_priv, dict):
+            raise SummarizeError(
+                "local private receipts present, but Run Certificate has no private_15_summary"
+            )
         priv_payloads = [res.payload for res in private_results]
         priv_stats = _group_stats(
             priv_payloads,
@@ -565,7 +618,7 @@ def summarize_receipts_dir(
         )
         priv_task_count = int(priv_stats["task_count"])
         priv_passed = int(priv_stats["passed_count"])
-        priv_mean_score = float(priv_stats["present_mean_score"])
+        priv_present_mean = float(priv_stats["present_mean_score"])
         priv_set_hash = sha256_prefixed(
             canonical_json_bytes(
                 {"receipt_sha256s": sorted(res.payload_sha256 for res in private_results)}
@@ -573,31 +626,52 @@ def summarize_receipts_dir(
         )
         private_15_summary = {
             "task_count": priv_task_count,
+            "expected_tasks": private_count,
             "attempt_count": len(priv_payloads),
+            "expected_attempts": private_count * expected_k,
+            "blocks_covered": int(priv_stats["blocks_covered"]),
             "passed_count": priv_passed,
             "passed_attempt_count": int(priv_stats["passed_attempt_count"]),
-            "mean_score": priv_mean_score,
-            "mean_points": round(priv_mean_score * 100.0, 2),
-            "best_at_k_score": priv_stats["best_at_k_score"],
-            "best_at_k_points": priv_stats["best_at_k_points"],
-            "pass_at_1_pct": priv_stats["pass_at_1_pct"],
-            "pass_at_k_pct": priv_stats["pass_at_k_pct"],
+            "mean_score": float(priv_stats["mean_score"]),
+            "mean_points": float(priv_stats["mean_points"]),
+            "present_mean_score": priv_present_mean,
+            "present_mean_points": float(priv_stats["present_mean_points"]),
+            "best_at_k_score": float(priv_stats["best_at_k_score"]),
+            "best_at_k_points": float(priv_stats["best_at_k_points"]),
+            "present_best_at_k_score": float(priv_stats["present_best_at_k_score"]),
+            "present_best_at_k_points": float(priv_stats["present_best_at_k_points"]),
+            "pass_rate_pct": float(priv_stats["pass_rate_pct"]),
+            "pass_at_1_pct": float(priv_stats["pass_at_1_pct"]),
+            "pass_at_k_pct": float(priv_stats["pass_at_k_pct"]),
             "ci95_low_points": priv_stats["ci95_low_points"],
             "ci95_high_points": priv_stats["ci95_high_points"],
-            "ci95_informative": priv_stats["ci95_informative"],
+            "best_at_k_ci95_low_points": priv_stats["best_at_k_ci95_low_points"],
+            "best_at_k_ci95_high_points": priv_stats["best_at_k_ci95_high_points"],
+            "ci95_informative": bool(priv_stats["ci95_informative"]),
             "receipt_set_sha256": priv_set_hash,
         }
-        if isinstance(cert_priv, dict) and (
-            cert_priv["task_count"] != priv_task_count
-            or cert_priv["passed_count"] != priv_passed
-            or (
-                cert_priv.get("attempt_count") is not None
-                and cert_priv["attempt_count"] != len(priv_payloads)
-            )
-        ):
-            raise SummarizeError(
-                "Run Certificate private_15_summary disagrees with local private receipts"
-            )
+        if isinstance(cert_priv, dict):
+            if (
+                cert_priv["task_count"] != priv_task_count
+                or cert_priv["passed_count"] != priv_passed
+                or (
+                    cert_priv.get("attempt_count") is not None
+                    and cert_priv["attempt_count"] != len(priv_payloads)
+                )
+            ):
+                raise SummarizeError(
+                    "Run Certificate private_15_summary disagrees with local private receipts"
+                )
+            if str(cert_priv["receipt_set_sha256"]) != priv_set_hash:
+                raise SummarizeError(
+                    "Run Certificate private_15_summary.receipt_set_sha256 disagrees with "
+                    "local private receipts"
+                )
+            if abs(float(cert_priv["mean_score"]) - priv_present_mean) > 1e-5:
+                raise SummarizeError(
+                    "Run Certificate private_15_summary.mean_score disagrees with "
+                    "local private receipts"
+                )
     elif isinstance(cert_priv, dict):
         private_15_summary = {
             "task_count": int(cert_priv["task_count"]),
@@ -702,6 +776,8 @@ def format_summary_table(summary: dict[str, Any]) -> str:
     lines.append("")
     obj_rows = [(obj, stats) for obj, stats in summary["per_objective"].items()]
     rows = [("public", pub), *obj_rows]
+    if isinstance(summary.get("all"), dict):
+        rows.append(("all", summary["all"]))
     if k > 1:
         lines.append(
             f"  Group       Mean@{k}   Best@{k}   95% CI (pts)       Blocks   "
@@ -711,7 +787,7 @@ def format_summary_table(summary: dict[str, Any]) -> str:
             "  ----------  ------   ------   ----------------   ------   ------   ------   --------"
         )
         for label, st in rows:
-            if label != "public" and st["task_count"] == 0:
+            if label not in ("public", "all") and st["task_count"] == 0:
                 continue
             ci = (
                 f"[{st['ci95_low_points']:5.2f}, {st['ci95_high_points']:5.2f}]"
@@ -734,7 +810,7 @@ def format_summary_table(summary: dict[str, Any]) -> str:
             "--------------   ---------"
         )
         for label, st in rows:
-            if label != "public" and st["task_count"] == 0:
+            if label not in ("public", "all") and st["task_count"] == 0:
                 continue
             ci = (
                 f"[{st['ci95_low_points']:5.2f}, {st['ci95_high_points']:5.2f}]"
@@ -747,6 +823,24 @@ def format_summary_table(summary: dict[str, Any]) -> str:
                 f"{ci:<16}   {st['blocks_covered']:>6}   {passed_col}   "
                 f"{st['pass_rate_pct']:>7.1f}%"
             )
+    priv = summary.get("private_15_summary")
+    if isinstance(priv, dict):
+        lines.append("")
+        priv_line = (
+            f"  Private-15: {priv['mean_points']:.2f} pts "
+            f"({priv['passed_count']}/{priv['task_count']} tasks passed"
+        )
+        if priv.get("attempt_count") is not None:
+            priv_line += f", {priv['attempt_count']} attempts"
+        priv_line += ")"
+        lines.append(priv_line)
+        cert_info = summary.get("certificate")
+        if (
+            summary.get("all") is None
+            and isinstance(cert_info, dict)
+            and "mean_points" in cert_info
+        ):
+            lines.append(f"  Certified Combined: {cert_info['mean_points']:.2f} pts")
     if summary["failed_gates"]:
         gates_str = ", ".join(f"{k}={v}" for k, v in summary["failed_gates"].items())
         lines.append("")

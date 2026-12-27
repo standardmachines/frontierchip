@@ -158,10 +158,13 @@ def _try_reuse_existing_receipt(
         return None
     # Releases can share a verifier image, so the digest alone does not identify the release.
     # A receipt of an earlier patch release stays valid: a layout isn't graded again by itself.
-    if expected_release is not None and minor_version(
-        payload.get("release_version")
-    ) != minor_version(expected_release):
-        return None
+    if expected_release is not None:
+        exp_minor = minor_version(expected_release)
+        if minor_version(payload.get("release_version")) != exp_minor:
+            return None
+        bench_rel = payload.get("benchmark_release")
+        if bench_rel is not None and minor_version(bench_rel) != exp_minor:
+            return None
     if (
         expected_verifier_digest is not None
         and payload.get("verifier_digest") != expected_verifier_digest
@@ -198,6 +201,7 @@ def _try_load_pending_submission_id(
     expected_sha256: str,
     *,
     run_id: str | None = None,
+    expected_attempt_id: str | None = None,
 ) -> str | None:
     state_path = _state_file_for_candidate(candidate)
     if state_path.is_symlink() or not state_path.is_file():
@@ -208,11 +212,7 @@ def _try_load_pending_submission_id(
         return None
     if not isinstance(state, dict):
         return None
-    if (
-        "attempt_id" in state
-        and candidate.attempt_id is not None
-        and state.get("attempt_id") != candidate.attempt_id
-    ):
+    if expected_attempt_id is not None and state.get("attempt_id") != expected_attempt_id:
         return None
     if (
         state.get("task_id") == candidate.task_id
@@ -332,9 +332,16 @@ def _submit_one(
             harbor_reward_dir if harbor_reward_dir is not None else candidate.harbor_verifier_dir
         )
         spec = release_spec(expected_release)
-        bind_attempt_id = (
-            candidate.attempt_id if (spec is not None and spec.attempts_per_task > 1) else None
-        )
+        is_multi_attempt = spec is not None and spec.attempts_per_task > 1
+        if is_multi_attempt and (
+            not isinstance(candidate.attempt_id, str) or not candidate.attempt_id.strip()
+        ):
+            raise ArtifactDiscoveryError(
+                f"{candidate.task_id}: release {expected_release} (k={spec.attempts_per_task}) "
+                "requires a non-empty attempt_id (submit a Harbor trial directory or set "
+                "FC_ATTEMPT_ID)"
+            )
+        bind_attempt_id = candidate.attempt_id if is_multi_attempt else None
 
         if not force:
             reused = _try_reuse_existing_receipt(
@@ -359,6 +366,7 @@ def _submit_one(
                 candidate,
                 digest.sha256_prefixed,
                 run_id=run_id,
+                expected_attempt_id=bind_attempt_id,
             )
             if existing_sub_id:
                 try:
@@ -453,6 +461,7 @@ def _submit_one(
                 state_path,
                 {
                     "task_id": candidate.task_id,
+                    "attempt_id": candidate.attempt_id,
                     "submission_id": str(submission["submission_id"]),
                     "run_id": run_id,
                     "artifact_sha256": digest.sha256_prefixed,
@@ -563,21 +572,34 @@ def _cmd_run(
             return 0
 
         if args.run_command == "certify":
-            verifying_keys, keys_pinned, _org, _dig = _resolve_server_trust_context(client)
-            cert = client.issue_run_certificate(args.run_id.strip())
-            verify_signed_document(
+            requested_run_id = args.run_id.strip()
+            verifying_keys, keys_pinned, _org, _dig = _resolve_server_trust_context(
+                client, expected_release=release
+            )
+            cert = client.issue_run_certificate(requested_run_id)
+            verified = verify_signed_document(
                 cert,
                 verifying_keys,
                 expected_kind="run_certificate",
                 trust_source="pinned",
                 pinned=keys_pinned,
             )
+            cp = verified.payload
+            if cp.get("run_id") != requested_run_id:
+                raise ReceiptVerificationError(
+                    f"Run Certificate run_id {cp.get('run_id')!r} disagrees with "
+                    f"requested run {requested_run_id!r}"
+                )
+            if minor_version(cp.get("release_version")) != minor_version(release):
+                raise ReceiptVerificationError(
+                    f"Run Certificate release {cp.get('release_version')!r} disagrees with "
+                    f"requested release {release!r}"
+                )
             if args.out:
                 write_json_atomic(Path(args.out), cert)
             if args.json:
                 _emit_json(cert)
             else:
-                cp = cert["payload"]
                 print(f"Certificate: {cp['certificate_id']} ({cp['certification_class']})")
                 print(f"Run ID:      {cp['run_id']}")
                 print(f"Public:      {cp['public_30_mean_points']:.2f} pts")
@@ -605,6 +627,7 @@ def _cmd_submit(
         task_id=args.task,
         clock_period_ps=clock_ps,
         out_dir=out_dir,
+        release=args.release,
     )
     candidates = batch.candidates
     skipped = [
@@ -676,7 +699,13 @@ def _cmd_submit(
                             ReceiptVerificationError,
                             OSError,
                         ) as exc:
-                            errors.append({"task_id": candidate.task_id, "error": str(exc)})
+                            err_item: dict[str, str] = {
+                                "task_id": candidate.task_id,
+                                "error": str(exc),
+                            }
+                            if candidate.attempt_id is not None:
+                                err_item["attempt_id"] = candidate.attempt_id
+                            errors.append(err_item)
                 else:
                     with ThreadPoolExecutor(max_workers=max_workers) as pool:
                         future_map = {
@@ -710,7 +739,10 @@ def _cmd_submit(
                                 ReceiptVerificationError,
                                 OSError,
                             ) as exc:
-                                errors.append({"task_id": candidate.task_id, "error": str(exc)})
+                                err_item = {"task_id": candidate.task_id, "error": str(exc)}
+                                if candidate.attempt_id is not None:
+                                    err_item["attempt_id"] = candidate.attempt_id
+                                errors.append(err_item)
     finally:
         cleanup_candidates(candidates)
 
@@ -756,7 +788,13 @@ def _cmd_submit(
                 resumed = f" [cached, graded with {sub['receipt']['payload']['release_version']}]"
             tid = sub.get("task_id")
             sid = sub.get("submission_id")
-            print(f"  {tid}: {verdict} | score={score_str} | id={sid}{resumed}")
+            att = sub.get("attempt_id") or (
+                sub["receipt"]["payload"].get("attempt_id")
+                if isinstance(sub.get("receipt"), dict)
+                else None
+            )
+            att_str = f" | attempt={att}" if att and len(results) > 1 else ""
+            print(f"  {tid}: {verdict} | score={score_str} | id={sid}{att_str}{resumed}")
         if any(_is_under_review(sub) for sub in results):
             print(UNDER_REVIEW_NOTE)
         if any(_is_infra_error(sub) and not _is_under_review(sub) for sub in results):
@@ -764,7 +802,8 @@ def _cmd_submit(
         for item in skipped:
             print(f"  {item['task_id']}: SKIP (NO_SUBMISSION, score=0.0) | {item['detail']}")
         for err in errors:
-            print(f"  {err['task_id']}: ERROR {err['error']}", file=sys.stderr)
+            att_tag = f" ({err['attempt_id']})" if err.get("attempt_id") else ""
+            print(f"  {err['task_id']}{att_tag}: ERROR {err['error']}", file=sys.stderr)
     has_infra_failure = any(_is_infra_error(sub) for sub in results)
     return 1 if (errors or has_infra_failure) else 0
 

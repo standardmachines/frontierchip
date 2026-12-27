@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import random
 from pathlib import Path
 from typing import Any
 
@@ -445,7 +446,7 @@ def test_v15_official_certificates_public_and_all_plus_negative_gates() -> None:
         verify_signed_document(_sign(priv, key.key_id, "run_certificate", short_cert), [key])
 
     # Negative 5: official v1.5 cert with single_attempt_policy=True rejected.
-    bad_pol = _v15_cert_from_receipts(pub, single_attempt_policy=True, attempts_per_task=None)
+    bad_pol = _v15_cert_from_receipts(pub, single_attempt_policy=True, attempts_per_task=2)
     with pytest.raises(ReceiptVerificationError, match="single_attempt_policy=true"):
         verify_signed_document(_sign(priv, key.key_id, "run_certificate", bad_pol), [key])
 
@@ -464,8 +465,83 @@ def test_v15_official_certificates_public_and_all_plus_negative_gates() -> None:
     # Negative 8: official split="all" with total_attempts < 90 rejected.
     low_tot = json.loads(json.dumps(all_cert))
     low_tot["total_attempts"] = 75
-    with pytest.raises(ReceiptVerificationError, match="requires at least 90 total attempts"):
+    with pytest.raises(ReceiptVerificationError, match="requires total_attempts == 90"):
         verify_signed_document(_sign(priv, key.key_id, "run_certificate", low_tot), [key])
+
+    # Negative 9 (P1-1): extra uncleared attempts (best-2-of-50) rejected on official v1.5.
+    extra_pub = json.loads(json.dumps(pub_cert))
+    extra_pub["total_attempts"] = 500
+    extra_pub["max_attempts_per_task"] = 50
+    with pytest.raises(ReceiptVerificationError, match="requires total_attempts == 60"):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", extra_pub), [key])
+
+    # Valid cleared attempt on official v1.5 public and split="all" accepted.
+    cleared_pub = json.loads(json.dumps(pub_cert))
+    cleared_pub["cleared_public_attempts"] = 1
+    cleared_pub["total_attempts"] = 61
+    cleared_pub["max_attempts_per_task"] = 3
+    verify_signed_document(_sign(priv, key.key_id, "run_certificate", cleared_pub), [key])
+
+    cleared_all = json.loads(json.dumps(all_cert))
+    cleared_all["cleared_private_attempts"] = 2
+    cleared_all["total_attempts"] = 92
+    cleared_all["max_attempts_per_task"] = 4
+    verify_signed_document(_sign(priv, key.key_id, "run_certificate", cleared_all), [key])
+
+    # Negative 10 (P1-2): missing attempts_per_task or private attempt_count rejected on official.
+    no_k_pub = json.loads(json.dumps(pub_cert))
+    del no_k_pub["attempts_per_task"]
+    with pytest.raises(ReceiptVerificationError, match="requires attempts_per_task=2"):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", no_k_pub), [key])
+
+    no_priv_att = json.loads(json.dumps(all_cert))
+    del no_priv_att["private_15_summary"]["attempt_count"]
+    with pytest.raises(
+        ReceiptVerificationError, match=r"requires private_15_summary\.attempt_count == 30"
+    ):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", no_priv_att), [key])
+
+    # Negative 11 (P1-5): non-EDAP task_id smuggled under per_objective={"edap": ...} rejected.
+    smuggled = json.loads(json.dumps(pub_cert))
+    smuggled["receipt_digests"][0]["task_id"] = "pub-00-area"
+    with pytest.raises(ReceiptVerificationError, match=r"not allowed for release 1\.5\.0"):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", smuggled), [key])
+
+    # Negative 12 (P2-2): passed_attempts_count=0 on split="all" with passing public attempts.
+    bad_pa = json.loads(json.dumps(all_cert))
+    bad_pa["passed_attempts_count"] = 0
+    with pytest.raises(ReceiptVerificationError, match="passed_attempts_count"):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", bad_pa), [key])
+
+
+def test_v15_contract_downgrade_malformed_release_and_task_binding_rejected() -> None:
+    priv, key = _make_keypair()
+
+    # P1-3: release_version="1.5.0" + benchmark_release="1.2.1" downgrade rejected.
+    downgrade = _v15_receipt(
+        release_version="1.5.0",
+        benchmark_release="1.2.1",
+        task_corpus_version="pd-tasks/1.2.1",
+        objective="area",
+        clock_period_ps=None,
+    )
+    with pytest.raises(ReceiptVerificationError, match="minor version disagrees"):
+        verify_signed_document(_sign(priv, key.key_id, "receipt", downgrade), [key])
+
+    # P1-4: malformed prerelease tags fail closed instead of falling back.
+    for bad_rel in ("1.2.1-rc1", "1.5.0-rc1", "9.9.9"):
+        bad_payload = _v15_receipt(
+            release_version=bad_rel,
+            benchmark_release=bad_rel,
+            task_corpus_version=None,
+        )
+        with pytest.raises(ReceiptVerificationError, match="unsupported or invalid release"):
+            verify_signed_document(_sign(priv, key.key_id, "receipt", bad_payload), [key])
+
+    # P1-5: receipt task_id must match f"{block_id}-{objective}".
+    bad_bind = _v15_receipt(block_id="pub-00", objective="edap", task_id="pub-99-edap")
+    with pytest.raises(ReceiptVerificationError, match="disagrees with block_id"):
+        verify_signed_document(_sign(priv, key.key_id, "receipt", bad_bind), [key])
 
 
 # ---------------------------------------------------------------------------
@@ -518,6 +594,27 @@ def test_summarize_v15_edap_k2_metrics_strict_and_clustered_ci(tmp_path: Path) -
         ps["best_at_k_ci95_low_points"] < ps["best_at_k_points"] < ps["best_at_k_ci95_high_points"]
     )
 
+    # P2-11: Verify exact design-clustered CI against independent reference (and != unclustered).
+    block_means = [70.0] * 10 + [25.0] * 10 + [0.0] * 10
+    rng = random.Random(42)
+    ref_clustered = sorted(
+        round(sum(block_means[rng.randrange(30)] for _ in range(30)) / 30.0, 2) for _ in range(400)
+    )
+    assert (ps["ci95_low_points"], ps["ci95_high_points"]) == (
+        ref_clustered[400 // 40],
+        ref_clustered[-1 - 400 // 40],
+    )
+    raw_attempts = [80.0, 60.0] * 10 + [0.0, 50.0] * 10 + [0.0, 0.0] * 10
+    rng_flat = random.Random(42)
+    ref_flat = sorted(
+        round(sum(raw_attempts[rng_flat.randrange(60)] for _ in range(60)) / 60.0, 2)
+        for _ in range(400)
+    )
+    assert (ps["ci95_low_points"], ps["ci95_high_points"]) != (
+        ref_flat[400 // 40],
+        ref_flat[-1 - 400 // 40],
+    )
+
     # Table formatting renders EDAP-only k=2 cleanly without KeyError on absent objectives.
     table = format_summary_table(summary)
     assert "COMPLETE (30/30 tasks, 60/60 attempts, k=2)" in table
@@ -545,6 +642,62 @@ def test_summarize_v15_edap_k2_metrics_strict_and_clustered_ci(tmp_path: Path) -
     assert sum_all["all"]["attempt_count"] == 90
     assert sum_all["all"]["blocks_covered"] == 45
     assert sum_all["all"]["ci95_informative"] is True
+    all_table = format_summary_table(sum_all)
+    assert "all" in all_table and "Private-15:" in all_table
+
+    # P0-1 Trigger A: swapping a private receipt (same pass count!) rejected by --strict.
+    d_priv_swap = tmp_path / "v15_priv_swap"
+    d_priv_swap.mkdir()
+    for r in pub:
+        (d_priv_swap / f"pub_{r['task_id']}.{r['attempt_id']}.receipt.json").write_text(
+            json.dumps(_sign(priv, key.key_id, "receipt", r)), encoding="utf-8"
+        )
+    swapped_priv = list(priv_rcpts)
+    swapped_priv[0] = _v15_receipt(
+        block_id="priv-00",
+        split="private",
+        attempt_id="att_0",
+        passed=True,
+        score_ticks=990,
+    )
+    for r in swapped_priv:
+        (d_priv_swap / f"priv_{r['task_id']}.{r['attempt_id']}.receipt.json").write_text(
+            json.dumps(_sign(priv, key.key_id, "receipt", r)), encoding="utf-8"
+        )
+    (d_priv_swap / "run_certificate.json").write_text(
+        json.dumps(_sign(priv, key.key_id, "run_certificate", cert_all)), encoding="utf-8"
+    )
+    with pytest.raises(SummarizeError, match="receipt_set_sha256 disagrees"):
+        summarize_receipts_dir(d_priv_swap, [key], strict=True, pinned=True)
+
+    # P0-1 Trigger B: sneaking private receipts alongside a split="public" cert rejected.
+    d_priv_sneak = tmp_path / "v15_priv_sneak"
+    d_priv_sneak.mkdir()
+    for r in [*pub, priv_rcpts[0]]:
+        (d_priv_sneak / f"{r['split']}_{r['task_id']}.{r['attempt_id']}.receipt.json").write_text(
+            json.dumps(_sign(priv, key.key_id, "receipt", r)), encoding="utf-8"
+        )
+    (d_priv_sneak / "run_certificate.json").write_text(
+        json.dumps(_sign(priv, key.key_id, "run_certificate", cert_pub)), encoding="utf-8"
+    )
+    with pytest.raises(SummarizeError, match="no private_15_summary"):
+        summarize_receipts_dir(d_priv_sneak, [key], strict=True, pinned=True)
+
+    # P1-6: partial private receipts use one consistent denominator (best@2 >= mean@2).
+    d_priv_part = tmp_path / "v15_priv_partial"
+    d_priv_part.mkdir()
+    for r in priv_rcpts[:10]:  # 5 of 15 private tasks, all passing with 0.60/0.40
+        (d_priv_part / f"{r['task_id']}.{r['attempt_id']}.receipt.json").write_text(
+            json.dumps(_sign(priv, key.key_id, "receipt", r)), encoding="utf-8"
+        )
+    part_priv = summarize_receipts_dir(d_priv_part, [key], strict=False, pinned=True)[
+        "private_15_summary"
+    ]
+    assert part_priv["mean_score"] == pytest.approx((5 * 0.5) / 15.0, abs=1e-6)
+    assert part_priv["best_at_k_score"] == pytest.approx((5 * 0.6) / 15.0, abs=1e-6)
+    assert part_priv["best_at_k_score"] >= part_priv["mean_score"]
+    assert part_priv["present_mean_score"] == pytest.approx(0.5, abs=1e-6)
+    assert part_priv["present_best_at_k_score"] == pytest.approx(0.6, abs=1e-6)
 
     # Negative: 30 tasks with only 1 attempt each (30 receipts) is NOT complete and fails --strict.
     d_half = tmp_path / "v15_half"
@@ -634,6 +787,12 @@ def test_api_create_run_release_aware_policy_and_validation() -> None:
         }
         with pytest.raises(ApiError, match="attempts_per_task must be a positive integer"):
             client_v15.create_run(model_label="m15", attempts_per_task=0)
+        with pytest.raises(ApiError, match="requires attempts_per_task=2"):
+            client_v15.create_run(model_label="m15", attempts_per_task=3)
+        with pytest.raises(ApiError, match="requires attempts_per_task=2"):
+            client_v15.create_run(model_label="m15", attempts_per_task=1)
+        with pytest.raises(ApiError, match="requires single_attempt_policy=False"):
+            client_v15.create_run(model_label="m15", single_attempt_policy=True)
         with pytest.raises(ApiError, match="conflicts with attempts_per_task"):
             client_v15.create_run(
                 model_label="m15", single_attempt_policy=True, attempts_per_task=2
@@ -649,6 +808,20 @@ def test_api_create_run_release_aware_policy_and_validation() -> None:
             "single_attempt_policy": True,
             "metadata": {},
         }
+        # P1-10: v1.2 single_attempt_policy=False preserves legacy payload (no attempts_per_task).
+        client_v12.create_run(model_label="m12", single_attempt_policy=False)
+        assert seen_bodies[-1] == {
+            "model_label": "m12",
+            "split": "public",
+            "single_attempt_policy": False,
+            "metadata": {},
+        }
+        with pytest.raises(ApiError, match="requires attempts_per_task=1"):
+            client_v12.create_run(model_label="m12", attempts_per_task=2)
+        with pytest.raises(ApiError, match="conflicts with attempts_per_task"):
+            client_v12.create_run(
+                model_label="m12", single_attempt_policy=False, attempts_per_task=1
+            )
 
 
 def test_cli_submit_k2_harbor_job_with_out_dir_no_collisions(
@@ -804,3 +977,252 @@ def test_cli_submit_k2_harbor_job_with_out_dir_no_collisions(
     )
     assert rc2 == 0
     assert upload_count == 2
+
+    # P1-7 & P2-6: submitting two single-trial dirs sequentially to one --out-dir (including
+    # case-only attempt_id differences "A1" vs "a1") keeps BOTH receipts with zero collisions.
+    sep_out = tmp_path / "sep_out"
+    for dir_name, att_id in (("seq_upper", "A1"), ("seq_lower", "a1")):
+        tdir = tmp_path / dir_name
+        pdir = tdir / "verifier" / "pending_submission"
+        pdir.mkdir(parents=True)
+        (pdir / "routed.odb").write_bytes(odb_bytes)
+        (pdir / "submission_manifest.json").write_text(
+            json.dumps(
+                {
+                    "schema_version": PENDING_SUBMISSION_SCHEMA,
+                    "release_version": "1.5.0",
+                    "task_id": "cva6-core-edap",
+                    "attempt_id": att_id,
+                    "artifact_path": "routed.odb",
+                    "artifact_sha256": odb_sha,
+                    "artifact_bytes": len(odb_bytes),
+                    "clock_period_ps": 1500,
+                }
+            ),
+            encoding="utf-8",
+        )
+        rc_sep = main(
+            [
+                "submit",
+                str(tdir),
+                "--run-id",
+                _RUN_ID,
+                "--out-dir",
+                str(sep_out),
+                "--api-url",
+                "http://testserver",
+                "--json",
+            ],
+            transport=transport,
+            upload_transport=transport,
+        )
+        assert rc_sep == 0
+        capsys.readouterr()
+    sep_saved = sorted(sep_out.glob("*.receipt.json"))
+    assert len(sep_saved) == 2
+    assert len({p.name.casefold() for p in sep_saved}) == 2
+    assert list(sep_out.glob("*.superseded")) == []
+
+    # P1-8: single-file v1.5 submit without FC_ATTEMPT_ID fails BEFORE upload; with it succeeds.
+    single_odb = tmp_path / "single.odb"
+    single_odb.write_bytes(odb_bytes)
+    monkeypatch.delenv("FC_ATTEMPT_ID", raising=False)
+    uploads_before = upload_count
+    rc_no_att = main(
+        [
+            "submit",
+            str(single_odb),
+            "--task",
+            "cva6-core-edap",
+            "--clock-period-ps",
+            "1500",
+            "--release",
+            "1.5.0",
+            "--api-url",
+            "http://testserver",
+            "--json",
+        ],
+        transport=transport,
+        upload_transport=transport,
+    )
+    assert rc_no_att == 1
+    assert (
+        "requires a non-empty attempt_id"
+        in json.loads(capsys.readouterr().out)["errors"][0]["error"]
+    )
+    assert upload_count == uploads_before
+
+    monkeypatch.setenv("FC_ATTEMPT_ID", "env_att_0")
+    rc_env_att = main(
+        [
+            "submit",
+            str(single_odb),
+            "--task",
+            "cva6-core-edap",
+            "--clock-period-ps",
+            "1500",
+            "--release",
+            "1.5.0",
+            "--out-dir",
+            str(tmp_path / "env_out"),
+            "--api-url",
+            "http://testserver",
+            "--json",
+        ],
+        transport=transport,
+        upload_transport=transport,
+    )
+    assert rc_env_att == 0
+    assert upload_count == uploads_before + 1
+    capsys.readouterr()
+
+
+def test_v12_inline_pending_state_resumes_from_host_trial_and_certify_binding(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """P1-9: v1.2 inline state resumes on host submit; P2-3: certify binds run_id & release."""
+    priv, key = _make_keypair()
+    monkeypatch.setattr("frontierchip.cli.PINNED_VERIFYING_KEYS", (key,))
+    monkeypatch.setenv("FC_API_KEY", "fc_test_key")
+
+    trial = tmp_path / "v12_trial"
+    pending = trial / "verifier" / "pending_submission"
+    pending.mkdir(parents=True)
+    odb = b"V12-ODB-DATA"
+    odb_sha = "sha256:" + hashlib.sha256(odb).hexdigest()
+    (pending / "routed.odb").write_bytes(odb)
+    (pending / "submission_manifest.json").write_text(
+        json.dumps(
+            {
+                "schema_version": PENDING_SUBMISSION_SCHEMA,
+                "release_version": "1.2.1",
+                "task_id": "basilisk-digital-area",
+                "artifact_path": "routed.odb",
+                "artifact_sha256": odb_sha,
+                "artifact_bytes": len(odb),
+                "clock_period_ps": None,
+            }
+        ),
+        encoding="utf-8",
+    )
+    existing_sid = "sub_" + "9" * 32
+    (trial / "verifier" / ".basilisk-digital-area.submission_state.json").write_text(
+        json.dumps(
+            {
+                "task_id": "basilisk-digital-area",
+                "attempt_id": None,
+                "submission_id": existing_sid,
+                "run_id": None,
+                "artifact_sha256": odb_sha,
+                "clock_period_ps": None,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    rcpt_payload = {
+        "receipt_version": RECEIPT_VERSION,
+        "receipt_id": "rcpt_" + "9" * 32,
+        "submission_id": existing_sid,
+        "run_id": None,
+        "attempt_id": "v12_trial",
+        "org_id": "org_v12",
+        "model_label": "m",
+        "task_id": "basilisk-digital-area",
+        "block_id": "basilisk-digital",
+        "objective": "area",
+        "split": "public",
+        "artifact_sha256": odb_sha,
+        "artifact_bytes": len(odb),
+        "clock_period_ps": None,
+        "dedup_hit": False,
+        "passed": True,
+        "failed_gate": None,
+        "score_ticks": 700,
+        "score": 0.7,
+        "points": 70.0,
+        "metrics": {"die_area_um2": 1000.0, "fmax_mhz": 100.0, "power_mw": 1.0},
+        "verifier_digest": _VERIFIER_DIGEST,
+        "release_version": "1.2.1",
+        "issued_at": "2026-12-27T12:00:00Z",
+    }
+    signed_rcpt = _sign(priv, key.key_id, "receipt", rcpt_payload)
+    wrong_run_cert = _sign(
+        priv,
+        key.key_id,
+        "run_certificate",
+        _v15_cert_from_receipts(
+            [_v15_receipt(block_id="pub-00", attempt_id="att_0", run_id="run_" + "f" * 32)],
+            certification_class="self_reported",
+            run_id="run_" + "f" * 32,
+        ),
+    )
+
+    served_release = "1.2.1"
+    uploads = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal uploads
+        if request.url.path == "/v1/meta":
+            return httpx.Response(
+                200,
+                json={
+                    "benchmark_release": served_release,
+                    "certified_verifier_digest": _VERIFIER_DIGEST,
+                },
+            )
+        if request.url.path == "/v1/auth/whoami":
+            return httpx.Response(200, json={"org_id": "org_v12"})
+        if request.method == "GET" and request.url.path == f"/v1/submissions/{existing_sid}":
+            return httpx.Response(
+                200,
+                json={
+                    "submission_id": existing_sid,
+                    "task_id": "basilisk-digital-area",
+                    "status": "completed",
+                    "passed": True,
+                    "failed_gate": None,
+                    "score_ticks": 700,
+                    "score": 0.7,
+                    "points": 70.0,
+                    "metrics": rcpt_payload["metrics"],
+                    "verifier_digest": _VERIFIER_DIGEST,
+                    "receipt": signed_rcpt,
+                },
+            )
+        if request.method == "PUT":
+            uploads += 1
+            return httpx.Response(200)
+        if request.method == "POST" and request.url.path.endswith("/certificate"):
+            return httpx.Response(200, json=wrong_run_cert)
+        raise AssertionError(f"unexpected request: {request.method} {request.url}")
+
+    transport = httpx.MockTransport(handler)
+    rc = main(
+        ["submit", str(trial), "--api-url", "http://testserver", "--json"],
+        transport=transport,
+        upload_transport=transport,
+    )
+    assert rc == 0
+    assert uploads == 0
+    capsys.readouterr()
+
+    # P2-3: run certify rejects certificate belonging to a different run_id.
+    served_release = "1.5.0"
+    rc_cert = main(
+        [
+            "run",
+            "certify",
+            _RUN_ID,
+            "--release",
+            "1.5.0",
+            "--api-url",
+            "http://testserver",
+            "--json",
+        ],
+        transport=transport,
+    )
+    assert rc_cert == 1
+    assert "run_id" in json.loads(capsys.readouterr().out)["error"]

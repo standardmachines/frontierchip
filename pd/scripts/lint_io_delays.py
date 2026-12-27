@@ -34,6 +34,12 @@ from pathlib import Path
 
 PROBE = Path(__file__).resolve().with_name("sdc_probe.tcl")
 OBJECTIVES = ("fmax", "edap")
+RELEASE_VARIABLE_OBJECTIVES: dict[str, tuple[str, ...]] = {
+    "1.0": ("fmax", "edap"),
+    "1.1": ("fmax", "edap"),
+    "1.2": ("fmax", "edap"),
+    "1.5": ("edap",),
+}
 TOLERANCE = 1e-6
 
 # Reviewed exceptions, as (kind, clock, bound, fixed value in SDC units).
@@ -144,10 +150,31 @@ def missing_shares(instruction: str, delays: list[Delay]) -> list[float]:
     return sorted(s for s in shares if not any(abs(s - v) <= 0.005 + TOLERANCE for v in stated))
 
 
+def _expected_variable_objectives(pd_dir: Path, index: dict) -> tuple[str, ...] | None:
+    release_path = pd_dir / "RELEASE"
+    release = (
+        release_path.read_text(encoding="utf-8").strip()
+        if release_path.is_file()
+        else index.get("release")
+    )
+    if release is None:
+        return None
+    if not isinstance(release, str):
+        raise ValueError(f"unsupported or invalid release version: {release!r}")
+    match = re.fullmatch(r"([0-9]+\.[0-9]+)\.[0-9]+(?:-regraded)?", release.strip())
+    if not match or match.group(1) not in RELEASE_VARIABLE_OBJECTIVES:
+        raise ValueError(f"unsupported or invalid release version: {release!r}")
+    return RELEASE_VARIABLE_OBJECTIVES[match.group(1)]
+
+
 def lint(pd_dir: Path) -> list[str]:
-    """Check every Fmax and EDAP task under a pd directory."""
+    """Check every variable-period (Fmax/EDAP) task under a pd directory."""
     index = json.loads((pd_dir / "index.json").read_text(encoding="utf-8"))
     findings: list[str] = []
+    try:
+        expected_goals = _expected_variable_objectives(pd_dir, index)
+    except ValueError as exc:
+        return [str(exc)]
     active: dict[str, dict[str, bytes]] = {}
     for row in sorted(index["tasks"], key=lambda r: r["task_id"]):
         if row["objective"] not in OBJECTIVES:
@@ -177,7 +204,14 @@ def lint(pd_dir: Path) -> list[str]:
                 f"{task}: instruction.md does not state the {s:g}% max I/O delay share"
                 for s in missing_shares(instruction, delays)
             ]
+    if not active:
+        findings.append("index.json contains no Fmax or EDAP tasks")
     for block, sdcs in sorted(active.items()):
+        if expected_goals is not None and set(sdcs) != set(expected_goals):
+            findings.append(
+                f"{block}: expected variable-period objectives {sorted(expected_goals)}, "
+                f"found {sorted(sdcs)}"
+            )
         if len(sdcs) == 2 and sdcs["fmax"] != sdcs["edap"]:
             findings.append(f"{block}: Fmax and EDAP use different SDCs")
     return findings

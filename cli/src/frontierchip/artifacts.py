@@ -23,6 +23,7 @@ from frontierchip.contract import (
     UNVERSIONED_PENDING_RELEASE,
     UNVERSIONED_PENDING_SCHEMA,
     minor_version,
+    release_spec,
 )
 
 HASH_CHUNK_BYTES = 1 << 20
@@ -33,13 +34,52 @@ _SAFE_TOKEN_RE = re.compile(r"[^A-Za-z0-9._-]+")
 
 
 def _safe_filename_token(raw: str) -> str:
-    """Return a single-segment filename token that cannot traverse directories."""
+    """Return a single-segment filename token that cannot traverse or collide case-insensitively."""
     cleaned = _SAFE_TOKEN_RE.sub("_", raw).strip(".")
-    if not cleaned or cleaned != raw or len(cleaned) > 64:
+    if not cleaned or cleaned != raw or cleaned.lower() != raw or len(cleaned) > 64:
         digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
         prefix = cleaned[:48] or "attempt"
         return f"{prefix}_{digest}"
     return cleaned
+
+
+def _env_attempt_id() -> str | None:
+    raw = os.environ.get("FC_ATTEMPT_ID")
+    if raw is None:
+        return None
+    cleaned = raw.strip()
+    return cleaned or None
+
+
+def _is_multi_attempt_release(release: str | None) -> bool:
+    spec = release_spec(release)
+    return spec is not None and spec.attempts_per_task > 1
+
+
+def _assign_out_dir_receipt_path(
+    out_dir: Path,
+    *,
+    task_id: str,
+    attempt_id: str | None,
+    multi_attempt: bool,
+    trial_dir: Path | None = None,
+    fallback_idx: int = 0,
+    used_folded: set[str] | None = None,
+) -> Path:
+    if not multi_attempt:
+        path = out_dir / f"{task_id}.receipt.json"
+        if used_folded is not None:
+            used_folded.add(str(path).casefold())
+        return path
+    raw_key = attempt_id or (trial_dir.name if trial_dir is not None else f"attempt_{fallback_idx}")
+    token = _safe_filename_token(raw_key)
+    candidate_path = out_dir / f"{task_id}.{token}.receipt.json"
+    if used_folded is not None and str(candidate_path).casefold() in used_folded:
+        suffix = hashlib.sha256(f"{raw_key}:{fallback_idx}".encode()).hexdigest()[:12]
+        candidate_path = out_dir / f"{task_id}.{token}_{suffix}.receipt.json"
+    if used_folded is not None:
+        used_folded.add(str(candidate_path).casefold())
+    return candidate_path
 
 
 class ArtifactDiscoveryError(ValueError):
@@ -338,6 +378,7 @@ def _candidate_from_pending_dir(
     override_attempt: str | None,
     override_model: str | None,
     out_dir: Path | None,
+    release: str | None = None,
 ) -> SubmissionCandidate:
     manifest_path = pending_dir / "submission_manifest.json"
     manifest = _read_json_file(manifest_path)
@@ -398,8 +439,14 @@ def _candidate_from_pending_dir(
         )
     clock_period_ps = override_clock if override_clock is not None else effective_manifest_clock
     _validate_period_for_task(task_id, clock_period_ps)
-    attempt_id = override_attempt or (
-        manifest.get("attempt_id") if isinstance(manifest.get("attempt_id"), str) else None
+    attempt_id = (
+        override_attempt
+        or (
+            manifest.get("attempt_id").strip()
+            if isinstance(manifest.get("attempt_id"), str) and manifest.get("attempt_id").strip()
+            else None
+        )
+        or (_env_attempt_id() if trial_dir is None else None)
     )
     model_label = override_model
     if trial_dir is not None and (attempt_id is None or model_label is None):
@@ -412,8 +459,15 @@ def _candidate_from_pending_dir(
         attempt_id = attempt_id or found_attempt or trial_dir.name
         model_label = model_label or found_model
 
+    multi_attempt = _is_multi_attempt_release(release_version) or _is_multi_attempt_release(release)
     if out_dir is not None:
-        receipt_path = out_dir / f"{task_id}.receipt.json"
+        receipt_path = _assign_out_dir_receipt_path(
+            out_dir,
+            task_id=task_id,
+            attempt_id=attempt_id,
+            multi_attempt=multi_attempt,
+            trial_dir=trial_dir,
+        )
     elif trial_dir is not None:
         receipt_path = trial_dir / "verifier" / "receipt.json"
     else:
@@ -577,6 +631,7 @@ def _candidate_from_harbor_trial(
     override_attempt: str | None,
     override_model: str | None,
     out_dir: Path | None,
+    release: str | None = None,
 ) -> SubmissionCandidate:
     pending_dir = trial_dir / "verifier" / "pending_submission"
     pending_manifest = pending_dir / "submission_manifest.json"
@@ -589,6 +644,7 @@ def _candidate_from_harbor_trial(
             override_attempt=override_attempt,
             override_model=override_model,
             out_dir=out_dir,
+            release=release,
         )
 
     docs: list[dict[str, Any]] = []
@@ -740,7 +796,13 @@ def _candidate_from_harbor_trial(
         raise
 
     receipt_path = (
-        out_dir / f"{task_id}.receipt.json"
+        _assign_out_dir_receipt_path(
+            out_dir,
+            task_id=task_id,
+            attempt_id=attempt_id,
+            multi_attempt=_is_multi_attempt_release(release),
+            trial_dir=trial_dir,
+        )
         if out_dir is not None
         else trial_dir / "verifier" / "receipt.json"
     )
@@ -811,6 +873,7 @@ def discover_submission_batch(
     attempt_id: str | None = None,
     model_label: str | None = None,
     out_dir: Path | None = None,
+    release: str | None = None,
 ) -> DiscoveryBatch:
     """Discover submittable candidates while isolating per-trial skips and discovery errors."""
     if target.is_symlink():
@@ -835,10 +898,21 @@ def discover_submission_batch(
             )
         detected_clock = clock_period_ps if clock_period_ps is not None else embedded_clock
         _validate_period_for_task(task_id, detected_clock)
+        resolved_attempt = attempt_id or _env_attempt_id()
         receipt_path = (
-            out_dir / f"{task_id}.receipt.json"
+            _assign_out_dir_receipt_path(
+                out_dir,
+                task_id=task_id,
+                attempt_id=resolved_attempt,
+                multi_attempt=_is_multi_attempt_release(release),
+            )
             if out_dir is not None
-            else target.parent / f"{task_id}.receipt.json"
+            else _assign_out_dir_receipt_path(
+                target.parent,
+                task_id=task_id,
+                attempt_id=resolved_attempt,
+                multi_attempt=_is_multi_attempt_release(release),
+            )
         )
         return DiscoveryBatch(
             candidates=[
@@ -846,7 +920,7 @@ def discover_submission_batch(
                     task_id=task_id,
                     artifact_path=target,
                     clock_period_ps=detected_clock,
-                    attempt_id=attempt_id,
+                    attempt_id=resolved_attempt,
                     model_label=model_label,
                     trial_dir=None,
                     receipt_path=receipt_path,
@@ -872,6 +946,7 @@ def discover_submission_batch(
                     override_attempt=attempt_id,
                     override_model=model_label,
                     out_dir=out_dir,
+                    release=release,
                 )
             ],
             skipped=[],
@@ -887,6 +962,7 @@ def discover_submission_batch(
                 override_attempt=attempt_id,
                 override_model=model_label,
                 out_dir=out_dir,
+                release=release,
             )
             return DiscoveryBatch(candidates=[cand], skipped=[], errors=[])
         except NoSubmissionError as exc:
@@ -929,7 +1005,7 @@ def discover_submission_batch(
         candidates: list[SubmissionCandidate] = []
         skipped: list[SkippedTrial] = []
         errors: list[DiscoveryFailure] = []
-        seen_attempts: set[str] = set()
+        seen_attempts: set[Any] = set()
         try:
             for trial in trials:
                 try:
@@ -940,6 +1016,7 @@ def discover_submission_batch(
                         override_attempt=attempt_id,
                         override_model=model_label,
                         out_dir=out_dir,
+                        release=release,
                     )
                 except NoSubmissionError as exc:
                     skipped.append(
@@ -962,7 +1039,13 @@ def discover_submission_batch(
                     continue
 
                 if cand.attempt_id is not None:
-                    if cand.attempt_id in seen_attempts:
+                    cand_multi = _is_multi_attempt_release(
+                        cand.release_version
+                    ) or _is_multi_attempt_release(release)
+                    att_key: Any = (
+                        (cand.task_id, cand.attempt_id) if cand_multi else cand.attempt_id
+                    )
+                    if att_key in seen_attempts:
                         if cand.temp_artifact:
                             cand.artifact_path.unlink(missing_ok=True)
                         errors.append(
@@ -975,7 +1058,7 @@ def discover_submission_batch(
                             )
                         )
                         continue
-                    seen_attempts.add(cand.attempt_id)
+                    seen_attempts.add(att_key)
                 candidates.append(cand)
         except BaseException:
             cleanup_candidates(candidates)
@@ -984,20 +1067,22 @@ def discover_submission_batch(
             task_counts: dict[str, int] = {}
             for cand in candidates:
                 task_counts[cand.task_id] = task_counts.get(cand.task_id, 0) + 1
-            used_paths: set[Path] = set()
+            used_folded: set[str] = set()
             for idx, cand in enumerate(candidates):
-                if task_counts[cand.task_id] <= 1:
-                    continue
-                raw_key = cand.attempt_id or (
-                    cand.trial_dir.name if cand.trial_dir is not None else f"attempt_{idx}"
+                needs_attempt_name = (
+                    task_counts[cand.task_id] > 1
+                    or _is_multi_attempt_release(cand.release_version)
+                    or _is_multi_attempt_release(release)
                 )
-                token = _safe_filename_token(raw_key)
-                candidate_path = out_dir / f"{cand.task_id}.{token}.receipt.json"
-                if candidate_path in used_paths:
-                    suffix = hashlib.sha256(f"{raw_key}:{idx}".encode()).hexdigest()[:12]
-                    candidate_path = out_dir / f"{cand.task_id}.{token}_{suffix}.receipt.json"
-                used_paths.add(candidate_path)
-                cand.receipt_path = candidate_path
+                cand.receipt_path = _assign_out_dir_receipt_path(
+                    out_dir,
+                    task_id=cand.task_id,
+                    attempt_id=cand.attempt_id,
+                    multi_attempt=needs_attempt_name,
+                    trial_dir=cand.trial_dir,
+                    fallback_idx=idx,
+                    used_folded=used_folded,
+                )
         return DiscoveryBatch(candidates=candidates, skipped=skipped, errors=errors)
 
     odb = target / "routed.odb"
@@ -1016,10 +1101,12 @@ def discover_submission_batch(
             )
         detected_clock = clock_period_ps if clock_period_ps is not None else file_clock
         _validate_period_for_task(task_id, detected_clock)
-        receipt_path = (
-            out_dir / f"{task_id}.receipt.json"
-            if out_dir is not None
-            else target / f"{task_id}.receipt.json"
+        resolved_attempt = attempt_id or _env_attempt_id()
+        receipt_path = _assign_out_dir_receipt_path(
+            out_dir if out_dir is not None else target,
+            task_id=task_id,
+            attempt_id=resolved_attempt,
+            multi_attempt=_is_multi_attempt_release(release),
         )
         return DiscoveryBatch(
             candidates=[
@@ -1027,7 +1114,7 @@ def discover_submission_batch(
                     task_id=task_id,
                     artifact_path=odb,
                     clock_period_ps=detected_clock,
-                    attempt_id=attempt_id,
+                    attempt_id=resolved_attempt,
                     model_label=model_label,
                     trial_dir=None,
                     receipt_path=receipt_path,

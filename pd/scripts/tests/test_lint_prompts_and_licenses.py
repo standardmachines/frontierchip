@@ -499,3 +499,8 @@ def test_v15_edap_only_catalog_check(tmp_path: Path) -> None:
     old_catalog = [f for f in lint_mod.lint_repo(old) if f.category == "catalog"]
     assert len(old_catalog) == 1
     assert "4 task(s)" in old_catalog[0].detail
+
+    # Malformed or unknown release must fail closed instead of silently falling back.
+    (old / "pd" / "RELEASE").write_text("1.5.0-rc1\n", encoding="utf-8")
+    malformed_catalog = [f for f in lint_mod.lint_repo(old) if f.category == "catalog"]
+    assert any("unsupported or invalid release version" in f.detail for f in malformed_catalog)

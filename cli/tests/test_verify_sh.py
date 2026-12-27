@@ -347,3 +347,11 @@ def test_verify_sh_v15_edap_only_passes_and_rejects_mismatched_objectives(tmp_pa
     res_v12 = _run_verify(repo_v12_edap)
     assert res_v12.returncode == 1
     assert "4 objective(s)" in res_v12.stderr
+
+    # Unknown / malformed release must fail closed.
+    repo_bad_rel = _build_synthetic_repo(
+        tmp_path / "repo_bad_rel", release="1.9.0", objectives=("edap",)
+    )
+    res_bad = _run_verify(repo_bad_rel)
+    assert res_bad.returncode == 1
+    assert "unsupported or invalid release version" in res_bad.stderr
