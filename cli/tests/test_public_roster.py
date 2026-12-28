@@ -31,12 +31,13 @@ def test_v15_contract_spec_matches_edap_only_k2() -> None:
     spec = release_spec("1.5.0")
     assert spec is not None
     assert spec.public_task_count == 30
-    assert spec.private_task_count == 15
+    assert spec.private_task_count == 30
     assert spec.objectives == EDAP_ONLY_OBJECTIVES == ("edap",)
     assert spec.attempts_per_task == 2
     assert spec.expected_public_attempts == 60
-    assert spec.expected_private_attempts == 30
+    assert spec.expected_private_attempts == 60
+    assert spec.expected_public_attempts + spec.expected_private_attempts == 120
     assert PUBLIC_TASK_COUNTS["1.5"] == 30
-    assert PRIVATE_TASK_COUNTS["1.5"] == 15
+    assert PRIVATE_TASK_COUNTS["1.5"] == 30
     assert RELEASE_OBJECTIVES["1.5"] == ("edap",)
     assert RELEASE_ATTEMPTS_PER_TASK["1.5"] == 2

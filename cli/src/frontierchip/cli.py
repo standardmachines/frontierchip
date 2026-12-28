@@ -820,8 +820,14 @@ def _print_run_status(data: dict[str, Any]) -> None:
     print(f"Split:       {data.get('split')} (expected {data.get('expected_task_count')} tasks)")
     print(f"Status:      {data.get('status')}")
     done = data.get("completed_count")
-    exp = data.get("expected_task_count")
-    print(f"Progress:    {done}/{exp} completed, {data.get('passed_count')} passed")
+    k = int(data.get("attempts_per_task") or 1)
+    exp_attempts = data.get("expected_attempt_count")
+    if k > 1 and isinstance(exp_attempts, int) and exp_attempts > 0:
+        passed = data.get("passed_count")
+        print(f"Progress:    {done}/{exp_attempts} attempts completed, {passed} passed")
+    else:
+        exp = data.get("expected_task_count")
+        print(f"Progress:    {done}/{exp} completed, {data.get('passed_count')} passed")
     if isinstance(data.get("certificate"), dict):
         cp = data["certificate"]["payload"]
         print(

@@ -658,6 +658,11 @@ def summarize_receipts_dir(
                     cert_priv.get("attempt_count") is not None
                     and cert_priv["attempt_count"] != len(priv_payloads)
                 )
+                or (
+                    cert_priv.get("passed_attempts_count") is not None
+                    and cert_priv["passed_attempts_count"]
+                    != int(priv_stats["passed_attempt_count"])
+                )
             ):
                 raise SummarizeError(
                     "Run Certificate private_15_summary disagrees with local private receipts"
@@ -672,6 +677,52 @@ def summarize_receipts_dir(
                     "Run Certificate private_15_summary.mean_score disagrees with "
                     "local private receipts"
                 )
+            priv_present_best = float(priv_stats["present_best_at_k_score"])
+            if (
+                cert_priv.get("best_at_k_score") is not None
+                and abs(float(cert_priv["best_at_k_score"]) - priv_present_best) > 1e-5
+            ):
+                raise SummarizeError(
+                    "Run Certificate private_15_summary.best_at_k_score disagrees with "
+                    "local private receipts"
+                )
+            if (
+                cert_priv.get("best_at_k_points") is not None
+                and abs(float(cert_priv["best_at_k_points"]) - priv_present_best * 100.0) > 0.01
+            ):
+                raise SummarizeError(
+                    "Run Certificate private_15_summary.best_at_k_points disagrees with "
+                    "local private receipts"
+                )
+            priv_by_task_local: dict[str, list[dict[str, Any]]] = defaultdict(list)
+            for p in priv_payloads:
+                priv_by_task_local[str(p["task_id"])].append(p)
+            priv_present_p1 = round(
+                100.0
+                * sum(
+                    sum(1 for item in items if item["passed"]) / len(items)
+                    for items in priv_by_task_local.values()
+                )
+                / priv_task_count,
+                1,
+            )
+            priv_present_pk = round(100.0 * priv_passed / priv_task_count, 1)
+            if (
+                cert_priv.get("pass_at_1_pct") is not None
+                and abs(float(cert_priv["pass_at_1_pct"]) - priv_present_p1) > 0.1
+            ):
+                raise SummarizeError(
+                    "Run Certificate private_15_summary.pass_at_1_pct disagrees with "
+                    "local private receipts"
+                )
+            if (
+                cert_priv.get("pass_at_k_pct") is not None
+                and abs(float(cert_priv["pass_at_k_pct"]) - priv_present_pk) > 0.1
+            ):
+                raise SummarizeError(
+                    "Run Certificate private_15_summary.pass_at_k_pct disagrees with "
+                    "local private receipts"
+                )
     elif isinstance(cert_priv, dict):
         private_15_summary = {
             "task_count": int(cert_priv["task_count"]),
@@ -682,6 +733,16 @@ def summarize_receipts_dir(
         }
         if cert_priv.get("attempt_count") is not None:
             private_15_summary["attempt_count"] = int(cert_priv["attempt_count"])
+        if cert_priv.get("passed_attempts_count") is not None:
+            private_15_summary["passed_attempt_count"] = int(cert_priv["passed_attempts_count"])
+        for float_key in (
+            "best_at_k_score",
+            "best_at_k_points",
+            "pass_at_1_pct",
+            "pass_at_k_pct",
+        ):
+            if cert_priv.get(float_key) is not None:
+                private_15_summary[float_key] = float(cert_priv[float_key])
 
     all_stats = (
         _group_stats(
@@ -826,8 +887,9 @@ def format_summary_table(summary: dict[str, Any]) -> str:
     priv = summary.get("private_15_summary")
     if isinstance(priv, dict):
         lines.append("")
+        priv_label = "Private-15" if k == 1 else "Private"
         priv_line = (
-            f"  Private-15: {priv['mean_points']:.2f} pts "
+            f"  {priv_label}: {priv['mean_points']:.2f} pts "
             f"({priv['passed_count']}/{priv['task_count']} tasks passed"
         )
         if priv.get("attempt_count") is not None:

@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass
 
 CONTRACT_VERSION = "fc-hosted-v1"
-CONTRACT_REVISION = "2026-12-27.1"
+CONTRACT_REVISION = "2026-12-28.1"
 API_PREFIX = "/v1"
 CURRENT_RELEASE = "1.2.1"
 _HOSTED_API_URL = "https://api.frontierchip.standardmachines.com"
@@ -72,7 +72,7 @@ RELEASE_SPECS: dict[str, ReleaseSpec] = {
     ),
     "1.5": ReleaseSpec(
         public_task_count=30,
-        private_task_count=15,
+        private_task_count=30,
         objectives=EDAP_ONLY_OBJECTIVES,
         attempts_per_task=2,
         api_url=_HOSTED_API_URL,
@@ -211,6 +211,8 @@ RUN_CERTIFICATE_REQUIRED_FIELDS: frozenset[str] = frozenset(
         "public_30_mean_points",
         "per_objective",
         "receipt_digests",
+        # Fixed fc-run-cert-v1 wire key retained across all v1.x releases (like public_30_*):
+        # holds the private split aggregate (60 tasks on v1.0-v1.3; 30 tasks / 60 attempts on v1.5).
         "private_15_summary",
         "verifier_digest",
         "release_version",
@@ -218,7 +220,7 @@ RUN_CERTIFICATE_REQUIRED_FIELDS: frozenset[str] = frozenset(
     }
 )
 
-SHA256_PREFIXED_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
+SHA256_PREFIXED_RE = re.compile(r"^sha256:[0-9a-f]{64}\Z")
 FAKE_DEV_VERIFIER_DIGEST = "sha256:fake-dev-only"
 TASK_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{1,95}$")
 _RELEASE_RE = re.compile(r"([0-9]+\.[0-9]+)\.[0-9]+(-regraded)?")

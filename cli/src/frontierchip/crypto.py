@@ -497,14 +497,22 @@ def _validate_receipt_payload(payload: Mapping[str, Any]) -> None:
     if passed:
         if failed_gate is not None:
             raise ReceiptVerificationError("passed receipt must have failed_gate == null")
-        if not isinstance(metrics, dict):
-            raise ReceiptVerificationError("passed receipt must include public metrics object")
-        for key in ("die_area_um2", "fmax_mhz"):
-            if not _is_positive_finite(metrics.get(key)):
-                raise ReceiptVerificationError(f"invalid public metric {key}: {metrics.get(key)!r}")
-        power_mw = metrics.get("power_mw")
-        if power_mw is not None and not _is_positive_finite(power_mw):
-            raise ReceiptVerificationError(f"invalid public metric power_mw: {power_mw!r}")
+        if payload["split"] == "public":
+            if not isinstance(metrics, dict):
+                raise ReceiptVerificationError(
+                    "passed public receipt must include public metrics object"
+                )
+        elif metrics is not None and not isinstance(metrics, dict):
+            raise ReceiptVerificationError("private receipt metrics must be null or an object")
+        if isinstance(metrics, dict):
+            for key in ("die_area_um2", "fmax_mhz"):
+                if not _is_positive_finite(metrics.get(key)):
+                    raise ReceiptVerificationError(
+                        f"invalid public metric {key}: {metrics.get(key)!r}"
+                    )
+            power_mw = metrics.get("power_mw")
+            if power_mw is not None and not _is_positive_finite(power_mw):
+                raise ReceiptVerificationError(f"invalid public metric power_mw: {power_mw!r}")
     else:
         if failed_gate not in RECEIPT_FAILED_GATES:
             raise ReceiptVerificationError(
@@ -516,6 +524,36 @@ def _validate_receipt_payload(payload: Mapping[str, Any]) -> None:
             )
         if metrics is not None:
             raise ReceiptVerificationError("failed receipt must have metrics == null")
+
+
+def _validate_best_at_k_pair(
+    container: Mapping[str, Any],
+    score_key: str,
+    pts_key: str,
+    mean_val: float,
+    *,
+    label: str,
+    required: bool,
+) -> float | None:
+    best_val = container.get(score_key)
+    best_pts = container.get(pts_key)
+    if required and (best_val is None or best_pts is None):
+        raise ReceiptVerificationError(f"{label} requires both {score_key} and {pts_key}")
+    if (best_val is None) != (best_pts is None):
+        raise ReceiptVerificationError(
+            f"{label} must include both {score_key} and {pts_key} together"
+        )
+    if best_val is None:
+        return None
+    if not _is_unit_score(best_val):
+        raise ReceiptVerificationError(f"invalid {label} {score_key}: {best_val!r}")
+    if not _is_points_score(best_pts):
+        raise ReceiptVerificationError(f"invalid {label} {pts_key}: {best_pts!r}")
+    if float(best_val) + 1e-5 < mean_val:
+        raise ReceiptVerificationError(f"{label} {score_key} cannot be below mean_score")
+    if abs(float(best_pts) - float(best_val) * 100.0) > 0.01:
+        raise ReceiptVerificationError(f"{label} {pts_key} inconsistent with {score_key}")
+    return float(best_val)
 
 
 def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
@@ -745,6 +783,56 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
         sum(e["score_ticks"] for e in entries) / (1000.0 * len(entries))
         for entries in entries_by_task.values()
     )
+    public_task_best_sum = sum(
+        max(e["score_ticks"] for e in entries) / 1000.0 for entries in entries_by_task.values()
+    )
+    require_k_metrics = is_official and expected_k > 1
+    if require_k_metrics and passed_attempts_val is None:
+        raise ReceiptVerificationError(
+            f"official certificate for {release} requires passed_attempts_count"
+        )
+
+    top_best = _validate_best_at_k_pair(
+        payload,
+        "best_at_k_score",
+        "best_at_k_points",
+        float(payload["mean_score"]),
+        label="certificate",
+        required=require_k_metrics,
+    )
+    pub_best = _validate_best_at_k_pair(
+        payload,
+        "public_30_best_at_k_score",
+        "public_30_best_at_k_points",
+        float(payload["public_30_mean_score"]),
+        label="certificate",
+        required=require_k_metrics,
+    )
+    for pct_key in (
+        "pass_at_1_pct",
+        "pass_at_k_pct",
+        "public_30_pass_at_1_pct",
+        "public_30_pass_at_k_pct",
+    ):
+        pct_val = payload.get(pct_key)
+        if require_k_metrics and pct_val is None:
+            raise ReceiptVerificationError(f"official certificate for {release} requires {pct_key}")
+        if pct_val is not None and not _is_points_score(pct_val):
+            raise ReceiptVerificationError(f"invalid certificate {pct_key}: {pct_val!r}")
+
+    top_pass_1 = payload.get("pass_at_1_pct")
+    top_pass_k = payload.get("pass_at_k_pct")
+    expected_top_pass_k = 100.0 * passed_count / task_count
+    if top_pass_k is not None and abs(float(top_pass_k) - expected_top_pass_k) > 0.06:
+        raise ReceiptVerificationError(
+            f"certificate pass_at_k_pct ({top_pass_k}) disagrees with passed_count/task_count"
+        )
+    if (
+        top_pass_1 is not None
+        and top_pass_k is not None
+        and float(top_pass_1) > float(top_pass_k) + 0.06
+    ):
+        raise ReceiptVerificationError("certificate pass_at_1_pct cannot exceed pass_at_k_pct")
 
     per_obj = payload["per_objective"]
     if not isinstance(per_obj, dict):
@@ -768,13 +856,90 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
             raise ReceiptVerificationError(
                 f"per_objective[{obj_name!r}] mean_points inconsistent with mean_score"
             )
+        obj_label = f"per_objective[{obj_name!r}]"
+        obj_att = stats.get("attempt_count")
+        if require_k_metrics and obj_att is None:
+            raise ReceiptVerificationError(f"{obj_label} requires attempt_count")
+        if obj_att is not None and (
+            not _is_nonneg_int(obj_att)
+            or obj_att < stats["task_count"]
+            or obj_att > stats["task_count"] * expected_k
+        ):
+            raise ReceiptVerificationError(f"invalid attempt_count in {obj_label}")
+        obj_pa = stats.get("passed_attempts_count")
+        if require_k_metrics and obj_pa is None:
+            raise ReceiptVerificationError(f"{obj_label} requires passed_attempts_count")
+        if obj_pa is not None:
+            obj_cap = obj_att if obj_att is not None else stats["task_count"] * expected_k
+            if not _is_nonneg_int(obj_pa) or not (
+                stats["passed_count"] <= obj_pa <= min(stats["passed_count"] * expected_k, obj_cap)
+            ):
+                raise ReceiptVerificationError(f"invalid passed_attempts_count in {obj_label}")
+        _validate_best_at_k_pair(
+            stats,
+            "best_at_k_score",
+            "best_at_k_points",
+            float(stats["mean_score"]),
+            label=obj_label,
+            required=require_k_metrics,
+        )
+        for obj_pct_key in ("pass_at_1_pct", "pass_at_k_pct"):
+            obj_pct = stats.get(obj_pct_key)
+            if require_k_metrics and obj_pct is None:
+                raise ReceiptVerificationError(f"{obj_label} requires {obj_pct_key}")
+            if obj_pct is not None and not _is_points_score(obj_pct):
+                raise ReceiptVerificationError(f"invalid {obj_pct_key} in {obj_label}")
+        if stats["task_count"] > 0 and stats.get("pass_at_k_pct") is not None:
+            exp_obj_pk = 100.0 * stats["passed_count"] / stats["task_count"]
+            if abs(float(stats["pass_at_k_pct"]) - exp_obj_pk) > 0.06:
+                raise ReceiptVerificationError(
+                    f"{obj_label} pass_at_k_pct disagrees with passed_count/task_count"
+                )
+        if (
+            stats.get("pass_at_1_pct") is not None
+            and stats.get("pass_at_k_pct") is not None
+            and float(stats["pass_at_1_pct"]) > float(stats["pass_at_k_pct"]) + 0.06
+        ):
+            raise ReceiptVerificationError(f"{obj_label} pass_at_1_pct cannot exceed pass_at_k_pct")
         obj_tasks_total += stats["task_count"]
         obj_passed_total += stats["passed_count"]
     if len(per_obj) == 1:
         only_stats = next(iter(per_obj.values()))
-        if abs(float(only_stats["mean_score"]) - float(payload["mean_score"])) > 1e-4:
+        if abs(float(only_stats["mean_score"]) - float(payload["mean_score"])) > 1e-5:
             raise ReceiptVerificationError(
                 "single-objective per_objective mean_score disagrees with certificate mean_score"
+            )
+        if (
+            top_best is not None
+            and only_stats.get("best_at_k_score") is not None
+            and abs(float(only_stats["best_at_k_score"]) - top_best) > 1e-5
+        ):
+            raise ReceiptVerificationError(
+                "single-objective per_objective best_at_k_score disagrees with certificate"
+            )
+        if (
+            passed_attempts_val is not None
+            and only_stats.get("passed_attempts_count") is not None
+            and only_stats["passed_attempts_count"] != passed_attempts_val
+        ):
+            raise ReceiptVerificationError(
+                "single-objective per_objective passed_attempts_count disagrees with certificate"
+            )
+        if (
+            top_pass_1 is not None
+            and only_stats.get("pass_at_1_pct") is not None
+            and abs(float(only_stats["pass_at_1_pct"]) - float(top_pass_1)) > 0.06
+        ):
+            raise ReceiptVerificationError(
+                "single-objective per_objective pass_at_1_pct disagrees with certificate"
+            )
+        if (
+            top_pass_k is not None
+            and only_stats.get("pass_at_k_pct") is not None
+            and abs(float(only_stats["pass_at_k_pct"]) - float(top_pass_k)) > 0.06
+        ):
+            raise ReceiptVerificationError(
+                "single-objective per_objective pass_at_k_pct disagrees with certificate"
             )
 
     private_summary = payload["private_15_summary"]
@@ -788,6 +953,29 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
             f"official certificate for {release} requires single_attempt_policy=false "
             f"(k={expected_k})"
         )
+    pub_pass_1_expected = (
+        100.0
+        * sum(
+            sum(1 for e in entries if e["passed"]) / len(entries)
+            for entries in entries_by_task.values()
+        )
+        / len(seen_tasks)
+        if seen_tasks
+        else 0.0
+    )
+    pub_pass_k_expected = 100.0 * public_passed / len(seen_tasks) if seen_tasks else 0.0
+    if seen_tasks:
+        pub_p1_val = payload.get("public_30_pass_at_1_pct")
+        if pub_p1_val is not None and abs(float(pub_p1_val) - pub_pass_1_expected) > 0.06:
+            raise ReceiptVerificationError(
+                "certificate public_30_pass_at_1_pct disagrees with receipt_digests"
+            )
+        pub_pk_val = payload.get("public_30_pass_at_k_pct")
+        if pub_pk_val is not None and abs(float(pub_pk_val) - pub_pass_k_expected) > 0.06:
+            raise ReceiptVerificationError(
+                "certificate public_30_pass_at_k_pct disagrees with receipt_digests"
+            )
+
     if payload["split"] == "public":
         if private_summary is not None:
             raise ReceiptVerificationError(
@@ -851,6 +1039,25 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
             raise ReceiptVerificationError(
                 "certificate public_30_mean_score disagrees with receipt_digests"
             )
+        expected_best = public_task_best_sum / task_count
+        if top_best is not None and abs(top_best - expected_best) > 1e-5:
+            raise ReceiptVerificationError(
+                "certificate best_at_k_score disagrees with receipt_digests"
+            )
+        if pub_best is not None and abs(pub_best - expected_best) > 1e-5:
+            raise ReceiptVerificationError(
+                "certificate public_30_best_at_k_score disagrees with receipt_digests"
+            )
+        if top_pass_1 is not None and abs(float(top_pass_1) - pub_pass_1_expected) > 0.06:
+            raise ReceiptVerificationError(
+                "certificate pass_at_1_pct disagrees with receipt_digests"
+            )
+        if len(per_obj) == 1:
+            only_att = next(iter(per_obj.values())).get("attempt_count")
+            if only_att is not None and only_att != len(payload["receipt_digests"]):
+                raise ReceiptVerificationError(
+                    "single-objective per_objective attempt_count disagrees with receipt_digests"
+                )
         if obj_tasks_total != task_count or obj_passed_total != passed_count:
             raise ReceiptVerificationError(
                 "certificate per_objective totals disagree with task_count"
@@ -879,23 +1086,101 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
         if priv_passed > priv_tasks:
             raise ReceiptVerificationError("impossible private_15_summary passed_count")
         priv_attempts = private_summary.get("attempt_count")
+        max_priv_attempts = total_attempts - len(payload["receipt_digests"])
         if priv_attempts is not None and (
-            not _is_nonneg_int(priv_attempts) or priv_attempts < priv_tasks
+            not _is_nonneg_int(priv_attempts)
+            or priv_attempts < priv_tasks
+            or priv_attempts > max_priv_attempts
+            or (expected_k > 1 and priv_attempts > priv_tasks * expected_k)
         ):
             raise ReceiptVerificationError("invalid private_15_summary.attempt_count")
+        priv_passed_attempts = private_summary.get("passed_attempts_count")
+        if require_k_metrics and priv_passed_attempts is None:
+            raise ReceiptVerificationError(
+                f"official split='all' certificate for {release} requires "
+                "private_15_summary.passed_attempts_count"
+            )
+        if priv_passed_attempts is not None:
+            raw_priv_cap = priv_attempts if priv_attempts is not None else max_priv_attempts
+            max_priv_passes = min(priv_passed * expected_k, raw_priv_cap)
+            if not _is_nonneg_int(priv_passed_attempts) or not (
+                priv_passed <= priv_passed_attempts <= max_priv_passes
+            ):
+                raise ReceiptVerificationError("invalid private_15_summary.passed_attempts_count")
         if not _is_unit_score(private_summary.get("mean_score")) or not _is_points_score(
             private_summary.get("mean_points")
         ):
             raise ReceiptVerificationError("invalid private_15_summary score/points")
-        if (
-            abs(
-                float(private_summary["mean_points"]) - float(private_summary["mean_score"]) * 100.0
-            )
-            > 0.01
-        ):
+        priv_mean = float(private_summary["mean_score"])
+        if abs(float(private_summary["mean_points"]) - priv_mean * 100.0) > 0.01:
             raise ReceiptVerificationError(
                 "private_15_summary mean_points inconsistent with mean_score"
             )
+        if priv_mean * priv_tasks > priv_passed + 1e-4:
+            raise ReceiptVerificationError(
+                "private_15_summary mean_score impossible for passed_count"
+            )
+        if (
+            priv_passed_attempts is not None
+            and priv_attempts == priv_tasks * expected_k
+            and priv_mean * priv_tasks * expected_k > priv_passed_attempts + 1e-3
+        ):
+            raise ReceiptVerificationError(
+                "private_15_summary mean_score impossible for passed_attempts_count"
+            )
+        priv_best = _validate_best_at_k_pair(
+            private_summary,
+            "best_at_k_score",
+            "best_at_k_points",
+            priv_mean,
+            label="private_15_summary",
+            required=require_k_metrics,
+        )
+        if priv_best is not None:
+            if priv_best * priv_tasks > priv_passed + 1e-4:
+                raise ReceiptVerificationError(
+                    "private_15_summary best_at_k_score impossible for passed_count"
+                )
+            if priv_best > expected_k * priv_mean + 1e-4:
+                raise ReceiptVerificationError(
+                    f"private_15_summary best_at_k_score ({priv_best}) exceeds "
+                    f"{expected_k}*mean_score ({expected_k * priv_mean:.6f})"
+                )
+        for priv_pct_key in ("pass_at_1_pct", "pass_at_k_pct"):
+            priv_pct = private_summary.get(priv_pct_key)
+            if require_k_metrics and priv_pct is None:
+                raise ReceiptVerificationError(
+                    f"official split='all' certificate for {release} requires "
+                    f"private_15_summary.{priv_pct_key}"
+                )
+            if priv_pct is not None and not _is_points_score(priv_pct):
+                raise ReceiptVerificationError(f"invalid private_15_summary.{priv_pct_key}")
+        priv_pass_1 = private_summary.get("pass_at_1_pct")
+        priv_pass_k = private_summary.get("pass_at_k_pct")
+        if priv_pass_k is not None:
+            exp_priv_pk = 100.0 * priv_passed / priv_tasks
+            if abs(float(priv_pass_k) - exp_priv_pk) > 0.06:
+                raise ReceiptVerificationError(
+                    "private_15_summary.pass_at_k_pct disagrees with passed_count/task_count"
+                )
+        if (
+            priv_pass_1 is not None
+            and priv_pass_k is not None
+            and float(priv_pass_1) > float(priv_pass_k) + 0.06
+        ):
+            raise ReceiptVerificationError(
+                "private_15_summary.pass_at_1_pct cannot exceed pass_at_k_pct"
+            )
+        if (
+            priv_pass_1 is not None
+            and priv_passed_attempts is not None
+            and priv_attempts == priv_tasks * expected_k
+        ):
+            exp_priv_p1 = 100.0 * priv_passed_attempts / (priv_tasks * expected_k)
+            if abs(float(priv_pass_1) - exp_priv_p1) > 0.06:
+                raise ReceiptVerificationError(
+                    "private_15_summary.pass_at_1_pct disagrees with passed_attempts_count"
+                )
         rset = private_summary.get("receipt_set_sha256")
         if not isinstance(rset, str) or not SHA256_PREFIXED_RE.match(rset):
             raise ReceiptVerificationError("invalid private_15_summary.receipt_set_sha256")
@@ -942,21 +1227,24 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
                     f"max_attempts_per_task={max_attempts_per_task} (max {max_allowed})"
                 )
         if passed_attempts_val is not None:
-            raw_priv_cap = (
-                priv_attempts
-                if priv_attempts is not None
-                else total_attempts - len(payload["receipt_digests"])
-            )
-            max_priv_passes = min(priv_passed * expected_k, raw_priv_cap)
-            if not (
-                public_passed_attempts + priv_passed
-                <= passed_attempts_val
-                <= public_passed_attempts + max_priv_passes
-            ):
-                raise ReceiptVerificationError(
-                    f"split='all' certificate passed_attempts_count ({passed_attempts_val}) "
-                    "inconsistent with public and private pass bounds"
-                )
+            if priv_passed_attempts is not None:
+                if public_passed_attempts + priv_passed_attempts != passed_attempts_val:
+                    raise ReceiptVerificationError(
+                        f"split='all' certificate passed_attempts_count ({passed_attempts_val}) "
+                        "disagrees with public + private_15_summary.passed_attempts_count"
+                    )
+            else:
+                raw_priv_cap = priv_attempts if priv_attempts is not None else max_priv_attempts
+                max_priv_passes = min(priv_passed * expected_k, raw_priv_cap)
+                if not (
+                    public_passed_attempts + priv_passed
+                    <= passed_attempts_val
+                    <= public_passed_attempts + max_priv_passes
+                ):
+                    raise ReceiptVerificationError(
+                        f"split='all' certificate passed_attempts_count ({passed_attempts_val}) "
+                        "inconsistent with public and private pass bounds"
+                    )
         if len(seen_tasks) + priv_tasks != task_count:
             raise ReceiptVerificationError(
                 "split='all' certificate task_count disagrees with public + private counts"
@@ -970,13 +1258,59 @@ def _validate_run_certificate_payload(payload: Mapping[str, Any]) -> None:
             raise ReceiptVerificationError(
                 "split='all' certificate public_30_mean_score disagrees with receipt_digests"
             )
-        expected_all_mean = (
-            public_task_mean_sum + float(private_summary["mean_score"]) * priv_tasks
-        ) / task_count
-        if abs(float(payload["mean_score"]) - expected_all_mean) > 1e-4:
+        expected_pub_best = public_task_best_sum / len(seen_tasks)
+        if pub_best is not None and abs(pub_best - expected_pub_best) > 1e-5:
+            raise ReceiptVerificationError(
+                "split='all' certificate public_30_best_at_k_score disagrees with receipt_digests"
+            )
+        expected_all_mean = (public_task_mean_sum + priv_mean * priv_tasks) / task_count
+        if abs(float(payload["mean_score"]) - expected_all_mean) > 5e-6:
             raise ReceiptVerificationError(
                 "split='all' certificate mean_score disagrees with public + private aggregates"
             )
+        if top_best is not None:
+            if priv_best is None:
+                raise ReceiptVerificationError(
+                    "split='all' certificate best_at_k_score requires "
+                    "private_15_summary.best_at_k_score"
+                )
+            expected_all_best = (public_task_best_sum + priv_best * priv_tasks) / task_count
+            if abs(top_best - expected_all_best) > 5e-6:
+                raise ReceiptVerificationError(
+                    "split='all' certificate best_at_k_score disagrees with "
+                    "public + private aggregates"
+                )
+        if top_pass_1 is not None:
+            if priv_pass_1 is not None:
+                exp_all_p1 = (
+                    pub_pass_1_expected * len(seen_tasks) + float(priv_pass_1) * priv_tasks
+                ) / task_count
+                if abs(float(top_pass_1) - exp_all_p1) > 0.11:
+                    raise ReceiptVerificationError(
+                        "split='all' certificate pass_at_1_pct disagrees with "
+                        "public + private aggregates"
+                    )
+            if (
+                passed_attempts_val is not None
+                and priv_attempts == priv_tasks * expected_k
+                and all(len(entries) == expected_k for entries in entries_by_task.values())
+            ):
+                exact_all_p1 = 100.0 * passed_attempts_val / (task_count * expected_k)
+                if abs(float(top_pass_1) - exact_all_p1) > 0.06:
+                    raise ReceiptVerificationError(
+                        "split='all' certificate pass_at_1_pct disagrees with passed_attempts_count"
+                    )
+        if len(per_obj) == 1:
+            only_att = next(iter(per_obj.values())).get("attempt_count")
+            if (
+                only_att is not None
+                and priv_attempts is not None
+                and only_att != len(payload["receipt_digests"]) + priv_attempts
+            ):
+                raise ReceiptVerificationError(
+                    "single-objective per_objective attempt_count disagrees with "
+                    "public + private attempt counts"
+                )
         if obj_tasks_total != task_count or obj_passed_total != passed_count:
             raise ReceiptVerificationError(
                 "split='all' certificate per_objective totals disagree with task_count"

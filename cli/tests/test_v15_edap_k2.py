@@ -1,4 +1,4 @@
-"""Tests for FrontierChip v1.5 (EDAP-only, k=2, 30 public + 15 private = 90 episodes)."""
+"""Tests for FrontierChip v1.5 (EDAP-only, k=2, 30 public + 30 private = 120 episodes)."""
 
 from __future__ import annotations
 
@@ -150,28 +150,60 @@ def _v15_cert_from_receipts(
     pub_passed_tasks = sum(
         1 for items in by_pub_task.values() if any(item["passed"] for item in items)
     )
+    pub_passed_attempts = sum(1 for r in public_receipts if r["passed"])
     pub_mean_sum = sum(
         sum(item["score_ticks"] for item in items) / (1000.0 * len(items))
         for items in by_pub_task.values()
     )
+    pub_best_sum = sum(
+        max(item["score_ticks"] for item in items) / 1000.0 for items in by_pub_task.values()
+    )
     pub_mean = round(pub_mean_sum / pub_task_count, 6)
+    pub_best = round(pub_best_sum / pub_task_count, 6)
+    pub_pass_1 = round(
+        100.0
+        * sum(
+            sum(1 for item in items if item["passed"]) / len(items)
+            for items in by_pub_task.values()
+        )
+        / pub_task_count,
+        1,
+    )
+    pub_pass_k = round(100.0 * pub_passed_tasks / pub_task_count, 1)
 
     private_summary: dict[str, Any] | None = None
     split = "public"
+    all_task_ids = set(by_pub_task.keys())
     if private_receipts:
         split = "all"
         by_priv_task: dict[str, list[dict[str, Any]]] = {}
         for r in private_receipts:
             by_priv_task.setdefault(r["task_id"], []).append(r)
+        all_task_ids.update(by_priv_task.keys())
         priv_task_count = len(by_priv_task)
         priv_passed_tasks = sum(
             1 for items in by_priv_task.values() if any(item["passed"] for item in items)
         )
+        priv_passed_attempts = sum(1 for r in private_receipts if r["passed"])
         priv_mean_sum = sum(
             sum(item["score_ticks"] for item in items) / (1000.0 * len(items))
             for items in by_priv_task.values()
         )
+        priv_best_sum = sum(
+            max(item["score_ticks"] for item in items) / 1000.0 for items in by_priv_task.values()
+        )
         priv_mean = round(priv_mean_sum / priv_task_count, 6)
+        priv_best = round(priv_best_sum / priv_task_count, 6)
+        priv_pass_1 = round(
+            100.0
+            * sum(
+                sum(1 for item in items if item["passed"]) / len(items)
+                for items in by_priv_task.values()
+            )
+            / priv_task_count,
+            1,
+        )
+        priv_pass_k = round(100.0 * priv_passed_tasks / priv_task_count, 1)
         priv_set_hash = sha256_prefixed(
             canonical_json_bytes(
                 {
@@ -185,19 +217,46 @@ def _v15_cert_from_receipts(
             "task_count": priv_task_count,
             "attempt_count": len(private_receipts),
             "passed_count": priv_passed_tasks,
+            "passed_attempts_count": priv_passed_attempts,
             "mean_score": priv_mean,
-            "mean_points": round(priv_mean * 100.0, 2),
+            "mean_points": round(priv_mean * 100.0, 4),
+            "best_at_k_score": priv_best,
+            "best_at_k_points": round(priv_best * 100.0, 4),
+            "pass_at_1_pct": priv_pass_1,
+            "pass_at_k_pct": priv_pass_k,
             "receipt_set_sha256": priv_set_hash,
         }
         task_count = pub_task_count + priv_task_count
         passed_count = pub_passed_tasks + priv_passed_tasks
+        passed_attempts_count = pub_passed_attempts + priv_passed_attempts
         total_attempts = len(public_receipts) + len(private_receipts)
-        all_mean = round((pub_mean_sum + priv_mean * priv_task_count) / task_count, 6)
+        all_mean = round((pub_mean_sum + priv_mean_sum) / task_count, 6)
+        all_best = round((pub_best_sum + priv_best_sum) / task_count, 6)
+        all_pass_1 = round(
+            100.0
+            * (
+                sum(
+                    sum(1 for item in items if item["passed"]) / len(items)
+                    for items in by_pub_task.values()
+                )
+                + sum(
+                    sum(1 for item in items if item["passed"]) / len(items)
+                    for items in by_priv_task.values()
+                )
+            )
+            / task_count,
+            1,
+        )
+        all_pass_k = round(100.0 * passed_count / task_count, 1)
     else:
         task_count = pub_task_count
         passed_count = pub_passed_tasks
+        passed_attempts_count = pub_passed_attempts
         total_attempts = len(public_receipts)
         all_mean = pub_mean
+        all_best = pub_best
+        all_pass_1 = pub_pass_1
+        all_pass_k = pub_pass_k
 
     max_attempts = max(len(items) for items in by_pub_task.values())
     if private_receipts:
@@ -207,7 +266,7 @@ def _v15_cert_from_receipts(
         max_attempts = max(max_attempts, max(by_priv.values()))
 
     first = public_receipts[0]
-    roster_sha = sha256_prefixed("\n".join(sorted(by_pub_task)).encode("utf-8"))
+    roster_sha = sha256_prefixed("\n".join(sorted(all_task_ids)).encode("utf-8"))
     base: dict[str, Any] = {
         "certificate_version": RUN_CERTIFICATE_VERSION,
         "certificate_id": "cert_15151515151515151515151515151515",
@@ -228,16 +287,31 @@ def _v15_cert_from_receipts(
         "operator_voided_count": 0,
         "task_count": task_count,
         "passed_count": passed_count,
+        "passed_attempts_count": passed_attempts_count,
         "mean_score": all_mean,
-        "mean_points": round(all_mean * 100.0, 2),
+        "mean_points": round(all_mean * 100.0, 4),
+        "best_at_k_score": all_best,
+        "best_at_k_points": round(all_best * 100.0, 4),
+        "pass_at_1_pct": all_pass_1,
+        "pass_at_k_pct": all_pass_k,
         "public_30_mean_score": pub_mean,
-        "public_30_mean_points": round(pub_mean * 100.0, 2),
+        "public_30_mean_points": round(pub_mean * 100.0, 4),
+        "public_30_best_at_k_score": pub_best,
+        "public_30_best_at_k_points": round(pub_best * 100.0, 4),
+        "public_30_pass_at_1_pct": pub_pass_1,
+        "public_30_pass_at_k_pct": pub_pass_k,
         "per_objective": {
             "edap": {
                 "task_count": task_count,
+                "attempt_count": total_attempts,
                 "passed_count": passed_count,
+                "passed_attempts_count": passed_attempts_count,
                 "mean_score": all_mean,
-                "mean_points": round(all_mean * 100.0, 2),
+                "mean_points": round(all_mean * 100.0, 4),
+                "best_at_k_score": all_best,
+                "best_at_k_points": round(all_best * 100.0, 4),
+                "pass_at_1_pct": all_pass_1,
+                "pass_at_k_pct": all_pass_k,
             }
         },
         "receipt_digests": digests,
@@ -260,7 +334,7 @@ def _v15_cert_from_receipts(
 def _build_full_v15_receipts(
     *, include_private: bool = False
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Build deterministic 30 public (60 episodes) + optional 15 private (30 episodes) receipts.
+    """Build deterministic 30 public (60 episodes) + optional 30 private (60 episodes) receipts.
 
     Public split design pattern (30 blocks):
       - blocks 00..09 (10 blocks): both attempts pass with 0.80 and 0.60 (mean=0.70, best=0.80)
@@ -271,6 +345,16 @@ def _build_full_v15_receipts(
       - best@2 = (10*0.80 + 10*0.50 + 10*0.00) / 30 = 13.0 / 30 = 0.433333 (43.33 pts)
       - pass@1 (unbiased) = (10*1.0 + 10*0.5 + 10*0.0) / 30 = 15 / 30 = 50.0%
       - pass@2 = (10 + 10 + 0) / 30 = 20 / 30 = 66.7%
+
+    Private split design pattern (30 blocks, 60 episodes):
+      - blocks 00..19 (20 blocks): both attempts pass with 0.60 and 0.40 (mean=0.50, best=0.60)
+      - blocks 20..29 (10 blocks): both attempts fail (0.00, 0.00) (mean=0.00, best=0.00)
+    Exact private stats:
+      - mean@2 = 10.0 / 30 = 0.333333 (33.33 pts), best@2 = 12.0 / 30 = 0.400000 (40.00 pts)
+      - pass@1 = 66.7%, pass@2 = 66.7%, passed_count = 20, passed_attempts = 40
+    Combined-60 (120 episodes):
+      - mean@2 = 19.5 / 60 = 0.325000 (32.50 pts), best@2 = 25.0 / 60 = 0.416667 (41.67 pts)
+      - pass@1 = 35.0 / 60 = 58.3%, pass@2 = 40 / 60 = 66.7%
     """
     pub: list[dict[str, Any]] = []
     for idx in range(30):
@@ -294,10 +378,10 @@ def _build_full_v15_receipts(
 
     priv: list[dict[str, Any]] = []
     if include_private:
-        for idx in range(15):
+        for idx in range(30):
             bid = f"priv-{idx:02d}"
-            # 10 pass both (0.60, 0.40), 5 fail both
-            pair = [(True, 600), (True, 400)] if idx < 10 else [(False, 0), (False, 0)]
+            # 20 pass both (0.60, 0.40), 10 fail both
+            pair = [(True, 600), (True, 400)] if idx < 20 else [(False, 0), (False, 0)]
             for k_idx, (passed, ticks) in enumerate(pair):
                 priv.append(
                     _v15_receipt(
@@ -306,6 +390,7 @@ def _build_full_v15_receipts(
                         attempt_id=f"att_{k_idx}",
                         passed=passed,
                         score_ticks=ticks,
+                        metrics=None,
                     )
                 )
     return pub, priv
@@ -318,7 +403,7 @@ def _build_full_v15_receipts(
 
 def test_v15_contract_constants_and_backward_compatibility() -> None:
     assert PUBLIC_TASK_COUNTS == {"1.0": 120, "1.1": 120, "1.2": 108, "1.5": 30}
-    assert PRIVATE_TASK_COUNTS == {"1.0": 60, "1.1": 60, "1.2": 60, "1.5": 15}
+    assert PRIVATE_TASK_COUNTS == {"1.0": 60, "1.1": 60, "1.2": 60, "1.5": 30}
     assert RELEASE_OBJECTIVES["1.2"] == ("area", "edap", "fmax", "power")
     assert RELEASE_OBJECTIVES["1.5"] == ("edap",)
     assert RELEASE_ATTEMPTS_PER_TASK["1.2"] == 1
@@ -330,9 +415,25 @@ def test_v15_contract_constants_and_backward_compatibility() -> None:
 def test_v15_receipt_validation_edap_only_and_attempt_id() -> None:
     priv, key = _make_keypair()
 
-    # Valid v1.5 EDAP receipt passes.
+    # Valid v1.5 EDAP receipt passes (including private receipts with redacted metrics=None).
     ok_doc = _sign(priv, key.key_id, "receipt", _v15_receipt())
     verify_signed_document(ok_doc, [key], expected_kind="receipt")
+    ok_priv_redacted = _sign(
+        priv, key.key_id, "receipt", _v15_receipt(split="private", metrics=None)
+    )
+    verify_signed_document(ok_priv_redacted, [key], expected_kind="receipt")
+    with pytest.raises(ReceiptVerificationError, match="passed public receipt must include"):
+        verify_signed_document(
+            _sign(priv, key.key_id, "receipt", _v15_receipt(split="public", metrics=None)),
+            [key],
+            expected_kind="receipt",
+        )
+    with pytest.raises(ReceiptVerificationError, match="private receipt metrics must be null"):
+        verify_signed_document(
+            _sign(priv, key.key_id, "receipt", _v15_receipt(split="private", metrics="bad")),
+            [key],
+            expected_kind="receipt",
+        )
 
     # Non-EDAP objectives rejected on v1.5.
     for bad_obj in ("area", "fmax", "power"):
@@ -398,7 +499,7 @@ def test_v15_official_certificates_public_and_all_plus_negative_gates() -> None:
         expected_kind="run_certificate",
     )
 
-    # 2. Valid official split="all" (30 public x 2 + 15 private x 2 = 45 tasks, 90 episodes).
+    # 2. Valid official split="all" (30 public x 2 + 30 private x 2 = 60 tasks, 120 episodes).
     all_cert = _v15_cert_from_receipts(pub, private_receipts=priv_rcpts)
     verify_signed_document(
         _sign(priv, key.key_id, "run_certificate", all_cert),
@@ -456,17 +557,29 @@ def test_v15_official_certificates_public_and_all_plus_negative_gates() -> None:
     with pytest.raises(ReceiptVerificationError, match="invalid per_objective entry: 'area'"):
         verify_signed_document(_sign(priv, key.key_id, "run_certificate", bad_obj), [key])
 
-    # Negative 7: official split="all" with wrong private task count (14 != 15) rejected.
-    short_priv = [r for r in priv_rcpts if r["block_id"] != "priv-14"]
+    # Negative 7: official split="all" with wrong private task count (29 or 15 != 30) rejected.
+    short_priv = [r for r in priv_rcpts if r["block_id"] != "priv-29"]
     bad_priv_cert = _v15_cert_from_receipts(pub, private_receipts=short_priv)
-    with pytest.raises(ReceiptVerificationError, match="requires 30 public and 15 private tasks"):
+    with pytest.raises(ReceiptVerificationError, match="requires 30 public and 30 private tasks"):
         verify_signed_document(_sign(priv, key.key_id, "run_certificate", bad_priv_cert), [key])
 
-    # Negative 8: official split="all" with total_attempts < 90 rejected.
+    legacy_15_priv = [r for r in priv_rcpts if int(r["block_id"].split("-")[1]) < 15]
+    bad_15_cert = _v15_cert_from_receipts(pub, private_receipts=legacy_15_priv)
+    with pytest.raises(ReceiptVerificationError, match="requires 30 public and 30 private tasks"):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", bad_15_cert), [key])
+
+    # Negative 8: official split="all" with inconsistent total_attempts (90 or 125 != 120) rejected.
     low_tot = json.loads(json.dumps(all_cert))
-    low_tot["total_attempts"] = 75
-    with pytest.raises(ReceiptVerificationError, match="requires total_attempts == 90"):
+    low_tot["total_attempts"] = 90
+    with pytest.raises(
+        ReceiptVerificationError, match=r"invalid private_15_summary\.attempt_count"
+    ):
         verify_signed_document(_sign(priv, key.key_id, "run_certificate", low_tot), [key])
+
+    extra_all = json.loads(json.dumps(all_cert))
+    extra_all["total_attempts"] = 125
+    with pytest.raises(ReceiptVerificationError, match="requires total_attempts == 120"):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", extra_all), [key])
 
     # Negative 9 (P1-1): extra uncleared attempts (best-2-of-50) rejected on official v1.5.
     extra_pub = json.loads(json.dumps(pub_cert))
@@ -484,7 +597,7 @@ def test_v15_official_certificates_public_and_all_plus_negative_gates() -> None:
 
     cleared_all = json.loads(json.dumps(all_cert))
     cleared_all["cleared_private_attempts"] = 2
-    cleared_all["total_attempts"] = 92
+    cleared_all["total_attempts"] = 122
     cleared_all["max_attempts_per_task"] = 4
     verify_signed_document(_sign(priv, key.key_id, "run_certificate", cleared_all), [key])
 
@@ -497,7 +610,7 @@ def test_v15_official_certificates_public_and_all_plus_negative_gates() -> None:
     no_priv_att = json.loads(json.dumps(all_cert))
     del no_priv_att["private_15_summary"]["attempt_count"]
     with pytest.raises(
-        ReceiptVerificationError, match=r"requires private_15_summary\.attempt_count == 30"
+        ReceiptVerificationError, match=r"requires private_15_summary\.attempt_count == 60"
     ):
         verify_signed_document(_sign(priv, key.key_id, "run_certificate", no_priv_att), [key])
 
@@ -507,17 +620,158 @@ def test_v15_official_certificates_public_and_all_plus_negative_gates() -> None:
     with pytest.raises(ReceiptVerificationError, match=r"not allowed for release 1\.5\.0"):
         verify_signed_document(_sign(priv, key.key_id, "run_certificate", smuggled), [key])
 
-    # Negative 12 (P2-1/P2-2): passed_attempts_count outside tight [pub+priv, pub+min(priv*k, att)].
+    # Negative 12 (P2-1/P2-2): passed_attempts_count outside tight bounds rejected.
     bad_pa = json.loads(json.dumps(all_cert))
     bad_pa["passed_attempts_count"] = 0
     with pytest.raises(ReceiptVerificationError, match="passed_attempts_count"):
         verify_signed_document(_sign(priv, key.key_id, "run_certificate", bad_pa), [key])
 
     over_pa = json.loads(json.dumps(all_cert))
-    # 30 public passing attempts + 10 passing private tasks * k=2 -> max 50 (not 51).
-    over_pa["passed_attempts_count"] = 51
+    # 30 public passing attempts + 20 passing private tasks * k=2 -> max 70 (not 71).
+    over_pa["passed_attempts_count"] = 71
     with pytest.raises(ReceiptVerificationError, match="passed_attempts_count"):
         verify_signed_document(_sign(priv, key.key_id, "run_certificate", over_pa), [key])
+
+    # Negative 13 (P1-1): missing k=2 fields or unpaired best_at_k_points rejected.
+    pts_only = json.loads(json.dumps(pub_cert))
+    pts_only["certification_class"] = "self_reported"
+    del pts_only["best_at_k_score"]
+    pts_only["best_at_k_points"] = 100.0
+    with pytest.raises(ReceiptVerificationError, match="must include both best_at_k_score"):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", pts_only), [key])
+
+    missing_best_off = json.loads(json.dumps(pub_cert))
+    del missing_best_off["best_at_k_score"]
+    del missing_best_off["best_at_k_points"]
+    with pytest.raises(ReceiptVerificationError, match="requires both best_at_k_score"):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", missing_best_off), [key])
+
+    missing_priv_best = json.loads(json.dumps(all_cert))
+    missing_priv_best["certification_class"] = "self_reported"
+    del missing_priv_best["private_15_summary"]["best_at_k_score"]
+    del missing_priv_best["private_15_summary"]["best_at_k_points"]
+    missing_priv_best["best_at_k_score"] = 1.0
+    missing_priv_best["best_at_k_points"] = 100.0
+    missing_priv_best["per_objective"]["edap"]["best_at_k_score"] = 1.0
+    missing_priv_best["per_objective"]["edap"]["best_at_k_points"] = 100.0
+    with pytest.raises(
+        ReceiptVerificationError, match=r"requires private_15_summary\.best_at_k_score"
+    ):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", missing_priv_best), [key])
+
+    # Negative 14 (P1-2): forged pass_at_k_pct / pass_at_1_pct rejected.
+    bad_pk = json.loads(json.dumps(all_cert))
+    bad_pk["pass_at_k_pct"] = 100.0
+    with pytest.raises(ReceiptVerificationError, match="pass_at_k_pct"):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", bad_pk), [key])
+
+    bad_p1 = json.loads(json.dumps(all_cert))
+    bad_p1["pass_at_1_pct"] = 66.0
+    bad_p1["per_objective"]["edap"]["pass_at_1_pct"] = 66.0
+    with pytest.raises(ReceiptVerificationError, match="pass_at_1_pct disagrees"):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", bad_p1), [key])
+
+    bad_pub_p1 = json.loads(json.dumps(pub_cert))
+    bad_pub_p1["public_30_pass_at_1_pct"] = 60.0
+    with pytest.raises(ReceiptVerificationError, match="public_30_pass_at_1_pct disagrees"):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", bad_pub_p1), [key])
+
+    # Negative 15 (P1-3): impossible private aggregates (0 passed with mean>0; best > k*mean).
+    zero_pass_hi_mean = json.loads(json.dumps(all_cert))
+    zero_pass_hi_mean["passed_count"] = 20
+    zero_pass_hi_mean["passed_attempts_count"] = 30
+    zero_pass_hi_mean["pass_at_1_pct"] = 25.0
+    zero_pass_hi_mean["pass_at_k_pct"] = 33.3
+    zero_pass_hi_mean["private_15_summary"]["passed_count"] = 0
+    zero_pass_hi_mean["private_15_summary"]["passed_attempts_count"] = 0
+    zero_pass_hi_mean["private_15_summary"]["pass_at_1_pct"] = 0.0
+    zero_pass_hi_mean["private_15_summary"]["pass_at_k_pct"] = 0.0
+    zero_pass_hi_mean["private_15_summary"]["mean_score"] = 0.9
+    zero_pass_hi_mean["private_15_summary"]["mean_points"] = 90.0
+    zero_pass_hi_mean["private_15_summary"]["best_at_k_score"] = 0.9
+    zero_pass_hi_mean["private_15_summary"]["best_at_k_points"] = 90.0
+    zero_pass_hi_mean["mean_score"] = round((9.5 + 27.0) / 60.0, 6)
+    zero_pass_hi_mean["mean_points"] = round(zero_pass_hi_mean["mean_score"] * 100.0, 4)
+    zero_pass_hi_mean["best_at_k_score"] = round((13.0 + 27.0) / 60.0, 6)
+    zero_pass_hi_mean["best_at_k_points"] = round(zero_pass_hi_mean["best_at_k_score"] * 100.0, 4)
+    zero_pass_hi_mean["per_objective"]["edap"].update(
+        {
+            "passed_count": 20,
+            "passed_attempts_count": 30,
+            "mean_score": zero_pass_hi_mean["mean_score"],
+            "mean_points": zero_pass_hi_mean["mean_points"],
+            "best_at_k_score": zero_pass_hi_mean["best_at_k_score"],
+            "best_at_k_points": zero_pass_hi_mean["best_at_k_points"],
+            "pass_at_1_pct": 25.0,
+            "pass_at_k_pct": 33.3,
+        }
+    )
+    with pytest.raises(ReceiptVerificationError, match="mean_score impossible for passed_count"):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", zero_pass_hi_mean), [key])
+
+    impossible_best_pass = json.loads(json.dumps(all_cert))
+    impossible_best_pass["private_15_summary"]["best_at_k_score"] = 0.70
+    impossible_best_pass["private_15_summary"]["best_at_k_points"] = 70.0
+    impossible_best_pass["best_at_k_score"] = round((13.0 + 21.0) / 60.0, 6)
+    impossible_best_pass["best_at_k_points"] = round(
+        impossible_best_pass["best_at_k_score"] * 100.0, 4
+    )
+    impossible_best_pass["per_objective"]["edap"]["best_at_k_score"] = impossible_best_pass[
+        "best_at_k_score"
+    ]
+    impossible_best_pass["per_objective"]["edap"]["best_at_k_points"] = impossible_best_pass[
+        "best_at_k_points"
+    ]
+    with pytest.raises(
+        ReceiptVerificationError, match="best_at_k_score impossible for passed_count"
+    ):
+        verify_signed_document(
+            _sign(priv, key.key_id, "run_certificate", impossible_best_pass), [key]
+        )
+
+    impossible_best_k = json.loads(json.dumps(all_cert))
+    # mean=0.25, best=0.60: best*30=18 <= passed(20), yet best(0.60) > 2*mean(0.50).
+    impossible_best_k["private_15_summary"]["mean_score"] = 0.25
+    impossible_best_k["private_15_summary"]["mean_points"] = 25.0
+    impossible_best_k["private_15_summary"]["best_at_k_score"] = 0.60
+    impossible_best_k["private_15_summary"]["best_at_k_points"] = 60.0
+    impossible_best_k["mean_score"] = round((9.5 + 7.5) / 60.0, 6)
+    impossible_best_k["mean_points"] = round(impossible_best_k["mean_score"] * 100.0, 4)
+    impossible_best_k["best_at_k_score"] = round((13.0 + 18.0) / 60.0, 6)
+    impossible_best_k["best_at_k_points"] = round(impossible_best_k["best_at_k_score"] * 100.0, 4)
+    impossible_best_k["per_objective"]["edap"].update(
+        {
+            "mean_score": impossible_best_k["mean_score"],
+            "mean_points": impossible_best_k["mean_points"],
+            "best_at_k_score": impossible_best_k["best_at_k_score"],
+            "best_at_k_points": impossible_best_k["best_at_k_points"],
+        }
+    )
+    with pytest.raises(ReceiptVerificationError, match=r"best_at_k_score .* exceeds 2\*mean_score"):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", impossible_best_k), [key])
+
+    # Negative 16: self_reported attempt_count > total_attempts - pub_digests rejected.
+    huge_priv_att = json.loads(json.dumps(all_cert))
+    huge_priv_att["certification_class"] = "self_reported"
+    huge_priv_att["private_15_summary"]["attempt_count"] = 10000
+    with pytest.raises(
+        ReceiptVerificationError, match=r"invalid private_15_summary\.attempt_count"
+    ):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", huge_priv_att), [key])
+
+    # Negative 17: inconsistent private passed_attempts_count or best_at_k_score < mean_score.
+    bad_priv_pa = json.loads(json.dumps(all_cert))
+    bad_priv_pa["private_15_summary"]["passed_attempts_count"] = 39
+    with pytest.raises(ReceiptVerificationError, match="passed_attempts_count"):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", bad_priv_pa), [key])
+
+    bad_best = json.loads(json.dumps(pub_cert))
+    bad_best["best_at_k_score"] = 0.1
+    bad_best["best_at_k_points"] = 10.0
+    with pytest.raises(
+        ReceiptVerificationError, match="best_at_k_score cannot be below mean_score"
+    ):
+        verify_signed_document(_sign(priv, key.key_id, "run_certificate", bad_best), [key])
 
 
 def test_v15_contract_downgrade_malformed_release_and_task_binding_rejected() -> None:
@@ -628,7 +882,7 @@ def test_summarize_v15_edap_k2_metrics_strict_and_clustered_ci(tmp_path: Path) -
     assert "edap" in table
     assert "area" not in table and "fmax" not in table and "power" not in table
 
-    # Full 45 designs (60 public + 30 private = 90 episodes) -> combined clustered CI over 45.
+    # Full 60 designs (60 public + 60 private = 120 episodes) -> combined clustered CI over 60.
     d_all = tmp_path / "v15_all"
     d_all.mkdir()
     for r in [*pub, *priv_rcpts]:
@@ -640,16 +894,62 @@ def test_summarize_v15_edap_k2_metrics_strict_and_clustered_ci(tmp_path: Path) -
         json.dumps(_sign(priv, key.key_id, "run_certificate", cert_all)), encoding="utf-8"
     )
     sum_all = summarize_receipts_dir(d_all, [key], strict=True, pinned=True, n_boot=400, seed=42)
-    assert sum_all["verified_receipt_count"] == 90
-    assert sum_all["private_15_summary"]["task_count"] == 15
-    assert sum_all["private_15_summary"]["attempt_count"] == 30
-    assert sum_all["private_15_summary"]["passed_count"] == 10
-    assert sum_all["all"]["task_count"] == 45
-    assert sum_all["all"]["attempt_count"] == 90
-    assert sum_all["all"]["blocks_covered"] == 45
+    assert sum_all["verified_receipt_count"] == 120
+    assert sum_all["private_15_task_count"] == 30
+    assert sum_all["private_15_summary"]["task_count"] == 30
+    assert sum_all["private_15_summary"]["attempt_count"] == 60
+    assert sum_all["private_15_summary"]["passed_count"] == 20
+    assert sum_all["all"]["task_count"] == 60
+    assert sum_all["all"]["attempt_count"] == 120
+    assert sum_all["all"]["blocks_covered"] == 60
+    assert sum_all["all"]["mean_at_k_score"] == pytest.approx(19.5 / 60.0, abs=1e-6)
+    assert sum_all["all"]["best_at_k_score"] == pytest.approx(25.0 / 60.0, abs=1e-6)
+    assert sum_all["all"]["pass_at_1_pct"] == 58.3
+    assert sum_all["all"]["pass_at_k_pct"] == 66.7
     assert sum_all["all"]["ci95_informative"] is True
     all_table = format_summary_table(sum_all)
-    assert "all" in all_table and "Private-15:" in all_table
+    assert "all" in all_table
+    assert "Private: 33.33 pts (20/30 tasks passed, 60 attempts)" in all_table
+
+    # Lab view: 60 public receipts + split="all" cert (no private receipts on disk) works --strict.
+    d_lab_all = tmp_path / "v15_lab_all"
+    d_lab_all.mkdir()
+    for r in pub:
+        (d_lab_all / f"{r['task_id']}.{r['attempt_id']}.receipt.json").write_text(
+            json.dumps(_sign(priv, key.key_id, "receipt", r)), encoding="utf-8"
+        )
+    (d_lab_all / "run_certificate.json").write_text(
+        json.dumps(_sign(priv, key.key_id, "run_certificate", cert_all)), encoding="utf-8"
+    )
+    lab_sum = summarize_receipts_dir(
+        d_lab_all, [key], strict=True, pinned=True, n_boot=400, seed=42
+    )
+    assert lab_sum["private_15_summary"]["task_count"] == 30
+    assert lab_sum["private_15_summary"]["attempt_count"] == 60
+    assert lab_sum["private_15_summary"]["passed_attempt_count"] == 40
+    assert lab_sum["private_15_summary"]["best_at_k_score"] == 0.4
+    assert "Certified Combined: 32.50 pts" in format_summary_table(lab_sum)
+
+    # P1-4: --strict rejects cert whose private best_at_k_score disagrees with local priv receipts.
+    d_priv_best_lie = tmp_path / "v15_priv_best_lie"
+    d_priv_best_lie.mkdir()
+    for r in [*pub, *priv_rcpts]:
+        fname = f"{r['split']}_{r['task_id']}.{r['attempt_id']}.receipt.json"
+        (d_priv_best_lie / fname).write_text(
+            json.dumps(_sign(priv, key.key_id, "receipt", r)), encoding="utf-8"
+        )
+    lying_cert = json.loads(json.dumps(cert_all))
+    lying_cert["private_15_summary"]["best_at_k_score"] = 0.5
+    lying_cert["private_15_summary"]["best_at_k_points"] = 50.0
+    lying_cert["best_at_k_score"] = round((13.0 + 15.0) / 60.0, 6)
+    lying_cert["best_at_k_points"] = round(lying_cert["best_at_k_score"] * 100.0, 4)
+    lying_cert["per_objective"]["edap"]["best_at_k_score"] = lying_cert["best_at_k_score"]
+    lying_cert["per_objective"]["edap"]["best_at_k_points"] = lying_cert["best_at_k_points"]
+    (d_priv_best_lie / "run_certificate.json").write_text(
+        json.dumps(_sign(priv, key.key_id, "run_certificate", lying_cert)), encoding="utf-8"
+    )
+    with pytest.raises(SummarizeError, match=r"private_15_summary\.best_at_k_score disagrees"):
+        summarize_receipts_dir(d_priv_best_lie, [key], strict=True, pinned=True)
 
     # P0-1 Trigger A: swapping a private receipt (same pass count!) rejected by --strict.
     d_priv_swap = tmp_path / "v15_priv_swap"
@@ -692,15 +992,15 @@ def test_summarize_v15_edap_k2_metrics_strict_and_clustered_ci(tmp_path: Path) -
     # P1-6: partial private receipts use one consistent denominator (best@2 >= mean@2).
     d_priv_part = tmp_path / "v15_priv_partial"
     d_priv_part.mkdir()
-    for r in priv_rcpts[:10]:  # 5 of 15 private tasks, all passing with 0.60/0.40
+    for r in priv_rcpts[:10]:  # 5 of 30 private tasks, all passing with 0.60/0.40
         (d_priv_part / f"{r['task_id']}.{r['attempt_id']}.receipt.json").write_text(
             json.dumps(_sign(priv, key.key_id, "receipt", r)), encoding="utf-8"
         )
     part_priv = summarize_receipts_dir(d_priv_part, [key], strict=False, pinned=True)[
         "private_15_summary"
     ]
-    assert part_priv["mean_score"] == pytest.approx((5 * 0.5) / 15.0, abs=1e-6)
-    assert part_priv["best_at_k_score"] == pytest.approx((5 * 0.6) / 15.0, abs=1e-6)
+    assert part_priv["mean_score"] == pytest.approx((5 * 0.5) / 30.0, abs=1e-6)
+    assert part_priv["best_at_k_score"] == pytest.approx((5 * 0.6) / 30.0, abs=1e-6)
     assert part_priv["best_at_k_score"] >= part_priv["mean_score"]
     assert part_priv["present_mean_score"] == pytest.approx(0.5, abs=1e-6)
     assert part_priv["present_best_at_k_score"] == pytest.approx(0.6, abs=1e-6)
