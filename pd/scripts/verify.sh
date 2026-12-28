@@ -62,6 +62,21 @@ JUNK_NAMES = {".DS_Store", "Thumbs.db", "desktop.ini"}
 JUNK_DIRS = {".AppleDouble", "@eaDir", "__pycache__"}
 TASK_EXTRA_METADATA = {"blobs.json", "harbor-portable.json", "presentation.json", "README.md"}
 OBJECTIVES = ("area", "edap", "fmax", "power")
+EDAP_ONLY_OBJECTIVES = ("edap",)
+RELEASE_OBJECTIVES = {
+    "1.0": OBJECTIVES,
+    "1.1": OBJECTIVES,
+    "1.2": OBJECTIVES,
+    "1.5": EDAP_ONLY_OBJECTIVES,
+}
+
+
+def active_objectives(release: str) -> tuple[str, ...]:
+    """Return the required objectives for a FrontierChip release version."""
+    match = re.fullmatch(r"([0-9]+\.[0-9]+)\.[0-9]+(?:-regraded)?", release)
+    if not match or match.group(1) not in RELEASE_OBJECTIVES:
+        raise ValueError(f"unsupported or invalid release version: {release!r}")
+    return RELEASE_OBJECTIVES[match.group(1)]
 REQUIRED_METADATA = (
     "blobs.json",
     "presentation.json",
@@ -213,13 +228,18 @@ def check_catalog() -> None:
     for rel in sums:
         if rel.startswith("tasks/") and rel.split("/")[1] not in index_by_tid:
             raise ValueError(f"unknown task in SHA256SUMS: {rel}")
-    expected = {f"{block}-{goal}" for block in block_by_id for goal in OBJECTIVES}
+    release = read_root_file("RELEASE").decode("utf-8").strip()
+    objectives = active_objectives(release)
+    expected = {f"{block}-{goal}" for block in block_by_id for goal in objectives}
     if set(index_by_tid) != expected:
-        raise ValueError("index.json must contain all four objectives per block")
+        raise ValueError(
+            f"index.json must contain all {len(objectives)} objective(s) "
+            f"({', '.join(objectives)}) per block for release {release}"
+        )
     check_fields(
         "index.json",
         index_doc,
-        release=read_root_file("RELEASE").decode("utf-8").strip(),
+        release=release,
         suite="frontierchip-pd",
         schema_version=2,
         profile="hosted-public",
@@ -229,7 +249,7 @@ def check_catalog() -> None:
         index_doc["summary"],
         blocks=len(blocks),
         tasks=len(index_tasks),
-        objectives=len(OBJECTIVES),
+        objectives=len(objectives),
         pdks=dict(Counter(b["pdk"] for b in blocks)),
         tiers=dict(Counter(b["tier"] for b in blocks)),
     )

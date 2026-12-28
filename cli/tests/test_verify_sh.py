@@ -42,8 +42,13 @@ def _canonical_json(obj: object) -> bytes:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
 
 
-def _build_synthetic_repo(root: Path) -> Path:
-    """Create a minimal valid 30-block / 120-task FrontierChip repo for verify.sh tests."""
+def _build_synthetic_repo(
+    root: Path,
+    *,
+    release: str = "1.1.0",
+    objectives: tuple[str, ...] = _OBJECTIVES,
+) -> Path:
+    """Create a minimal valid 30-block FrontierChip repo for verify.sh tests."""
     pd_dir = root / "pd"
     (pd_dir / "scripts").mkdir(parents=True)
     (pd_dir / "licenses").mkdir(parents=True)
@@ -55,7 +60,7 @@ def _build_synthetic_repo(root: Path) -> Path:
     os.chmod(pd_dir / "scripts" / "verify.sh", 0o755)
     os.chmod(pd_dir / "scripts" / "materialize.sh", 0o755)
 
-    (pd_dir / "RELEASE").write_text("1.1.0\n", encoding="utf-8")
+    (pd_dir / "RELEASE").write_text(f"{release}\n", encoding="utf-8")
     (pd_dir / "licenses" / "lic.txt").write_text("Apache-2.0\n", encoding="utf-8")
 
     blocks: list[dict[str, object]] = []
@@ -86,14 +91,14 @@ def _build_synthetic_repo(root: Path) -> Path:
                 "resources": {"cpus": 2, "memory_mb": 2048, "storage_mb": 2048},
             }
         )
-        for goal in _OBJECTIVES:
+        for goal in objectives:
             tid = f"{bid}-{goal}"
             tdir = pd_dir / "tasks" / tid
             (tdir / "environment" / "workspace").mkdir(parents=True)
             (tdir / "tests").mkdir(parents=True)
 
             (tdir / "task.toml").write_text(
-                f'[task]\nname = "standardmachines/{tid}"\nversion = "1.1.0"\n\n'
+                f'[task]\nname = "standardmachines/{tid}"\nversion = "{release}"\n\n'
                 f'[metadata]\ntask_id = "{tid}"\nroute_recipe = "route.sh"\n'
                 f'grading_mode = "hosted_api"\n\n'
                 f"[environment]\ncpus = 2\nmemory_mb = 2048\nstorage_mb = 2048\n",
@@ -185,7 +190,7 @@ def _build_synthetic_repo(root: Path) -> Path:
             )
 
     index_doc = {
-        "release": "1.1.0",
+        "release": release,
         "suite": "frontierchip-pd",
         "schema_version": 2,
         "profile": "hosted-public",
@@ -198,11 +203,11 @@ def _build_synthetic_repo(root: Path) -> Path:
             "dedup_ratio": 0.0,
         },
         "summary": {
-            "blocks": 30,
-            "tasks": 120,
-            "objectives": 4,
-            "pdks": {"nangate45": 30},
-            "tiers": {"small": 30},
+            "blocks": len(blocks),
+            "tasks": len(index_tasks),
+            "objectives": len(objectives),
+            "pdks": {"nangate45": len(blocks)},
+            "tiers": {"small": len(blocks)},
         },
         "blocks": blocks,
         "tasks": index_tasks,
@@ -319,3 +324,34 @@ def test_verify_sh_rejects_world_write_and_wrong_exec_bits(
     assert res_no_exec.returncode == 1
     assert "mode mismatch" in res_no_exec.stderr
     os.chmod(test_sh, 0o775)
+
+
+def test_verify_sh_v15_edap_only_passes_and_rejects_mismatched_objectives(tmp_path: Path) -> None:
+    repo_v15 = _build_synthetic_repo(tmp_path / "repo_v15", release="1.5.0", objectives=("edap",))
+    res = _run_verify(repo_v15)
+    assert res.returncode == 0, res.stderr
+    assert "across 30 task(s)" in res.stdout
+
+    # v1.5 must reject a 4-objective tree (fail-closed).
+    repo_v15_four = _build_synthetic_repo(
+        tmp_path / "repo_v15_four", release="1.5.0", objectives=_OBJECTIVES
+    )
+    res_four = _run_verify(repo_v15_four)
+    assert res_four.returncode == 1
+    assert "1 objective(s) (edap)" in res_four.stderr
+
+    # Pre-v1.5 (e.g. 1.2.1) must STILL reject an EDAP-only tree (fail-closed).
+    repo_v12_edap = _build_synthetic_repo(
+        tmp_path / "repo_v12_edap", release="1.2.1", objectives=("edap",)
+    )
+    res_v12 = _run_verify(repo_v12_edap)
+    assert res_v12.returncode == 1
+    assert "4 objective(s)" in res_v12.stderr
+
+    # Unknown / malformed release must fail closed.
+    repo_bad_rel = _build_synthetic_repo(
+        tmp_path / "repo_bad_rel", release="1.9.0", objectives=("edap",)
+    )
+    res_bad = _run_verify(repo_bad_rel)
+    assert res_bad.returncode == 1
+    assert "unsupported or invalid release version" in res_bad.stderr

@@ -460,3 +460,47 @@ def test_detects_missing_lgpl21_and_gpl3_and_shl051_full_texts(tmp_path: Path) -
     )
     f3 = _filter_non_catalog(lint_mod.lint_repo(r3))
     assert any("SHL-0.51.txt" in f.detail for f in f3)
+
+
+def test_v15_edap_only_catalog_check(tmp_path: Path) -> None:
+    repo = _make_single_block_repo(
+        tmp_path / "v15_ok",
+        block_id="sample-block",
+        objective="edap",
+        instruction="Clock `clk`.",
+        sdc_text="create_clock -name clk -period 10 [get_ports clk]\n",
+    )
+    (repo / "pd" / "RELEASE").write_text("1.5.0\n", encoding="utf-8")
+    catalog_findings = [f for f in lint_mod.lint_repo(repo) if f.category == "catalog"]
+    assert catalog_findings == []
+
+    # v1.5 must still reject a non-edap task in the catalog.
+    bad = _make_single_block_repo(
+        tmp_path / "v15_area",
+        block_id="sample-block",
+        objective="area",
+        instruction="Clock `clk`.",
+        sdc_text="create_clock -name clk -period 10 [get_ports clk]\n",
+    )
+    (bad / "pd" / "RELEASE").write_text("1.5.0\n", encoding="utf-8")
+    bad_catalog = [f for f in lint_mod.lint_repo(bad) if f.category == "catalog"]
+    assert len(bad_catalog) == 1
+    assert "1 task(s) (edap)" in bad_catalog[0].detail
+
+    # Pre-v1.5 must still reject an EDAP-only catalog.
+    old = _make_single_block_repo(
+        tmp_path / "v12_edap",
+        block_id="sample-block",
+        objective="edap",
+        instruction="Clock `clk`.",
+        sdc_text="create_clock -name clk -period 10 [get_ports clk]\n",
+    )
+    (old / "pd" / "RELEASE").write_text("1.2.1\n", encoding="utf-8")
+    old_catalog = [f for f in lint_mod.lint_repo(old) if f.category == "catalog"]
+    assert len(old_catalog) == 1
+    assert "4 task(s)" in old_catalog[0].detail
+
+    # Malformed or unknown release must fail closed instead of silently falling back.
+    (old / "pd" / "RELEASE").write_text("1.5.0-rc1\n", encoding="utf-8")
+    malformed_catalog = [f for f in lint_mod.lint_repo(old) if f.category == "catalog"]
+    assert any("unsupported or invalid release version" in f.detail for f in malformed_catalog)

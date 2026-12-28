@@ -508,6 +508,8 @@ def test_finding5_empty_and_damaged_trials_isolated_with_temp_cleanup(
             p = _receipt_payload(
                 submission_id=sub_id,
                 release_version="1.2.1",
+                benchmark_release="1.2.1",
+                task_corpus_version="pd-tasks/1.2.1",
                 run_id=None,
                 task_id=task_id,
                 block_id=block_id,
@@ -665,7 +667,7 @@ def test_summarize_rejects_symlinks_and_mixed_metadata(tmp_path: Path) -> None:
     # Mixed verifier_digest / release_version / benchmark_release / compat_profile rejected.
     for field, val_b, match in (
         ("verifier_digest", _DIGEST_B, "multiple verifier digests"),
-        ("release_version", "1.0.0", "multiple release versions"),
+        ("release_version", "1.1.1", "multiple release versions"),
         ("benchmark_release", "1.1.1", "multiple benchmark_release"),
         ("judge_version", "judge/1.1.1", "multiple judge_version"),
     ):
